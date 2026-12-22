@@ -20,7 +20,7 @@
     exibirMentoria: true,
     // URL do Google Apps Script Web App implantado a partir de scripts/cfis-forms-gas.gs
     // Se vazia (''), o fluxo "+ Nova Turma" entra automaticamente em Modo Demonstração Local.
-    formsWebAppUrl: '',
+    formsWebAppUrl: 'https://script.google.com/macros/s/AKfycbzsV6N6LXid2S6T-UootXIjDKk77AtKv8IsPMZiAYC9H0oRjK0kiPl1gce5sWDbr6Nqtg/exec',
     // URL do Google Apps Script Web App implantado a partir de scripts/cfis-guru-gas.gs (Proxy Gemini)
     // Se vazia (''), o Guru atua em Modo Offline/Demo com dicas socráticas locais e cópia de prompt.
     guruWebAppUrl: 'https://script.google.com/macros/s/AKfycbyLh-8-83qNqMN_vXTlqo0nN7-umrOZPuSyMqrw0oT47dUKGodCqJly98DzSwnLnxdsQQ/exec',

@@ -9,9 +9,110 @@
   var CHAVE_TURMAS = 'cfis_turmas_criadas_v1';
   var timerAutoRefresh = null;
   var turmaAtivaResultados = null;
+  var ultimoDadosLive = null;
+  var graficosOcultos = {};
+  var tiposDesbloqueado = false;
   var tickDemo = 0;
 
+  var GUIA_TIPOS_FORMS = [
+    {
+      valor: 'Raio-X Rápido (Aula Inaugural)',
+      projecao: 'Ao vivo • Revelado',
+      projecaoClasse: 'badge-green',
+      duracao: '2–3 min',
+      identificado: 'Anônimo',
+      momento: 'Aula Inaugural — Ato 2',
+      oQueFaz: '7 perguntas 100% fechadas (Engenharia, cidade, trabalho/estágio, 1ª geração no ensino superior, base Mat/Fís 1–5 e motivação). Todas viram gráfico pizza/barras instantaneamente no telão.',
+      dica: 'Use em sala para quebrar o gelo e conhecer o perfil real da turma sem travar o ritmo da aula.'
+    },
+    {
+      valor: 'Raio-X Completo (Casa)',
+      projecao: 'Ao vivo • Fechadas',
+      projecaoClasse: 'badge-primary',
+      duracao: '15–20 min',
+      identificado: 'Identificado',
+      momento: 'Após a 1ª aula (até a 2ª)',
+      oQueFaz: 'Usa o seu BASE Raio-X da Turma 1-semestre (49 itens: perfil, futuro, atualidades, método de estudo, expectativas, aula ideal e gigantes da Física).',
+      dica: 'Envie como tarefa leve depois da aula inaugural: a taxa de resposta e a sinceridade nas abertas são maiores. Traga 1–2 pontos lidos na 2ª aula.'
+    },
+    {
+      valor: 'Diagnóstica Inicial',
+      projecao: 'Ao vivo • Oculto inicial',
+      projecaoClasse: 'badge-amber',
+      duracao: '5–8 min',
+      identificado: 'Nome / RA',
+      momento: 'Início de M0/M1 (ou pré-U2/U3)',
+      oQueFaz: '5 questões rápidas de pré-requisito (conversão km/h ↔ m/s, ordem de grandeza, leitura de gráfico s×t, componente vetorial e autopercepção matemática).',
+      dica: 'Revelar apenas após todos enviarem para não enviesar. Ajuda a calibrar o tempo de revisão antes da teoria.'
+    },
+    {
+      valor: 'Voto Conceitual (Peer Instruction)',
+      projecao: 'Ao vivo • Oculto inicial',
+      projecaoClasse: 'badge-amber',
+      duracao: '2–3 min',
+      identificado: 'Anônimo',
+      momento: 'Meio da teoria (19h30–20h40)',
+      oQueFaz: 'Formulário coringa reutilizável em qualquer módulo (M0–M9): Alternativa A–E da questão projetada + nível de confiança (1–5).',
+      dica: 'Ótimo para armadilhas conceituais (M5, M8, M9). Se a votação dividir (~50/50), peça debate em dupla e comente em cima do erro mais comum.'
+    },
+    {
+      valor: 'Checkpoint de Bancada',
+      projecao: 'Ao vivo • Oculto inicial',
+      projecaoClasse: 'badge-amber',
+      duracao: '3 min',
+      identificado: '1 por grupo',
+      momento: 'Final da prática (21h00–22h30)',
+      oQueFaz: 'Registra integrantes, experimento (M0–M9), faixa de erro %, principais fontes de incerteza e resultado numérico com unidade.',
+      dica: 'Substitui papel avulso e gera histórico rastreável para AF₁/AF₂. Revele o gráfico de erros ao final para discutir dispersão experimental.'
+    },
+    {
+      valor: 'Feedback de Aula',
+      projecao: 'Ao vivo • Oculto inicial',
+      projecaoClasse: 'badge-amber',
+      duracao: '1 min',
+      identificado: 'Anônimo',
+      momento: 'Último minuto (22h25)',
+      oQueFaz: 'Ticket de saída enxuto: nível de confiança (1–5), ritmo da aula, o que mais ajudou e dúvida aberta opcional.',
+      dica: 'As dúvidas registradas viram a pauta pronta para os 30 min de revisão (19h00–19h30) da aula seguinte.'
+    },
+    {
+      valor: 'Autoavaliação / Pares',
+      projecao: 'Sigiloso • Sem projeção',
+      projecaoClasse: 'badge-muted',
+      duracao: '3 min',
+      identificado: 'Nome / Grupo',
+      momento: 'Fim do bimestre ou após TBL',
+      oQueFaz: 'Avalia participação individual, equilíbrio na divisão de tarefas do grupo, preparo para a prova (P) e observações sigilosas.',
+      dica: 'Recomendado após os TBLs (M3, M5, M7). Fica bloqueado para projeção ao vivo para proteger os alunos — consulte apenas no Google Forms/Planilha.'
+    }
+  ];
+
+  function validarSenhaDocente(digitada) {
+    var limpa = String(digitada || '').trim().toLowerCase();
+    var esperada = 'cfis';
+    try {
+      var cfg = window.CFIS_CONFIG || {};
+      esperada = atob(cfg.senhaProfessorB64 || 'Y2Zpcw==').trim().toLowerCase();
+    } catch (e) {}
+    return limpa.length > 0 && limpa === esperada;
+  }
+
   var CORES_GRAF = ['#00526B', '#D97706', '#15803D', '#0284C7', '#7C3AED', '#B91C1C', '#475569'];
+
+  // Regras de projeção ao vivo por tipo de formulário
+  var REGRAS_PROJECAO = {
+    'Raio-X Rápido (Aula Inaugural)': { aoVivo: true, ocultoInicial: false },
+    'Raio-X Completo (Casa)': { aoVivo: true, ocultoInicial: false },
+    'Diagnóstica Inicial': { aoVivo: true, ocultoInicial: true },
+    'Voto Conceitual (Peer Instruction)': { aoVivo: true, ocultoInicial: true },
+    'Checkpoint de Bancada': { aoVivo: true, ocultoInicial: true },
+    'Feedback de Aula': { aoVivo: true, ocultoInicial: true },
+    'Autoavaliação / Pares': { aoVivo: false, ocultoInicial: true }
+  };
+
+  function obterRegraProjecao(tipo) {
+    return REGRAS_PROJECAO[tipo] || { aoVivo: true, ocultoInicial: false };
+  }
 
   function lerTurmas() {
     try {
@@ -37,13 +138,101 @@
   function gerarDadosDemo(turma) {
     tickDemo++;
     var base = 24 + tickDemo * 2;
-    return {
-      ok: true,
-      modoDemo: true,
-      formId: turma.formId,
-      totalRespostas: base,
-      atualizadoEm: new Date().toLocaleTimeString('pt-BR'),
-      perguntas: [
+    var tipo = (turma && turma.tipo) || 'Raio-X da Turma';
+    var perguntas;
+
+    if (tipo === 'Voto Conceitual (Peer Instruction)') {
+      perguntas = [
+        {
+          titulo: 'No ponto mais alto de um lançamento vertical, qual é a aceleração da partícula?',
+          tipo: 'pizza',
+          opcoes: [
+            { label: 'Zero (v = 0 ⇒ a = 0)', count: Math.round(base * 0.42) },
+            { label: 'g = 9,8 m/s² para baixo', count: Math.round(base * 0.48) },
+            { label: 'g = 9,8 m/s² para cima', count: Math.max(1, base - Math.round(base * 0.90)) }
+          ]
+        },
+        {
+          titulo: 'Qual seu nível de confiança nesta resposta?',
+          tipo: 'barra',
+          opcoes: [
+            { label: '1 — Chutei', count: 3 },
+            { label: '2 — Pouca certeza', count: 6 },
+            { label: '3 — Razoável', count: Math.round(base * 0.35) },
+            { label: '4 — Alta certeza', count: Math.round(base * 0.25) },
+            { label: '5 — Certeza absoluta', count: 2 + (tickDemo % 3) }
+          ]
+        }
+      ];
+    } else if (tipo === 'Checkpoint de Bancada') {
+      var grupos = Math.max(6, Math.round(base / 4));
+      perguntas = [
+        {
+          titulo: 'Valor experimental de g obtido pelo grupo (m/s²)',
+          tipo: 'barra',
+          opcoes: [
+            { label: '< 9,0 m/s²', count: 1 },
+            { label: '9,0 – 9,5 m/s²', count: 2 },
+            { label: '9,5 – 10,1 m/s²', count: Math.max(2, grupos - 4) },
+            { label: '> 10,1 m/s²', count: 1 }
+          ]
+        },
+        {
+          titulo: 'Qual foi a maior fonte de erro identificada na bancada?',
+          tipo: 'pizza',
+          opcoes: [
+            { label: 'Tempo de reação', count: Math.round(grupos * 0.45) },
+            { label: 'Leitura da régua', count: Math.round(grupos * 0.30) },
+            { label: 'Resistência do ar', count: Math.max(1, grupos - Math.round(grupos * 0.75)) }
+          ]
+        }
+      ];
+    } else if (tipo === 'Diagnóstica Inicial') {
+      perguntas = [
+        {
+          titulo: 'Converta 72 km/h para m/s:',
+          tipo: 'pizza',
+          opcoes: [
+            { label: '20 m/s', count: Math.round(base * 0.58) },
+            { label: '259,2 m/s', count: Math.round(base * 0.22) },
+            { label: '7,2 m/s', count: Math.max(1, base - Math.round(base * 0.80)) }
+          ]
+        },
+        {
+          titulo: 'Ordem de grandeza de 6,4 × 10⁶ m:',
+          tipo: 'barra',
+          opcoes: [
+            { label: '10⁵ m', count: 2 },
+            { label: '10⁶ m', count: Math.round(base * 0.45) },
+            { label: '10⁷ m', count: Math.round(base * 0.40) }
+          ]
+        }
+      ];
+    } else if (tipo === 'Feedback de Aula') {
+      perguntas = [
+        {
+          titulo: 'Nível de confiança no conteúdo da aula de hoje:',
+          tipo: 'barra',
+          opcoes: [
+            { label: '1 — Muito inseguro', count: 1 },
+            { label: '2 — Inseguro', count: 4 },
+            { label: '3 — Regular', count: Math.round(base * 0.32) },
+            { label: '4 — Confiante', count: Math.round(base * 0.38) },
+            { label: '5 — Dominado', count: 3 + (tickDemo % 2) }
+          ]
+        },
+        {
+          titulo: 'Qual etapa da aula ajudou mais hoje?',
+          tipo: 'pizza',
+          opcoes: [
+            { label: 'Simulação interativa', count: Math.round(base * 0.38) },
+            { label: 'Bancada / experimento', count: Math.round(base * 0.34) },
+            { label: 'Resolução de exercícios', count: Math.max(1, base - Math.round(base * 0.72)) }
+          ]
+        }
+      ];
+    } else {
+      perguntas = [
         {
           titulo: 'Qual engenharia você cursa?',
           tipo: 'pizza',
@@ -85,7 +274,16 @@
             { label: 'Desafios em grupo (TBL)', count: Math.round(base * 0.28) }
           ]
         }
-      ]
+      ];
+    }
+
+    return {
+      ok: true,
+      modoDemo: true,
+      formId: turma.formId,
+      totalRespostas: base,
+      atualizadoEm: new Date().toLocaleTimeString('pt-BR'),
+      perguntas: perguntas
     };
   }
 
@@ -102,10 +300,13 @@
       '<div id="modal-turma-caixa" class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-turma-titulo">' +
         '<div class="modal-topo">' +
           '<div>' +
-            '<span class="kicker">Automação Google Forms</span>' +
-            '<h3 class="card-title" id="modal-turma-titulo">+ Nova Turma</h3>' +
+            '<span class="kicker">Google Forms</span>' +
+            '<h3 class="card-title" id="modal-turma-titulo">Formulários da Turma</h3>' +
           '</div>' +
-          '<button id="btn-fechar-turma" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
+          '<div class="btn-row" style="align-items:center;gap:0.4rem;">' +
+            '<button id="btn-abrir-tipos-forms" type="button" class="btn-tipos-discreto" title="Resumo dos tipos de formulário (acesso docente)">Tipos</button>' +
+            '<button id="btn-fechar-turma" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
+          '</div>' +
         '</div>' +
 
         '<div id="turma-aviso-modo" class="callout callout-amber" style="display:none;font-size:0.8rem;">' +
@@ -131,10 +332,13 @@
             '<div class="field-group">' +
               '<label for="turma-tipo">Tipo de Formulário</label>' +
               '<select id="turma-tipo" class="select-cfis">' +
-                '<option value="Raio-X da Turma">Raio-X da Turma</option>' +
+                '<option value="Raio-X Rápido (Aula Inaugural)">Raio-X Rápido (Aula Inaugural)</option>' +
+                '<option value="Raio-X Completo (Casa)">Raio-X Completo (Casa)</option>' +
                 '<option value="Diagnóstica Inicial">Diagnóstica Inicial</option>' +
+                '<option value="Voto Conceitual (Peer Instruction)">Voto Conceitual (Peer Instruction)</option>' +
+                '<option value="Checkpoint de Bancada">Checkpoint de Bancada</option>' +
                 '<option value="Feedback de Aula">Feedback de Aula</option>' +
-                '<option value="Autoavaliação Bimestral">Autoavaliação Bimestral</option>' +
+                '<option value="Autoavaliação / Pares">Autoavaliação / Pares (sigiloso)</option>' +
               '</select>' +
             '</div>' +
           '</div>' +
@@ -179,6 +383,7 @@
             '<div class="text-muted mono" id="live-meta" style="font-size:0.78rem;">Aguardando dados...</div>' +
           '</div>' +
           '<div class="btn-row">' +
+            '<button id="btn-live-toggle-todos" type="button" class="btn btn-amber btn-sm">Ocultar gráficos</button>' +
             '<button id="btn-live-atualizar" type="button" class="btn btn-primary btn-sm">Atualizar agora</button>' +
             '<button id="btn-live-pausar" type="button" class="btn btn-outline btn-sm">Pausar (10s)</button>' +
             '<button id="btn-fechar-live" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
@@ -189,11 +394,63 @@
 
     document.body.appendChild(resFundo);
 
+    // Modal de senha para o guia "Tipos"
+    var senhaFundo = document.createElement('div');
+    senhaFundo.id = 'modal-tipos-senha-fundo';
+    senhaFundo.className = 'modal-fundo';
+    senhaFundo.innerHTML =
+      '<div id="modal-tipos-senha-caixa" class="modal-caixa" style="max-width:380px;" role="dialog" aria-modal="true" aria-labelledby="modal-tipos-senha-titulo">' +
+        '<div class="modal-topo">' +
+          '<div>' +
+            '<span class="kicker">Acesso Docente</span>' +
+            '<h3 class="card-title" id="modal-tipos-senha-titulo">Guia de Tipos</h3>' +
+          '</div>' +
+          '<button id="btn-fechar-tipos-senha" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
+        '</div>' +
+        '<p class="text-sec" style="font-size:0.84rem;margin:0;">Informe a senha do professor para consultar o resumo de uso de cada formulário.</p>' +
+        '<form id="form-tipos-senha" style="display:flex;flex-direction:column;gap:0.65rem;">' +
+          '<input id="inp-tipos-senha" class="input-cfis" type="password" placeholder="Senha do professor" autocomplete="off" required />' +
+          '<div id="tipos-senha-erro" class="modal-erro" role="alert"></div>' +
+          '<button type="submit" class="btn btn-primary" style="width:100%;">Desbloquear Tipos</button>' +
+        '</form>' +
+      '</div>';
+    document.body.appendChild(senhaFundo);
+
+    // Modal do Guia "Tipos de Formulário"
+    var guiaFundo = document.createElement('div');
+    guiaFundo.id = 'modal-tipos-guia-fundo';
+    guiaFundo.className = 'modal-fundo';
+    guiaFundo.innerHTML =
+      '<div id="modal-tipos-guia-caixa" class="modal-caixa modal-largo" role="dialog" aria-modal="true" aria-labelledby="modal-tipos-guia-titulo">' +
+        '<div class="modal-topo">' +
+          '<div>' +
+            '<span class="kicker kicker-amber">Guia Docente • Física Teórica e Experimental I</span>' +
+            '<h3 class="card-title" id="modal-tipos-guia-titulo">Tipos de Formulário &amp; Quando Usar</h3>' +
+          '</div>' +
+          '<button id="btn-fechar-tipos-guia" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
+        '</div>' +
+        '<div class="callout callout-primary" style="font-size:0.82rem;">' +
+          '<strong>Regra de ouro:</strong> no máximo <strong>1 Form rápido por aula comum</strong> (2 apenas na Aula Inaugural ou em dia de Bancada/TBL). Separe <em>pulso ao vivo</em> de <em>registro AF</em>.' +
+        '</div>' +
+        '<div id="tipos-guia-grid" class="tipos-grid"></div>' +
+      '</div>';
+    document.body.appendChild(guiaFundo);
+
     // Eventos
     fundo.addEventListener('click', fecharModais);
     document.getElementById('modal-turma-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
     document.getElementById('btn-fechar-turma').addEventListener('click', fecharModais);
+    document.getElementById('btn-abrir-tipos-forms').addEventListener('click', solicitarGuiaTipos);
     document.getElementById('form-nova-turma').addEventListener('submit', onSubmitNovaTurma);
+
+    senhaFundo.addEventListener('click', fecharModalTiposSenha);
+    document.getElementById('modal-tipos-senha-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+    document.getElementById('btn-fechar-tipos-senha').addEventListener('click', fecharModalTiposSenha);
+    document.getElementById('form-tipos-senha').addEventListener('submit', onSubmitSenhaTipos);
+
+    guiaFundo.addEventListener('click', fecharModalTiposGuia);
+    document.getElementById('modal-tipos-guia-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+    document.getElementById('btn-fechar-tipos-guia').addEventListener('click', fecharModalTiposGuia);
     document.getElementById('btn-copiar-qr-link').addEventListener('click', function () {
       var link = document.getElementById('qr-link-texto').textContent || '';
       if (link && window.CFIS) window.CFIS.copiarTexto(link, 'Link do formulário copiado.');
@@ -205,6 +462,7 @@
     resFundo.addEventListener('click', fecharResultadosAoVivo);
     document.getElementById('modal-live-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
     document.getElementById('btn-fechar-live').addEventListener('click', fecharResultadosAoVivo);
+    document.getElementById('btn-live-toggle-todos').addEventListener('click', alternarVisibilidadeTodos);
     document.getElementById('btn-live-atualizar').addEventListener('click', function () {
       if (turmaAtivaResultados) carregarResultadosAoVivo(turmaAtivaResultados);
     });
@@ -355,14 +613,83 @@
   function abrirResultadosAoVivo(turma) {
     garantirModais();
     turmaAtivaResultados = turma;
+    ultimoDadosLive = null;
+    graficosOcultos = {};
+    var regra = obterRegraProjecao(turma.tipo);
     document.getElementById('live-titulo').textContent = turma.titulo;
     document.getElementById('live-kicker').textContent = turma.modoDemo
       ? 'Resultados em Tempo Real • Demonstração Local'
       : 'Resultados em Tempo Real • Google Forms';
     document.getElementById('modal-live-fundo').classList.add('aberto');
 
+    var btnToggle = document.getElementById('btn-live-toggle-todos');
+    var btnAtualizar = document.getElementById('btn-live-atualizar');
+    var btnPausar = document.getElementById('btn-live-pausar');
+
+    if (!regra.aoVivo) {
+      pararAutoRefresh();
+      if (btnToggle) btnToggle.style.display = 'none';
+      if (btnAtualizar) btnAtualizar.style.display = 'none';
+      if (btnPausar) btnPausar.style.display = 'none';
+      var meta = document.getElementById('live-meta');
+      if (meta) meta.textContent = 'Formulário sigiloso — projeção ao vivo desativada.';
+      var grid = document.getElementById('live-graficos-grid');
+      if (grid) {
+        var linkEdit = turma.editUrl
+          ? '<a href="' + turma.editUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="margin-top:0.5rem;">Abrir respostas no Google Forms</a>'
+          : '';
+        grid.innerHTML =
+          '<div class="card" style="grid-column:1 / -1;text-align:center;padding:1.6rem;">' +
+            '<span class="kicker kicker-amber">Privacidade &amp; Integridade</span>' +
+            '<h4 class="card-title" style="margin-top:0.25rem;">Este formulário não é projetado ao vivo</h4>' +
+            '<p class="text-sec" style="max-width:560px;margin:0.4rem auto 0;">' +
+              'As respostas de <strong>' + turma.tipo + '</strong> ficam protegidas apenas para o docente no Google Forms / Planilha.' +
+            '</p>' +
+            linkEdit +
+          '</div>';
+      }
+      return;
+    }
+
+    if (btnToggle) btnToggle.style.display = '';
+    if (btnAtualizar) btnAtualizar.style.display = '';
+    if (btnPausar) btnPausar.style.display = '';
+
     iniciarAutoRefresh();
     carregarResultadosAoVivo(turma);
+  }
+
+  function atualizarBotaoToggleTodos(totalPerguntas) {
+    var btn = document.getElementById('btn-live-toggle-todos');
+    if (!btn) return;
+    if (!totalPerguntas) {
+      btn.textContent = 'Ocultar gráficos';
+      return;
+    }
+    var todosOcultos = true;
+    for (var i = 0; i < totalPerguntas; i++) {
+      if (!graficosOcultos[i]) {
+        todosOcultos = false;
+        break;
+      }
+    }
+    btn.textContent = todosOcultos ? 'Revelar gráficos' : 'Ocultar gráficos';
+  }
+
+  function alternarVisibilidadeTodos() {
+    if (!ultimoDadosLive || !ultimoDadosLive.perguntas) return;
+    var total = ultimoDadosLive.perguntas.length;
+    var todosOcultos = true;
+    for (var i = 0; i < total; i++) {
+      if (!graficosOcultos[i]) {
+        todosOcultos = false;
+        break;
+      }
+    }
+    for (var j = 0; j < total; j++) {
+      graficosOcultos[j] = !todosOcultos;
+    }
+    renderizarPainelGraficos(ultimoDadosLive);
   }
 
   function fecharResultadosAoVivo() {
@@ -422,17 +749,70 @@
   function renderizarPainelGraficos(dados) {
     var grid = document.getElementById('live-graficos-grid');
     if (!grid) return;
+    ultimoDadosLive = dados;
     grid.innerHTML = '';
 
-    (dados.perguntas || []).forEach(function (p, idx) {
+    var perguntas = dados.perguntas || [];
+    var regra = obterRegraProjecao(turmaAtivaResultados && turmaAtivaResultados.tipo);
+
+    // Inicializa estado oculto/revelado na primeira renderização deste modal
+    perguntas.forEach(function (_p, idx) {
+      if (graficosOcultos[idx] === undefined) {
+        graficosOcultos[idx] = !!regra.ocultoInicial;
+      }
+    });
+    atualizarBotaoToggleTodos(perguntas.length);
+
+    perguntas.forEach(function (p, idx) {
+      var estaOculto = !!graficosOcultos[idx];
       var card = document.createElement('div');
       card.className = 'card';
       card.style.padding = '1rem';
+
+      var topo = document.createElement('div');
+      topo.className = 'live-card-topo';
+
       var titulo = document.createElement('h4');
       titulo.className = 'card-title';
       titulo.style.fontSize = '0.94rem';
+      titulo.style.margin = '0';
       titulo.textContent = (idx + 1) + '. ' + p.titulo;
-      card.appendChild(titulo);
+      topo.appendChild(titulo);
+
+      var btnItem = document.createElement('button');
+      btnItem.type = 'button';
+      btnItem.className = 'btn btn-outline btn-sm';
+      btnItem.textContent = estaOculto ? 'Revelar' : 'Ocultar';
+      btnItem.setAttribute('aria-pressed', estaOculto ? 'true' : 'false');
+      btnItem.addEventListener('click', function () {
+        graficosOcultos[idx] = !graficosOcultos[idx];
+        renderizarPainelGraficos(dados);
+      });
+      topo.appendChild(btnItem);
+      card.appendChild(topo);
+
+      var opcoes = (p.opcoes || []).slice();
+      var somaRespostas = opcoes.reduce(function (s, o) { return s + (o.count || 0); }, 0);
+
+      if (estaOculto) {
+        var boxOculto = document.createElement('div');
+        boxOculto.className = 'live-oculto-box';
+        boxOculto.innerHTML =
+          '<span style="font-size:0.86rem;font-weight:700;color:var(--primary);">Gráfico oculto</span>' +
+          '<span class="text-muted" style="font-size:0.78rem;">' + somaRespostas + ' resposta(s) registrada(s)</span>';
+        var btnRev = document.createElement('button');
+        btnRev.type = 'button';
+        btnRev.className = 'btn btn-amber btn-sm';
+        btnRev.textContent = 'Revelar resultado';
+        btnRev.addEventListener('click', function () {
+          graficosOcultos[idx] = false;
+          renderizarPainelGraficos(dados);
+        });
+        boxOculto.appendChild(btnRev);
+        card.appendChild(boxOculto);
+        grid.appendChild(card);
+        return;
+      }
 
       var canvas = document.createElement('canvas');
       canvas.style.width = '100%';
@@ -451,7 +831,6 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, w, h);
 
-      var opcoes = (p.opcoes || []).slice();
       if (!opcoes.length) {
         ctx.fillStyle = '#64748B';
         ctx.font = '600 13px sans-serif';
@@ -567,9 +946,82 @@
     }, 60);
   }
 
+  function solicitarGuiaTipos() {
+    garantirModais();
+    if (tiposDesbloqueado) {
+      abrirModalTiposGuia();
+      return;
+    }
+    var erro = document.getElementById('tipos-senha-erro');
+    var inp = document.getElementById('inp-tipos-senha');
+    if (erro) erro.style.display = 'none';
+    if (inp) inp.value = '';
+    document.getElementById('modal-tipos-senha-fundo').classList.add('aberto');
+    setTimeout(function () { if (inp) inp.focus(); }, 60);
+  }
+
+  function fecharModalTiposSenha() {
+    var f = document.getElementById('modal-tipos-senha-fundo');
+    if (f) f.classList.remove('aberto');
+  }
+
+  function onSubmitSenhaTipos(ev) {
+    ev.preventDefault();
+    var inp = document.getElementById('inp-tipos-senha');
+    var erro = document.getElementById('tipos-senha-erro');
+    if (validarSenhaDocente(inp && inp.value)) {
+      tiposDesbloqueado = true;
+      fecharModalTiposSenha();
+      abrirModalTiposGuia();
+    } else if (erro) {
+      erro.textContent = 'Senha incorreta.';
+      erro.style.display = 'block';
+      if (inp) { inp.value = ''; inp.focus(); }
+    }
+  }
+
+  function abrirModalTiposGuia() {
+    garantirModais();
+    var grid = document.getElementById('tipos-guia-grid');
+    if (grid) {
+      grid.innerHTML = '';
+      GUIA_TIPOS_FORMS.forEach(function (item) {
+        var card = document.createElement('div');
+        card.className = 'tipo-card';
+        card.innerHTML =
+          '<div class="tipo-card-topo">' +
+            '<h4 class="card-title" style="font-size:0.96rem;margin:0;">' + item.valor + '</h4>' +
+            '<span class="badge ' + item.projecaoClasse + '">' + item.projecao + '</span>' +
+          '</div>' +
+          '<div class="tipo-meta">' +
+            '<span><strong>Momento:</strong> ' + item.momento + '</span>' +
+            '<span><strong>Duração:</strong> ' + item.duracao + ' • ' + item.identificado + '</span>' +
+          '</div>' +
+          '<p class="text-sec" style="font-size:0.82rem;margin:0;">' + item.oQueFaz + '</p>' +
+          '<div class="tipo-dica"><strong>Dica:</strong> ' + item.dica + '</div>' +
+          '<button type="button" class="btn btn-outline btn-sm" style="align-self:flex-start;margin-top:auto;">Selecionar este tipo</button>';
+        card.querySelector('button').addEventListener('click', function () {
+          var sel = document.getElementById('turma-tipo');
+          if (sel) sel.value = item.valor;
+          fecharModalTiposGuia();
+          if (window.CFIS) window.CFIS.mostrarAviso('Tipo selecionado: ' + item.valor);
+        });
+        grid.appendChild(card);
+      });
+    }
+    document.getElementById('modal-tipos-guia-fundo').classList.add('aberto');
+  }
+
+  function fecharModalTiposGuia() {
+    var f = document.getElementById('modal-tipos-guia-fundo');
+    if (f) f.classList.remove('aberto');
+  }
+
   function fecharModais() {
     var f = document.getElementById('modal-turma-fundo');
     if (f) f.classList.remove('aberto');
+    fecharModalTiposSenha();
+    fecharModalTiposGuia();
     fecharResultadosAoVivo();
   }
 
