@@ -23,7 +23,7 @@
     formsWebAppUrl: '',
     // URL do Google Apps Script Web App implantado a partir de scripts/cfis-guru-gas.gs (Proxy Gemini)
     // Se vazia (''), o Guru atua em Modo Offline/Demo com dicas socráticas locais e cópia de prompt.
-    guruWebAppUrl: '',
+    guruWebAppUrl: 'https://script.google.com/macros/s/AKfycbyLh-8-83qNqMN_vXTlqo0nN7-umrOZPuSyMqrw0oT47dUKGodCqJly98DzSwnLnxdsQQ/exec',
     // Senha local do professor para desbloqueio rápido dos cadeados em sala (Base64 de "cfis")
     senhaProfessorB64: 'Y2Zpcw==',
     // Versão do armazenamento local

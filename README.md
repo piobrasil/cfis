@@ -40,13 +40,20 @@ CFIS/
 - **Exibir/ocultar Ato 4 (Mentoria):** Em `dados/config-cfis.js`, ajuste `exibirMentoria: true` ou `false`.
 
 ## 4. Como Implantar o Guru (Tutor Gemini via Proxy Seguro)
-O botão **✨ Guru** aparece na barra superior de todas as páginas e abre uma segunda tela lateral integrada ao contexto do módulo atual (`window.CFIS_MODULO_CONTEXTO`). Enquanto `guruWebAppUrl` estiver vazia em `dados/config-cfis.js`, ele opera em **Modo Offline/Demo** (dicas socráticas locais em LaTeX + botão *Copiar Prompt*).
+O botão **Guru** aparece na barra superior de todas as páginas e abre uma segunda tela lateral integrada ao contexto do módulo atual (`window.CFIS_MODULO_CONTEXTO`). Enquanto `guruWebAppUrl` estiver vazia em `dados/config-cfis.js`, ele opera em **Modo Offline/Demo** (dicas socráticas locais em LaTeX + botão *Copiar*).
 
-Para ativar o Gemini real sem expor sua API Key no GitHub Pages:
-1. Acesse [Google Apps Script](https://script.google.com), crie um novo projeto e cole `scripts/cfis-guru-gas.gs`.
-2. Em **Configurações do Projeto → Propriedades do script**, adicione: `GEMINI_API_KEY = sua_chave_aqui`.
-3. Clique em **Implantar → Nova implantação → Tipo: App da Web** (*Executar como: Eu*; *Acesso: Qualquer pessoa*).
-4. Cole a URL `/exec` gerada em `dados/config-cfis.js`:
+Para ativar o Gemini real (via **Interactions API** `v1beta/interactions`) sem expor sua chave no GitHub Pages:
+1. Crie uma chave de API em [Google AI Studio](https://aistudio.google.com/apikey).
+2. Acesse [Google Apps Script](https://script.google.com), crie um novo projeto e cole `scripts/cfis-guru-gas.gs`.
+3. Em **Configurações do Projeto → Propriedades do script**, adicione:
+   - `GEMINI_API_KEY = sua_chave_aqui`
+   - *(Opcional)* `GEMINI_MODEL = gemini-3.6-flash` (o padrão já configurado é `gemini-3.5-flash-lite`, rápido e econômico para uso em sala).
+4. Clique em **Implantar → Nova implantação → Tipo: App da Web** (*Executar como: Eu*; *Acesso: Qualquer pessoa*).
+5. Teste abrindo a URL `/exec` gerada diretamente no navegador — ela deve retornar:
+   ```json
+   {"ok":true,"servico":"CFIS Guru (Gemini)","modelo":"gemini-3.5-flash-lite","configurado":true}
+   ```
+6. Cole a URL `/exec` em `dados/config-cfis.js`:
    ```js
    guruWebAppUrl: 'https://script.google.com/macros/s/SEU_ID/exec',
    ```
