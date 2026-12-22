@@ -452,7 +452,8 @@
     document.getElementById('modal-tipos-guia-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
     document.getElementById('btn-fechar-tipos-guia').addEventListener('click', fecharModalTiposGuia);
     document.getElementById('btn-copiar-qr-link').addEventListener('click', function () {
-      var link = document.getElementById('qr-link-texto').textContent || '';
+      var link = (turmaAtivaResultados && (turmaAtivaResultados.shortUrl || turmaAtivaResultados.responderUrl))
+        || document.getElementById('qr-link-texto').textContent || '';
       if (link && window.CFIS) window.CFIS.copiarTexto(link, 'Link do formulário copiado.');
     });
     document.getElementById('btn-ver-resultados-live').addEventListener('click', function () {
@@ -570,7 +571,14 @@
     document.getElementById('qr-turma-sub').textContent = turma.modoDemo
       ? 'QR Code de demonstração — pronto para testar leitura'
       : 'Escaneie com a câmera do celular para responder';
-    document.getElementById('qr-link-texto').textContent = turma.responderUrl;
+    var linkEl = document.getElementById('qr-link-texto');
+    if (turma.shortUrl) {
+      linkEl.textContent = turma.shortUrl.replace(/^https?:\/\//i, '');
+      linkEl.classList.add('qr-link-curto');
+    } else {
+      linkEl.textContent = turma.responderUrl;
+      linkEl.classList.remove('qr-link-curto');
+    }
     var a = document.getElementById('btn-abrir-qr-link');
     a.href = turma.responderUrl;
 
@@ -651,6 +659,7 @@
           campus: campus,
           tipo: tipo,
           responderUrl: resp.responderUrl,
+          shortUrl: resp.shortUrl || '',
           editUrl: resp.editUrl || '',
           modoDemo: false,
           criadaEm: new Date().toLocaleDateString('pt-BR')

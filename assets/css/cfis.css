@@ -1769,6 +1769,15 @@ body.modo-projetor .lab-col-dir {
   color: var(--primary);
 }
 
+.qr-link-box.qr-link-curto {
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.02em;
+  padding: 0.65rem 1rem;
+  word-break: normal;
+}
+
 .turma-hist-item {
   display: flex;
   flex-wrap: wrap;
