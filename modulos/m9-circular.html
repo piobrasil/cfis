@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M9 — Movimento Circular (MCU), Polias e Engrenagens • CFIS</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m9-circular.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo"><span>Unidade 2</span><span>›</span><strong>M9 • Circular</strong></nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?origem=modulos/m9-circular.html&amp;origemNome=M9%20%E2%80%A2%20Circular" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor (amplia tipografia e ativa tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div><strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong><span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span></div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.45rem;">
+          <span class="badge badge-primary">M9</span>
+          <span class="badge badge-amber">ODS 9</span>
+          <span class="badge badge-green">Lab: Polias / Pêndulo Cônico</span>
+        </div>
+        <h1 class="tela-titulo">Movimento Circular (MCU), Polias e Engrenagens</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Período, frequência, velocidade angular ($\omega$), velocidade tangencial ($v = \omega R$), aceleração centrípeta ($a_{cp}$) e transmissão mecânica sem escorregamento.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <section class="tab-panel ativo" data-panel="conceito">
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Cinemática Angular</span>
+              <h2 class="card-title">Período ($T$), Frequência ($f$) e $\omega$</h2>
+              <p class="text-sec">No MCU o módulo da velocidade é constante, mas sua <strong>direção muda continuamente</strong>. Uma volta completa equivale a $\Delta\varphi = 2\pi\,\text{rad}$ no tempo $T$.</p>
+              <div class="latex-block">$$f = \frac{1}{T} \qquad \omega = \frac{2\pi}{T} = 2\pi f \qquad v = \omega R$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Volta completa:</strong> $\Delta\varphi = 2\pi\,\mathrm{rad}$ em um período $\Delta t = T$, logo $\omega = \frac{2\pi}{T} = 2\pi f$.</li><li><strong>Relação linear-angular:</strong> o comprimento do arco é $s = \varphi R$; dividindo por $\Delta t$ com $R$ constante, obtém-se $v = \omega R$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-mcu" title="Clique para girar a partícula ao longo da trajetória">
+              <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Partícula em movimento circular uniforme">
+                <line x1="126" y1="14" x2="126" y2="150" stroke="#CBD5E1" stroke-dasharray="3,3" stroke-width="1.2"/>
+                <line x1="58" y1="82" x2="194" y2="82" stroke="#CBD5E1" stroke-dasharray="3,3" stroke-width="1.2"/>
+                <circle cx="126" cy="82" r="50" fill="#F0F9FF" stroke="#00526B" stroke-width="2.5"/>
+                <path id="m9-mcu-arc" d="M176 82" fill="none" stroke="#D97706" stroke-width="4" opacity="0.55"/>
+                <line id="m9-mcu-r" x1="126" y1="82" x2="176" y2="82" stroke="#1E293B" stroke-width="2"/>
+                <line id="m9-mcu-v" x1="176" y1="82" x2="176" y2="42" stroke="#15803D" stroke-width="3.2"/>
+                <circle id="m9-mcu-vh" cx="176" cy="42" r="3.5" fill="#15803D"/>
+                <circle cx="126" cy="82" r="4" fill="#1E293B"/>
+                <circle id="m9-mcu-p" cx="176" cy="82" r="6.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="115" y="96" font-size="10" font-weight="800" fill="#1E293B">O</text>
+                <text x="148" y="95" font-size="10" font-weight="800" fill="#1E293B">R</text>
+                <rect x="208" y="34" width="136" height="92" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+                <text x="276" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00526B">Conversão rápida</text>
+                <text x="276" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">rpm → Hz: ÷ 60</text>
+                <text x="276" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">T = 1 / f  (s)</text>
+                <text id="m9-mcu-ang" x="276" y="113" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">φ = 0° (0 rad)</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-mcu">$\varphi = 0^\circ = 0\,\text{rad}$ • $\vec{v}$ tangente à trajetória ($t = 0$)</div>
+              <div class="ilustra-ctrl"><button type="button" class="btn-ilustra" data-anim-step="m9-mcu">▶ Girar $90^\circ$</button><span class="ilustra-passo-ind" id="ind-m9-mcu">0° (1/4)</span></div>
+              <figcaption class="conceito-ilustra-cap">O vetor $\vec{v}$ é sempre perpendicular ao raio $\vec{R}$</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Curvatura da Trajetória</span>
+              <h2 class="card-title">Aceleração Centrípeta ($a_{cp}$)</h2>
+              <p class="text-sec">Mesmo com rapidez constante, a mudança na direção de $\vec{v}$ exige uma aceleração voltada <strong>sempre para o centro</strong> da curva.</p>
+              <div class="latex-block">$$a_{cp} = \frac{v^2}{R} = \omega^2 R \qquad \vec{a}_{cp} \perp \vec{v}$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição do MCU:</strong> o módulo de $\vec{v}$ é constante, mas sua direção muda continuamente, exigindo aceleração perpendicular ($\vec{a}_{cp} \perp \vec{v}$).</li><li><strong>Equivalência:</strong> substituindo $v = \omega R$ em $a_{cp} = \frac{v^2}{R}$, obtém-se $a_{cp} = \frac{\omega^2 R^2}{R} = \omega^2 R$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-acp" title="Clique para comparar os raios e a aceleração centrípeta">
+              <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Vetor aceleração centrípeta apontando para o centro">
+                <circle cx="126" cy="82" r="52" fill="#F8FAFC" stroke="#00526B" stroke-width="2.4" stroke-dasharray="5,3"/>
+                <circle cx="126" cy="82" r="30" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <circle cx="126" cy="82" r="4" fill="#1E293B"/>
+                <text x="115" y="96" font-size="10" font-weight="800" fill="#1E293B">O</text>
+                <line id="m9-acp-vec" x1="178" y1="82" x2="146" y2="82" stroke="#B91C1C" stroke-width="3.6"/>
+                <polygon id="m9-acp-hd" points="139,82 149,77 149,87" fill="#B91C1C"/>
+                <line id="m9-acp-v" x1="178" y1="82" x2="178" y2="42" stroke="#15803D" stroke-width="3"/>
+                <polygon id="m9-acp-vhd" points="178,35 173,45 183,45" fill="#15803D"/>
+                <rect id="m9-acp-sq" x="170" y="74" width="8" height="8" fill="none" stroke="#334155" stroke-width="1.3"/>
+                <circle id="m9-acp-p" cx="178" cy="82" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text id="m9-acp-lbl" x="278" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">a(cp) → centro</text>
+                <text id="m9-acp-sub" x="278" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">Dobrar v ⇒ 4× maior</text>
+                <text id="m9-acp-sub2" x="278" y="102" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">(Raio fixo R)</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-acp">Base: $v = 10\,\text{m/s}$, $R = 5\,\text{m} \Rightarrow a_{cp} = 20\,\text{m/s}^2$</div>
+              <div class="ilustra-ctrl"><button type="button" class="btn-ilustra" data-anim-step="m9-acp">▶ Alterar cenário</button><span class="ilustra-passo-ind" id="ind-m9-acp">Base (1/3)</span></div>
+              <figcaption class="conceito-ilustra-cap">$\vec{a}_{cp}$ é sempre perpendicular a $\vec{v}$ e aponta para $O$</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Mesmo Eixo</span>
+              <h2 class="card-title">Acoplamento Coaxial (Disco Rígido)</h2>
+              <p class="text-sec">Pontos solidários ao mesmo eixo (como os bambolês da saia baiana ou discos concêntricos) giram o mesmo ângulo no mesmo tempo.</p>
+              <div class="latex-block">$$\omega_A = \omega_B \qquad f_A = f_B \qquad \frac{v_A}{R_A} = \frac{v_B}{R_B}$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Vínculo rígido:</strong> pontos solidários ao mesmo eixo descrevem o mesmo ângulo no mesmo tempo ($\omega_A = \omega_B$ e $f_A = f_B$).</li><li><strong>Passagem:</strong> como $\omega = v/R$, igualar $\omega_A = \omega_B$ leva a $\dfrac{v_A}{R_A} = \dfrac{v_B}{R_B}$ (pontos mais externos são mais rápidos).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-eixo" title="Clique para girar o disco coaxial">
+              <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Pontos A e B no mesmo eixo coaxial">
+                <circle cx="132" cy="82" r="56" fill="#F0F9FF" stroke="#00526B" stroke-width="2.5"/>
+                <circle cx="132" cy="82" r="28" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+                <g id="m9-eixo-g" transform="rotate(0 132 82)">
+                  <line x1="132" y1="82" x2="188" y2="82" stroke="#1E293B" stroke-width="2"/>
+                  <circle cx="160" cy="82" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
+                  <circle cx="188" cy="82" r="5.5" fill="#00526B" stroke="#FFFFFF" stroke-width="1.3"/>
+                  <line x1="160" y1="82" x2="160" y2="60" stroke="#D97706" stroke-width="2.8"/>
+                  <polygon points="160,55 156,63 164,63" fill="#D97706"/>
+                  <line x1="188" y1="82" x2="188" y2="38" stroke="#00526B" stroke-width="2.8"/>
+                  <polygon points="188,33 184,41 192,41" fill="#00526B"/>
+                  <text x="152" y="96" font-size="9.5" font-weight="800" fill="#B45309">A</text>
+                  <text x="195" y="96" font-size="9.5" font-weight="800" fill="#00526B">B</text>
+                </g>
+                <circle cx="132" cy="82" r="4" fill="#1E293B"/>
+                <rect x="218" y="38" width="128" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+                <text x="282" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00526B">R(B) = 2 · R(A)</text>
+                <text x="282" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">ω(B) = ω(A)</text>
+                <text x="282" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">v(B) = 2 · v(A)</text>
+                <text x="282" y="114" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">Ex.: cidades na Terra</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-eixo">Mesmo eixo: $\omega_A = \omega_B$, mas $R_B = 2R_A \implies v_B = 2v_A$</div>
+              <div class="ilustra-ctrl"><button type="button" class="btn-ilustra" data-anim-step="m9-eixo">▶ Girar $60^\circ$</button><span class="ilustra-passo-ind" id="ind-m9-eixo">0° (1/4)</span></div>
+              <figcaption class="conceito-ilustra-cap">Quanto maior a distância ao eixo, maior a velocidade linear $v$</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Polias &amp; Engrenagens</span>
+              <h2 class="card-title">Transmissão por Correia ou Dentes</h2>
+              <p class="text-sec">Sem escorregamento, a correia (ou o engrenamento) impõe a <strong>mesma velocidade linear</strong> na periferia de todas as rodas acopladas.</p>
+              <div class="latex-block">$$v_A = v_B \qquad f_A R_A = f_B R_B \qquad f_A Z_A = f_B Z_B$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição de não deslizamento:</strong> todos os pontos da correia (ou dentes em contato) têm a mesma velocidade escalar: $v_A = v_B$.</li><li><strong>Substituição de $v = 2\pi f R$:</strong> $2\pi f_A R_A = 2\pi f_B R_B \implies f_A R_A = f_B R_B$. Em engrenagens, $Z \propto R \implies f_A Z_A = f_B Z_B$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-correia" title="Clique para girar as polias acopladas por correia">
+              <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Duas polias ligadas por correia">
+                <line x1="94" y1="54" x2="238" y2="30" stroke="#1E293B" stroke-width="3.2"/>
+                <line x1="94" y1="102" x2="238" y2="126" stroke="#1E293B" stroke-width="3.2"/>
+                <circle cx="98" cy="78" r="24" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+                <circle cx="246" cy="78" r="48" fill="#F0F9FF" stroke="#00526B" stroke-width="3"/>
+                <g id="m9-cor-a" transform="rotate(0 98 78)">
+                  <line x1="98" y1="56" x2="98" y2="100" stroke="#B45309" stroke-width="2.2"/>
+                  <circle cx="98" cy="56" r="4" fill="#B45309"/>
+                </g>
+                <g id="m9-cor-b" transform="rotate(0 246 78)">
+                  <line x1="246" y1="32" x2="246" y2="124" stroke="#00526B" stroke-width="2.2"/>
+                  <circle cx="246" cy="32" r="4.5" fill="#00526B"/>
+                </g>
+                <circle cx="98" cy="78" r="3.5" fill="#1E293B"/>
+                <circle cx="246" cy="78" r="4" fill="#1E293B"/>
+                <text x="98" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">Polia A (R)</text>
+                <text x="246" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00526B">Polia B (2R)</text>
+                <text id="m9-cor-lbl" x="166" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">A gira 2× mais rápido!</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-correia">$v_A = v_B$, $R_B = 2R_A \implies \omega_A = 2\omega_B$</div>
+              <div class="ilustra-ctrl"><button type="button" class="btn-ilustra" data-anim-step="m9-correia">▶ Avançar A em $90^\circ$</button><span class="ilustra-passo-ind" id="ind-m9-correia">Passo 1/4</span></div>
+              <figcaption class="conceito-ilustra-cap">Polia menor gira mais rápido ($f_A &gt; f_B$) com a mesma $v$ tangencial</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <div class="lab-selector-bar">
+            <button type="button" class="lab-sel-btn ativo" data-lab="disco"><span class="lab-sel-tit">1. Disco Girante</span><span class="lab-sel-sub">$v = \omega R$ e $a_{cp}$</span></button>
+            <button type="button" class="lab-sel-btn" data-lab="polias"><span class="lab-sel-tit">2. Polias &amp; Engrenagens</span><span class="lab-sel-sub">Correia, dentes e coaxial</span></button>
+            <button type="button" class="lab-sel-btn" data-lab="pneu"><span class="lab-sel-tit">3. Velocímetro &amp; Aro</span><span class="lab-sel-sub">Troca 20"→22" / McLaren</span></button>
+          </div>
+
+          <div class="lab-hero-stage" data-lab-pane="disco">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-dk-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-dk-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" id="dk-pre-1">Engrenagem 10 Hz</button>
+                <button type="button" class="lab-chip" id="dk-pre-2">Disco 45 rpm</button>
+                <button type="button" class="lab-chip" id="dk-pre-3">Saia Baiana</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="disco" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="cv-disco" width="960" height="400"></canvas></div>
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$f$:</span><input type="range" id="dk-f" min="0.2" max="5" step="0.1" value="1.0" /><span class="mono" id="dk-f-val" style="font-size:0.82rem;font-weight:800;min-width:52px;">1,0 Hz</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$R_A$:</span><input type="range" id="dk-ra" min="0.2" max="1.2" step="0.05" value="0.50" /><span class="mono" id="dk-ra-val" style="font-size:0.82rem;font-weight:800;min-width:52px;">0,50 m</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#15803D;">$R_B$:</span><input type="range" id="dk-rb" min="0.4" max="1.5" step="0.05" value="1.00" /><span class="mono" id="dk-rb-val" style="font-size:0.82rem;font-weight:800;min-width:52px;">1,00 m</span></div>
+              <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" id="dk-play">Pausar</button><button type="button" class="btn btn-outline btn-sm" id="dk-reset">Reset</button></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\omega$</span><span class="lab-kpi-val" id="dk-out-w">6,28 rad/s</span><span class="lab-kpi-sub">vel. angular</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$T$</span><span class="lab-kpi-val" id="dk-out-t">1,00 s</span><span class="lab-kpi-sub">período</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">$v_A$ / $v_B$</span><span class="lab-kpi-val" id="dk-out-v">3,14 / 6,28</span><span class="lab-kpi-sub">m/s</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$a_{cp,B}$</span><span class="lab-kpi-val" id="dk-out-acp">39,5 m/s²</span><span class="lab-kpi-sub">centrípeta</span></div>
+            </div>
+            <div class="lab-challenge-box" id="dk-des-box" style="display:none;">
+              <div class="lab-challenge-topo"><div><strong style="color:#92400E;">Desafio: Velocidade Linear</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="dk-des-txt"></span></div><span class="mono" id="dk-des-pts" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0</span></div>
+              <div class="lab-challenge-form"><input type="number" step="0.1" id="dk-des-inp" class="lab-challenge-input" placeholder="Ex.: 6.28" /><button type="button" class="btn btn-amber btn-sm" id="dk-des-chk">Verificar</button><button type="button" class="btn btn-outline btn-sm" id="dk-des-novo">Novo desafio</button><button type="button" class="btn btn-outline btn-sm" id="dk-des-dica">Dica</button></div>
+              <div id="dk-des-fb" class="lab-feedback" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div class="lab-hero-stage" data-lab-pane="polias" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-pl-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-pl-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" id="pl-pre-1">Correia 10/20</button>
+                <button type="button" class="lab-chip" id="pl-pre-2">Engren. 10/30</button>
+                <button type="button" class="lab-chip" id="pl-pre-3">Coaxial 1:2</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="polias" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="cv-polias" width="960" height="400"></canvas></div>
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;"><span class="mono" style="font-size:0.8rem;font-weight:800;">Tipo:</span><select id="pl-tipo" class="btn-outline btn-sm" style="padding:0.25rem 0.45rem;border-radius:6px;"><option value="correia">Correia</option><option value="engrenagem">Engrenagens</option><option value="coaxial">Coaxial</option></select></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:150px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$R_A/Z_A$:</span><input type="range" id="pl-ra" min="5" max="30" step="1" value="10" /><span class="mono" id="pl-ra-val" style="font-size:0.82rem;font-weight:800;min-width:26px;">10</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:150px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$R_B/Z_B$:</span><input type="range" id="pl-rb" min="5" max="30" step="1" value="20" /><span class="mono" id="pl-rb-val" style="font-size:0.82rem;font-weight:800;min-width:26px;">20</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:160px;"><span class="mono" style="font-size:0.8rem;font-weight:800;">$f_A$:</span><input type="range" id="pl-fa" min="10" max="120" step="5" value="40" /><span class="mono" id="pl-fa-val" style="font-size:0.82rem;font-weight:800;min-width:56px;">40 rpm</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">$f_B$</span><span class="lab-kpi-val" id="pl-out-fb">20,0 rpm</span><span class="lab-kpi-sub">saída</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Razão $f_B/f_A$</span><span class="lab-kpi-val" id="pl-out-rel">0,50×</span><span class="lab-kpi-sub">transmissão</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_A$ / $v_B$</span><span class="lab-kpi-val" id="pl-out-v">0,42 / 0,42</span><span class="lab-kpi-sub">m/s</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Sentido de B</span><span class="lab-kpi-val" id="pl-out-dir" style="font-size:0.9rem;">Igual a A</span><span class="lab-kpi-sub">rotação</span></div>
+            </div>
+            <div class="lab-challenge-box" id="pl-des-box" style="display:none;">
+              <div class="lab-challenge-topo"><div><strong style="color:#92400E;">Desafio: Frequência de Saída</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="pl-des-txt"></span></div><span class="mono" id="pl-des-pts" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0</span></div>
+              <div class="lab-challenge-form"><input type="number" step="0.1" id="pl-des-inp" class="lab-challenge-input" placeholder="rpm" /><button type="button" class="btn btn-amber btn-sm" id="pl-des-chk">Verificar</button><button type="button" class="btn btn-outline btn-sm" id="pl-des-novo">Novo desafio</button><button type="button" class="btn btn-outline btn-sm" id="pl-des-dica">Dica</button></div>
+              <div id="pl-des-fb" class="lab-feedback" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div class="lab-hero-stage" data-lab-pane="pneu" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-pn-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-pn-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" id="pn-pre-1">Original 20"</button>
+                <button type="button" class="lab-chip" id="pn-pre-2">Troca 22"</button>
+                <button type="button" class="lab-chip" id="pn-pre-3">McLaren F1 LM</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="pneu" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="cv-pneu" width="960" height="400"></canvas></div>
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">Painel:</span><input type="range" id="pn-vi" min="40" max="490" step="10" value="100" /><span class="mono" id="pn-vi-val" style="font-size:0.82rem;font-weight:800;min-width:68px;">100 km/h</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:155px;"><span class="mono" style="font-size:0.8rem;font-weight:800;">Orig.:</span><input type="range" id="pn-d0" min="14" max="26" step="1" value="20" /><span class="mono" id="pn-d0-val" style="font-size:0.82rem;font-weight:800;min-width:34px;">20"</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:155px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">Novo:</span><input type="range" id="pn-d1" min="14" max="30" step="1" value="22" /><span class="mono" id="pn-d1-val" style="font-size:0.82rem;font-weight:800;min-width:34px;">22"</span></div>
+              <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" id="pn-play">Pausar</button><button type="button" class="btn btn-outline btn-sm" id="pn-reset">Reset</button></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Indicada</span><span class="lab-kpi-val" id="pn-out-vi">100 km/h</span><span class="lab-kpi-sub">no velocímetro</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Real</span><span class="lab-kpi-val" id="pn-out-vr">110,0 km/h</span><span class="lab-kpi-sub">no asfalto</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Erro relativo</span><span class="lab-kpi-val" id="pn-out-err">+10,0%</span><span class="lab-kpi-sub">desvio</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Periferia (150 m/s)</span><span class="lab-kpi-val" id="pn-out-seg" style="font-size:0.88rem;">Seguro</span><span class="lab-kpi-sub">limite SP1</span></div>
+            </div>
+            <div class="lab-challenge-box" id="pn-des-box" style="display:none;">
+              <div class="lab-challenge-topo"><div><strong style="color:#92400E;">Desafio: Velocidade Real</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="pn-des-txt"></span></div><span class="mono" id="pn-des-pts" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0</span></div>
+              <div class="lab-challenge-form"><input type="number" step="0.1" id="pn-des-inp" class="lab-challenge-input" placeholder="km/h" /><button type="button" class="btn btn-amber btn-sm" id="pn-des-chk">Verificar</button><button type="button" class="btn btn-outline btn-sm" id="pn-des-novo">Novo desafio</button><button type="button" class="btn btn-outline btn-sm" id="pn-des-dica">Dica</button></div>
+              <div id="pn-des-fb" class="lab-feedback" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div><span class="kicker">Roteiro Prático • Unidade 2</span><h2 class="card-title">Transmissão por Polias &amp; Pêndulo Cônico</h2></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M9</button>
+              <a href="../lab-dados.html?origem=modulos/m9-circular.html&amp;origemNome=M9%20%E2%80%A2%20Circular" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
+            </div>
+          </div>
+          <p class="text-sec" style="margin-top:0.65rem;">Meça com paquímetro os diâmetros $D_A$ e $D_B$ de duas polias acopladas sem escorregamento. Registre o tempo de $10$ voltas completas de cada polia e plote $f_B \times f_A$ no Laboratório de Dados para validar que a inclinação coincide com $R_A/R_B$.</p>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M9',
+      titulo: 'Movimento Circular (MCU), Polias e Engrenagens',
+      resumo: 'Período, frequência, velocidade angular, aceleração centrípeta e transmissão coaxial, por correia e por engrenagens.',
+      equacoes: ['ω = 2πf = 2π/T', 'v = ωR', 'a(cp) = v²/R = ω²R', 'fA·RA = fB·RB'],
+      topicos: ['MCU', 'Aceleração Centrípeta', 'Coaxial', 'Polias e Engrenagens']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m9-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m9-labs.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.CFIS_PRATICA.iniciar({ dados: window.M9_QUESTOES, storageKey: 'cfis_m9_banco_v1' });
+      var bv = document.getElementById('btn-bancada-voltar');
+      if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+  </script>
+</body>
+</html>

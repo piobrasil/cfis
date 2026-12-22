@@ -521,8 +521,8 @@
         ctx.restore();
         ctx.fillStyle = '#FDE68A';
         ctx.font = '600 10.5px ui-monospace, monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText('Limite atmosférico (~110 km)', mx + mr + 14, my + mr - 46);
+        ctx.textAlign = 'center';
+        ctx.fillText('Limite atmosférico (~110 km)', mx, my - mr - 10);
 
         // Trajetória (SI = órbita segura a ~145 km; Imperial = entra a ~57 km e queima)
         function pontoTraj(t, modo) {

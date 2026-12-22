@@ -54,8 +54,12 @@
     if (abs >= 100000 || (abs > 0 && abs < 0.001)) {
       return v.toExponential(1).replace('.', ',');
     }
-    var casas = step < 0.01 ? 3 : step < 0.1 ? 2 : step < 1 ? 1 : 0;
-    return v.toFixed(casas).replace(/\.?0+$/, '').replace('.', ',');
+    var absStep = Math.abs(step);
+    var casas = absStep < 0.01 ? 3
+      : absStep < 0.1 ? 2
+      : (Math.abs(absStep * 10 - Math.round(absStep * 10)) > 1e-6 && absStep < 1) ? 2
+      : absStep < 1 ? 1 : 0;
+    return v.toFixed(casas).replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.0+$/, '').replace('.', ',');
   }
 
   function desenharGrafico(ctx, w, h, estado, pontoDestacado) {

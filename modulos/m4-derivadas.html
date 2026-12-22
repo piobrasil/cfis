@@ -60,17 +60,34 @@
               <span class="kicker">Tópico 1 de 4 • Da Secante à Tangente</span>
               <h2 class="card-title">Velocidade Instantânea como Derivada</h2>
               <div class="latex-block">$$v(t) = \lim_{\Delta t \to 0}\frac{s(t+\Delta t)-s(t)}{\Delta t} = \frac{ds}{dt}$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Velocidade média no intervalo:</strong> $v_m = \dfrac{s(t+\Delta t)-s(t)}{\Delta t}$ (coeficiente angular da reta secante).</li><li><strong>Passagem ao limite:</strong> ao fazer $\Delta t \to 0$, a secante tende à reta tangente ao gráfico $s\times t$ no instante $t$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t1"></div>
             </div>
-            <figure class="conceito-ilustra">
-              <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
-                <line x1="36" y1="130" x2="330" y2="130" stroke="#334155" stroke-width="1.8"/>
-                <line x1="36" y1="20" x2="36" y2="130" stroke="#334155" stroke-width="1.8"/>
-                <path d="M40 124 Q180 112 310 26" fill="none" stroke="#00526B" stroke-width="2.8"/>
-                <line x1="120" y1="108" x2="292" y2="28" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3"/>
-                <line x1="130" y1="124" x2="296" y2="48" stroke="#15803D" stroke-width="2.4"/>
-                <circle cx="195" cy="84" r="5" fill="#15803D"/>
-                <text x="195" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">Tangente = v(t)</text>
+            <figure class="conceito-ilustra animavel" data-anim="m4-sec" title="Clique para aproximar Q até P e ver a secante virar tangente">
+              <svg viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg" aria-label="Secante tendendo à tangente no gráfico s por t">
+                <line x1="44" y1="134" x2="328" y2="134" stroke="#334155" stroke-width="2"/>
+                <polygon points="334,134 324,129 324,139" fill="#334155"/>
+                <line x1="44" y1="134" x2="44" y2="20" stroke="#334155" stroke-width="2"/>
+                <polygon points="44,14 39,24 49,24" fill="#334155"/>
+                <text x="38" y="18" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">s (m)</text>
+                <text x="332" y="152" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">t (s)</text>
+                <text x="38" y="148" text-anchor="end" font-size="9.5" font-family="monospace" fill="#64748B">0</text>
+                <!-- Parábola exata: M44 134 Q174 134 304 26 -> P(174, 107) -->
+                <path d="M44 134 Q174 134 304 26" fill="none" stroke="#00526B" stroke-width="3"/>
+                <line id="m4-fig-line" x1="174" y1="107" x2="291" y2="36.5" stroke="#D97706" stroke-width="2.6" stroke-dasharray="5,3"/>
+                <circle cx="174" cy="107" r="5.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="166" y="100" text-anchor="end" font-size="10.5" font-weight="800" fill="#15803D">P</text>
+                <circle id="m4-fig-q" cx="291" cy="36.5" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text id="m4-fig-qt" x="299" y="40" font-size="10.5" font-weight="800" fill="#B45309">Q</text>
               </svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-sec">Secante larga ($\Delta t$ grande): $v_m \ne v(t_0)$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-sec">▶ Reduzir $\Delta t$</button>
+                <span class="ilustra-passo-ind" id="ind-m4-sec">Secante (1/3)</span>
+              </div>
               <figcaption class="conceito-ilustra-cap">Quando $\Delta t \to 0$, a inclinação da secante vira a tangente</figcaption>
             </figure>
           </div>
@@ -83,22 +100,39 @@
               <h2 class="card-title">Aceleração &amp; Regra da Potência</h2>
               <div class="latex-block">$$a(t) = \frac{dv}{dt} = \frac{d^2s}{dt^2}$$</div>
               <div class="latex-block">$$\frac{d}{dt}\left(c\,t^n\right) = c\,n\,t^{n-1}$$</div>
-              <div class="exemplo-revelavel">
-                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Derivar $s(t) = 2t^3 - 6t^2 + 10$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
-                <div class="exemplo-revelavel-corpo">$v(t) = \frac{ds}{dt} = 6t^2 - 12t$ e $a(t) = \frac{dv}{dt} = 12t - 12$. Em $t = 2\,\text{s}$: $v(2) = 0$ e $a(2) = \mathbf{12\,\text{m/s}^2}$.</div>
-              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Definição:</strong> $a(t) = \lim_{\Delta t\to 0}\frac{v(t+\Delta t)-v(t)}{\Delta t} = \frac{dv}{dt} = \frac{d^2s}{dt^2}$.</li><li><strong>Aplicação no MUV:</strong> derivando $s(t) = s_0 + v_0 t + \frac{1}{2}at^2$, obtém-se $v(t) = v_0 + at$; derivando novamente, $a(t) = a$ (constante).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t2"></div>
             </div>
-            <figure class="conceito-ilustra">
-              <svg viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg">
-                <rect x="20" y="34" width="84" height="60" rx="10" fill="#EBF5F8" stroke="#00526B" stroke-width="2"/>
-                <text x="62" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#00526B" font-family="monospace">s(t)</text>
-                <path d="M108 64 L132 64" stroke="#D97706" stroke-width="2.5"/><polygon points="136,64 128,59 128,69" fill="#D97706"/>
-                <rect x="138" y="34" width="84" height="60" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
-                <text x="180" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#B45309" font-family="monospace">v(t)</text>
-                <path d="M226 64 L250 64" stroke="#15803D" stroke-width="2.5"/><polygon points="254,64 246,59 246,69" fill="#15803D"/>
-                <rect x="256" y="34" width="84" height="60" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
-                <text x="298" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#15803D" font-family="monospace">a(t)</text>
+            <figure class="conceito-ilustra animavel" data-anim="m4-cadeia" title="Clique para percorrer a cadeia s(t) → v(t) → a(t)">
+              <svg viewBox="0 0 360 132" xmlns="http://www.w3.org/2000/svg" aria-label="Cadeia de derivação s, v e a">
+                <g class="svg-step on" data-step="0">
+                  <rect x="18" y="34" width="88" height="62" rx="10" fill="#EBF5F8" stroke="#00526B" stroke-width="2.4"/>
+                  <text x="62" y="64" text-anchor="middle" font-size="16" font-weight="900" fill="#00526B" font-family="monospace">s(t)</text>
+                  <text x="62" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#00526B">Posição (m)</text>
+                </g>
+                <path d="M110 65 L132 65" stroke="#D97706" stroke-width="2.5"/><polygon points="136,65 127,60 127,70" fill="#D97706"/>
+                <text x="123" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">d/dt</text>
+                <g class="svg-step dim" data-step="1">
+                  <rect x="136" y="34" width="88" height="62" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4"/>
+                  <text x="180" y="64" text-anchor="middle" font-size="16" font-weight="900" fill="#B45309" font-family="monospace">v(t)</text>
+                  <text x="180" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Veloc. (m/s)</text>
+                </g>
+                <path d="M228 65 L250 65" stroke="#15803D" stroke-width="2.5"/><polygon points="254,65 245,60 245,70" fill="#15803D"/>
+                <text x="241" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">d/dt</text>
+                <g class="svg-step dim" data-step="2">
+                  <rect x="254" y="34" width="88" height="62" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2.4"/>
+                  <text x="298" y="64" text-anchor="middle" font-size="16" font-weight="900" fill="#15803D" font-family="monospace">a(t)</text>
+                  <text x="298" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">Acel. (m/s²)</text>
+                </g>
               </svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-cadeia">$s(t) = 2t^3 - 6t^2 + 10$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-cadeia">▶ Derivar</button>
+                <span class="ilustra-passo-ind" id="ind-m4-cadeia">s(t) (1/3)</span>
+              </div>
               <figcaption class="conceito-ilustra-cap">Cadeia de derivação temporal na Cinemática</figcaption>
             </figure>
           </div>
@@ -110,17 +144,38 @@
               <span class="kicker">Tópico 3 de 4 • Extremos</span>
               <h2 class="card-title">Pontos Críticos ($v = 0$): Máximos e Mínimos</h2>
               <div class="latex-block">$$f'(x^*) = 0 \implies \begin{cases} f''(x^*) < 0 & (\text{máximo local}) \\ f''(x^*) > 0 & (\text{mínimo local}) \end{cases}$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição necessária:</strong> em um extremo suave (sem quina), a reta tangente é horizontal, logo $f'(x^*)=0$.</li><li><strong>Classificação (2ª derivada):</strong> se $f''(x^*)<0$, a concavidade é para baixo (máximo local); se $f''(x^*)>0$, para cima (mínimo local).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t3"></div>
             </div>
-            <figure class="conceito-ilustra">
-              <svg viewBox="0 0 360 145" xmlns="http://www.w3.org/2000/svg">
-                <path d="M36 116 Q116 14 180 76 T324 38" fill="none" stroke="#00526B" stroke-width="2.8"/>
-                <circle cx="112" cy="48" r="5.5" fill="#B91C1C"/>
-                <line x1="82" y1="48" x2="142" y2="48" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4,2"/>
-                <circle cx="248" cy="100" r="5.5" fill="#15803D"/>
-                <line x1="218" y1="100" x2="278" y2="100" stroke="#15803D" stroke-width="1.8" stroke-dasharray="4,2"/>
-                <text x="112" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">Máx (a&lt;0)</text>
-                <text x="248" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Mín (a&gt;0)</text>
+            <figure class="conceito-ilustra animavel" data-anim="m4-crit" title="Clique para alternar o destaque entre máximo e mínimo local">
+              <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Pontos críticos com tangentes horizontais">
+                <line x1="36" y1="138" x2="334" y2="138" stroke="#334155" stroke-width="1.9"/>
+                <polygon points="340,138 331,133.5 331,142.5" fill="#334155"/>
+                <line x1="36" y1="138" x2="36" y2="20" stroke="#334155" stroke-width="1.9"/>
+                <polygon points="36,14 31.5,23 40.5,23" fill="#334155"/>
+                <text x="31" y="17" text-anchor="end" font-size="10" font-weight="800" fill="#1E293B">s (m)</text>
+                <text x="338" y="154" text-anchor="end" font-size="10" font-weight="800" fill="#1E293B">t (s)</text>
+                <!-- Curva com máx EXATO em (110,52) e mín EXATO em (260,120) -->
+                <path d="M44 118 C72 118, 82 52, 110 52 C146 52, 224 120, 260 120 C288 120, 304 68, 326 42" fill="none" stroke="#00526B" stroke-width="3"/>
+                <g class="svg-step on" data-step="0">
+                  <line x1="78" y1="52" x2="142" y2="52" stroke="#B91C1C" stroke-width="2.2" stroke-dasharray="4,2"/>
+                  <circle cx="110" cy="52" r="5.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="110" y="39" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">Máx (a &lt; 0)</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <line x1="228" y1="120" x2="292" y2="120" stroke="#15803D" stroke-width="2.2" stroke-dasharray="4,2"/>
+                  <circle cx="260" cy="120" r="5.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="260" y="136" text-anchor="middle" font-size="10.2" font-weight="800" fill="#15803D">Mín (a &gt; 0)</text>
+                </g>
               </svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-crit">Máximo local: $v = 0$ e $a = d^2s/dt^2 &lt; 0$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-crit">▶ Alternar extremo</button>
+                <span class="ilustra-passo-ind" id="ind-m4-crit">Máximo (1/2)</span>
+              </div>
               <figcaption class="conceito-ilustra-cap">Tangente horizontal nos pontos de inversão ou extremos</figcaption>
             </figure>
           </div>
@@ -133,17 +188,31 @@
               <h2 class="card-title">Otimização &amp; Eficiência Energética</h2>
               <p class="text-sec">Modelos de consumo por quilômetro combinam perdas fixas ($\alpha/v$) e arrasto aerodinâmico ($\beta v^2$). A derivada aponta a velocidade mais econômica:</p>
               <div class="latex-block">$$C(v) = \frac{\alpha}{v} + \beta v^2 \implies C'(v^*) = 0$$</div>
-              <div class="exemplo-revelavel">
-                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Consumo mínimo com $\alpha = 1600$, $\beta = 0{,}002$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
-                <div class="exemplo-revelavel-corpo">$C'(v) = -\frac{1600}{v^2} + 0{,}004v = 0 \implies v^3 = 400.000 \implies v^* \approx \mathbf{73{,}7\,\text{km/h}}$.</div>
-              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Derivada da função custo ($v>0$):</strong> $C'(v) = -\dfrac{\alpha}{v^2} + 2\beta v$.</li><li><strong>Igualar a zero:</strong> $2\beta v^3 = \alpha \implies v^* = \sqrt[3]{\dfrac{\alpha}{2\beta}}$. Como $C''(v^*) = \frac{2\alpha}{(v^*)^3}+2\beta > 0$, confirma-se mínimo global.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t4"></div>
             </div>
-            <figure class="conceito-ilustra">
-              <svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
-                <path d="M44 26 Q142 150 326 42" fill="none" stroke="#00526B" stroke-width="2.8"/>
-                <circle cx="170" cy="96" r="6" fill="#15803D"/>
-                <text x="170" y="124" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">Velocidade ótima v*</text>
+            <figure class="conceito-ilustra animavel" data-anim="m4-otm" title="Clique para percorrer baixa velocidade, ótimo e alta velocidade">
+              <svg viewBox="0 0 360 158" xmlns="http://www.w3.org/2000/svg" aria-label="Curva de consumo energético por velocidade">
+                <line x1="42" y1="134" x2="334" y2="134" stroke="#334155" stroke-width="1.9"/>
+                <polygon points="340,134 331,129.5 331,138.5" fill="#334155"/>
+                <line x1="42" y1="134" x2="42" y2="20" stroke="#334155" stroke-width="1.9"/>
+                <polygon points="42,14 37.5,23 46.5,23" fill="#334155"/>
+                <text x="48" y="21" font-size="9.5" font-weight="800" fill="#1E293B">C (Wh/km)</text>
+                <text x="338" y="150" text-anchor="end" font-size="9.5" font-weight="800" fill="#1E293B">v (km/h)</text>
+                <!-- Curva com mínimo EXATO em (188, 112) -->
+                <path d="M54 30 C78 96, 128 112, 188 112 C248 112, 294 86, 330 44" fill="none" stroke="#00526B" stroke-width="3"/>
+                <line id="m4-otm-tan" x1="150" y1="112" x2="226" y2="112" stroke="#15803D" stroke-width="2" stroke-dasharray="4,2"/>
+                <circle id="m4-otm-dot" cx="188" cy="112" r="6" fill="#15803D" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text id="m4-otm-lbl" x="188" y="97" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Mínimo ótimo (v*)</text>
               </svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-otm">$v^* = 73{,}7\,\text{km/h} \implies C'(v^*) = 0$ (mínimo)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-otm">▶ Testar velocidade</button>
+                <span class="ilustra-passo-ind" id="ind-m4-otm">Ótimo (1/3)</span>
+              </div>
               <figcaption class="conceito-ilustra-cap">Menor consumo energético reduz emissões e custo operacional</figcaption>
             </figure>
           </div>
@@ -158,37 +227,132 @@
         </div>
 
         <div class="card">
-          <div class="sim-grid" data-lab-pane="tangente">
-            <div class="canvas-wrap"><canvas id="canvas-m4-tan" width="740" height="340"></canvas></div>
-            <div class="controles-painel">
-              <div class="slider-grupo"><div class="slider-label"><span>Instante $t_0$</span><span class="slider-val" id="val-tan-t0">2,0 s</span></div><input id="tan-t0" type="range" min="0.5" max="4.5" step="0.1" value="2.0" /></div>
-              <div class="slider-grupo"><div class="slider-label"><span>Intervalo $\Delta t$</span><span class="slider-val" id="val-tan-dt">2,00 s</span></div><input id="tan-dt" type="range" min="0.05" max="3.0" step="0.05" value="2.0" /></div>
-              <div class="telemetria-grid">
-                <div class="telemetria-item"><div class="telemetria-rot">$v_m$ (secante)</div><div class="telemetria-num" id="tel-tan-sec">3,00 m/s</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$v(t_0)$ (tang.)</div><div class="telemetria-num" id="tel-tan-inst">2,00 m/s</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">Diferença</div><div class="telemetria-num" id="tel-tan-err">1,00 m/s</div></div>
+          <!-- BANCADA 1: SECANTE -> TANGENTE -->
+          <div class="lab-hero-stage" data-lab-pane="tangente">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-tan-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-tan-mode="desafio">Desafio</button>
               </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Passo $\Delta t$</span>
+                <button type="button" class="lab-chip ativo" data-tan-dt="2.0">2,0 s (secante)</button>
+                <button type="button" class="lab-chip" data-tan-dt="0.5">0,5 s (perto)</button>
+                <button type="button" class="lab-chip" data-tan-dt="0.05">0,05 s (limite!)</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="tangente" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m4-tan" width="960" height="400" aria-label="Limite da secante para a tangente em s por t"></canvas></div>
+            <div class="lab-slider-bar" id="tan-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$t_0$:</span><input id="tan-t0" type="range" min="0.5" max="4.5" step="0.1" value="2.0" /><span class="mono" id="val-tan-t0" style="font-size:0.82rem;font-weight:800;min-width:48px;">2,0 s</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$\Delta t$:</span><input id="tan-dt" type="range" min="0.05" max="3.0" step="0.05" value="2.0" /><span class="mono" id="val-tan-dt" style="font-size:0.82rem;font-weight:800;min-width:52px;">2,00 s</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_m$ (Secante)</span><span class="lab-kpi-val" id="tel-tan-sec">3,00 m/s</span><span class="lab-kpi-sub">$\Delta s / \Delta t$</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">$v(t_0)$ (Tangente)</span><span class="lab-kpi-val" id="tel-tan-inst">2,00 m/s</span><span class="lab-kpi-sub">$ds/dt$ exato</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Diferença</span><span class="lab-kpi-val" id="tel-tan-err">1,00 m/s</span><span class="lab-kpi-sub">erro de aproximação</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Função</span><span class="lab-kpi-val" id="tel-tan-fn" style="font-size:0.9rem;">$s(t)=\tfrac{1}{2}t^2$</span><span class="lab-kpi-sub">derivada $s'(t)=t$</span></div>
+            </div>
+            <div class="lab-challenge-box" id="tan-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio da Derivada Instantânea</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="tan-chal-enunciado">Calcule v(t₀) exata para a função exibida.</span></div>
+                <span class="mono" id="tan-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="tan-ans" placeholder="ex: 4,0" />
+                <span class="mono" style="font-weight:800;color:#78350F;">m/s</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-tan-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-tan-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-tan-hint">Ver dica</button>
+              </div>
+              <div id="tan-feedback" class="lab-feedback" style="display:none;"></div>
             </div>
           </div>
 
-          <div class="sim-grid" data-lab-pane="poli" style="display:none;">
-            <div class="canvas-wrap"><canvas id="canvas-m4-poli" width="740" height="380"></canvas></div>
-            <div class="controles-painel">
-              <div class="slider-grupo"><div class="slider-label"><span>$c_1$ (termo $t$)</span><span class="slider-val" id="val-poli-c1">6,0</span></div><input id="poli-c1" type="range" min="-15" max="15" step="1" value="6" /></div>
-              <div class="slider-grupo"><div class="slider-label"><span>$c_2$ (termo $t^2$)</span><span class="slider-val" id="val-poli-c2">-3,0</span></div><input id="poli-c2" type="range" min="-6" max="6" step="0.5" value="-3" /></div>
-              <div class="slider-grupo"><div class="slider-label"><span>$c_3$ (termo $t^3$)</span><span class="slider-val" id="val-poli-c3">0,4</span></div><input id="poli-c3" type="range" min="-1" max="1" step="0.1" value="0.4" /></div>
+          <!-- BANCADA 2: POLINÔMIO CINEMÁTICO -->
+          <div class="lab-hero-stage" data-lab-pane="poli" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-poli-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-poli-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Perfis</span>
+                <button type="button" class="lab-chip ativo" data-poli-preset="6,-3,0.4">Cúbico Clássico</button>
+                <button type="button" class="lab-chip" data-poli-preset="12,-3,0">Parábola (v=0 em 2s)</button>
+                <button type="button" class="lab-chip" data-poli-preset="0,6,-1">Inversão Dupla</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="poli" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m4-poli" width="960" height="420" aria-label="Gráficos s, v e a de polinômio cinemático"></canvas></div>
+            <div class="lab-slider-bar" id="poli-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$c_1$ ($t$):</span><input id="poli-c1" type="range" min="-15" max="15" step="1" value="6" /><span class="mono" id="val-poli-c1" style="font-size:0.82rem;font-weight:800;min-width:40px;">6,0</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$c_2$ ($t^2$):</span><input id="poli-c2" type="range" min="-6" max="6" step="0.5" value="-3" /><span class="mono" id="val-poli-c2" style="font-size:0.82rem;font-weight:800;min-width:40px;">−3,0</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#15803D;">$c_3$ ($t^3$):</span><input id="poli-c3" type="range" min="-1" max="1" step="0.1" value="0.4" /><span class="mono" id="val-poli-c3" style="font-size:0.82rem;font-weight:800;min-width:40px;">0,4</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$s(t)$</span><span class="lab-kpi-val" id="tel-poli-s" style="font-size:0.82rem;">$6t-3t^2+0{,}4t^3$</span><span class="lab-kpi-sub">posição</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v(t)=s'(t)$</span><span class="lab-kpi-val" id="tel-poli-v" style="font-size:0.82rem;">$6-6t+1{,}2t^2$</span><span class="lab-kpi-sub">1ª derivada</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$a(t)=s''(t)$</span><span class="lab-kpi-val" id="tel-poli-a" style="font-size:0.82rem;">$-6+2{,}4t$</span><span class="lab-kpi-sub">2ª derivada</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Ponto Crítico</span><span class="lab-kpi-val" id="tel-poli-crit">t* = 1,38 s</span><span class="lab-kpi-sub">onde $v = 0$</span></div>
+            </div>
+            <div class="lab-challenge-box" id="poli-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio do Ponto Crítico</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="poli-chal-enunciado">Calcule o instante t* > 0 onde v(t*) = 0.</span></div>
+                <span class="mono" id="poli-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="poli-ans" placeholder="ex: 2,0" />
+                <span class="mono" style="font-weight:800;color:#78350F;">s</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-poli-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-poli-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-poli-hint">Ver dica</button>
+              </div>
+              <div id="poli-feedback" class="lab-feedback" style="display:none;"></div>
             </div>
           </div>
 
-          <div class="sim-grid" data-lab-pane="otm" style="display:none;">
-            <div class="canvas-wrap"><canvas id="canvas-m4-otm" width="740" height="340"></canvas></div>
-            <div class="controles-painel">
-              <div class="slider-grupo"><div class="slider-label"><span>Velocidade $v$</span><span class="slider-val" id="val-otm-v">60 km/h</span></div><input id="otm-v" type="range" min="25" max="135" step="1" value="60" /></div>
-              <div class="telemetria-grid">
-                <div class="telemetria-item"><div class="telemetria-rot">Consumo</div><div class="telemetria-num" id="tel-otm-c">33,9 Wh/km</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$C'(v)$</div><div class="telemetria-num" id="tel-otm-dc">-0,204</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$v^*$ ótimo</div><div class="telemetria-num" id="tel-otm-opt">73,7 km/h</div></div>
+          <!-- BANCADA 3: OTIMIZADOR ODS 7 -->
+          <div class="lab-hero-stage" data-lab-pane="otm" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-otm-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-otm-mode="desafio">Desafio</button>
               </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Veículos</span>
+                <button type="button" class="lab-chip ativo" data-otm-preset="1600,0.002">Compacto EV</button>
+                <button type="button" class="lab-chip" data-otm-preset="2000,0.004">SUV Pesado</button>
+                <button type="button" class="lab-chip" data-otm-preset="1000,0.001">Aerodinâmico</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="otm" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m4-otm" width="960" height="400" aria-label="Curva de consumo energético por velocidade"></canvas></div>
+            <div class="lab-slider-bar" id="otm-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:240px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">Velocidade $v$:</span><input id="otm-v" type="range" min="25" max="135" step="1" value="60" /><span class="mono" id="val-otm-v" style="font-size:0.82rem;font-weight:800;min-width:74px;">60 km/h</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Consumo $C(v)$</span><span class="lab-kpi-val" id="tel-otm-c">33,9 Wh/km</span><span class="lab-kpi-sub">$\alpha/v + \beta v^2$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Derivada $C'(v)$</span><span class="lab-kpi-val" id="tel-otm-dc">−0,204</span><span class="lab-kpi-sub">inclinação da tangente</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">$v^*$ Ótimo</span><span class="lab-kpi-val" id="tel-otm-opt">73,7 km/h</span><span class="lab-kpi-sub">$C'(v^*) = 0$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Status</span><span class="lab-kpi-val" id="tel-otm-st" style="font-size:0.88rem;">Abaixo ótimo</span><span class="lab-kpi-sub">ODS 7 eficiência</span></div>
+            </div>
+            <div class="lab-challenge-box" id="otm-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio de Otimização ODS 7</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="otm-chal-enunciado">Calcule a velocidade ótima v* (km/h) onde C'(v*) = 0.</span></div>
+                <span class="mono" id="otm-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="otm-ans" placeholder="ex: 73,7" />
+                <span class="mono" style="font-weight:800;color:#78350F;">km/h</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-otm-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-otm-new">Novo veículo</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-otm-hint">Ver dica</button>
+              </div>
+              <div id="otm-feedback" class="lab-feedback" style="display:none;"></div>
             </div>
           </div>
         </div>
@@ -243,7 +407,7 @@
       codigo: 'M4',
       titulo: 'Derivadas na Cinemática & Otimização',
       resumo: 'Velocidade instantânea v=ds/dt, aceleração a=dv/dt, regra da potência, pontos críticos (máximos/mínimos) e otimização energética (ODS 7).',
-      equacoes: ['v(t) = ds/dt', 'a(t) = dv/dt = d²s/dt²', 'd(t^n)/dt = n t^(n-1)'],
+      equacoes: ['v(t) = ds/dt', 'a(t) = dv/dt = d²s/dt²', 'd(tⁿ)/dt = n·tⁿ⁻¹'],
       topicos: ['Derivada', 'Tangente', 'Pontos Críticos', 'Otimização ODS 7']
     };
   </script>

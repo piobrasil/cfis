@@ -721,11 +721,18 @@
     ctx.arc(lx, ly, lr - 4, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Etiqueta pequena sob a lupa
-    ctx.fillStyle = '#00526B';
+    // Etiqueta limpa acima/à esquerda da lupa (sem cobrir os números da escala fixa)
+    var lblTxt = hideSpoiler ? 'LUPA 3× • Ache o traço coincidente' : 'LUPA 3× • Coincidência no ' + fmt(fracIdx * 0.05, 2) + ' mm';
     ctx.font = '800 10.5px -apple-system, sans-serif';
+    var tw = ctx.measureText(lblTxt).width + 14;
+    var bx = lx - lr - tw - 10, by = ly - 10;
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.strokeStyle = 'rgba(0,82,107,0.28)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by - 11, tw, 20, 6) : ctx.rect(bx, by - 11, tw, 20); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#00526B';
     ctx.textAlign = 'center';
-    ctx.fillText(hideSpoiler ? 'LUPA 3× • Ache o traço coincidente' : 'LUPA 3× • Coincidência no ' + fmt(fracIdx * 0.05, 2) + ' mm', lx, ly + lr + 16);
+    ctx.fillText(lblTxt, bx + tw / 2, by + 3);
     ctx.restore();
   }
 
@@ -1542,53 +1549,118 @@
     ctx.fillText(s.dim === '3d' ? '1 m³ = 1.000 dm³ (litros) = 1.000.000 cm³  •  Ajuste o nível para ver o preenchimento.' : '1 m² = 100 dm² = 10.000 cm² = 1.000.000 mm²  •  Grade 10 × 10 = 100 subdivisões.', 28, 56);
 
     if (s.dim === '3d') {
-      // Cubo isométrico grande com grade 10×10 nas faces + nível de líquido
-      var sz = 110 + Math.min(2, L) * 52;
-      var ox = 158, oy = 160 + (220 - sz) * 0.35;
-      var dx = sz * 0.42, dy = -sz * 0.28;
+      // Cubo isométrico grande com grade 10×10 nas 3 faces visíveis + cubinho 3D unitário
+      var sz = 104 + Math.min(2, L) * 44;
+      var ox = 128 + (192 - sz) * 0.35;
+      var oy = 160 + (192 - sz) * 0.45;
+      var dx = sz * 0.40, dy = -sz * 0.28;
 
-      // Face traseira suave
-      ctx.fillStyle = 'rgba(0, 82, 107, 0.05)';
-      ctx.strokeStyle = 'rgba(0, 82, 107, 0.28)'; ctx.lineWidth = 1.2;
-      ctx.fillRect(ox + dx, oy + dy, sz, sz); ctx.strokeRect(ox + dx, oy + dy, sz, sz);
+      function iso(u, v, w) {
+        return {
+          x: ox + u * sz + w * dx,
+          y: oy + (1 - v) * sz + w * dy
+        };
+      }
+
+      // Face traseira suave (profundidade)
+      ctx.fillStyle = 'rgba(0, 82, 107, 0.04)';
+      ctx.strokeStyle = 'rgba(0, 82, 107, 0.24)'; ctx.lineWidth = 1.1;
+      ctx.fillRect(ox + dx, oy + dy, sz, sz);
+      ctx.strokeRect(ox + dx, oy + dy, sz, sz);
+
+      // Arestas internas traseiras (pontilhadas)
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(0, 82, 107, 0.22)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy + sz); ctx.lineTo(ox + dx, oy + sz + dy);
+      ctx.stroke();
+      ctx.restore();
 
       // Líquido interno proporcional a fill
       if (fill > 0) {
         var fh = sz * fill;
         var fyTop = oy + sz - fh;
-        // Frente
-        ctx.fillStyle = 'rgba(2, 132, 199, 0.36)';
+        // Frente do líquido
+        ctx.fillStyle = 'rgba(2, 132, 199, 0.34)';
         ctx.fillRect(ox, fyTop, sz, fh);
-        // Lateral
-        ctx.fillStyle = 'rgba(3, 105, 161, 0.46)';
+        // Lateral direita do líquido
+        ctx.fillStyle = 'rgba(3, 105, 161, 0.44)';
         ctx.beginPath();
         ctx.moveTo(ox + sz, fyTop); ctx.lineTo(ox + sz + dx, fyTop + dy);
         ctx.lineTo(ox + sz + dx, oy + sz + dy); ctx.lineTo(ox + sz, oy + sz);
         ctx.closePath(); ctx.fill();
         // Topo do líquido
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.52)';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.48)';
         ctx.beginPath();
         ctx.moveTo(ox, fyTop); ctx.lineTo(ox + dx, fyTop + dy);
         ctx.lineTo(ox + sz + dx, fyTop + dy); ctx.lineTo(ox + sz, fyTop);
         ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = 'rgba(2, 132, 199, 0.85)'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.85)'; ctx.lineWidth = 1.4; ctx.stroke();
       }
 
-      // Grade 10×10 na face frontal (cada quadradinho = 1 dm × 1 dm)
-      ctx.strokeStyle = 'rgba(0, 82, 107, 0.16)'; ctx.lineWidth = 0.8;
+      // Grade 10×10 nas 3 faces visíveis (frontal, superior e lateral direita)
+      ctx.strokeStyle = 'rgba(0, 82, 107, 0.20)';
+      ctx.lineWidth = 0.8;
       for (var g = 1; g < 10; g++) {
-        var gx = ox + (g / 10) * sz, gy = oy + (g / 10) * sz;
-        ctx.beginPath(); ctx.moveTo(gx, oy); ctx.lineTo(gx, oy + sz); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(ox, gy); ctx.lineTo(ox + sz, gy); ctx.stroke();
+        var t = g / 10;
+        var p1, p2;
+        // Face frontal (w = 0)
+        p1 = iso(t, 0, 0); p2 = iso(t, 1, 0);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        p1 = iso(0, t, 0); p2 = iso(1, t, 0);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        // Face superior (v = 1)
+        p1 = iso(t, 1, 0); p2 = iso(t, 1, 1);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        p1 = iso(0, 1, t); p2 = iso(1, 1, t);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        // Face lateral direita (u = 1)
+        p1 = iso(1, 0, t); p2 = iso(1, 1, t);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        p1 = iso(1, t, 0); p2 = iso(1, t, 1);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
       }
 
-      // Um cubinho unitário destacado (1 dm³ = 1 L)
-      var cs = sz / 10;
-      ctx.fillStyle = 'rgba(217, 119, 6, 0.82)';
-      ctx.fillRect(ox, oy + sz - cs, cs, cs);
-      ctx.strokeStyle = '#92400E'; ctx.lineWidth = 1.2; ctx.strokeRect(ox, oy + sz - cs, cs, cs);
+      // Cubinho 3D unitário destacado (1/1.000 do cubo total) no canto frontal-superior-direito
+      // (todas as 3 faces visíveis ficam no exterior do cubo, sem ocultação pelo líquido)
+      var c0 = iso(0.9, 0.9, 0.0);
+      var c1 = iso(1.0, 0.9, 0.0);
+      var c2 = iso(1.0, 1.0, 0.0);
+      var c3 = iso(0.9, 1.0, 0.0);
+      var c4 = iso(0.9, 1.0, 0.1);
+      var c5 = iso(1.0, 1.0, 0.1);
+      var c6 = iso(1.0, 0.9, 0.1);
 
-      // Arestas externas do cubo
+      // Face frontal do cubinho
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.92)';
+      ctx.beginPath();
+      ctx.moveTo(c0.x, c0.y); ctx.lineTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#78350F'; ctx.lineWidth = 1.2; ctx.stroke();
+
+      // Face superior do cubinho
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.96)';
+      ctx.beginPath();
+      ctx.moveTo(c3.x, c3.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c5.x, c5.y); ctx.lineTo(c4.x, c4.y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Face lateral direita do cubinho
+      ctx.fillStyle = 'rgba(180, 83, 9, 0.94)';
+      ctx.beginPath();
+      ctx.moveTo(c1.x, c1.y); ctx.lineTo(c6.x, c6.y); ctx.lineTo(c5.x, c5.y); ctx.lineTo(c2.x, c2.y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Chamada sutil apontando para o cubinho 1/1.000
+      ctx.strokeStyle = '#B45309'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(c5.x + 2, c5.y - 2);
+      ctx.lineTo(c5.x + 18, c5.y - 16);
+      ctx.stroke();
+      ctx.fillStyle = '#92400E'; ctx.font = '800 10.5px ui-monospace, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('1/1.000', c5.x + 22, c5.y - 13);
+
+      // Arestas externas do cubo grande
       ctx.strokeStyle = '#00526B'; ctx.lineWidth = 2.4;
       ctx.strokeRect(ox, oy, sz, sz);
       ctx.beginPath();
@@ -1598,15 +1670,27 @@
       ctx.lineTo(ox + sz, oy + sz);
       ctx.stroke();
 
-      // Cota da aresta
+      // Cota da aresta e descrição dinâmica exata do cubinho laranja
+      var subCm = (L / 10) * 100;
+      var subL = L * L * L; // (L/10)^3 m³ * 1000 L/m³ = L^3 L = L^3 dm³
+      var subCm3 = subL * 1000;
+      var subLabel;
+      if (Math.abs(L - 1.0) < 0.005) {
+        subLabel = 'Cubinho laranja (1/1.000) = 1 dm³ (1 L) • aresta 10 cm';
+      } else if (subL < 0.1) {
+        subLabel = 'Cubinho laranja (1/1.000) = ' + fmt(subCm3, subCm3 >= 10 ? 1 : 2) + ' cm³ (mL) • aresta ' + fmt(subCm, 1) + ' cm';
+      } else {
+        subLabel = 'Cubinho laranja (1/1.000) = ' + fmt(subL, subL >= 10 ? 1 : 2) + ' dm³ (' + fmt(subL, subL >= 10 ? 1 : 2) + ' L) • aresta ' + fmt(subCm, 0) + ' cm';
+      }
+
       ctx.fillStyle = '#00526B'; ctx.font = '800 13px ui-monospace, monospace'; ctx.textAlign = 'center';
-      ctx.fillText('L = ' + fmt(L, 2) + ' m (' + fmt(cm, 0) + ' cm)', ox + sz / 2, oy + sz + 26);
+      ctx.fillText('L = ' + fmt(L, 2) + ' m (' + fmt(cm, 0) + ' cm)  •  10 × 10 × 10 = 1.000 cubinhos', ox + sz / 2 + dx * 0.25, oy + sz + 26);
       ctx.fillStyle = '#B45309'; ctx.font = '700 11px -apple-system, sans-serif';
-      ctx.fillText('Cubinho laranja = 1 dm³ (1 L)', ox + sz / 2 + 12, oy + sz + 44);
+      ctx.fillText(subLabel, ox + sz / 2 + dx * 0.25, oy + sz + 45);
     } else {
       // Quadrado 2D com grade 10 × 10
-      var qs = 150 + Math.min(2, L) * 52;
-      var qx0 = 165, qy0 = 104 + (250 - qs) / 2;
+      var qs = 148 + Math.min(2, L) * 46;
+      var qx0 = 152, qy0 = 100 + (246 - qs) / 2;
       ctx.fillStyle = 'rgba(0, 82, 107, 0.14)';
       ctx.fillRect(qx0, qy0, qs, qs);
       ctx.strokeStyle = 'rgba(0, 82, 107, 0.25)'; ctx.lineWidth = 1;
@@ -1614,14 +1698,28 @@
         ctx.beginPath(); ctx.moveTo(qx0 + (k / 10) * qs, qy0); ctx.lineTo(qx0 + (k / 10) * qs, qy0 + qs); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(qx0, qy0 + (k / 10) * qs); ctx.lineTo(qx0 + qs, qy0 + (k / 10) * qs); ctx.stroke();
       }
-      ctx.fillStyle = 'rgba(217, 119, 6, 0.78)';
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.88)';
       ctx.fillRect(qx0, qy0 + qs - qs / 10, qs / 10, qs / 10);
+      ctx.strokeStyle = '#78350F'; ctx.lineWidth = 1.2;
+      ctx.strokeRect(qx0, qy0 + qs - qs / 10, qs / 10, qs / 10);
       ctx.strokeStyle = '#00526B'; ctx.lineWidth = 2.6;
       ctx.strokeRect(qx0, qy0, qs, qs);
+
+      var subCm2d = (L / 10) * 100;
+      var subDm2 = L * L; // (L/10)^2 m² * 100 dm²/m² = L^2 dm²
+      var subLabel2d;
+      if (Math.abs(L - 1.0) < 0.005) {
+        subLabel2d = 'Quadradinho laranja (1/100) = 1 dm² (100 cm²) • lado 10 cm';
+      } else if (subDm2 < 0.1) {
+        subLabel2d = 'Quadradinho laranja (1/100) = ' + fmt(subDm2 * 100, 1) + ' cm² • lado ' + fmt(subCm2d, 1) + ' cm';
+      } else {
+        subLabel2d = 'Quadradinho laranja (1/100) = ' + fmt(subDm2, 2) + ' dm² • lado ' + fmt(subCm2d, 0) + ' cm';
+      }
+
       ctx.fillStyle = '#00526B'; ctx.font = '800 13px ui-monospace, monospace'; ctx.textAlign = 'center';
-      ctx.fillText('L = ' + fmt(L, 2) + ' m = ' + fmt(cm, 0) + ' cm', qx0 + qs / 2, qy0 + qs + 24);
+      ctx.fillText('L = ' + fmt(L, 2) + ' m = ' + fmt(cm, 0) + ' cm  •  10 × 10 = 100 quadradinhos', qx0 + qs / 2, qy0 + qs + 24);
       ctx.fillStyle = '#B45309'; ctx.font = '700 11px -apple-system, sans-serif';
-      ctx.fillText('1 quadradinho = 1% da área (1 dm² para L=1 m)', qx0 + qs / 2, qy0 + qs + 42);
+      ctx.fillText(subLabel2d, qx0 + qs / 2, qy0 + qs + 43);
     }
 
     // Painel comparativo à direita

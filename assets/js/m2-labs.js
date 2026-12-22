@@ -355,8 +355,8 @@
     ctx.beginPath(); ctx.moveTo(tailX, groundY - 74); ctx.lineTo(tailX, groundY + 12); ctx.stroke();
     ctx.setLineDash([]);
     ctx.font = '800 10.5px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillStyle = '#B45309'; ctx.fillText('dianteira', noseX, groundY - 80);
-    ctx.fillStyle = '#15803D'; ctx.fillText('cauda', tailX, groundY - 80);
+    ctx.fillStyle = '#B45309'; ctx.fillText('dianteira', noseX - 18, groundY - 82);
+    ctx.fillStyle = '#15803D'; ctx.fillText('cauda', tailX + 10, groundY - 82);
 
     // Túnel translúcido por cima do trem
     ctx.fillStyle = 'rgba(30,41,59,0.22)'; ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3;
@@ -577,8 +577,14 @@
       ctx.beginPath(); ctx.moveTo(gx1, mS1(se)); ctx.lineTo(mT1(te), mS1(se)); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#15803D'; ctx.beginPath(); ctx.arc(mT1(te), mS1(se), 7, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'left';
-      ctx.fillText('(' + fmt(te, 1) + 's, ' + fmt(se, 0) + 'm)', Math.min(mT1(te) + 10, gx1 + gw1 - 88), Math.max(mS1(se) - 8, gy1 + 14));
+      var encTxt = '(' + fmt(te, 1) + 's, ' + fmt(se, 0) + 'm)';
+      ctx.font = '800 11px ui-monospace, monospace';
+      var encW = ctx.measureText(encTxt).width + 10;
+      var encX = Math.min(mT1(te) + 10, gx1 + gw1 - encW - 2);
+      var encY = Math.max(mS1(se) - 22, gy1 + 14);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(encX - 5, encY - 12, encW, 17);
+      ctx.fillStyle = '#15803D'; ctx.textAlign = 'left';
+      ctx.fillText(encTxt, encX, encY);
     }
     ctx.restore();
 

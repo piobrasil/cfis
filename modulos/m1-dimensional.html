@@ -108,6 +108,10 @@
               <p class="text-sec">Só podemos <strong>somar, subtrair ou igualar</strong> termos que possuam exatamente a mesma dimensão física.</p>
               <div class="latex-block">$$[A] + [B] = [C] \implies [A] = [B] = [C]$$</div>
               <div class="callout callout-amber">Constantes puras ($\pi$, $2$, $1/2$, $\sin\theta$) são <strong>adimensionais</strong>.</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Regra da soma:</strong> só é possível somar ou subtrair parcelas com exatamente as mesmas dimensões ($[A]=[B]$).</li><li><strong>Passagem:</strong> em uma equação física válida $A + B = C$, cada termo é convertido para $M^a L^b T^c$.</li><li><strong>Igualdade de expoentes:</strong> igualam-se os expoentes de $M$, $L$ e $T$ dos dois lados, gerando um sistema linear simples.</li></ol></div>
+              </details>
               <div class="exdes-box" data-exdes="m1-t2"></div>
             </div>
             <figure class="conceito-ilustra animavel" data-anim="m1-balanca" title="Clique para alternar entre equação equilibrada e armadilha">
@@ -142,6 +146,10 @@
               <h2 class="card-title">Principais Grandezas Derivadas</h2>
               <div class="latex-block">$$[v]=L T^{-1}\quad|\quad [a]=L T^{-2}\quad|\quad [F]=M L T^{-2}$$</div>
               <div class="latex-block">$$[E]=M L^2 T^{-2}\quad|\quad [P_{\text{pot}}]=M L^2 T^{-3}\quad|\quad [p]=M L^{-1} T^{-2}$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Cinemática:</strong> $[v]=[\Delta s/\Delta t]=L T^{-1}$ e $[a]=[\Delta v/\Delta t]=(L T^{-1})/T=L T^{-2}$.</li><li><strong>Força e pressão:</strong> $[F]=[m][a]=M L T^{-2}$ e $[p]=[F/A]=(M L T^{-2})/L^2=M L^{-1} T^{-2}$.</li><li><strong>Energia e potência:</strong> $[E]=[F][d]=M L^2 T^{-2}$ e $[P_{\text{pot}}]=[E/t]=M L^2 T^{-3}$.</li></ol></div>
+              </details>
               <div class="exdes-box" data-exdes="m1-t3"></div>
             </div>
             <figure class="conceito-ilustra animavel" data-anim="m1-tabela" title="Clique para percorrer cada grandeza derivada">
@@ -186,6 +194,10 @@
               <p class="text-sec">Supondo $T = k\, m^a L^b g^c$, igualando os expoentes de $M$, $L$ e $T$ descobrimos que $a=0$, $b=1/2$, $c=-1/2$:</p>
               <div class="latex-block">$$T = 2\pi\sqrt{\frac{L}{g}}$$</div>
               <div class="callout callout-green">O período <strong>não depende da massa $m$</strong>!</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Hipótese (ansatz):</strong> suponha $T = k\,m^a L^b g^c$, com $k$ adimensional.</li><li><strong>Equação dimensional:</strong> $T^1 = M^a L^b (L T^{-2})^c = M^a L^{b+c} T^{-2c}$.</li><li><strong>Sistema nos expoentes:</strong> $a=0$ (massa não influi); $-2c=1 \Rightarrow c=-\tfrac{1}{2}$; $b+c=0 \Rightarrow b=+\tfrac{1}{2}$.</li><li><strong>Resultado:</strong> $T = k\,L^{1/2}g^{-1/2} = k\sqrt{L/g}$; no limite de pequenos ângulos, o experimento/teoria fixa $k = 2\pi$.</li></ol></div>
+              </details>
               <div class="exdes-box" data-exdes="m1-t4"></div>
             </div>
             <figure class="conceito-ilustra animavel" data-anim="m1-pendulo" title="Clique para comparar L, 4L e 3m no pêndulo">

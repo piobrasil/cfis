@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M5 — Queda Livre, Lançamento Vertical e Horizontal • CFIS</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m5-queda-livre.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo"><span>Unidade 2</span><span>›</span><strong>M5 • Queda Livre</strong></nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=queda&amp;origem=modulos/m5-queda-livre.html&amp;origemNome=M5%20%E2%80%A2%20Queda%20Livre" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor (amplia tipografia e ativa tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div><strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong><span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span></div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.45rem;">
+          <span class="badge badge-primary">M5</span>
+          <span class="badge badge-amber">TBL Espirro</span>
+          <span class="badge badge-green">Lab: Tempo de Reação com Régua</span>
+        </div>
+        <h1 class="tela-titulo">Queda Livre, Lançamento Vertical e Horizontal</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Aceleração gravitacional constante $g$, simetria subida/descida, independência de movimentos e tempo de voo.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Gravidade Uniforme</span>
+              <h2 class="card-title">Queda Livre (Desprezando o Ar)</h2>
+              <p class="text-sec">Todo corpo abandonado do repouso ($v_0 = 0$) no vácuo cai com a <strong>mesma aceleração</strong> $g$ ($\approx 9{,}8\,\text{m/s}^2$, frequentemente adotada como $10\,\text{m/s}^2$), independentemente da massa.</p>
+              <div class="latex-block">$$h = \frac{1}{2}g\,t^2 \qquad v = g\,t \qquad v^2 = 2\,g\,h$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condições aplicadas:</strong> abandono do repouso ($v_0=0$), eixo vertical orientado para baixo ($s_0=0$), sem resistência do ar ($a=+g$).</li><li><strong>Substituição no MUV:</strong> $s(t) \to h = \frac{1}{2}gt^2$; $v(t) \to v = gt$; Torricelli $\to v^2 = 2gh$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-queda" title="Clique para revelar as posições a cada segundo">
+              <svg viewBox="0 0 360 156" xmlns="http://www.w3.org/2000/svg" aria-label="Queda livre com posições em 0, 1, 2 e 3 segundos">
+                <line x1="112" y1="22" x2="112" y2="140" stroke="#334155" stroke-width="2"/>
+                <polygon points="112,146 107,136 117,136" fill="#334155"/>
+                <text x="104" y="144" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">y (m)</text>
+                <g class="svg-step on" data-step="0">
+                  <circle cx="152" cy="32" r="7" fill="#00526B"/>
+                  <text x="172" y="36" font-size="11" font-family="monospace" font-weight="800" fill="#00526B">t = 0 s • y = 0 m</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <circle cx="152" cy="42" r="7" fill="#0284C7"/>
+                  <text x="172" y="49" font-size="11" font-family="monospace" font-weight="800" fill="#0284C7">t = 1 s • y = 5 m (1d)</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <circle cx="152" cy="72" r="7" fill="#D97706"/>
+                  <text x="172" y="76" font-size="11" font-family="monospace" font-weight="800" fill="#B45309">t = 2 s • y = 20 m (+3d)</text>
+                </g>
+                <g class="svg-step dim" data-step="3">
+                  <circle cx="152" cy="122" r="7" fill="#B91C1C"/>
+                  <text x="172" y="126" font-size="11" font-family="monospace" font-weight="800" fill="#B91C1C">t = 3 s • y = 45 m (+5d)</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-queda">$t = 0$: $v = 0$, início da queda ($g = 10\,\text{m/s}^2$)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-queda">▶ Próximo segundo</button>
+                <span class="ilustra-passo-ind" id="ind-m5-queda">t = 0 (1/4)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Distâncias crescem na proporção $1 : 3 : 5$ a cada segundo</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Simetria Temporal</span>
+              <h2 class="card-title">Lançamento Vertical para Cima</h2>
+              <p class="text-sec">No ponto mais alto ($H_{\max}$), a velocidade vertical zera momentaneamente ($v_y = 0$), mas a aceleração <strong>continua</strong> sendo $g$ para baixo.</p>
+              <div class="latex-block">$$t_{\text{sub}} = \frac{v_0}{g} \qquad H_{\max} = \frac{v_0^2}{2g} \qquad t_{\text{total}} = 2\,t_{\text{sub}}$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição do ponto mais alto:</strong> no ápice, a velocidade vertical zera ($v=0$), mantendo $a=-g$.</li><li><strong>Tempo de subida:</strong> $0 = v_0 - gt_{\text{sub}} \implies t_{\text{sub}} = v_0/g$.</li><li><strong>Altura máxima (Torricelli):</strong> $0^2 = v_0^2 - 2gH_{\max} \implies H_{\max} = v_0^2/(2g)$. Por simetria (sem ar), $t_{\text{total}} = 2t_{\text{sub}}$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-vert" title="Clique para percorrer subida, ápice e descida">
+              <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Altura versus tempo no lançamento vertical">
+                <line x1="42" y1="134" x2="328" y2="134" stroke="#334155" stroke-width="2"/>
+                <polygon points="334,134 324,129 324,139" fill="#334155"/>
+                <line x1="42" y1="134" x2="42" y2="20" stroke="#334155" stroke-width="2"/>
+                <polygon points="42,14 37,24 47,24" fill="#334155"/>
+                <text x="36" y="18" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">h (m)</text>
+                <text x="332" y="152" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">t (s)</text>
+                <!-- Parábola exata: M48 134 Q180 -6 312 134 -> vértice (180, 64) -->
+                <path d="M48 134 Q180 -6 312 134" fill="none" stroke="#00526B" stroke-width="3"/>
+                <line id="m5-vert-tan" x1="142" y1="64" x2="218" y2="64" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4,2" style="opacity:0;"/>
+                <circle id="m5-vert-dot" cx="48" cy="134" r="6" fill="#15803D" stroke="#FFFFFF" stroke-width="1.6"/>
+                <text id="m5-vert-lbl" x="96" y="122" font-size="10.5" font-weight="800" fill="#15803D">Subida (v &gt; 0)</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-vert">Subida: $v &gt; 0,\; a = -g$ (retardado)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-vert">▶ Avançar fase</button>
+                <span class="ilustra-passo-ind" id="ind-m5-vert">Subida (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Na mesma altura, o módulo de $v$ é igual na subida e na descida</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Independência de Galileu</span>
+              <h2 class="card-title">Lançamento Horizontal (2D)</h2>
+              <p class="text-sec">Um projétil lançado horizontalmente combina simultaneamente um <strong>MRU em $x$</strong> e uma <strong>queda livre em $y$</strong>. O tempo de voo depende <em>apenas</em> da altura $h$!</p>
+              <div class="latex-block">$$x(t) = v_0\,t \qquad y(t) = \frac{1}{2}g\,t^2 \qquad A = v_0\sqrt{\frac{2h}{g}}$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Independência de movimentos (sem ar):</strong> horizontal é MRU ($x = v_0 t$); vertical é queda livre ($y = \frac{1}{2}gt^2$).</li><li><strong>Tempo de queda:</strong> impondo $y = h$, resulta $t_q = \sqrt{2h/g}$.</li><li><strong>Alcance:</strong> substituindo $t_q$ em $x(t)$, obtém-se $A = v_0\sqrt{2h/g}$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-horiz" title="Clique para percorrer a parábola e decompor vₓ e vᵧ">
+              <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Trajetória parabólica no lançamento horizontal">
+                <line x1="36" y1="138" x2="332" y2="138" stroke="#334155" stroke-width="2"/>
+                <polygon points="338,138 328,133 328,143" fill="#334155"/>
+                <line x1="48" y1="138" x2="48" y2="20" stroke="#334155" stroke-width="2"/>
+                <polygon points="48,14 43,24 53,24" fill="#334155"/>
+                <text x="42" y="18" text-anchor="end" font-size="10" font-weight="800" fill="#1E293B">y (m)</text>
+                <text x="334" y="154" text-anchor="end" font-size="10" font-weight="800" fill="#1E293B">x (m)</text>
+                <!-- Parábola exata: M48 44 Q180 44 312 138 -> meio (180, 67.5) -->
+                <path d="M48 44 Q180 44 312 138" fill="none" stroke="#D97706" stroke-width="2.6" stroke-dasharray="5,3"/>
+                <rect x="26" y="44" width="22" height="94" fill="#CBD5E1" stroke="#64748B" stroke-width="1.4"/>
+                <circle id="m5-hz-b" cx="48" cy="44" r="6" fill="#00526B" stroke="#FFFFFF" stroke-width="1.5"/>
+                <line id="m5-hz-vx" x1="48" y1="44" x2="88" y2="44" stroke="#00526B" stroke-width="2.8"/>
+                <line id="m5-hz-vy" x1="48" y1="44" x2="48" y2="44" stroke="#B91C1C" stroke-width="2.8"/>
+                <text id="m5-hz-lbl" x="180" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#00526B">Saída: vₓ = v₀, vᵧ = 0</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-horiz">$t=0$: $v_x = v_0$, $v_y = 0$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-horiz">▶ Avançar na parábola</button>
+                <span class="ilustra-passo-ind" id="ind-m5-horiz">Saída (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Componente horizontal $v_x$ permanece constante em todo o voo</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Aplicação Prática</span>
+              <h2 class="card-title">Tempo de Reação &amp; Gotículas (TBL Espirro)</h2>
+              <p class="text-sec">Ao soltar uma régua de surpresa, a distância $d$ percorrida até a pega mede diretamente o tempo de reação humana:</p>
+              <div class="latex-block">$$t_r = \sqrt{\frac{2\,d}{g}}$$</div>
+              <div class="callout callout-amber">No <strong>TBL Espirro</strong>, gotículas emitidas horizontalmente a $1{,}6\,\text{m}$ de altura ilustram o risco de contágio sem máscara ou distanciamento.</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição:</strong> régua abandonada do repouso ($v_0=0$) sem resistência do ar.</li><li><strong>Isolar $t$:</strong> de $d = \frac{1}{2}gt_r^2 \implies t_r^2 = \frac{2d}{g} \implies t_r = \sqrt{2d/g}$ (exige $d$ em metros e $g$ em $\mathrm{m/s^2}$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-reacao" title="Clique para comparar tempos de reação na régua">
+              <svg viewBox="0 0 360 156" xmlns="http://www.w3.org/2000/svg" aria-label="Medida do tempo de reação com régua em queda livre">
+                <rect x="136" y="18" width="26" height="122" rx="3" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+                <line x1="136" y1="38" x2="148" y2="38" stroke="#B45309" stroke-width="1.5"/>
+                <line x1="136" y1="62" x2="148" y2="62" stroke="#B45309" stroke-width="1.5"/>
+                <line x1="136" y1="86" x2="148" y2="86" stroke="#B45309" stroke-width="1.5"/>
+                <line x1="136" y1="110" x2="148" y2="110" stroke="#B45309" stroke-width="1.5"/>
+                <line id="m5-rc-mark" x1="122" y1="54" x2="176" y2="54" stroke="#15803D" stroke-width="3"/>
+                <text id="m5-rc-d" x="184" y="58" font-size="11.5" font-weight="800" fill="#15803D">d = 12 cm → 0,16 s</text>
+                <text x="184" y="128" font-size="9.5" font-weight="700" fill="#475569">↑ d ⇒ reflexo mais lento</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-reacao">Atento: $d = 0{,}12\,\text{m} \implies t_r = 0{,}16\,\text{s}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-reacao">▶ Comparar reflexo</button>
+                <span class="ilustra-passo-ind" id="ind-m5-reacao">Atento (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Um simples teste de queda livre mede o reflexo neural humano</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" style="grid-template-columns:repeat(3,minmax(0,1fr));" role="tablist">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="queda"><strong class="lab-sel-tit">1. Queda &amp; Vertical</strong><span class="lab-sel-sub">Subida, ápice e solo</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="horiz"><strong class="lab-sel-tit">2. Lanç. Horizontal</strong><span class="lab-sel-sub">Balão / Avião / TBL Espirro</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="regua"><strong class="lab-sel-tit">3. Teste da Régua</strong><span class="lab-sel-sub">Seu tempo de reação</span></button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: QUEDA & VERTICAL -->
+          <div class="lab-hero-stage" data-lab-pane="queda">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-q-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-q-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip ativo" data-q-preset="20,0,10">Queda 20 m</button>
+                <button type="button" class="lab-chip" data-q-preset="0,20,10">Vertical (20 m/s)</button>
+                <button type="button" class="lab-chip" data-q-preset="45,0,1.6">Lua (45 m)</button>
+              </div>
+              <div class="lab-mode-group">
+                <button id="btn-q-play" type="button" class="btn btn-primary btn-sm">Soltar / Lançar</button>
+                <button id="btn-q-reset" type="button" class="btn btn-outline btn-sm">Reset</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="queda" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m5-q" width="960" height="420" aria-label="Simulação de queda livre e lançamento vertical"></canvas></div>
+            <div class="lab-slider-bar" id="q-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$h_0$:</span><input id="q-h0" type="range" min="0" max="80" step="5" value="20" /><span class="mono" id="val-q-h0" style="font-size:0.82rem;font-weight:800;min-width:46px;">20 m</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#15803D;">$v_0$:</span><input id="q-v0" type="range" min="0" max="35" step="1" value="0" /><span class="mono" id="val-q-v0" style="font-size:0.82rem;font-weight:800;min-width:54px;">0 m/s</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$g$:</span><input id="q-g" type="range" min="1.6" max="15" step="0.2" value="10" /><span class="mono" id="val-q-g" style="font-size:0.82rem;font-weight:800;min-width:68px;">10,0 m/s²</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Tempo $t$</span><span class="lab-kpi-val" id="tel-q-t">0,00 s</span><span class="lab-kpi-sub">em voo</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Altura $y(t)$</span><span class="lab-kpi-val" id="tel-q-y">20,0 m</span><span class="lab-kpi-sub">acima do solo</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Velocidade $v_y$</span><span class="lab-kpi-val" id="tel-q-vy">0,0 m/s</span><span class="lab-kpi-sub">$v_0 - gt$</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">$t_{\text{solo}}$</span><span class="lab-kpi-val" id="tel-q-ts">2,00 s</span><span class="lab-kpi-sub">impacto no chão</span></div>
+            </div>
+            <div class="lab-challenge-box" id="q-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio de Queda Livre</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="q-chal-enunciado">Calcule o tempo total até atingir o solo (s).</span></div>
+                <span class="mono" id="q-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="q-ans" placeholder="ex: 2,00" />
+                <span class="mono" style="font-weight:800;color:#78350F;">s</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-q-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-q-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-q-hint">Ver dica</button>
+              </div>
+              <div id="q-feedback" class="lab-feedback" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: LANÇAMENTO HORIZONTAL -->
+          <div class="lab-hero-stage" data-lab-pane="horiz" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-hz-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-hz-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Cenários</span>
+                <button type="button" class="lab-chip ativo" data-hz-preset="80,20">Lançadeira 80 m</button>
+                <button type="button" class="lab-chip" data-hz-preset="45,15">Balão (45 m)</button>
+                <button type="button" class="lab-chip" data-hz-preset="20,25">Esteira Rápida</button>
+              </div>
+              <div class="lab-mode-group">
+                <button id="btn-hz-play" type="button" class="btn btn-primary btn-sm">Lançar</button>
+                <button id="btn-hz-reset" type="button" class="btn btn-outline btn-sm">Reset</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="horiz" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m5-hz" width="960" height="420" aria-label="Simulação de lançamento horizontal"></canvas></div>
+            <div class="lab-slider-bar" id="hz-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">Altura $h$:</span><input id="hz-h" type="range" min="10" max="125" step="5" value="80" /><span class="mono" id="val-hz-h" style="font-size:0.82rem;font-weight:800;min-width:54px;">80 m</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$v_0$:</span><input id="hz-v0" type="range" min="5" max="45" step="1" value="20" /><span class="mono" id="val-hz-v0" style="font-size:0.82rem;font-weight:800;min-width:56px;">20 m/s</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$t_{\text{voo}}$</span><span class="lab-kpi-val" id="tel-hz-t">4,00 s</span><span class="lab-kpi-sub">$\sqrt{2h/g}$</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Alcance $A$</span><span class="lab-kpi-val" id="tel-hz-a">80,0 m</span><span class="lab-kpi-sub">$v_0\cdot t_{\text{voo}}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_y$ Impacto</span><span class="lab-kpi-val" id="tel-hz-vy">40,0 m/s</span><span class="lab-kpi-sub">$g\cdot t_{\text{voo}}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$|v_{\text{impacto}}|$</span><span class="lab-kpi-val" id="tel-hz-v">44,7 m/s</span><span class="lab-kpi-sub">$\sqrt{v_0^2+v_y^2}$</span></div>
+            </div>
+            <div class="lab-challenge-box" id="hz-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio de Alcance Horizontal</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="hz-chal-enunciado">Calcule o alcance horizontal A (m).</span></div>
+                <span class="mono" id="hz-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="hz-ans" placeholder="ex: 80,0" />
+                <span class="mono" style="font-weight:800;color:#78350F;">m</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-hz-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-hz-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-hz-hint">Ver dica</button>
+              </div>
+              <div id="hz-feedback" class="lab-feedback" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 3: TESTE DA RÉGUA (TEMPO DE REAÇÃO) -->
+          <div class="lab-hero-stage" data-lab-pane="regua" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-reg-mode="explorar">Explorar (Teste Real)</button>
+                <button type="button" class="lab-chip amber" data-reg-mode="desafio">Desafio de Cálculo</button>
+              </div>
+              <div class="lab-mode-group">
+                <button id="btn-reg-start" type="button" class="btn btn-primary btn-sm">Iniciar Queda</button>
+                <button id="btn-reg-catch" type="button" class="btn btn-amber btn-sm" disabled>SEGURAR! (Espaço)</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="regua" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m5-reg" width="960" height="400" aria-label="Teste interativo de tempo de reação com régua em queda"></canvas></div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Distância $d$</span><span class="lab-kpi-val" id="tel-reg-d">— cm</span><span class="lab-kpi-sub">queda registrada</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Tempo $t_r$</span><span class="lab-kpi-val" id="tel-reg-t">— s</span><span class="lab-kpi-sub">$\sqrt{2d/g}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Velocidade</span><span class="lab-kpi-val" id="tel-reg-v">— m/s</span><span class="lab-kpi-sub">ao segurar</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Classificação</span><span class="lab-kpi-val" id="tel-reg-cls" style="font-size:0.9rem;">Pronto</span><span class="lab-kpi-sub">média humana ≈ 0,20 s</span></div>
+            </div>
+            <div class="lab-challenge-box" id="reg-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio do Tempo de Reação</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="reg-chal-enunciado">Calcule o tempo de reação (s) correspondente à distância d sorteada.</span></div>
+                <span class="mono" id="reg-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="reg-ans" placeholder="ex: 0,20" />
+                <span class="mono" style="font-weight:800;color:#78350F;">s</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-reg-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-reg-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-reg-hint">Ver dica</button>
+              </div>
+              <div id="reg-feedback" class="lab-feedback" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: BANCADA EXPERIMENTAL -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div><span class="kicker">Roteiro Prático • Queda Livre</span><h2 class="card-title">Tempo de Reação com Régua &amp; Determinação de $g$</h2></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M5</button>
+              <a href="../lab-dados.html?preset=queda&amp;origem=modulos/m5-queda-livre.html&amp;origemNome=M5%20%E2%80%A2%20Queda%20Livre" class="btn btn-amber">Abrir no Laboratório de Dados (Preset Queda) →</a>
+            </div>
+          </div>
+          <p class="text-sec" style="margin-top:0.65rem;">Repita o experimento da régua $5$ vezes por integrante, calcule $\bar{d}$ e $\sigma_{\bar{d}} = s/\sqrt{n}$ e estime o tempo de reação $t_r = \sqrt{2\bar{d}/g}$. Em seguida, use o preset <strong>Queda Livre</strong> no Laboratório de Dados para linearizar $h \times t^2$ e obter $g = 2 \times \text{inclinação}$.</p>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M5',
+      titulo: 'Queda Livre, Lançamento Vertical e Horizontal',
+      resumo: 'Queda livre sob gravidade g, simetria do lançamento vertical, independência de movimentos no lançamento horizontal, tempo de reação e TBL Espirro.',
+      equacoes: ['h = ½ g t²', 'v² = 2 g h', 'x(t) = v₀ t', 't = √(2h/g)'],
+      topicos: ['Queda Livre', 'Lançamento Vertical', 'Lançamento Horizontal', 'TBL Espirro']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m5-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m5-labs.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.CFIS_PRATICA.iniciar({ dados: window.M5_QUESTOES, storageKey: 'cfis_m5_banco_v1' });
+      var bv = document.getElementById('btn-bancada-voltar');
+      if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+  </script>
+</body>
+</html>

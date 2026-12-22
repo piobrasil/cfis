@@ -26,11 +26,17 @@
     };
   }
 
+  function formatarTituloCtx(ctx) {
+    var t = String(ctx.titulo || '');
+    if (ctx.codigo && t.indexOf(ctx.codigo + ' — ') === 0) return t;
+    return (ctx.codigo ? ctx.codigo + ' — ' : '') + t;
+  }
+
   function construirPromptExterno(pergunta) {
     var ctx = getContexto();
     return [
       'Atue como o Guru, um tutor socrático de Física para Engenharia (1º semestre).',
-      'Contexto da aula atual: ' + ctx.codigo + ' — ' + ctx.titulo,
+      'Contexto da aula atual: ' + formatarTituloCtx(ctx),
       'Resumo: ' + (ctx.resumo || ''),
       'Equações-chave: ' + (ctx.equacoes || []).join(' ; '),
       'Dúvida do estudante: ' + (pergunta || 'Quero revisar este conteúdo passo a passo.'),
@@ -75,7 +81,7 @@
         '$$\\text{km/h} \\xrightarrow{\\div 3{,}6} \\text{m/s} \\qquad \\text{m/s} \\xrightarrow{\\times 3{,}6} \\text{km/h}$$' +
         'Sempre confira se tempo está em $\\text{s}$ (ou $\\text{h}$) e distância em $\\text{m}$ (ou $\\text{km}$) antes de substituir na fórmula!';
     }
-    return 'Estou no **Modo Offline/Demo** conectado ao contexto de **' + ctx.codigo + ' — ' + ctx.titulo + '**.<br><br>' +
+    return 'Estou no **Modo Offline/Demo** conectado ao contexto de **' + formatarTituloCtx(ctx) + '**.<br><br>' +
       'Para avançar nessa questão, me diga: **(1)** quais dados você já extraiu no SI, **(2)** qual equação do módulo pretende usar e **(3)** onde travou.<br>' +
       '*(Quando `guruWebAppUrl` for configurado em `dados/config-cfis.js`, responderei via Gemini em tempo real!)*';
   }
@@ -188,7 +194,7 @@
         '</div>' +
       '</div>' +
       '<div class="guru-ctx-banner">' +
-        '<span>Contexto: <strong>' + ctx.codigo + ' — ' + ctx.titulo + '</strong></span>' +
+        '<span>Contexto: <strong>' + formatarTituloCtx(ctx) + '</strong></span>' +
       '</div>' +
       '<div id="guru-msgs" class="guru-msgs"></div>' +
       '<div class="guru-chips">' +
@@ -206,7 +212,7 @@
 
     adicionarMensagem(
       'bot',
-      'Olá! Sou o <strong>Guru</strong>, seu tutor socrático em <strong>' + ctx.codigo + ' — ' + ctx.titulo + '</strong>.<br>' +
+      'Olá! Sou o <strong>Guru</strong>, seu tutor socrático em <strong>' + formatarTituloCtx(ctx) + '</strong>.<br>' +
       'Posso ajudar com conceitos, análise gráfica, conversão para o SI ou destravar qualquer exercício das listas. Qual é a sua dúvida?'
     );
 

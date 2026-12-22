@@ -174,6 +174,10 @@
                 $$v_m = \frac{2\,v_1 v_2}{v_1 + v_2} \quad \text{e} \quad v_m = \frac{n}{\displaystyle\sum_{i=1}^{n}\frac{1}{v_i}}$$
                 <div class="latex-leg">Válido para trechos de <strong>comprimentos iguais</strong>.</div>
               </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Trechos de mesma distância ($d$):</strong> $\Delta s_{\text{tot}} = 2d$ e $\Delta t_{\text{tot}} = \tfrac{d}{v_1} + \tfrac{d}{v_2}$.</li><li><strong>Simplificação:</strong> $v_m = \dfrac{2d}{d\left(\frac{1}{v_1}+\frac{1}{v_2}\right)} = \dfrac{2}{\frac{v_1+v_2}{v_1 v_2}} = \dfrac{2v_1 v_2}{v_1+v_2}$.</li><li><strong>Condição:</strong> só vale como média harmônica se os trechos tiverem o <em>mesmo comprimento</em>. Para tempos iguais, usa-se a média aritmética.</li></ol></div>
+              </details>
               <div class="exdes-box" data-exdes="m2-t3"></div>
             </div>
             <figure class="conceito-ilustra animavel" data-anim="m2-vm" title="Clique para alternar conversão, tempos e média harmônica">
@@ -221,6 +225,10 @@
               <div class="latex-block">
                 $$\Delta s_{\text{total}} = L_{\text{trem}} + L_{\text{túnel}} \implies \Delta t = \frac{L_{\text{trem}} + L_{\text{túnel}}}{v}$$
               </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Ponto de referência fixo:</strong> acompanhe a frente do trem desde a entrada até a saída completa da traseira.</li><li><strong>Deslocamento da frente:</strong> para a traseira sair do túnel, a frente percorre $L_{\text{túnel}}$ e mais o próprio comprimento $L_{\text{trem}}$.</li><li><strong>Condição de MRU:</strong> com velocidade $v$ constante, $\Delta t = \Delta s_{\text{tot}}/v = (L_{\text{trem}}+L_{\text{túnel}})/v$.</li></ol></div>
+              </details>
               <div class="exdes-box" data-exdes="m2-t4"></div>
             </div>
             <figure class="conceito-ilustra animavel" data-anim="m2-ext" title="Clique para mover o trem da entrada até a saída completa">
@@ -263,6 +271,10 @@
               <div class="latex-block">
                 $$s_A(t_e) = s_B(t_e) \implies t_e = \frac{s_{0B} - s_{0A}}{v_A - v_B}$$
               </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição do MRU ($a=0$):</strong> $v = \frac{s(t)-s_0}{t-0}$ constante $\Rightarrow s(t) = s_0 + vt$.</li><li><strong>Condição de encontro:</strong> no instante $t_e$, ambos ocupam a mesma posição: $s_A(t_e) = s_B(t_e)$.</li><li><strong>Álgebra:</strong> $s_{0A}+v_A t_e = s_{0B}+v_B t_e \Rightarrow (v_A-v_B)t_e = s_{0B}-s_{0A} \Rightarrow t_e = \dfrac{s_{0B}-s_{0A}}{v_A-v_B}$ (exige $v_A \ne v_B$ e $t_e \ge 0$).</li></ol></div>
+              </details>
               <div class="exdes-box" data-exdes="m2-t5"></div>
             </div>
             <figure class="conceito-ilustra animavel" data-anim="m2-enc" title="Clique para construir as retas e projetar o ponto de encontro">
@@ -322,6 +334,10 @@
               <div class="callout callout-green">
                 Áreas acima do eixo $t$ somam ($+\Delta s$); áreas abaixo subtraem ($-\Delta s$). E no MRU, $a(t) = 0$ sempre.
               </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Em $s\times t$ (MRU):</strong> a função é uma reta $s(t)=s_0+vt$; o coeficiente angular é $\frac{\Delta s}{\Delta t}=v$.</li><li><strong>Em $v\times t$ (MRU):</strong> a velocidade é constante, formando um retângulo de base $\Delta t$ e altura $v$; sua área vale $v\cdot\Delta t = \Delta s$.</li></ol></div>
+              </details>
               <div class="exdes-box" data-exdes="m2-t6"></div>
             </div>
             <figure class="conceito-ilustra animavel" data-anim="m2-graf" title="Clique para destacar inclinação e áreas nos gráficos">

@@ -215,7 +215,7 @@
         '<div class="metrica-sub">n = ' + reg.n + ' pontos válidos</div>' +
       '</div>' +
       '<div class="metrica-card">' +
-        '<div class="metrica-rot">Desvio Residual (σy)</div>' +
+        '<div class="metrica-rot">Desvio Residual (<span class="no-upper">σy</span>)</div>' +
         '<div class="metrica-val">' + M.formatarNumero(reg.syRes, 4) + '</div>' +
         '<div class="metrica-sub">Eixo Y: ' + ultimoCalculo.rotuloY + '</div>' +
       '</div>';

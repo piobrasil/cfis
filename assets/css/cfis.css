@@ -1970,7 +1970,7 @@ body.em-slides-conceito footer {
   display: none !important;
 }
 body.em-slides-conceito main {
-  padding: 0.9rem 1.4rem 5.4rem;
+  padding: 0.9rem 1.4rem 6.8rem;
 }
 body.em-slides-conceito .container {
   max-width: 1380px;
@@ -2627,10 +2627,24 @@ body.em-slides-conceito .container {
   }
 }
 
-/* Espaço extra inferior quando a barra flutuante de navegação está ativa em tela cheia */
-body.em-projetor-nav main {
-  padding-bottom: 5.4rem;
+/* =========================================================================
+   CFIS — Ajustes Finos de Revisão Visual (Tipografia, Sliders e KaTeX)
+   ========================================================================= */
+.katex,
+.no-upper,
+.lab-kpi-lbl .katex,
+.metrica-rot .katex {
+  text-transform: none !important;
 }
+.lab-slider-bar > div > span.mono,
+.lab-slider-bar > div > span.mono .katex {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+body.em-projetor-nav main {
+  padding-bottom: 6.8rem;
+}
+
 
 /* =========================================================================
    CFIS — Box Interativo Exemplo / Desafio (Conceito & Síntese)
@@ -2948,4 +2962,251 @@ body.modo-projetor .lab-guia-corpo {
 body.modo-projetor .ilustra-latex-badge {
   font-size: 1.04rem;
   padding: 0.55rem 0.9rem;
+}
+
+/* =========================================================================
+   CFIS — Etapas, Condições Aplicadas e Passagens Intermediárias
+   (Conceito & Síntese — recolhível para preservar leveza visual)
+   ========================================================================= */
+.passos-deducao {
+  margin-top: 0.55rem;
+  margin-bottom: 0.65rem;
+  border: 1px solid var(--primary-border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  overflow: hidden;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.passos-deducao[open] {
+  background: #FFFFFF;
+}
+.passos-deducao summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.52rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+.passos-deducao summary::-webkit-details-marker {
+  display: none;
+}
+.passos-deducao summary::before {
+  content: '▸';
+  display: inline-block;
+  font-size: 0.85rem;
+  transition: transform 0.16s ease;
+  color: var(--primary);
+}
+.passos-deducao[open] summary::before {
+  transform: rotate(90deg);
+}
+.passos-deducao summary:hover {
+  background: var(--primary-soft);
+}
+.passos-deducao[open] summary {
+  background: var(--primary-soft);
+  border-bottom: 1px solid var(--primary-border);
+}
+.passos-deducao-corpo {
+  padding: 0.65rem 0.9rem 0.72rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-sec);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.passos-deducao-corpo ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+.passos-deducao-corpo li strong {
+  color: var(--text-main);
+}
+body.modo-projetor .passos-deducao summary {
+  font-size: 0.92rem;
+  padding: 0.62rem 1rem;
+}
+body.modo-projetor .passos-deducao-corpo {
+  font-size: 0.95rem;
+  padding: 0.8rem 1.1rem;
+}
+
+/* =========================================================================
+   CFIS — Otimização Mobile (Celulares) sem alterar desktop
+   ========================================================================= */
+.latex-block {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tabela-wrap,
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    gap: 0.4rem;
+    padding: 0.45rem 0.6rem;
+    min-height: 54px;
+  }
+  .topbar-left {
+    gap: 0.45rem;
+  }
+  .topbar-right {
+    gap: 0.35rem;
+  }
+  .brand-logo-svg {
+    height: 29px;
+  }
+  .btn-indice {
+    padding: 0.4rem 0.56rem;
+    font-size: 0.8rem;
+  }
+  .topbar-link {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.78rem;
+  }
+  .btn-projetor {
+    width: 34px;
+    height: 34px;
+  }
+  .tabs-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.5rem;
+    gap: 0.35rem;
+  }
+  .tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 0.5rem 0.78rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .conceito-grid {
+    gap: 0.9rem;
+  }
+  .conceito-texto,
+  .conceito-col-dir {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .conceito-ilustra svg {
+    width: 100%;
+    height: auto;
+    max-height: 240px;
+  }
+  .btn-ilustra {
+    min-height: 34px;
+    padding: 0.34rem 0.78rem;
+    font-size: 0.78rem;
+  }
+  .latex-block {
+    padding: 0.55rem 0.4rem;
+    font-size: 0.9rem;
+  }
+  .katex-display {
+    font-size: 0.95em;
+    padding: 0.25rem 0.15rem;
+  }
+  .lab-toolbar {
+    padding: 0.55rem 0.65rem;
+    gap: 0.5rem;
+  }
+  .lab-chip {
+    min-height: 34px;
+    padding: 0.32rem 0.65rem;
+    font-size: 0.76rem;
+  }
+  .lab-slider-bar {
+    padding: 0.6rem 0.7rem;
+    gap: 0.55rem;
+  }
+  .lab-slider-bar input[type="range"] {
+    min-height: 32px;
+  }
+  .lab-nudge-btns {
+    flex-wrap: wrap;
+  }
+  .lab-nudge-btn {
+    min-height: 32px;
+    padding: 0.28rem 0.58rem;
+  }
+  .lab-kpi {
+    padding: 0.5rem 0.62rem;
+  }
+  .lab-kpi-val {
+    font-size: 0.96rem;
+  }
+  .lab-kpi.destaque .lab-kpi-val {
+    font-size: 1.04rem;
+  }
+  .lab-challenge-input,
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .lab-challenge-input {
+    width: 100%;
+    max-width: 160px;
+  }
+  .guru-drawer {
+    width: 100vw;
+    max-width: 100vw;
+  }
+  .modal-caixa {
+    padding: 1rem;
+    max-height: 92dvh;
+    border-radius: 12px;
+  }
+  .slide-ctrl-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem 0.65rem;
+    gap: 0.4rem;
+    bottom: 0.5rem;
+  }
+  .ex-subtab {
+    padding: 0.45rem 0.68rem;
+    font-size: 0.78rem;
+  }
+  .passos-deducao-corpo {
+    padding: 0.58rem 0.72rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .btn-indice span:not([aria-hidden]) {
+    display: none;
+  }
+  .lab-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+  .tela-titulo {
+    font-size: 1.38rem;
+  }
+  .eq-box {
+    font-size: 0.86rem;
+    padding: 0.58rem 0.72rem;
+  }
 }

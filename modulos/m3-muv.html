@@ -61,19 +61,33 @@
               <h2 class="card-title">Aceleração Escalar &amp; Equação da Velocidade</h2>
               <div class="latex-block">$$a_m = \frac{\Delta v}{\Delta t} \qquad \left(\mathrm{m/s^2}\right)$$</div>
               <div class="latex-block">$$v(t) = v_0 + a\,t$$</div>
-              <div class="exemplo-revelavel">
-                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Arranque de $0$ a $108\,\text{km/h}$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
-                <div class="exemplo-revelavel-corpo">Convertendo: $108\,\text{km/h} = 30\,\text{m/s}$. Se atinge essa velocidade em $5\,\text{s}$ a partir do repouso: $a_m = \frac{30 - 0}{5} = \mathbf{6\,\text{m/s}^2}$.</div>
-              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição do MUV:</strong> aceleração escalar constante ($a = a_m = \text{cte}$).</li><li><strong>Passagem ($t_0 = 0$):</strong> $a = \frac{v(t)-v_0}{t-0} \Rightarrow v(t)-v_0 = at \Rightarrow v(t) = v_0 + at$.</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t1"></div>
             </div>
-            <figure class="conceito-ilustra">
-              <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
-                <line x1="44" y1="126" x2="328" y2="126" stroke="#334155" stroke-width="2"/>
-                <line x1="44" y1="22" x2="44" y2="126" stroke="#334155" stroke-width="2"/>
-                <line x1="44" y1="98" x2="306" y2="34" stroke="#D97706" stroke-width="3"/>
-                <text x="38" y="102" text-anchor="end" font-size="11" font-family="monospace">v₀</text>
-                <text x="190" y="54" font-size="11.5" font-weight="800" fill="#B45309">inclinação = a</text>
+            <figure class="conceito-ilustra animavel" data-anim="m3-vt" title="Clique para alternar entre aceleração positiva, nula e negativa">
+              <svg viewBox="0 0 360 165" xmlns="http://www.w3.org/2000/svg" aria-label="Gráfico v por t no MUV">
+                <line x1="44" y1="130" x2="326" y2="130" stroke="#334155" stroke-width="2"/>
+                <polygon points="332,130 322,125 322,135" fill="#334155"/>
+                <line x1="44" y1="130" x2="44" y2="22" stroke="#334155" stroke-width="2"/>
+                <polygon points="44,16 39,26 49,26" fill="#334155"/>
+                <text x="38" y="20" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">v (m/s)</text>
+                <text x="330" y="148" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">t (s)</text>
+                <text x="38" y="144" text-anchor="end" font-size="9.5" font-family="monospace" fill="#64748B">0</text>
+                <text id="m3-fig-v0" x="38" y="112" text-anchor="end" font-size="10.5" font-family="monospace" font-weight="700" fill="#D97706">v₀</text>
+                <!-- Reta exata (44,108) -> (304,43) | m = -0,25 -->
+                <line id="m3-fig-vtline" x1="44" y1="108" x2="304" y2="43" stroke="#D97706" stroke-width="3"/>
+                <polygon id="m3-fig-vttri" points="104,93 224,93 224,63" fill="rgba(217,119,6,0.18)" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,2"/>
+                <text id="m3-fig-vtlbl" x="164" y="106" text-anchor="middle" font-size="10" font-family="monospace" font-weight="800" fill="#B45309">Δt</text>
+                <text id="m3-fig-vtdv" x="230" y="81" font-size="10" font-family="monospace" font-weight="800" fill="#B45309">Δv</text>
               </svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-vt">$a > 0$: reta crescente, inclinação $a = \dfrac{\Delta v}{\Delta t}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-vt">▶ Alterar sinal de $a$</button>
+                <span class="ilustra-passo-ind" id="ind-m3-vt">a &gt; 0 (1/3)</span>
+              </div>
               <figcaption class="conceito-ilustra-cap">No MUV, a velocidade varia linearmente com o tempo</figcaption>
             </figure>
           </div>
@@ -86,22 +100,30 @@
               <h2 class="card-title">Movimento Acelerado vs. Retardado</h2>
               <div class="latex-block">$$v \cdot a > 0 \implies \text{Acelerado} \qquad v \cdot a < 0 \implies \text{Retardado}$$</div>
               <div class="callout callout-amber">Aceleração negativa <strong>não</strong> significa sempre frear: se $v &lt; 0$ e $a &lt; 0$, o corpo está acelerando no sentido retrógrado!</div>
-              <div class="exemplo-revelavel">
-                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Classificar $v(t) = 20 - 5t$ em $t = 3\,\text{s}$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
-                <div class="exemplo-revelavel-corpo">Temos $a = -5\,\text{m/s}^2$ e $v(3) = 20 - 15 = +5\,\text{m/s}$. Como $v \cdot a = (+5)(-5) = -25 &lt; 0$, o movimento é <strong>retardado</strong>.</div>
-              </div>
+              <div class="exdes-box" data-exdes="m3-t2"></div>
             </div>
-            <figure class="conceito-ilustra">
-              <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
-                <rect x="20" y="28" width="150" height="94" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
-                <text x="95" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#15803D">Acelerado</text>
-                <text x="95" y="88" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#14532D">v &gt; 0, a &gt; 0</text>
-                <text x="95" y="106" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#14532D">ou v &lt; 0, a &lt; 0</text>
-                <rect x="190" y="28" width="150" height="94" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
-                <text x="265" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#B91C1C">Retardado</text>
-                <text x="265" y="88" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#7F1D1D">v &gt; 0, a &lt; 0</text>
-                <text x="265" y="106" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#7F1D1D">ou v &lt; 0, a &gt; 0</text>
+            <figure class="conceito-ilustra animavel" data-anim="m3-sinais" title="Clique para percorrer as 4 combinações de v e a">
+              <svg viewBox="0 0 360 156" xmlns="http://www.w3.org/2000/svg" aria-label="Combinações de vetores velocidade e aceleração">
+                <line x1="24" y1="108" x2="336" y2="108" stroke="#334155" stroke-width="2.4"/>
+                <polygon points="342,108 332,103 332,113" fill="#334155"/>
+                <text x="336" y="126" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">s (m)</text>
+                <rect x="148" y="78" width="64" height="28" rx="7" fill="#00526B"/>
+                <circle cx="162" cy="106" r="5" fill="#0F172A"/><circle cx="198" cy="106" r="5" fill="#0F172A"/>
+                <!-- Vetor v -->
+                <line id="m3-sig-v" x1="180" y1="62" x2="256" y2="62" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+                <polygon id="m3-sig-vh" points="262,62 251,56 251,68" fill="#15803D"/>
+                <text id="m3-sig-vt" x="218" y="53" text-anchor="middle" font-size="12" font-weight="900" fill="#15803D">v &gt; 0</text>
+                <!-- Vetor a -->
+                <line id="m3-sig-a" x1="180" y1="36" x2="246" y2="36" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                <polygon id="m3-sig-ah" points="252,36 241,30 241,42" fill="#D97706"/>
+                <text id="m3-sig-at" x="213" y="27" text-anchor="middle" font-size="12" font-weight="900" fill="#B45309">a &gt; 0</text>
+                <text id="m3-sig-res" x="180" y="144" text-anchor="middle" font-size="12.5" font-weight="900" fill="#15803D">Progressivo ACELERADO (|v| aumenta)</text>
               </svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-sinais">$v > 0,\; a > 0 \implies v\cdot a > 0$ (Acelerado)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-sinais">▶ Próximo caso</button>
+                <span class="ilustra-passo-ind" id="ind-m3-sinais">Caso 1/4</span>
+              </div>
               <figcaption class="conceito-ilustra-cap">O produto $v \cdot a$ decide se a rapidez aumenta ou diminui</figcaption>
             </figure>
           </div>
@@ -114,14 +136,47 @@
               <h2 class="card-title">Posição no MUV &amp; Números Ímpares de Galileu</h2>
               <div class="latex-block">$$s(t) = s_0 + v_0 t + \frac{1}{2}a\,t^2$$</div>
               <p class="text-sec">Partindo do repouso ($v_0 = 0$), as distâncias percorridas a cada segundo consecutivo obedecem à razão $1 : 3 : 5 : 7 \dots$ (Galileu).</p>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Área do trapézio em $v\times t$:</strong> $\Delta s = \frac{(v_0 + v)\,t}{2}$.</li><li><strong>Substituição de $v(t) = v_0 + at$:</strong> $\Delta s = \frac{(v_0 + v_0 + at)\,t}{2} = v_0 t + \frac{1}{2}at^2$.</li><li><strong>Resultado:</strong> como $\Delta s = s(t) - s_0$, obtém-se $s(t) = s_0 + v_0 t + \frac{1}{2}at^2$ (válida para $a=\text{cte}$ e $t_0=0$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t3"></div>
             </div>
-            <figure class="conceito-ilustra">
-              <svg viewBox="0 0 360 165" xmlns="http://www.w3.org/2000/svg">
-                <line x1="42" y1="138" x2="328" y2="138" stroke="#334155" stroke-width="2"/>
-                <line x1="42" y1="18" x2="42" y2="138" stroke="#334155" stroke-width="2"/>
-                <path d="M42 128 Q170 116 306 24" fill="none" stroke="#00526B" stroke-width="3"/>
-                <text x="210" y="64" font-size="11.5" font-weight="800" fill="#00526B">Parábola (a &gt; 0)</text>
+            <figure class="conceito-ilustra animavel" data-anim="m3-galileu" title="Clique para revelar os passos 1 : 3 : 5 de Galileu">
+              <svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" aria-label="Parábola s por t com proporção de Galileu">
+                <line x1="44" y1="134" x2="328" y2="134" stroke="#334155" stroke-width="2"/>
+                <polygon points="334,134 324,129 324,139" fill="#334155"/>
+                <line x1="44" y1="134" x2="44" y2="20" stroke="#334155" stroke-width="2"/>
+                <polygon points="44,14 39,24 49,24" fill="#334155"/>
+                <text x="38" y="18" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">s (m)</text>
+                <text x="332" y="152" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">t (s)</text>
+                <text x="38" y="148" text-anchor="end" font-size="9.5" font-family="monospace" fill="#64748B">0</text>
+                <!-- Parábola exata: M44 134 Q174 134 304 26 -> y(u) = 134 - 108u² -->
+                <path d="M44 134 Q174 134 304 26" fill="none" stroke="#00526B" stroke-width="3"/>
+                <g class="svg-step on" data-step="0">
+                  <line x1="130.7" y1="122" x2="130.7" y2="134" stroke="#15803D" stroke-dasharray="3,2" stroke-width="1.6"/>
+                  <circle cx="130.7" cy="122" r="5" fill="#15803D"/>
+                  <text x="130.7" y="149" text-anchor="middle" font-size="10" font-family="monospace" font-weight="800" fill="#15803D">1s</text>
+                  <text x="130.7" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#15803D">1d</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <line x1="217.3" y1="86" x2="217.3" y2="134" stroke="#D97706" stroke-dasharray="3,2" stroke-width="1.6"/>
+                  <circle cx="217.3" cy="86" r="5" fill="#D97706"/>
+                  <text x="217.3" y="149" text-anchor="middle" font-size="10" font-family="monospace" font-weight="800" fill="#B45309">2s</text>
+                  <text x="217.3" y="76" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">+3d</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <line x1="304" y1="26" x2="304" y2="134" stroke="#B91C1C" stroke-dasharray="3,2" stroke-width="1.6"/>
+                  <circle cx="304" cy="26" r="5" fill="#B91C1C"/>
+                  <text x="298" y="149" text-anchor="end" font-size="10" font-family="monospace" font-weight="800" fill="#B91C1C">3s</text>
+                  <text x="292" y="21" text-anchor="end" font-size="10" font-weight="800" fill="#B91C1C">+5d</text>
+                </g>
               </svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-galileu">De $0$ a $1\,\text{s}$: $\Delta s_1 = 1\,d$ ($d = \tfrac{1}{2}a$)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-galileu">▶ Próximo segundo</button>
+                <span class="ilustra-passo-ind" id="ind-m3-galileu">1º s (1/3)</span>
+              </div>
               <figcaption class="conceito-ilustra-cap">Concavidade para cima quando $a &gt; 0$; para baixo quando $a &lt; 0$</figcaption>
             </figure>
           </div>
@@ -134,19 +189,26 @@
               <h2 class="card-title">Equação de Torricelli</h2>
               <div class="latex-block">$$v^2 = v_0^2 + 2\,a\,\Delta s$$</div>
               <div class="callout callout-primary">Essencial para problemas de <strong>frenagem de emergência</strong> e radares onde o tempo não é informado.</div>
-              <div class="exemplo-revelavel">
-                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Frenagem de $20\,\text{m/s}$ com $-5\,\text{m/s}^2$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
-                <div class="exemplo-revelavel-corpo">Na parada $v = 0$: $0^2 = 20^2 + 2(-5)\Delta s \implies 10\Delta s = 400 \implies \Delta s = \mathbf{40\,\text{m}}$.</div>
-              </div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Isolar o tempo:</strong> de $v = v_0 + at$, com $a \ne 0$, temos $t = \dfrac{v-v_0}{a}$.</li><li><strong>Substituir em $\Delta s$:</strong> $\Delta s = \dfrac{v_0+v}{2}\cdot\dfrac{v-v_0}{a} = \dfrac{v^2-v_0^2}{2a}$ (produto notável).</li><li><strong>Isolar $v^2$:</strong> $v^2 - v_0^2 = 2a\Delta s \implies v^2 = v_0^2 + 2a\Delta s$ (dispensa o tempo $t$, exige $a=\text{cte}$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t4"></div>
             </div>
-            <figure class="conceito-ilustra">
-              <svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
-                <line x1="30" y1="98" x2="330" y2="98" stroke="#475569" stroke-width="3"/>
-                <rect x="40" y="64" width="52" height="28" rx="6" fill="#00526B"/>
-                <rect x="292" y="36" width="12" height="62" fill="#B91C1C"/>
-                <line x1="96" y1="78" x2="278" y2="78" stroke="#D97706" stroke-width="2.6" stroke-dasharray="6,4"/>
-                <text x="187" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">d_parada = v₀² / (2|a|)</text>
+            <figure class="conceito-ilustra animavel" data-anim="m3-torricelli" title="Clique para comparar velocidade e frenagem">
+              <svg viewBox="0 0 360 144" xmlns="http://www.w3.org/2000/svg" aria-label="Distância de parada em função da velocidade">
+                <line x1="24" y1="100" x2="338" y2="100" stroke="#334155" stroke-width="2.6"/>
+                <rect x="34" y="68" width="48" height="26" rx="5" fill="#00526B"/>
+                <circle cx="46" cy="96" r="5" fill="#0F172A"/><circle cx="70" cy="96" r="5" fill="#0F172A"/>
+                <rect id="m3-tor-bar" x="82" y="76" width="80" height="10" rx="3" fill="rgba(217,119,6,0.45)" stroke="#D97706" stroke-width="1.5" style="transition:width 0.45s ease;"/>
+                <rect id="m3-tor-stop" x="162" y="42" width="10" height="58" rx="2" fill="#B91C1C" style="transition:transform 0.45s ease;transform:translateX(0px);"/>
+                <text id="m3-tor-lbl" x="180" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">Caso base: v₀ = 15 m/s → d = 22,5 m</text>
               </svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-torricelli">$d = \dfrac{v_0^2}{2|a|} = \dfrac{15^2}{10} = 22{,}5\,\text{m}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-torricelli">▶ Dobrar $v_0$ / freio</button>
+                <span class="ilustra-passo-ind" id="ind-m3-torricelli">Base (1/3)</span>
+              </div>
               <figcaption class="conceito-ilustra-cap">Dobrar a velocidade quadruplica a distância de frenagem!</figcaption>
             </figure>
           </div>
@@ -159,21 +221,49 @@
               <h2 class="card-title">Áreas &amp; Inclinações nos Gráficos do MUV</h2>
               <div class="latex-block">$$\text{Área}(v\times t) = \Delta s \qquad \text{Área}(a\times t) = \Delta v$$</div>
               <div class="latex-block">$$v_m = \frac{v_0 + v_f}{2} \quad (\text{exclusiva do MUV})$$</div>
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Condição:</strong> no MUV, $v(t)$ varia linearmente com $t$, formando um trapézio no gráfico $v\times t$.</li><li><strong>Velocidade média:</strong> $v_m = \frac{\Delta s}{\Delta t} = \frac{\frac{1}{2}(v_0+v_f)\Delta t}{\Delta t} = \frac{v_0+v_f}{2}$ (exclusiva para $a=\text{cte}$).</li></ol></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t5"></div>
             </div>
-            <figure class="conceito-ilustra">
-              <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
-                <line x1="32" y1="126" x2="164" y2="126" stroke="#334155" stroke-width="1.8"/>
-                <line x1="32" y1="26" x2="32" y2="126" stroke="#334155" stroke-width="1.8"/>
-                <polygon points="32,126 32,96 144,36 144,126" fill="rgba(217,119,6,0.22)"/>
-                <line x1="32" y1="96" x2="144" y2="36" stroke="#D97706" stroke-width="2.6"/>
-                <text x="90" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">Área(v×t) = Δs</text>
+            <figure class="conceito-ilustra animavel" data-anim="m3-areas" title="Clique para alternar o destaque entre v×t e a×t">
+              <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Áreas sob v por t e a por t no MUV">
+                <!-- Esquerda: v x t -->
+                <line x1="42" y1="126" x2="162" y2="126" stroke="#334155" stroke-width="1.9"/>
+                <polygon points="168,126 159,121.5 159,130.5" fill="#334155"/>
+                <line x1="42" y1="126" x2="42" y2="24" stroke="#334155" stroke-width="1.9"/>
+                <polygon points="42,18 37.5,27 46.5,27" fill="#334155"/>
+                <text x="36" y="14" text-anchor="start" font-size="9.2" font-weight="800" fill="#1E293B">v (m/s)</text>
+                <text x="166" y="140" text-anchor="end" font-size="9.5" font-weight="800" fill="#1E293B">t (s)</text>
+                <text x="36" y="138" text-anchor="end" font-size="9" font-family="monospace" fill="#64748B">0</text>
+                <g class="svg-step on" data-step="0">
+                  <polygon points="42,126 42,94 146,36 146,126" fill="rgba(217,119,6,0.26)" stroke="#D97706" stroke-width="1.4"/>
+                  <text x="94" y="102" text-anchor="middle" font-size="11.5" font-weight="900" fill="#B45309">Δs</text>
+                </g>
+                <line x1="34" y1="94" x2="142" y2="36" stroke="#D97706" stroke-width="2.8"/>
+                <text x="94" y="154" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">Trapézio = Δs</text>
 
-                <line x1="200" y1="126" x2="334" y2="126" stroke="#334155" stroke-width="1.8"/>
-                <line x1="200" y1="26" x2="200" y2="126" stroke="#334155" stroke-width="1.8"/>
-                <rect x="200" y="64" width="112" height="62" fill="rgba(21,128,61,0.20)"/>
-                <line x1="200" y1="64" x2="312" y2="64" stroke="#15803D" stroke-width="2.6"/>
-                <text x="266" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">Área(a×t) = Δv</text>
+                <!-- Direita: a x t -->
+                <line x1="208" y1="126" x2="338" y2="126" stroke="#334155" stroke-width="1.9"/>
+                <polygon points="344,126 335,121.5 335,130.5" fill="#334155"/>
+                <line x1="208" y1="126" x2="208" y2="24" stroke="#334155" stroke-width="1.9"/>
+                <polygon points="208,18 203.5,27 212.5,27" fill="#334155"/>
+                <text x="203" y="19" text-anchor="end" font-size="9.5" font-weight="800" fill="#1E293B">a (m/s²)</text>
+                <text x="342" y="140" text-anchor="end" font-size="9.5" font-weight="800" fill="#1E293B">t (s)</text>
+                <text x="202" y="138" text-anchor="end" font-size="9" font-family="monospace" fill="#64748B">0</text>
+                <g class="svg-step dim" data-step="1">
+                  <rect x="208" y="62" width="108" height="64" fill="rgba(21,128,61,0.24)" stroke="#15803D" stroke-width="1.4"/>
+                  <text x="262" y="99" text-anchor="middle" font-size="11.5" font-weight="900" fill="#15803D">Δv</text>
+                </g>
+                <line x1="208" y1="62" x2="316" y2="62" stroke="#15803D" stroke-width="2.8"/>
+                <text x="266" y="154" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Retângulo = Δv</text>
               </svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-areas">Área($v\times t$) = $\dfrac{(v_0 + v_f)\,\Delta t}{2} = \Delta s$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-areas">▶ Alternar área</button>
+                <span class="ilustra-passo-ind" id="ind-m3-areas">Área v×t (1/2)</span>
+              </div>
               <figcaption class="conceito-ilustra-cap">Propriedades geométricas fundamentais para Engenharia</figcaption>
             </figure>
           </div>
@@ -189,71 +279,182 @@
         </div>
 
         <div class="card">
-          <div class="sim-grid" data-lab-pane="anatomia">
-            <div class="canvas-wrap"><canvas id="canvas-m3-ana" width="740" height="430"></canvas></div>
-            <div class="controles-painel">
-              <div class="slider-grupo"><div class="slider-label"><span>$s_0$</span><span class="slider-val" id="val-m3-s0">0 m</span></div><input id="m3-s0" type="range" min="-10" max="60" step="5" value="0" /></div>
-              <div class="slider-grupo"><div class="slider-label"><span>$v_0$</span><span class="slider-val" id="val-m3-v0">4 m/s</span></div><input id="m3-v0" type="range" min="-15" max="20" step="1" value="4" /></div>
-              <div class="slider-grupo"><div class="slider-label"><span>$a$</span><span class="slider-val" id="val-m3-a">2,0 m/s²</span></div><input id="m3-a" type="range" min="-5" max="5" step="0.5" value="2" /></div>
-              <div class="btn-row">
-                <button id="btn-m3-ana-play" type="button" class="btn btn-primary" style="flex:1;">Iniciar / Pausar</button>
-                <button id="btn-m3-ana-reset" type="button" class="btn btn-outline">Reset</button>
+          <!-- BANCADA 1: ANATOMIA MUV -->
+          <div class="lab-hero-stage" data-lab-pane="anatomia">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-ana-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-ana-mode="desafio">Desafio</button>
               </div>
-              <div class="telemetria-grid">
-                <div class="telemetria-item"><div class="telemetria-rot">Tempo</div><div class="telemetria-num" id="tel-m3-t">0,0 s</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$s(t)$</div><div class="telemetria-num" id="tel-m3-s">0,0 m</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$v(t)$</div><div class="telemetria-num" id="tel-m3-v">4,0 m/s</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">Regime</div><div class="telemetria-num" id="tel-m3-tipo" style="font-size:0.84rem;">Acelerado</div></div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Perfis</span>
+                <button type="button" class="lab-chip ativo" data-m3-preset="0,4,2">Acelerado (+2)</button>
+                <button type="button" class="lab-chip" data-m3-preset="10,18,-3">Frenagem (−3)</button>
+                <button type="button" class="lab-chip" data-m3-preset="50,-4,-2">Retrógrado Acel.</button>
               </div>
+              <div class="lab-mode-group">
+                <button id="btn-m3-ana-play" type="button" class="btn btn-primary btn-sm">Iniciar</button>
+                <button id="btn-m3-ana-reset" type="button" class="btn btn-outline btn-sm">Reset</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="anatomia" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m3-ana" width="960" height="440" aria-label="Pista e gráficos s, v e a do MUV"></canvas></div>
+            <div class="lab-slider-bar" id="ana-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$s_0$:</span><input id="m3-s0" type="range" min="-10" max="60" step="5" value="0" /><span class="mono" id="val-m3-s0" style="font-size:0.82rem;font-weight:800;min-width:46px;">0 m</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#15803D;">$v_0$:</span><input id="m3-v0" type="range" min="-15" max="20" step="1" value="4" /><span class="mono" id="val-m3-v0" style="font-size:0.82rem;font-weight:800;min-width:56px;">4 m/s</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$a$:</span><input id="m3-a" type="range" min="-5" max="5" step="0.5" value="2" /><span class="mono" id="val-m3-a" style="font-size:0.82rem;font-weight:800;min-width:68px;">2,0 m/s²</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Tempo $t$</span><span class="lab-kpi-val" id="tel-m3-t">0,0 s</span><span class="lab-kpi-sub">cronômetro</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Posição $s(t)$</span><span class="lab-kpi-val" id="tel-m3-s">0,0 m</span><span class="lab-kpi-sub">$s_0 + v_0t + \tfrac{1}{2}at^2$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Velocidade $v(t)$</span><span class="lab-kpi-val" id="tel-m3-v">4,0 m/s</span><span class="lab-kpi-sub">$v_0 + at$</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Regime</span><span class="lab-kpi-val" id="tel-m3-tipo">Acelerado</span><span class="lab-kpi-sub">sinal de $v\cdot a$</span></div>
+            </div>
+            <div class="lab-challenge-box" id="ana-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio Gráfico do MUV</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="ana-chal-enunciado">Leia a inclinação do gráfico v × t e informe a aceleração a.</span></div>
+                <span class="mono" id="ana-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="ana-ans" placeholder="ex: 2,5" />
+                <span class="mono" style="font-weight:800;color:#78350F;">m/s²</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-ana-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-ana-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-ana-hint">Ver dica</button>
+              </div>
+              <div id="ana-feedback" class="lab-feedback" style="display:none;"></div>
             </div>
           </div>
 
-          <div class="sim-grid" data-lab-pane="inversao" style="display:none;">
-            <div class="canvas-wrap"><canvas id="canvas-m3-inv" width="740" height="340"></canvas></div>
-            <div class="controles-painel">
-              <div class="slider-grupo"><div class="slider-label"><span>$v_0$</span><span class="slider-val" id="val-inv-v0">15 m/s</span></div><input id="inv-v0" type="range" min="-15" max="20" step="1" value="15" /></div>
-              <div class="slider-grupo"><div class="slider-label"><span>$a$</span><span class="slider-val" id="val-inv-a">-3,0 m/s²</span></div><input id="inv-a" type="range" min="-5" max="5" step="0.5" value="-3" /></div>
-              <div class="btn-row">
-                <button id="btn-inv-play" type="button" class="btn btn-primary" style="flex:1;">Simular</button>
-                <button id="btn-inv-reset" type="button" class="btn btn-outline">Reset</button>
+          <!-- BANCADA 2: INVERSÃO (v = 0) -->
+          <div class="lab-hero-stage" data-lab-pane="inversao" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-inv-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-inv-mode="desafio">Desafio</button>
               </div>
-              <div class="telemetria-grid">
-                <div class="telemetria-item"><div class="telemetria-rot">Inversão</div><div class="telemetria-num" id="tel-inv-t">5,00 s</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$s(t)$</div><div class="telemetria-num" id="tel-inv-s">0,0 m</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">Regime</div><div class="telemetria-num" id="tel-inv-reg" style="font-size:0.84rem;">Retardado</div></div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip ativo" data-inv-preset="15,-3">Subida (+15, −3)</button>
+                <button type="button" class="lab-chip" data-inv-preset="-12,3">Recuo (−12, +3)</button>
+                <button type="button" class="lab-chip" data-inv-preset="18,-4.5">Rápido (+18, −4,5)</button>
               </div>
+              <div class="lab-mode-group">
+                <button id="btn-inv-play" type="button" class="btn btn-primary btn-sm">Simular</button>
+                <button id="btn-inv-reset" type="button" class="btn btn-outline btn-sm">Reset</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="inversao" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m3-inv" width="960" height="420" aria-label="Inversão de sentido quando v se anula"></canvas></div>
+            <div class="lab-slider-bar" id="inv-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$v_0$:</span><input id="inv-v0" type="range" min="-15" max="20" step="1" value="15" /><span class="mono" id="val-inv-v0" style="font-size:0.82rem;font-weight:800;min-width:56px;">15 m/s</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$a$:</span><input id="inv-a" type="range" min="-5" max="5" step="0.5" value="-3" /><span class="mono" id="val-inv-a" style="font-size:0.82rem;font-weight:800;min-width:68px;">−3,0 m/s²</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Instante $t_{\text{inv}}$</span><span class="lab-kpi-val" id="tel-inv-t">5,00 s</span><span class="lab-kpi-sub">onde $v = 0$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Posição $s(t)$</span><span class="lab-kpi-val" id="tel-inv-s">0,0 m</span><span class="lab-kpi-sub">na pista</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Regime Atual</span><span class="lab-kpi-val" id="tel-inv-reg">Retardado</span><span class="lab-kpi-sub">antes vs. depois</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Condição</span><span class="lab-kpi-val" style="font-size:0.9rem;">$v(t)=0$</span><span class="lab-kpi-sub">$t = -v_0 / a$</span></div>
+            </div>
+            <div class="lab-challenge-box" id="inv-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio de Inversão de Sentido</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="inv-chal-enunciado">Em qual instante (s) o móvel inverte o sentido?</span></div>
+                <span class="mono" id="inv-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="inv-ans" placeholder="ex: 5,0" />
+                <span class="mono" style="font-weight:800;color:#78350F;">s</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-inv-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-inv-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-inv-hint">Ver dica</button>
+              </div>
+              <div id="inv-feedback" class="lab-feedback" style="display:none;"></div>
             </div>
           </div>
 
-          <div class="sim-grid" data-lab-pane="frenagem" style="display:none;">
-            <div class="canvas-wrap"><canvas id="canvas-m3-fre" width="740" height="320"></canvas></div>
-            <div class="controles-painel">
-              <div class="slider-grupo"><div class="slider-label"><span>Velocidade $v_0$</span><span class="slider-val" id="val-fre-v0">30 m/s</span></div><input id="fre-v0" type="range" min="10" max="40" step="1" value="30" /></div>
-              <div class="slider-grupo"><div class="slider-label"><span>Frenagem $|a|$</span><span class="slider-val" id="val-fre-a">5,0 m/s²</span></div><input id="fre-a" type="range" min="2" max="12" step="0.5" value="5" /></div>
-              <div class="slider-grupo"><div class="slider-label"><span>Distância $d$</span><span class="slider-val" id="val-fre-d">50 m</span></div><input id="fre-d" type="range" min="20" max="120" step="5" value="50" /></div>
-              <button id="btn-fre-play" type="button" class="btn btn-primary">Executar Frenagem</button>
-              <div class="telemetria-grid">
-                <div class="telemetria-item"><div class="telemetria-rot">$d_{\text{parada}}$</div><div class="telemetria-num" id="tel-fre-dp">90,0 m</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$t_{\text{parada}}$</div><div class="telemetria-num" id="tel-fre-tp">6,00 s</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$v_{\text{radar}}$</div><div class="telemetria-num" id="tel-fre-vf">72,0 km/h</div></div>
+          <!-- BANCADA 3: TORRICELLI / RADAR -->
+          <div class="lab-hero-stage" data-lab-pane="frenagem" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-fre-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-fre-mode="desafio">Desafio</button>
               </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip" data-fre-preset="20,5,50">Urbano (72 km/h)</button>
+                <button type="button" class="lab-chip ativo" data-fre-preset="30,5,50">Rodovia (108 km/h)</button>
+                <button type="button" class="lab-chip" data-fre-preset="25,8,45">ABS Seco</button>
+              </div>
+              <div class="lab-mode-group">
+                <button id="btn-fre-play" type="button" class="btn btn-primary btn-sm">Executar Frenagem</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="frenagem" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m3-fre" width="960" height="400" aria-label="Simulação de frenagem crítica e radar"></canvas></div>
+            <div class="lab-slider-bar" id="fre-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$v_0$:</span><input id="fre-v0" type="range" min="10" max="40" step="1" value="30" /><span class="mono" id="val-fre-v0" style="font-size:0.82rem;font-weight:800;min-width:58px;">30 m/s</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B91C1C;">$|a|$:</span><input id="fre-a" type="range" min="2" max="12" step="0.5" value="5" /><span class="mono" id="val-fre-a" style="font-size:0.82rem;font-weight:800;min-width:64px;">5,0 m/s²</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">Radar $d$:</span><input id="fre-d" type="range" min="20" max="120" step="5" value="50" /><span class="mono" id="val-fre-d" style="font-size:0.82rem;font-weight:800;min-width:48px;">50 m</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">$d_{\text{parada}}$</span><span class="lab-kpi-val" id="tel-fre-dp">90,0 m</span><span class="lab-kpi-sub">$v_0^2 / (2|a|)$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$t_{\text{parada}}$</span><span class="lab-kpi-val" id="tel-fre-tp">6,00 s</span><span class="lab-kpi-sub">$v_0 / |a|$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_{\text{radar}}$</span><span class="lab-kpi-val" id="tel-fre-vf">72,0 km/h</span><span class="lab-kpi-sub">velocidade no radar</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Status</span><span class="lab-kpi-val" id="tel-fre-st" style="font-size:0.9rem;">Passa rápido</span><span class="lab-kpi-sub">comparação com $d$</span></div>
+            </div>
+            <div class="lab-challenge-box" id="fre-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio de Torricelli</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="fre-chal-enunciado">Calcule a distância total de parada (m).</span></div>
+                <span class="mono" id="fre-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="fre-ans" placeholder="ex: 40,0" />
+                <span class="mono" style="font-weight:800;color:#78350F;">m</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-fre-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-fre-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-fre-hint">Ver dica</button>
+              </div>
+              <div id="fre-feedback" class="lab-feedback" style="display:none;"></div>
             </div>
           </div>
 
-          <div class="sim-grid" data-lab-pane="rebocadores" style="display:none;">
-            <div class="canvas-wrap"><canvas id="canvas-m3-reb" width="740" height="340"></canvas></div>
-            <div class="controles-painel">
-              <p class="text-sec" style="font-size:0.84rem;">Compare o deslocamento acumulado ($\Delta s = \text{Área}$) dos modelos <strong>A</strong> e <strong>H</strong> ao longo de $30\,\text{s}$.</p>
-              <div class="btn-row">
-                <button id="btn-reb-play" type="button" class="btn btn-primary" style="flex:1;">Reproduzir</button>
-                <button id="btn-reb-reset" type="button" class="btn btn-outline">Reset</button>
+          <!-- BANCADA 4: REBOCADORES A × H -->
+          <div class="lab-hero-stage" data-lab-pane="rebocadores" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-reb-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-reb-mode="desafio">Desafio</button>
               </div>
-              <div class="telemetria-grid">
-                <div class="telemetria-item"><div class="telemetria-rot">Tempo</div><div class="telemetria-num" id="tel-reb-t">0,0 s</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$\Delta s_A$</div><div class="telemetria-num" id="tel-reb-a">0,0 m</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">$\Delta s_H$</div><div class="telemetria-num" id="tel-reb-h">0,0 m</div></div>
-                <div class="telemetria-item"><div class="telemetria-rot">Diferença</div><div class="telemetria-num" id="tel-reb-dif">0,0 m</div></div>
+              <div class="lab-mode-group">
+                <button id="btn-reb-play" type="button" class="btn btn-primary btn-sm">Reproduzir</button>
+                <button id="btn-reb-reset" type="button" class="btn btn-outline btn-sm">Reset</button>
               </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="rebocadores" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m3-reb" width="960" height="420" aria-label="Comparação de áreas sob v por t dos rebocadores A e H"></canvas></div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Tempo $t$</span><span class="lab-kpi-val" id="tel-reb-t">0,0 s</span><span class="lab-kpi-sub">de $0$ a $30\,\text{s}$</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta s_A$ (Reb. A)</span><span class="lab-kpi-val" id="tel-reb-a" style="color:var(--primary);">0,0 m</span><span class="lab-kpi-sub">trapézio (arranque rápido)</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta s_H$ (Reb. H)</span><span class="lab-kpi-val" id="tel-reb-h" style="color:#B45309;">0,0 m</span><span class="lab-kpi-sub">triângulo (constante)</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Diferença $A - H$</span><span class="lab-kpi-val" id="tel-reb-dif">0,0 m</span><span class="lab-kpi-sub">vantagem acumulada</span></div>
+            </div>
+            <div class="lab-challenge-box" id="reb-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio de Área ($v \times t$)</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="reb-chal-enunciado">Calcule o deslocamento do rebocador pedido.</span></div>
+                <span class="mono" id="reb-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="reb-ans" placeholder="ex: 275" />
+                <span class="mono" style="font-weight:800;color:#78350F;">m</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-reb-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-reb-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-reb-hint">Ver dica</button>
+              </div>
+              <div id="reb-feedback" class="lab-feedback" style="display:none;"></div>
             </div>
           </div>
         </div>

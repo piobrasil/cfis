@@ -160,6 +160,11 @@
               <div class="latex-block">$$N = a \times 10^n \qquad (1 \le |a| < 10,\; n \in \mathbb{Z})$$</div>
               <p class="text-sec">Já a <strong>ordem de grandeza</strong> aproxima $N$ pela potência de $10$ mais próxima em escala logarítmica — ideal para checar se um resultado de conta faz sentido. Como a escala é multiplicativa, o ponto de corte é $\sqrt{10} \approx 3{,}16$, e <em>não</em> o valor aritmético $5$.</p>
               <div class="latex-block">$$\text{OG}(N) = \begin{cases} 10^n, & |a| < \sqrt{10}\approx 3{,}16 \\ 10^{n+1}, & |a| \ge \sqrt{10}\approx 3{,}16 \end{cases}$$</div>
+            
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Normalização:</strong> desloque a vírgula até restar um único dígito não nulo à esquerda ($1 \le |a| < 10$).</li><li><strong>Expoente:</strong> cada casa deslocada à esquerda soma $+1$ em $n$; à direita, soma $-1$.</li><li><strong>Por que o limiar é $\sqrt{10} \approx 3{,}16$?</strong> Em escala logarítmica, o ponto médio entre $10^n$ e $10^{n+1}$ é $\frac{n + (n+1)}{2} = n + 0{,}5$, logo $10^{0{,}5} = \sqrt{10}$.</li></ol></div>
+              </details>
             </div>
             <div class="conceito-col-dir">
             <figure class="conceito-ilustra animavel" data-anim="m0-og" title="Clique para testar valores na escala">
@@ -198,6 +203,11 @@
               <div class="latex-block">$$1\,\text{m}^2 = (10^2\,\text{cm})^2 = 10^4\,\text{cm}^2$$</div>
               <div class="latex-block">$$1\,\text{m}^3 = (10^2\,\text{cm})^3 = 10^6\,\text{cm}^3 = 1.000\,\text{L}$$</div>
               <p class="text-sec">Já o tempo segue uma base sexagesimal (não decimal): $1\,\text{h} = 60\,\text{min} = 3.600\,\text{s}$. Por isso, $1\,\text{km}^2 = 10^6\,\text{m}^2$, e em cinemática convertemos $\text{km/h} \leftrightarrow \text{m/s}$ dividindo ou multiplicando por $3{,}6$.</p>
+            
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Base linear:</strong> $1\,\mathrm{m} = 100\,\mathrm{cm} = 10^2\,\mathrm{cm}$ e $1\,\mathrm{m} = 10\,\mathrm{dm}$.</li><li><strong>Área (2D):</strong> eleve ambos os lados ao quadrado: $(1\,\mathrm{m})^2 = (10^2\,\mathrm{cm})^2 = 10^{2\times 2}\,\mathrm{cm}^2 = 10^4\,\mathrm{cm}^2$.</li><li><strong>Volume (3D):</strong> eleve ao cubo: $(1\,\mathrm{m})^3 = (10^2\,\mathrm{cm})^3 = 10^6\,\mathrm{cm}^3$. Como $1\,\mathrm{L} \equiv 1\,\mathrm{dm}^3 = (10\,\mathrm{cm})^3 = 10^3\,\mathrm{cm}^3$, resulta $1\,\mathrm{m}^3 = 10^3\,\mathrm{L}$.</li></ol></div>
+              </details>
             </div>
             <div class="conceito-col-dir">
             <figure class="conceito-ilustra animavel" data-anim="m0-cubo" title="Clique para ver de 1D até 3D">
@@ -240,6 +250,11 @@
               <div class="latex-block">$$\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i \qquad s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}$$</div>
               <div class="latex-block">$$\sigma_{\bar{x}} = \frac{s}{\sqrt{n}} \qquad \Rightarrow \qquad x = (\bar{x} \pm \sigma_{\bar{x}})\,\text{unidade}$$</div>
               <p class="text-sec">Ao repetir a medição $n$ vezes, o erro aleatório da média cai com $1/\sqrt{n}$. Já o erro sistemático (como um paquímetro descalibrado) desloca todas as leituras para o mesmo lado e exige recalibração.</p>
+            
+              <details class="passos-deducao">
+                <summary>Etapas e condições aplicadas</summary>
+                <div class="passos-deducao-corpo"><ol><li><strong>Desvios da média:</strong> calcule $d_i = x_i - \bar{x}$ para cada uma das $n$ leituras independentes.</li><li><strong>Condição amostral ($n-1$):</strong> como $\bar{x}$ é estimada dos próprios dados, restam $n-1$ graus de liberdade no desvio-padrão $s$ (correção de Bessel).</li><li><strong>Incerteza da média:</strong> ao repetir $n$ vezes sob as mesmas condições, o erro aleatório cai por $\sqrt{n}$: $\sigma_{\bar{x}} = s/\sqrt{n}$.</li></ol></div>
+              </details>
             </div>
             <div class="conceito-col-dir">
             <figure class="conceito-ilustra animavel" data-anim="m0-alvo" title="Clique para simular novo lote">
