@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula Inaugural Interativa — CFIS • Central de Física</title>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body data-base="./" data-pagina="aula-inaugural.html">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>2027/1</span><span>›</span><strong>Aula Inaugural</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="lab-dados.html" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor (amplia tipografia e ativa tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <span class="kicker kicker-amber">Física Aplicada às Engenharias • 2027/1</span>
+            <h1 class="tela-titulo">Aula Inaugural Interativa</h1>
+            <p class="text-sec" style="margin-top:0.2rem;">Navegue pelos atos usando a barra abaixo ou as setas <span class="eq-inline">←</span> e <span class="eq-inline">→</span> do teclado.</p>
+          </div>
+          <div class="badges">
+            <span class="badge badge-primary">Prof. Dr. Pedro Ivo Brasil</span>
+            <span class="badge badge-amber" id="badge-ato-atual">Ato 1 de 5</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BARRA DE ATOS -->
+      <nav id="atos-nav" class="atos-nav" aria-label="Atos da Aula Inaugural">
+        <button type="button" class="ato-pill ativo" data-ato="1"><span class="ato-num">1</span>Mars Climate Orbiter</button>
+        <button type="button" class="ato-pill" data-ato="2"><span class="ato-num">2</span>Conexão &amp; Raio-X</button>
+        <button type="button" class="ato-pill" data-ato="3"><span class="ato-num">3</span>O Jogo do Semestre</button>
+        <button type="button" class="ato-pill" data-ato="4" id="pill-ato-mentoria"><span class="ato-num">4</span>Mentoria de Turma</button>
+        <button type="button" class="ato-pill" data-ato="5"><span class="ato-num">5</span>Aquecimento (9 Ex.)</button>
+      </nav>
+
+      <!-- ==================== ATO 1: MARS CLIMATE ORBITER ==================== -->
+      <section class="ato-panel ativo" data-ato-panel="1">
+        <div class="card">
+          <span class="kicker kicker-amber">Ato 1 • Gancho de Impacto</span>
+          <h2 class="card-title" style="font-size:1.35rem;">O Erro de US$ 327 Milhões: Mars Climate Orbiter (1999)</h2>
+          <p class="text-sec">
+            Em 23 de setembro de 1999, uma sonda da NASA foi destruída ao entrar na atmosfera de Marte. O motivo não foi falta de inteligência nem de tecnologia: um software enviou valores de impulso em <strong>libra-força·segundo (lbf·s)</strong>, enquanto o sistema de navegação esperava <strong>newton·segundo (N·s)</strong> — um fator de erro de <strong>4,45×</strong>.
+          </p>
+
+          <div class="sim-grid" style="margin-top:1rem;">
+            <div class="canvas-wrap">
+              <canvas id="canvas-mars" width="680" height="380"></canvas>
+            </div>
+
+            <div class="controles-painel">
+              <span class="kicker" style="margin:0;">Sistema de Unidades da Telemetria</span>
+              <div class="btn-row">
+                <button id="btn-mars-imp" type="button" class="btn btn-red" style="flex:1;">Imperial (lbf·s)</button>
+                <button id="btn-mars-si" type="button" class="btn btn-green" style="flex:1;">SI (N·s)</button>
+              </div>
+
+              <div class="btn-row">
+                <button id="btn-mars-play" type="button" class="btn btn-primary" style="flex:1;">Lançar Sonda</button>
+                <button id="btn-mars-reset" type="button" class="btn btn-outline">Reiniciar</button>
+              </div>
+
+              <div class="telemetria-grid">
+                <div class="telemetria-item">
+                  <div class="telemetria-rot">Sistema</div>
+                  <div class="telemetria-num" id="tel-mars-sis">Imperial</div>
+                </div>
+                <div class="telemetria-item">
+                  <div class="telemetria-rot">Altitude Mín.</div>
+                  <div class="telemetria-num" id="tel-mars-alt">57 km</div>
+                </div>
+                <div class="telemetria-item">
+                  <div class="telemetria-rot">Desfecho</div>
+                  <div class="telemetria-num" id="tel-mars-status" style="color:var(--red);">Perda Total</div>
+                </div>
+              </div>
+
+              <div class="callout callout-primary" style="font-size:0.82rem;">
+                <strong>Lição da Engenharia:</strong> <span class="mono">1 lbf·s ≈ 4,448 N·s</span>. Toda grandeza física só faz sentido com <strong>valor numérico + unidade correta no SI</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ATO 2: CONEXÃO & RAIO-X ==================== -->
+      <section class="ato-panel" data-ato-panel="2">
+        <div class="card">
+          <div class="prof-card">
+            <div class="prof-foto-wrap" id="prof-foto-wrap">
+              <img src="assets/img/prof-pedro-ivo.png" alt="Prof. Dr. Pedro Ivo Brasil" id="img-prof-pedro" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.45rem;">
+              <span class="kicker">Ato 2 • Conexão</span>
+              <h2 class="card-title" style="font-size:1.4rem;margin:0;" id="prof-nome">Prof. Dr. Pedro Ivo Brasil</h2>
+              <p class="text-sec" id="prof-apresentacao">
+                Doutor em Física e docente de Ciências Exatas e Engenharia. Apaixonado por conectar modelagem matemática, experimentação de bancada e tecnologia para formar engenheiros críticos e práticos.
+              </p>
+              <div class="badges" style="margin-top:0.2rem;">
+                <a class="badge badge-primary" href="mailto:pedro.brasil@fho.edu.br" style="text-decoration:none;">✉ pedro.brasil@fho.edu.br</a>
+                <span class="badge badge-amber">Quem sou eu... Alguma dúvida?</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card papel-milimetrado">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div style="max-width:600px;">
+              <span class="kicker kicker-amber">Sobre Vocês</span>
+              <h3 class="card-title" style="font-size:1.25rem;">Raio-X da Turma em Tempo Real</h3>
+              <p class="text-sec">
+                Quem são? De onde vêm? Já trabalham na área? Como está a base em Física? Gere um formulário exclusivo da turma com QR Code instantâneo e projete os gráficos das respostas ao vivo.
+              </p>
+            </div>
+            <button type="button" class="btn btn-amber" style="padding:0.85rem 1.4rem;font-size:0.95rem;" data-abrir-nova-turma>+ Nova Turma (Gerar QR Code)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ATO 3: O JOGO DO SEMESTRE ==================== -->
+      <section class="ato-panel" data-ato-panel="3">
+        <!-- Linha do Tempo -->
+        <div class="card">
+          <span class="kicker">Ato 3 • Dinâmica da Aula</span>
+          <h2 class="card-title">Linha do Tempo do Processo Formativo</h2>
+          <p class="text-sec" style="margin-bottom:0.85rem;">Nossas noites seguem um ritmo claro que une teoria, simulação interativa e prática de engenharia:</p>
+          <div class="timeline-aula">
+            <div class="timeline-step">
+              <div class="timeline-hora">19h00 – 19h30</div>
+              <strong>Revisão</strong>
+              <p class="text-muted" style="font-size:0.78rem;margin-top:0.2rem;">Retomada dos conceitos-chave e dúvidas da aula anterior.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-hora">19h30 – 20h40</div>
+              <strong>Conteúdo &amp; Simulações</strong>
+              <p class="text-muted" style="font-size:0.78rem;margin-top:0.2rem;">Aula dialogada, visualizações em canvas e exemplos reais.</p>
+            </div>
+            <div class="timeline-step intervalo">
+              <div class="timeline-hora">20h40 – 21h00</div>
+              <strong>Intervalo</strong>
+              <p class="text-muted" style="font-size:0.78rem;margin-top:0.2rem;">Pausa para café, conversa e organização da bancada.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-hora">21h00 – 22h30</div>
+              <strong>Prática / Bancada</strong>
+              <p class="text-muted" style="font-size:0.78rem;margin-top:0.2rem;">Experimentos, tratamento de dados e listas de exercícios (AF).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulador de Notas 2027 (Portaria nº 039/2026) -->
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem;">
+            <div>
+              <span class="kicker kicker-amber">Critérios de Avaliação 2027 • Portaria nº 039/2026</span>
+              <h2 class="card-title">Simulador de Notas &amp; Frequência</h2>
+            </div>
+            <span class="badge badge-primary">Média = (A₁ + A₂) / 2</span>
+          </div>
+
+          <div class="grid-2" style="margin:0.75rem 0;">
+            <div class="latex-block" style="margin:0;">
+              $$A_1 = (P_1 \times 0{,}8) + (AF_1 \times 0{,}2)$$
+              <div class="latex-leg">1º Bimestre</div>
+            </div>
+            <div class="latex-block" style="margin:0;">
+              $$A_2 = (P_2 \times 0{,}8) + (AF_2 \times 0{,}2)$$
+              <div class="latex-leg">2º Bimestre</div>
+            </div>
+          </div>
+
+          <div class="callout callout-amber" style="margin-bottom:0.9rem;font-size:0.84rem;">
+            <strong>Pontos essenciais da Portaria nº 039/2026:</strong>
+            As provas escritas individuais <strong>P₁ e P₂ NÃO são cumulativas</strong>. As notas <strong>AF₁ e AF₂</strong> devem contemplar <strong>no mínimo 4 trabalhos em grupo</strong> por bimestre (podendo incluir atividades individuais a critério do docente).
+          </div>
+
+          <div class="grid-2">
+            <div class="controles-painel">
+              <div class="slider-grupo">
+                <div class="slider-label"><span>P₁ (Prova Individual — 80%)</span><span class="slider-val" id="val-p1">6,0</span></div>
+                <input id="sim-p1" type="range" min="0" max="10" step="0.1" value="6.0" />
+              </div>
+              <div class="slider-grupo">
+                <div class="slider-label"><span>AF₁ (Mín. 4 trabalhos em grupo — 20%)</span><span class="slider-val" id="val-af1">8,0</span></div>
+                <input id="sim-af1" type="range" min="0" max="10" step="0.1" value="8.0" />
+              </div>
+              <div class="slider-grupo">
+                <div class="slider-label"><span>P₂ (Prova Individual — 80%)</span><span class="slider-val" id="val-p2">5,0</span></div>
+                <input id="sim-p2" type="range" min="0" max="10" step="0.1" value="5.0" />
+              </div>
+              <div class="slider-grupo">
+                <div class="slider-label"><span>AF₂ (Mín. 4 trabalhos em grupo — 20%)</span><span class="slider-val" id="val-af2">7,5</span></div>
+                <input id="sim-af2" type="range" min="0" max="10" step="0.1" value="7.5" />
+              </div>
+              <div class="slider-grupo">
+                <div class="slider-label"><span>Frequência Semestral (%)</span><span class="slider-val" id="val-freq">90%</span></div>
+                <input id="sim-freq" type="range" min="0" max="100" step="1" value="90" />
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.75rem;justify-content:center;">
+              <div class="telemetria-grid">
+                <div class="telemetria-item">
+                  <div class="telemetria-rot">Nota A₁</div>
+                  <div class="telemetria-num" id="res-a1">6,4</div>
+                </div>
+                <div class="telemetria-item">
+                  <div class="telemetria-rot">Nota A₂</div>
+                  <div class="telemetria-num" id="res-a2">5,5</div>
+                </div>
+                <div class="telemetria-item">
+                  <div class="telemetria-rot">Média Final</div>
+                  <div class="telemetria-num" id="res-media" style="color:var(--primary);font-size:1.3rem;">5,95</div>
+                </div>
+              </div>
+
+              <div id="res-status-banner" class="status-banner aprovado">
+                <div>
+                  <div style="font-size:0.72rem;text-transform:uppercase;font-weight:800;letter-spacing:0.06em;">Situação Prevista</div>
+                  <strong id="res-status-txt" style="font-size:1.2rem;">Aprovado</strong>
+                </div>
+                <span class="mono" id="res-freq-txt" style="font-size:0.86rem;font-weight:700;">Freq.: 90%</span>
+              </div>
+
+              <div class="callout callout-primary" id="res-meta-a2" style="font-size:0.86rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kit do Engenheiro & Pacto de Condutas -->
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Kit do Engenheiro</span>
+            <h3 class="card-title">Calculadora Científica &amp; Smartphone</h3>
+            <div class="callout callout-primary" style="margin-top:0.5rem;">
+              <strong>Dica de ouro da tecla <span class="mono">EXP</span> / <span class="mono">×10ˣ</span>:</strong>
+              Para digitar <span class="mono">3,0 × 10⁸</span>, pressione <span class="mono">3</span> <span class="mono">[EXP]</span> <span class="mono">8</span> (sem digitar <span class="mono">× 10</span>). Isso evita erros clássicos de ordem de operações em divisões!
+            </div>
+            <div class="callout callout-amber" style="margin-top:0.65rem;">
+              <strong>Uso pedagógico do smartphone:</strong>
+              No laboratório usamos sensores do celular (ex.: Phyphox) e a CFIS para simulações e coleta de dados. Durante explicações e provas, o acordo é foco total e bom senso.
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="kicker">Pacto de Condutas</span>
+            <h3 class="card-title">Clique nos cards para revelar os combinados</h3>
+            <div style="margin-top:0.45rem;">
+              <div class="gaveta-secao">Condutas do Professor</div>
+              <div class="conduta-grid">
+                <button type="button" class="conduta-card" data-conduta="Disposição">?</button>
+                <button type="button" class="conduta-card" data-conduta="Respeito">?</button>
+                <button type="button" class="conduta-card" data-conduta="Atenção">?</button>
+                <button type="button" class="conduta-card" data-conduta="Firmeza">?</button>
+                <button type="button" class="conduta-card" data-conduta="Pontualidade">?</button>
+              </div>
+            </div>
+            <div style="margin-top:0.75rem;">
+              <div class="gaveta-secao">Condutas dos Estudantes</div>
+              <div class="conduta-grid">
+                <button type="button" class="conduta-card estudante" data-conduta="Interesse">?</button>
+                <button type="button" class="conduta-card estudante" data-conduta="Curiosidade">?</button>
+                <button type="button" class="conduta-card estudante" data-conduta="Responsabilidade">?</button>
+                <button type="button" class="conduta-card estudante" data-conduta="Proatividade">?</button>
+                <button type="button" class="conduta-card estudante" data-conduta="Colaboração">?</button>
+                <button type="button" class="conduta-card estudante" data-conduta="Esforço">?</button>
+                <button type="button" class="conduta-card estudante" data-conduta="Respeito">?</button>
+              </div>
+            </div>
+            <div class="callout callout-green" style="margin-top:0.85rem;font-size:0.84rem;text-align:center;">
+              <em>"Lembre-se: você representa, além de você mesmo, sua família e todos os que acreditam e colaboram para a sua educação."</em>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ATO 4: MENTORIA DE TURMA [OPCIONAL] ==================== -->
+      <section class="ato-panel" data-ato-panel="4" id="ato-mentoria-panel">
+        <div class="card">
+          <span class="kicker">Ato 4 • Apoio Acadêmico</span>
+          <h2 class="card-title">Mentoria de Turma</h2>
+          <p class="text-sec" style="margin-bottom:0.85rem;">Conheça como funciona o acompanhamento da turma durante o semestre.</p>
+
+          <div class="tabs-bar" style="margin-bottom:0.9rem;">
+            <button type="button" class="tab-btn ativo" data-tab="m-funcao">Função do Mentor</button>
+            <button type="button" class="tab-btn" data-tab="m-quando">Quando Procurar</button>
+            <button type="button" class="tab-btn" data-tab="m-faltas">Faltas e Notas</button>
+            <button type="button" class="tab-btn" data-tab="m-rep">Representante de Sala</button>
+          </div>
+
+          <div class="tab-panel ativo" data-panel="m-funcao">
+            <div class="callout callout-primary">
+              <strong>Qual é a função do mentor?</strong><br />
+              Auxiliar e orientar os estudantes da turma, de forma coletiva ou individual, em suas dificuldades ou dúvidas ao longo do semestre.
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="m-quando">
+            <div class="grid-2">
+              <div class="callout callout-primary">
+                <strong>1. Orientações Administrativas</strong><br />
+                Para saber qual setor acadêmico trata de dúvidas sobre bolsas de estudo, crédito estudantil e procedimentos da secretaria.
+              </div>
+              <div class="callout callout-amber">
+                <strong>2. Assuntos Acadêmicos</strong><br />
+                Apoio na adaptação ao ensino superior, organização dos estudos, sugestões para melhoria das aulas e dúvidas sobre o curso ou carreira.
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="m-faltas">
+            <div class="grid-2">
+              <div class="callout callout-primary">
+                <strong>Monitoramento de Notas</strong><br />
+                O(a) mentor(a) acompanha o desempenho da turma nas disciplinas para orientar os alunos e apoiar a coordenação quando necessário.
+              </div>
+              <div class="callout callout-amber">
+                <strong>Acompanhamento de Faltas</strong><br />
+                Em caso de ausência durante uma semana, o(a) mentor(a) poderá entrar em contato via e-mail, sala virtual ou WhatsApp. Se já souber que precisará faltar, <strong>avise com antecedência!</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="m-rep">
+            <div class="callout callout-green">
+              <strong>O apoio do Representante de Sala</strong><br />
+              Se a turma já possui um representante, informe o(a) mentor(a) para trabalharem em parceria. O representante atua como ponte para levar dificuldades coletivas e acelerar soluções durante o semestre.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ATO 5: AQUECIMENTO PRÁTICO (9 EXERCÍCIOS) ==================== -->
+      <section class="ato-panel" data-ato-panel="5">
+        <div class="card">
+          <span class="kicker kicker-amber">Ato 5 • "Se sobrar tempo..."</span>
+          <h2 class="card-title">Aquecimento Prático: Potência de 10, Ordem de Grandeza &amp; SI</h2>
+          <p class="text-sec">Use a regra padrão da ordem de grandeza: em notação científica <span class="eq-inline">a × 10ⁿ</span>, se <span class="mono">a ≥ √10 (≈ 3,16)</span> arredonda-se para <span class="mono">10ⁿ⁺¹</span>; caso contrário, mantém-se <span class="mono">10ⁿ</span>.</p>
+        </div>
+        <div id="grid-exercicios-aquecimento" class="grid-2"></div>
+      </section>
+
+      <!-- Navegação Inferior Anterior / Próximo Ato -->
+      <div class="ato-rodape-nav">
+        <button id="btn-ato-ant" type="button" class="btn btn-outline">← Ato Anterior</button>
+        <span class="text-muted mono" id="txt-ato-rodape">1 / 5</span>
+        <button id="btn-ato-prox" type="button" class="btn btn-primary">Próximo Ato →</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
+  <script src="dados/config-cfis.js"></script>
+  <script src="dados/estrutura-fisica.js"></script>
+  <script src="assets/js/cfis-core.js"></script>
+  <script src="assets/js/cfis-guru.js"></script>
+  <script src="assets/js/cfis-qrcode.js"></script>
+  <script src="assets/js/cfis-turmas.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var cfg = window.CFIS_CONFIG || {};
+      var exibirMentoria = cfg.exibirMentoria !== false;
+      var atosVisiveis = exibirMentoria ? [1, 2, 3, 4, 5] : [1, 2, 3, 5];
+      var idxAto = 0;
+
+      if (!exibirMentoria) {
+        var pillM = document.getElementById('pill-ato-mentoria');
+        var panelM = document.getElementById('ato-mentoria-panel');
+        if (pillM) pillM.style.display = 'none';
+        if (panelM) panelM.style.display = 'none';
+      }
+
+      function mostrarAtoPorNumero(num) {
+        var pos = atosVisiveis.indexOf(Number(num));
+        if (pos === -1) return;
+        idxAto = pos;
+
+        document.querySelectorAll('.ato-pill[data-ato]').forEach(function (btn) {
+          btn.classList.toggle('ativo', Number(btn.getAttribute('data-ato')) === atosVisiveis[idxAto]);
+        });
+        document.querySelectorAll('.ato-panel[data-ato-panel]').forEach(function (p) {
+          p.classList.toggle('ativo', Number(p.getAttribute('data-ato-panel')) === atosVisiveis[idxAto]);
+        });
+
+        var rot = (idxAto + 1) + ' / ' + atosVisiveis.length;
+        document.getElementById('badge-ato-atual').textContent = 'Ato ' + (idxAto + 1) + ' de ' + atosVisiveis.length;
+        document.getElementById('txt-ato-rodape').textContent = rot;
+        document.getElementById('btn-ato-ant').disabled = (idxAto === 0);
+        document.getElementById('btn-ato-prox').disabled = (idxAto === atosVisiveis.length - 1);
+
+        if (atosVisiveis[idxAto] === 1) desenharMars();
+      }
+
+      // Fallback elegante para a foto do professor
+      var imgProf = document.getElementById('img-prof-pedro');
+      if (imgProf) {
+        imgProf.addEventListener('error', function () {
+          var wrap = document.getElementById('prof-foto-wrap');
+          if (wrap) {
+            wrap.innerHTML =
+              '<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#00526B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Prof. Dr. Pedro Ivo Brasil">' +
+                '<circle cx="12" cy="8" r="4"></circle>' +
+                '<path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>' +
+              '</svg>';
+          }
+        });
+      }
+
+      // ================= ATO 1: SIMULAÇÃO MARS CLIMATE ORBITER =================
+      var marsCanvas = document.getElementById('canvas-mars');
+      var marsModo = 'imperial'; // 'imperial' | 'si'
+      var marsProg = 0; // 0..1
+      var marsRodando = false;
+      var marsRaf = null;
+
+      function desenharMars() {
+        if (!marsCanvas) return;
+        var w = 680, h = 380;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        marsCanvas.width = w * dpr;
+        marsCanvas.height = h * dpr;
+        var ctx = marsCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Fundo espacial escuro elegante
+        var grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#0F172A');
+        grad.addColorStop(1, '#1E293B');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Estrelas sutis determinísticas
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.55)';
+        for (var s = 0; s < 42; s++) {
+          var sx = (s * 97) % w;
+          var sy = (s * 53) % (h - 30);
+          ctx.fillRect(sx, sy, (s % 3 === 0 ? 2 : 1.2), (s % 3 === 0 ? 2 : 1.2));
+        }
+
+        // Marte
+        var mx = 465, my = 205, mr = 104;
+        // Atmosfera
+        var atm = ctx.createRadialGradient(mx, my, mr, mx, my, mr + 34);
+        atm.addColorStop(0, 'rgba(217, 119, 6, 0.35)');
+        atm.addColorStop(1, 'rgba(217, 119, 6, 0)');
+        ctx.fillStyle = atm;
+        ctx.beginPath();
+        ctx.arc(mx, my, mr + 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        var marsGrad = ctx.createRadialGradient(mx - 30, my - 30, 12, mx, my, mr);
+        marsGrad.addColorStop(0, '#E07A5F');
+        marsGrad.addColorStop(0.65, '#B45309');
+        marsGrad.addColorStop(1, '#6C2E08');
+        ctx.fillStyle = marsGrad;
+        ctx.beginPath();
+        ctx.arc(mx, my, mr, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = '800 13px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('MARTE', mx, my + 4);
+
+        // Anel da zona atmosférica crítica (~110 km)
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.55)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(mx, my, mr + 24, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = '600 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('Limite atmosférico (~110 km)', mx + mr + 14, my + mr - 46);
+
+        // Trajetória (SI = órbita segura a ~145 km; Imperial = entra a ~57 km e queima)
+        function pontoTraj(t, modo) {
+          if (modo === 'si') {
+            var p0 = { x: 40, y: 68 };
+            var p1 = { x: 310, y: 42 };
+            var p2 = { x: 642, y: 120 };
+            var u = 1 - t;
+            return {
+              x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
+              y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
+            };
+          }
+          var q0 = { x: 40, y: 68 };
+          var q1 = { x: 300, y: 135 };
+          var q2 = { x: 486, y: 126 };
+          var v = 1 - t;
+          return {
+            x: v * v * q0.x + 2 * v * t * q1.x + t * t * q2.x,
+            y: v * v * q0.y + 2 * v * t * q1.y + t * t * q2.y
+          };
+        }
+
+        // Linha guia completa
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = marsModo === 'si' ? 'rgba(34, 197, 94, 0.45)' : 'rgba(248, 113, 113, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (var i = 0; i <= 50; i++) {
+          var gp = pontoTraj(i / 50, marsModo);
+          if (i === 0) ctx.moveTo(gp.x, gp.y);
+          else ctx.lineTo(gp.x, gp.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Linha percorrida
+        ctx.strokeStyle = marsModo === 'si' ? '#22C55E' : '#EF4444';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        var maxStep = Math.max(1, Math.round(marsProg * 50));
+        for (var k = 0; k <= maxStep; k++) {
+          var cp = pontoTraj(k / 50, marsModo);
+          if (k === 0) ctx.moveTo(cp.x, cp.y);
+          else ctx.lineTo(cp.x, cp.y);
+        }
+        ctx.stroke();
+
+        // Sonda
+        var sp = pontoTraj(marsProg, marsModo);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillRect(sp.x - 16, sp.y - 3, 9, 6);
+        ctx.fillRect(sp.x + 7, sp.y - 3, 9, 6);
+
+        // Efeito de reentrada destrutiva
+        if (marsModo === 'imperial' && marsProg >= 0.92) {
+          var boom = ctx.createRadialGradient(sp.x, sp.y, 2, sp.x, sp.y, 28);
+          boom.addColorStop(0, '#FEF08A');
+          boom.addColorStop(0.5, '#EF4444');
+          boom.addColorStop(1, 'rgba(239,68,68,0)');
+          ctx.fillStyle = boom;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 28, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Rótulo superior
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '800 13px -apple-system, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(
+          marsModo === 'si'
+            ? 'MODO SI (N·s) — Inserção orbital segura (~145 km)'
+            : 'MODO IMPERIAL (lbf·s) — Erro de 4,45× (~57 km • Reentrada destrutiva)',
+          18, 28
+        );
+
+        // Telemetria lateral
+        document.getElementById('tel-mars-sis').textContent = marsModo === 'si' ? 'SI (N·s)' : 'Imperial';
+        document.getElementById('tel-mars-alt').textContent = marsModo === 'si' ? '145 km' : '57 km';
+        var st = document.getElementById('tel-mars-status');
+        st.textContent = marsModo === 'si' ? 'Órbita Segura' : 'Perda Total';
+        st.style.color = marsModo === 'si' ? 'var(--green)' : 'var(--red)';
+
+        // Marca d'água obrigatória global
+        window.CFIS.desenharMarcaDagua(ctx, w, h);
+      }
+
+      function animarMars() {
+        if (!marsRodando) return;
+        marsProg = Math.min(1, marsProg + 0.012);
+        desenharMars();
+        if (marsProg < 1) {
+          marsRaf = requestAnimationFrame(animarMars);
+        } else {
+          marsRodando = false;
+        }
+      }
+
+      document.getElementById('btn-mars-imp').addEventListener('click', function () {
+        marsModo = 'imperial'; marsProg = 0; marsRodando = true;
+        cancelAnimationFrame(marsRaf); animarMars();
+      });
+      document.getElementById('btn-mars-si').addEventListener('click', function () {
+        marsModo = 'si'; marsProg = 0; marsRodando = true;
+        cancelAnimationFrame(marsRaf); animarMars();
+      });
+      document.getElementById('btn-mars-play').addEventListener('click', function () {
+        if (marsProg >= 1) marsProg = 0;
+        marsRodando = true; cancelAnimationFrame(marsRaf); animarMars();
+      });
+      document.getElementById('btn-mars-reset').addEventListener('click', function () {
+        marsRodando = false; cancelAnimationFrame(marsRaf); marsProg = 0; desenharMars();
+      });
+
+      // ================= ATO 3: SIMULADOR DE NOTAS 2027 =================
+      function atualizarNotas() {
+        var p1 = parseFloat(document.getElementById('sim-p1').value);
+        var af1 = parseFloat(document.getElementById('sim-af1').value);
+        var p2 = parseFloat(document.getElementById('sim-p2').value);
+        var af2 = parseFloat(document.getElementById('sim-af2').value);
+        var freq = parseInt(document.getElementById('sim-freq').value, 10);
+
+        document.getElementById('val-p1').textContent = window.CFIS.fmtBr(p1, 1);
+        document.getElementById('val-af1').textContent = window.CFIS.fmtBr(af1, 1);
+        document.getElementById('val-p2').textContent = window.CFIS.fmtBr(p2, 1);
+        document.getElementById('val-af2').textContent = window.CFIS.fmtBr(af2, 1);
+        document.getElementById('val-freq').textContent = freq + '%';
+
+        var a1 = p1 * 0.8 + af1 * 0.2;
+        var a2 = p2 * 0.8 + af2 * 0.2;
+        var media = (a1 + a2) / 2;
+
+        document.getElementById('res-a1').textContent = window.CFIS.fmtBr(a1, 2);
+        document.getElementById('res-a2').textContent = window.CFIS.fmtBr(a2, 2);
+        document.getElementById('res-media').textContent = window.CFIS.fmtBr(media, 2);
+        document.getElementById('res-freq-txt').textContent = 'Freq.: ' + freq + '%';
+
+        var banner = document.getElementById('res-status-banner');
+        var statusTxt = document.getElementById('res-status-txt');
+        if (freq < 75 || media < 3.0) {
+          banner.className = 'status-banner reprovado';
+          statusTxt.textContent = freq < 75 ? 'Reprovado por Falta (< 75%)' : 'Reprovado (Média < 3,0)';
+        } else if (media >= 5.0) {
+          banner.className = 'status-banner aprovado';
+          statusTxt.textContent = 'Aprovado';
+        } else {
+          banner.className = 'status-banner re';
+          statusTxt.textContent = 'Regime Especial — RE';
+        }
+
+        var metaA2 = Math.max(0, 10 - a1);
+        var metaEl = document.getElementById('res-meta-a2');
+        if (metaA2 > 10) {
+          metaEl.innerHTML = 'Com <strong>A₁ = ' + window.CFIS.fmtBr(a1, 2) + '</strong>, mesmo com 10 em A₂ a média máxima fica abaixo de 5,0.';
+        } else if (metaA2 <= 0) {
+          metaEl.innerHTML = 'Com <strong>A₁ = ' + window.CFIS.fmtBr(a1, 2) + '</strong>, você já garantiu média ≥ 5,0 (mantenha freq. ≥ 75%).';
+        } else {
+          metaEl.innerHTML = 'Com <strong>A₁ = ' + window.CFIS.fmtBr(a1, 2) + '</strong>, você precisa de <strong>A₂ ≥ ' + window.CFIS.fmtBr(metaA2, 2) + '</strong> para fechar com Média ≥ 5,0 (aprovação direta).';
+        }
+      }
+
+      ['sim-p1', 'sim-af1', 'sim-p2', 'sim-af2', 'sim-freq'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', atualizarNotas);
+      });
+
+      // Cards reveláveis de condutas
+      document.querySelectorAll('.conduta-card').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var rev = btn.classList.toggle('revelada');
+          btn.textContent = rev ? btn.getAttribute('data-conduta') : '?';
+        });
+      });
+
+      // ================= ATO 5: OS 9 EXERCÍCIOS DE AQUECIMENTO =================
+      var EXERCICIOS = [
+        {
+          n: 1,
+          enunciado: 'O raio médio da Terra é cerca de 6.370.000 m. Escreva esse número em notação científica e sua ordem de grandeza.',
+          gab: '6,37 × 10⁶ m • Ordem de grandeza: 10⁷ m',
+          res: '6.370.000 = 6,37 × 10⁶ m. Como 6,37 ≥ √10 (≈ 3,16), a ordem de grandeza sobe uma potência: 10⁶⁺¹ = 10⁷ m.'
+        },
+        {
+          n: 2,
+          enunciado: 'A Lua é o único satélite natural da Terra. Como sua órbita não é perfeitamente circular, a distância Terra–Lua varia, sendo máxima no apogeu (~406.000 km) e mínima no perigeu (~363.000 km). A ordem de grandeza da distância média, em km, é:',
+          alternativas: 'a) 10⁴   b) 10⁵   c) 10⁶   d) 10⁷   e) 10⁸',
+          gab: 'Alternativa b) 10⁵ km',
+          res: 'Média = (406.000 + 363.000) / 2 = 384.500 km = 3,845 × 10⁵ km. Nota do slide original: gabarito indicado como b) 10⁵ (pelo critério de 5,5).'
+        },
+        {
+          n: 3,
+          enunciado: 'Um foguete se deslocou, percorrendo, em média, 40.000 km/h. Qual foi a ordem de grandeza do deslocamento, em metros, realizado pelo foguete durante 9 h?',
+          gab: '10⁹ m',
+          res: 'Δs = 40.000 × 9 = 360.000 km = 3,6 × 10⁵ km = 3,6 × 10⁸ m. Como 3,6 ≥ 3,16, a ordem de grandeza é 10⁹ m.'
+        },
+        {
+          n: 4,
+          enunciado: 'Um elevador tem capacidade máxima para 8 pessoas. Supondo cada pessoa com 80 kg, em média, determine a ordem de grandeza, em quilogramas, que o elevador pode transportar.',
+          gab: '10³ kg',
+          res: 'm = 8 × 80 = 640 kg = 6,4 × 10² kg. Como 6,4 ≥ 3,16, a ordem de grandeza é 10³ kg.'
+        },
+        {
+          n: 5,
+          enunciado: 'O intervalo de tempo de 2,4 minutos equivale, no Sistema Internacional de Unidades (SI), a:',
+          alternativas: 'a) 24 s   b) 124 s   c) 144 s   d) 160 s   e) 240 s',
+          gab: 'Alternativa c) 144 s',
+          res: 'No SI, tempo é medido em segundos: Δt = 2,4 × 60 s = 144 s.'
+        },
+        {
+          n: 6,
+          enunciado: 'Como transformamos 1 m³ em cm³?',
+          gab: '1 m³ = 10⁶ cm³ (1.000.000 cm³)',
+          res: 'Como 1 m = 10² cm, elevando os dois lados ao cubo: 1 m³ = (10² cm)³ = 10⁶ cm³.'
+        },
+        {
+          n: 7,
+          enunciado: 'Qual a relação entre o metro cúbico e o litro?',
+          gab: '1 m³ = 1.000 L (1 L = 1 dm³ = 10⁻³ m³)',
+          res: 'Um cubo de 1 m de aresta comporta 10 × 10 × 10 = 1.000 cubos de 1 dm (1 L cada).'
+        },
+        {
+          n: 8,
+          enunciado: 'Qual a ordem de grandeza, em km/h, da velocidade orbital da Terra em torno do Sol? Dado: R = 1,5 × 10⁸ km e v = 2πR / Δt.',
+          alternativas: 'a) 10⁶   b) 10⁵   c) 10⁴   d) 10³   e) 10²',
+          gab: 'Alternativa b) 10⁵ km/h',
+          res: 'Δt ≈ 365 × 24 = 8.760 h. v = (2 × 3,14 × 1,5 × 10⁸) / 8.760 ≈ 1,075 × 10⁵ km/h → ordem de grandeza 10⁵ km/h.'
+        },
+        {
+          n: 9,
+          enunciado: 'Considere que você está viajando a uma velocidade de 1 km/min. Sua velocidade em km/h é:',
+          alternativas: 'a) 3600   b) 1/60   c) 3,6   d) 60   e) 1/3600',
+          gab: 'Alternativa d) 60 km/h',
+          res: 'Em 1 hora há 60 minutos, logo: v = 1 km/min × 60 min/h = 60 km/h.'
+        }
+      ];
+
+      function montarExercicios() {
+        var grid = document.getElementById('grid-exercicios-aquecimento');
+        if (!grid) return;
+        grid.innerHTML = EXERCICIOS.map(function (ex) {
+          return (
+            '<article class="exercicio-card">' +
+              '<div class="badges"><span class="badge badge-primary">Exercício ' + ex.n + '</span><span class="badge badge-muted">SI &amp; Ordem de Grandeza</span></div>' +
+              '<p style="font-size:0.9rem;">' + ex.enunciado + '</p>' +
+              (ex.alternativas ? '<p class="mono" style="font-size:0.8rem;color:var(--text-sec);">' + ex.alternativas + '</p>' : '') +
+              '<div><button type="button" class="btn btn-outline btn-sm" data-toggle-res="res-aq-' + ex.n + '">Revelar Gabarito / Resolução</button></div>' +
+              '<div id="res-aq-' + ex.n + '" class="resolucao-box">' +
+                '<strong>' + ex.gab + '</strong><br />' + ex.res +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // Eventos de navegação
+      document.querySelectorAll('.ato-pill[data-ato]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mostrarAtoPorNumero(btn.getAttribute('data-ato'));
+        });
+      });
+      document.getElementById('btn-ato-ant').addEventListener('click', function () {
+        if (idxAto > 0) mostrarAtoPorNumero(atosVisiveis[idxAto - 1]);
+      });
+      document.getElementById('btn-ato-prox').addEventListener('click', function () {
+        if (idxAto < atosVisiveis.length - 1) mostrarAtoPorNumero(atosVisiveis[idxAto + 1]);
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        var tag = (ev.target && ev.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (ev.key === 'ArrowRight' && idxAto < atosVisiveis.length - 1) {
+          mostrarAtoPorNumero(atosVisiveis[idxAto + 1]);
+        } else if (ev.key === 'ArrowLeft' && idxAto > 0) {
+          mostrarAtoPorNumero(atosVisiveis[idxAto - 1]);
+        }
+      });
+
+      // Inicialização
+      montarExercicios();
+      atualizarNotas();
+      mostrarAtoPorNumero(1);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFIS — Central de Física • Prof. Dr. Pedro Ivo Brasil</title>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body data-base="./" data-pagina="index.html">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Engenharia • 2027</span><span>›</span><strong>Unidades e Módulos</strong>
+        </nav>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <a href="lab-dados.html" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor (amplia tipografia e ativa tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <!-- HERO -->
+      <section class="hero-inicio papel-milimetrado" aria-label="Apresentação CFIS">
+        <div class="hero-esq">
+          <span class="kicker">Física Teórica e Experimental • 1º Semestre • 2027</span>
+          <h1 class="tela-titulo">CFIS — Central de Física</h1>
+          <div class="hero-autor" style="margin-top:0.15rem;">
+            <span><strong>Prof. Dr. Pedro Ivo Brasil</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRADE DE UNIDADES E MÓDULOS -->
+      <section aria-label="Unidades e Módulos da disciplina">
+        <div id="grade-unidades" class="grid-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
+  <script src="dados/config-cfis.js"></script>
+  <script src="dados/estrutura-fisica.js"></script>
+  <script src="assets/js/cfis-core.js"></script>
+  <script src="assets/js/cfis-guru.js"></script>
+  <script src="assets/js/cfis-qrcode.js"></script>
+  <script src="assets/js/cfis-turmas.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var svgCadeadoFechado =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="3" y="11" width="18" height="11" rx="2"></rect>' +
+          '<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>' +
+        '</svg>';
+
+      var svgCadeadoAberto =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="3" y="11" width="18" height="11" rx="2"></rect>' +
+          '<path d="M7 11V7a5 5 0 0 1 9.9-1"></path>' +
+        '</svg>';
+
+      function montarGrade() {
+        var grade = document.getElementById('grade-unidades');
+        var est = window.CFIS_ESTRUTURA;
+        if (!grade || !est || !Array.isArray(est.unidades)) return;
+
+        var html = '';
+        est.unidades.forEach(function (u) {
+          if (!u.visivel) return;
+          var modulosVisiveis = (u.modulos || []).filter(function (m) { return m.visivel !== false; });
+          if (!modulosVisiveis.length) return;
+
+          var uLiberada = window.CFIS.unidadeEstaLiberada(u);
+          var prontos = modulosVisiveis.filter(function (m) { return m.status === 'pronto'; }).length;
+
+          html +=
+            '<article class="unidade-card' + (uLiberada ? '' : ' bloqueada') + '">' +
+              '<div>' +
+                '<div class="unidade-topo">' +
+                  '<div class="badges">' +
+                    '<span class="badge ' + (uLiberada ? 'badge-primary' : 'badge-muted') + '">Unidade ' + u.numero + '</span>' +
+                    '<span class="badge ' + (prontos > 0 && uLiberada ? 'badge-green' : 'badge-muted') + '">' + prontos + '/' + modulosVisiveis.length + ' ativos</span>' +
+                  '</div>' +
+                  '<button type="button" class="btn-cadeado ' + (uLiberada ? 'aberto' : 'fechado') + '" data-cadeado="' + u.id + '" title="' + (uLiberada ? 'Unidade liberada — clique para fechar' : 'Unidade fechada — clique para liberar') + '" aria-label="Gerenciar acesso da Unidade ' + u.numero + '">' +
+                    (uLiberada ? svgCadeadoAberto : svgCadeadoFechado) +
+                  '</button>' +
+                '</div>' +
+                '<h3 class="card-title" style="margin-top:0.55rem;">' + u.titulo + '</h3>' +
+                '<p class="text-sec" style="font-size:0.84rem;">' + u.descricao + '</p>' +
+              '</div>' +
+              '<div class="lista-modulos">';
+
+          modulosVisiveis.forEach(function (m) {
+            var mLiberado = window.CFIS.moduloEstaLiberado(m, u);
+            var pronto = m.status === 'pronto' && m.arquivo;
+            var tags = '';
+            if (m.laboratorioAtivo && m.labResumo) {
+              tags += '<span class="badge badge-primary">Lab: ' + m.labResumo + '</span>';
+            }
+            if (m.tbl) {
+              tags += '<span class="badge badge-amber">' + m.tbl + '</span>';
+            }
+
+            if (uLiberada && mLiberado && pronto) {
+              html +=
+                '<a class="mod-link pronto" href="' + m.arquivo + '">' +
+                  '<div class="mod-link-topo">' +
+                    '<span style="display:flex;align-items:center;gap:0.42rem;"><span class="mod-cod">' + m.codigo + '</span>' + m.titulo + '</span>' +
+                    '<span class="badge badge-green">Abrir →</span>' +
+                  '</div>' +
+                  (tags ? '<div class="mod-link-meta">' + tags + '</div>' : '') +
+                '</a>';
+            } else {
+              html +=
+                '<div class="mod-link indisponivel" aria-disabled="true">' +
+                  '<div class="mod-link-topo">' +
+                    '<span style="display:flex;align-items:center;gap:0.42rem;"><span class="mod-cod">' + m.codigo + '</span>' + m.titulo + '</span>' +
+                    '<span class="badge badge-muted">' + (uLiberada ? 'Em breve' : 'Bloqueado') + '</span>' +
+                  '</div>' +
+                  (tags ? '<div class="mod-link-meta">' + tags + '</div>' : '') +
+                '</div>';
+            }
+          });
+
+          html += '</div></article>';
+        });
+
+        grade.innerHTML = html;
+      }
+
+      document.addEventListener('cfis:acesso-atualizado', montarGrade);
+      document.addEventListener('DOMContentLoaded', function () {
+        montarGrade();
+        var grade = document.getElementById('grade-unidades');
+        if (grade) {
+          grade.addEventListener('click', function (ev) {
+            var btn = ev.target && ev.target.closest ? ev.target.closest('[data-cadeado]') : null;
+            if (!btn) return;
+            window.CFIS.abrirModalCadeado(btn.getAttribute('data-cadeado'));
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

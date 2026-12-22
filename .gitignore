@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Materiais de referência internos (pesados / não usados pelo site)
+referencias/
+
+# Modelos Google Apps Script (mantidos fora do repositório público por segurança)
+scripts/
+
+# Segredos / credenciais locais
+.env
+.env.*
+*.pem
+*.key

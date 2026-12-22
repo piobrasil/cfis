@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CFIS — Central de Física">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#F8FAFC" stroke="#00526B" stroke-width="2.5"/>
+  <text x="32" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="0.5" fill="#00526B">CFIS</text>
+  <!-- Arco parabólico afunilado posicionado abaixo das letras com folga -->
+  <path d="M9 50 Q32 39 55 50 Q32 45.2 9 50 Z" fill="#00526B"/>
+</svg>

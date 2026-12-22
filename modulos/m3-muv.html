@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M3 — MUV &amp; Análise Gráfica • CFIS</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m3-muv.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo"><span>Unidade 1</span><span>›</span><strong>M3 • MUV</strong></nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m3-muv.html&amp;origemNome=M3%20%E2%80%A2%20MUV" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor (amplia tipografia e ativa tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div><strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong><span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span></div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">MUV &amp; Análise Gráfica</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Aceleração constante, funções horárias, Torricelli, inversão de sentido, frenagem e leitura de gráficos $s\times t$, $v\times t$ e $a\times t$.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <section class="tab-panel ativo" data-panel="conceito">
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 5 • Taxa de Variação da Velocidade</span>
+              <h2 class="card-title">Aceleração Escalar &amp; Equação da Velocidade</h2>
+              <div class="latex-block">$$a_m = \frac{\Delta v}{\Delta t} \qquad \left(\mathrm{m/s^2}\right)$$</div>
+              <div class="latex-block">$$v(t) = v_0 + a\,t$$</div>
+              <div class="exemplo-revelavel">
+                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Arranque de $0$ a $108\,\text{km/h}$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
+                <div class="exemplo-revelavel-corpo">Convertendo: $108\,\text{km/h} = 30\,\text{m/s}$. Se atinge essa velocidade em $5\,\text{s}$ a partir do repouso: $a_m = \frac{30 - 0}{5} = \mathbf{6\,\text{m/s}^2}$.</div>
+              </div>
+            </div>
+            <figure class="conceito-ilustra">
+              <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+                <line x1="44" y1="126" x2="328" y2="126" stroke="#334155" stroke-width="2"/>
+                <line x1="44" y1="22" x2="44" y2="126" stroke="#334155" stroke-width="2"/>
+                <line x1="44" y1="98" x2="306" y2="34" stroke="#D97706" stroke-width="3"/>
+                <text x="38" y="102" text-anchor="end" font-size="11" font-family="monospace">v₀</text>
+                <text x="190" y="54" font-size="11.5" font-weight="800" fill="#B45309">inclinação = a</text>
+              </svg>
+              <figcaption class="conceito-ilustra-cap">No MUV, a velocidade varia linearmente com o tempo</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 5 • Regra de Sinais</span>
+              <h2 class="card-title">Movimento Acelerado vs. Retardado</h2>
+              <div class="latex-block">$$v \cdot a > 0 \implies \text{Acelerado} \qquad v \cdot a < 0 \implies \text{Retardado}$$</div>
+              <div class="callout callout-amber">Aceleração negativa <strong>não</strong> significa sempre frear: se $v &lt; 0$ e $a &lt; 0$, o corpo está acelerando no sentido retrógrado!</div>
+              <div class="exemplo-revelavel">
+                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Classificar $v(t) = 20 - 5t$ em $t = 3\,\text{s}$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
+                <div class="exemplo-revelavel-corpo">Temos $a = -5\,\text{m/s}^2$ e $v(3) = 20 - 15 = +5\,\text{m/s}$. Como $v \cdot a = (+5)(-5) = -25 &lt; 0$, o movimento é <strong>retardado</strong>.</div>
+              </div>
+            </div>
+            <figure class="conceito-ilustra">
+              <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="28" width="150" height="94" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+                <text x="95" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#15803D">Acelerado</text>
+                <text x="95" y="88" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#14532D">v &gt; 0, a &gt; 0</text>
+                <text x="95" y="106" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#14532D">ou v &lt; 0, a &lt; 0</text>
+                <rect x="190" y="28" width="150" height="94" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+                <text x="265" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#B91C1C">Retardado</text>
+                <text x="265" y="88" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#7F1D1D">v &gt; 0, a &lt; 0</text>
+                <text x="265" y="106" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#7F1D1D">ou v &lt; 0, a &gt; 0</text>
+              </svg>
+              <figcaption class="conceito-ilustra-cap">O produto $v \cdot a$ decide se a rapidez aumenta ou diminui</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 5 • Equação Horária Quadrática</span>
+              <h2 class="card-title">Posição no MUV &amp; Números Ímpares de Galileu</h2>
+              <div class="latex-block">$$s(t) = s_0 + v_0 t + \frac{1}{2}a\,t^2$$</div>
+              <p class="text-sec">Partindo do repouso ($v_0 = 0$), as distâncias percorridas a cada segundo consecutivo obedecem à razão $1 : 3 : 5 : 7 \dots$ (Galileu).</p>
+            </div>
+            <figure class="conceito-ilustra">
+              <svg viewBox="0 0 360 165" xmlns="http://www.w3.org/2000/svg">
+                <line x1="42" y1="138" x2="328" y2="138" stroke="#334155" stroke-width="2"/>
+                <line x1="42" y1="18" x2="42" y2="138" stroke="#334155" stroke-width="2"/>
+                <path d="M42 128 Q170 116 306 24" fill="none" stroke="#00526B" stroke-width="3"/>
+                <text x="210" y="64" font-size="11.5" font-weight="800" fill="#00526B">Parábola (a &gt; 0)</text>
+              </svg>
+              <figcaption class="conceito-ilustra-cap">Concavidade para cima quando $a &gt; 0$; para baixo quando $a &lt; 0$</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 5 • Eliminando o Tempo</span>
+              <h2 class="card-title">Equação de Torricelli</h2>
+              <div class="latex-block">$$v^2 = v_0^2 + 2\,a\,\Delta s$$</div>
+              <div class="callout callout-primary">Essencial para problemas de <strong>frenagem de emergência</strong> e radares onde o tempo não é informado.</div>
+              <div class="exemplo-revelavel">
+                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Frenagem de $20\,\text{m/s}$ com $-5\,\text{m/s}^2$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
+                <div class="exemplo-revelavel-corpo">Na parada $v = 0$: $0^2 = 20^2 + 2(-5)\Delta s \implies 10\Delta s = 400 \implies \Delta s = \mathbf{40\,\text{m}}$.</div>
+              </div>
+            </div>
+            <figure class="conceito-ilustra">
+              <svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+                <line x1="30" y1="98" x2="330" y2="98" stroke="#475569" stroke-width="3"/>
+                <rect x="40" y="64" width="52" height="28" rx="6" fill="#00526B"/>
+                <rect x="292" y="36" width="12" height="62" fill="#B91C1C"/>
+                <line x1="96" y1="78" x2="278" y2="78" stroke="#D97706" stroke-width="2.6" stroke-dasharray="6,4"/>
+                <text x="187" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">d_parada = v₀² / (2|a|)</text>
+              </svg>
+              <figcaption class="conceito-ilustra-cap">Dobrar a velocidade quadruplica a distância de frenagem!</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 5 de 5 • Leitura Integrada</span>
+              <h2 class="card-title">Áreas &amp; Inclinações nos Gráficos do MUV</h2>
+              <div class="latex-block">$$\text{Área}(v\times t) = \Delta s \qquad \text{Área}(a\times t) = \Delta v$$</div>
+              <div class="latex-block">$$v_m = \frac{v_0 + v_f}{2} \quad (\text{exclusiva do MUV})$$</div>
+            </div>
+            <figure class="conceito-ilustra">
+              <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+                <line x1="32" y1="126" x2="164" y2="126" stroke="#334155" stroke-width="1.8"/>
+                <line x1="32" y1="26" x2="32" y2="126" stroke="#334155" stroke-width="1.8"/>
+                <polygon points="32,126 32,96 144,36 144,126" fill="rgba(217,119,6,0.22)"/>
+                <line x1="32" y1="96" x2="144" y2="36" stroke="#D97706" stroke-width="2.6"/>
+                <text x="90" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">Área(v×t) = Δs</text>
+
+                <line x1="200" y1="126" x2="334" y2="126" stroke="#334155" stroke-width="1.8"/>
+                <line x1="200" y1="26" x2="200" y2="126" stroke="#334155" stroke-width="1.8"/>
+                <rect x="200" y="64" width="112" height="62" fill="rgba(21,128,61,0.20)"/>
+                <line x1="200" y1="64" x2="312" y2="64" stroke="#15803D" stroke-width="2.6"/>
+                <text x="266" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">Área(a×t) = Δv</text>
+              </svg>
+              <figcaption class="conceito-ilustra-cap">Propriedades geométricas fundamentais para Engenharia</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" style="grid-template-columns:repeat(4,minmax(0,1fr));" role="tablist">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="anatomia"><strong class="lab-sel-tit">1. Anatomia MUV</strong><span class="lab-sel-sub">Gráficos $s, v, a$</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="inversao"><strong class="lab-sel-tit">2. Inversão ($v=0$)</strong><span class="lab-sel-sub">Acelerado vs Retardado</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="frenagem"><strong class="lab-sel-tit">3. Torricelli / Radar</strong><span class="lab-sel-sub">Frenagem crítica</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="rebocadores"><strong class="lab-sel-tit">4. Rebocadores A×H</strong><span class="lab-sel-sub">Área sob $v\times t$</span></button>
+        </div>
+
+        <div class="card">
+          <div class="sim-grid" data-lab-pane="anatomia">
+            <div class="canvas-wrap"><canvas id="canvas-m3-ana" width="740" height="430"></canvas></div>
+            <div class="controles-painel">
+              <div class="slider-grupo"><div class="slider-label"><span>$s_0$</span><span class="slider-val" id="val-m3-s0">0 m</span></div><input id="m3-s0" type="range" min="-10" max="60" step="5" value="0" /></div>
+              <div class="slider-grupo"><div class="slider-label"><span>$v_0$</span><span class="slider-val" id="val-m3-v0">4 m/s</span></div><input id="m3-v0" type="range" min="-15" max="20" step="1" value="4" /></div>
+              <div class="slider-grupo"><div class="slider-label"><span>$a$</span><span class="slider-val" id="val-m3-a">2,0 m/s²</span></div><input id="m3-a" type="range" min="-5" max="5" step="0.5" value="2" /></div>
+              <div class="btn-row">
+                <button id="btn-m3-ana-play" type="button" class="btn btn-primary" style="flex:1;">Iniciar / Pausar</button>
+                <button id="btn-m3-ana-reset" type="button" class="btn btn-outline">Reset</button>
+              </div>
+              <div class="telemetria-grid">
+                <div class="telemetria-item"><div class="telemetria-rot">Tempo</div><div class="telemetria-num" id="tel-m3-t">0,0 s</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$s(t)$</div><div class="telemetria-num" id="tel-m3-s">0,0 m</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$v(t)$</div><div class="telemetria-num" id="tel-m3-v">4,0 m/s</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">Regime</div><div class="telemetria-num" id="tel-m3-tipo" style="font-size:0.84rem;">Acelerado</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-grid" data-lab-pane="inversao" style="display:none;">
+            <div class="canvas-wrap"><canvas id="canvas-m3-inv" width="740" height="340"></canvas></div>
+            <div class="controles-painel">
+              <div class="slider-grupo"><div class="slider-label"><span>$v_0$</span><span class="slider-val" id="val-inv-v0">15 m/s</span></div><input id="inv-v0" type="range" min="-15" max="20" step="1" value="15" /></div>
+              <div class="slider-grupo"><div class="slider-label"><span>$a$</span><span class="slider-val" id="val-inv-a">-3,0 m/s²</span></div><input id="inv-a" type="range" min="-5" max="5" step="0.5" value="-3" /></div>
+              <div class="btn-row">
+                <button id="btn-inv-play" type="button" class="btn btn-primary" style="flex:1;">Simular</button>
+                <button id="btn-inv-reset" type="button" class="btn btn-outline">Reset</button>
+              </div>
+              <div class="telemetria-grid">
+                <div class="telemetria-item"><div class="telemetria-rot">Inversão</div><div class="telemetria-num" id="tel-inv-t">5,00 s</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$s(t)$</div><div class="telemetria-num" id="tel-inv-s">0,0 m</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">Regime</div><div class="telemetria-num" id="tel-inv-reg" style="font-size:0.84rem;">Retardado</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-grid" data-lab-pane="frenagem" style="display:none;">
+            <div class="canvas-wrap"><canvas id="canvas-m3-fre" width="740" height="320"></canvas></div>
+            <div class="controles-painel">
+              <div class="slider-grupo"><div class="slider-label"><span>Velocidade $v_0$</span><span class="slider-val" id="val-fre-v0">30 m/s</span></div><input id="fre-v0" type="range" min="10" max="40" step="1" value="30" /></div>
+              <div class="slider-grupo"><div class="slider-label"><span>Frenagem $|a|$</span><span class="slider-val" id="val-fre-a">5,0 m/s²</span></div><input id="fre-a" type="range" min="2" max="12" step="0.5" value="5" /></div>
+              <div class="slider-grupo"><div class="slider-label"><span>Distância $d$</span><span class="slider-val" id="val-fre-d">50 m</span></div><input id="fre-d" type="range" min="20" max="120" step="5" value="50" /></div>
+              <button id="btn-fre-play" type="button" class="btn btn-primary">Executar Frenagem</button>
+              <div class="telemetria-grid">
+                <div class="telemetria-item"><div class="telemetria-rot">$d_{\text{parada}}$</div><div class="telemetria-num" id="tel-fre-dp">90,0 m</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$t_{\text{parada}}$</div><div class="telemetria-num" id="tel-fre-tp">6,00 s</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$v_{\text{radar}}$</div><div class="telemetria-num" id="tel-fre-vf">72,0 km/h</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-grid" data-lab-pane="rebocadores" style="display:none;">
+            <div class="canvas-wrap"><canvas id="canvas-m3-reb" width="740" height="340"></canvas></div>
+            <div class="controles-painel">
+              <p class="text-sec" style="font-size:0.84rem;">Compare o deslocamento acumulado ($\Delta s = \text{Área}$) dos modelos <strong>A</strong> e <strong>H</strong> ao longo de $30\,\text{s}$.</p>
+              <div class="btn-row">
+                <button id="btn-reb-play" type="button" class="btn btn-primary" style="flex:1;">Reproduzir</button>
+                <button id="btn-reb-reset" type="button" class="btn btn-outline">Reset</button>
+              </div>
+              <div class="telemetria-grid">
+                <div class="telemetria-item"><div class="telemetria-rot">Tempo</div><div class="telemetria-num" id="tel-reb-t">0,0 s</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$\Delta s_A$</div><div class="telemetria-num" id="tel-reb-a">0,0 m</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$\Delta s_H$</div><div class="telemetria-num" id="tel-reb-h">0,0 m</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">Diferença</div><div class="telemetria-num" id="tel-reb-dif">0,0 m</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div><span class="kicker">Roteiro Prático • Plano Inclinado</span><h2 class="card-title">Plano Inclinado com Smartphone / Phyphox</h2></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M3</button>
+              <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m3-muv.html&amp;origemNome=M3%20%E2%80%A2%20MUV" class="btn btn-amber">Abrir no Laboratório de Dados (Preset MRUV) →</a>
+            </div>
+          </div>
+          <p class="text-sec" style="margin-top:0.65rem;">Solte um carrinho em rampa com inclinação fixa e meça $\Delta s$ e $t$. No Laboratório de Dados, linearize o eixo X em $t^2$: da reta $\Delta s = \frac{a}{2}t^2$, obtenha a aceleração $a = 2 \times \text{coeficiente angular}$.</p>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1–SP4)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M3',
+      titulo: 'MUV & Análise Gráfica',
+      resumo: 'Aceleração escalar constante, movimento acelerado vs retardado, inversão de sentido, funções horárias v(t) e s(t), Torricelli, frenagem e leitura de gráficos s×t, v×t e a×t.',
+      equacoes: ['v(t) = v₀ + a t', 's(t) = s₀ + v₀ t + ½ a t²', 'v² = v₀² + 2 a Δs', 'Δs = Área(v×t)'],
+      topicos: ['Aceleração', 'Torricelli', 'Frenagem', 'Análise Gráfica']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m3-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m3-labs.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.CFIS_PRATICA.iniciar({ dados: window.M3_QUESTOES, storageKey: 'cfis_m3_banco_v1' });
+      var bv = document.getElementById('btn-bancada-voltar');
+      if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+  </script>
+</body>
+</html>

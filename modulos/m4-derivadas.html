@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M4 — Derivadas na Cinemática &amp; Otimização • CFIS</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m4-derivadas.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo"><span>Unidade 1</span><span>›</span><strong>M4 • Derivadas</strong></nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m4-derivadas.html&amp;origemNome=M4%20%E2%80%A2%20Derivadas" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor (amplia tipografia e ativa tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div><strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong><span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span></div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">Derivadas na Cinemática &amp; Otimização</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Velocidade e aceleração instantâneas como derivadas, regra da potência, pontos críticos e otimização energética na Engenharia.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <section class="tab-panel ativo" data-panel="conceito">
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Da Secante à Tangente</span>
+              <h2 class="card-title">Velocidade Instantânea como Derivada</h2>
+              <div class="latex-block">$$v(t) = \lim_{\Delta t \to 0}\frac{s(t+\Delta t)-s(t)}{\Delta t} = \frac{ds}{dt}$$</div>
+            </div>
+            <figure class="conceito-ilustra">
+              <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+                <line x1="36" y1="130" x2="330" y2="130" stroke="#334155" stroke-width="1.8"/>
+                <line x1="36" y1="20" x2="36" y2="130" stroke="#334155" stroke-width="1.8"/>
+                <path d="M40 124 Q180 112 310 26" fill="none" stroke="#00526B" stroke-width="2.8"/>
+                <line x1="120" y1="108" x2="292" y2="28" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3"/>
+                <line x1="130" y1="124" x2="296" y2="48" stroke="#15803D" stroke-width="2.4"/>
+                <circle cx="195" cy="84" r="5" fill="#15803D"/>
+                <text x="195" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">Tangente = v(t)</text>
+              </svg>
+              <figcaption class="conceito-ilustra-cap">Quando $\Delta t \to 0$, a inclinação da secante vira a tangente</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Segunda Derivada</span>
+              <h2 class="card-title">Aceleração &amp; Regra da Potência</h2>
+              <div class="latex-block">$$a(t) = \frac{dv}{dt} = \frac{d^2s}{dt^2}$$</div>
+              <div class="latex-block">$$\frac{d}{dt}\left(c\,t^n\right) = c\,n\,t^{n-1}$$</div>
+              <div class="exemplo-revelavel">
+                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Derivar $s(t) = 2t^3 - 6t^2 + 10$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
+                <div class="exemplo-revelavel-corpo">$v(t) = \frac{ds}{dt} = 6t^2 - 12t$ e $a(t) = \frac{dv}{dt} = 12t - 12$. Em $t = 2\,\text{s}$: $v(2) = 0$ e $a(2) = \mathbf{12\,\text{m/s}^2}$.</div>
+              </div>
+            </div>
+            <figure class="conceito-ilustra">
+              <svg viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="34" width="84" height="60" rx="10" fill="#EBF5F8" stroke="#00526B" stroke-width="2"/>
+                <text x="62" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#00526B" font-family="monospace">s(t)</text>
+                <path d="M108 64 L132 64" stroke="#D97706" stroke-width="2.5"/><polygon points="136,64 128,59 128,69" fill="#D97706"/>
+                <rect x="138" y="34" width="84" height="60" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+                <text x="180" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#B45309" font-family="monospace">v(t)</text>
+                <path d="M226 64 L250 64" stroke="#15803D" stroke-width="2.5"/><polygon points="254,64 246,59 246,69" fill="#15803D"/>
+                <rect x="256" y="34" width="84" height="60" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+                <text x="298" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#15803D" font-family="monospace">a(t)</text>
+              </svg>
+              <figcaption class="conceito-ilustra-cap">Cadeia de derivação temporal na Cinemática</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Extremos</span>
+              <h2 class="card-title">Pontos Críticos ($v = 0$): Máximos e Mínimos</h2>
+              <div class="latex-block">$$f'(x^*) = 0 \implies \begin{cases} f''(x^*) < 0 & (\text{máximo local}) \\ f''(x^*) > 0 & (\text{mínimo local}) \end{cases}$$</div>
+            </div>
+            <figure class="conceito-ilustra">
+              <svg viewBox="0 0 360 145" xmlns="http://www.w3.org/2000/svg">
+                <path d="M36 116 Q116 14 180 76 T324 38" fill="none" stroke="#00526B" stroke-width="2.8"/>
+                <circle cx="112" cy="48" r="5.5" fill="#B91C1C"/>
+                <line x1="82" y1="48" x2="142" y2="48" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4,2"/>
+                <circle cx="248" cy="100" r="5.5" fill="#15803D"/>
+                <line x1="218" y1="100" x2="278" y2="100" stroke="#15803D" stroke-width="1.8" stroke-dasharray="4,2"/>
+                <text x="112" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">Máx (a&lt;0)</text>
+                <text x="248" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Mín (a&gt;0)</text>
+              </svg>
+              <figcaption class="conceito-ilustra-cap">Tangente horizontal nos pontos de inversão ou extremos</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • ODS 7</span>
+              <h2 class="card-title">Otimização &amp; Eficiência Energética</h2>
+              <p class="text-sec">Modelos de consumo por quilômetro combinam perdas fixas ($\alpha/v$) e arrasto aerodinâmico ($\beta v^2$). A derivada aponta a velocidade mais econômica:</p>
+              <div class="latex-block">$$C(v) = \frac{\alpha}{v} + \beta v^2 \implies C'(v^*) = 0$$</div>
+              <div class="exemplo-revelavel">
+                <button type="button" class="exemplo-revelavel-topo" aria-expanded="false"><span>Exemplo resolvido — Consumo mínimo com $\alpha = 1600$, $\beta = 0{,}002$</span><span class="exemplo-revelavel-hint">▸ Clique para revelar</span></button>
+                <div class="exemplo-revelavel-corpo">$C'(v) = -\frac{1600}{v^2} + 0{,}004v = 0 \implies v^3 = 400.000 \implies v^* \approx \mathbf{73{,}7\,\text{km/h}}$.</div>
+              </div>
+            </div>
+            <figure class="conceito-ilustra">
+              <svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+                <path d="M44 26 Q142 150 326 42" fill="none" stroke="#00526B" stroke-width="2.8"/>
+                <circle cx="170" cy="96" r="6" fill="#15803D"/>
+                <text x="170" y="124" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">Velocidade ótima v*</text>
+              </svg>
+              <figcaption class="conceito-ilustra-cap">Menor consumo energético reduz emissões e custo operacional</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" style="grid-template-columns:repeat(3,minmax(0,1fr));" role="tablist">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="tangente"><strong class="lab-sel-tit">1. Secante → Tangente</strong><span class="lab-sel-sub">Limite $\Delta t \to 0$</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="poli"><strong class="lab-sel-tit">2. Polinômio Cinemático</strong><span class="lab-sel-sub">Gráficos $s, v, a$</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="otm"><strong class="lab-sel-tit">3. Otimizador ODS 7</strong><span class="lab-sel-sub">Consumo mínimo $C(v)$</span></button>
+        </div>
+
+        <div class="card">
+          <div class="sim-grid" data-lab-pane="tangente">
+            <div class="canvas-wrap"><canvas id="canvas-m4-tan" width="740" height="340"></canvas></div>
+            <div class="controles-painel">
+              <div class="slider-grupo"><div class="slider-label"><span>Instante $t_0$</span><span class="slider-val" id="val-tan-t0">2,0 s</span></div><input id="tan-t0" type="range" min="0.5" max="4.5" step="0.1" value="2.0" /></div>
+              <div class="slider-grupo"><div class="slider-label"><span>Intervalo $\Delta t$</span><span class="slider-val" id="val-tan-dt">2,00 s</span></div><input id="tan-dt" type="range" min="0.05" max="3.0" step="0.05" value="2.0" /></div>
+              <div class="telemetria-grid">
+                <div class="telemetria-item"><div class="telemetria-rot">$v_m$ (secante)</div><div class="telemetria-num" id="tel-tan-sec">3,00 m/s</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$v(t_0)$ (tang.)</div><div class="telemetria-num" id="tel-tan-inst">2,00 m/s</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">Diferença</div><div class="telemetria-num" id="tel-tan-err">1,00 m/s</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-grid" data-lab-pane="poli" style="display:none;">
+            <div class="canvas-wrap"><canvas id="canvas-m4-poli" width="740" height="380"></canvas></div>
+            <div class="controles-painel">
+              <div class="slider-grupo"><div class="slider-label"><span>$c_1$ (termo $t$)</span><span class="slider-val" id="val-poli-c1">6,0</span></div><input id="poli-c1" type="range" min="-15" max="15" step="1" value="6" /></div>
+              <div class="slider-grupo"><div class="slider-label"><span>$c_2$ (termo $t^2$)</span><span class="slider-val" id="val-poli-c2">-3,0</span></div><input id="poli-c2" type="range" min="-6" max="6" step="0.5" value="-3" /></div>
+              <div class="slider-grupo"><div class="slider-label"><span>$c_3$ (termo $t^3$)</span><span class="slider-val" id="val-poli-c3">0,4</span></div><input id="poli-c3" type="range" min="-1" max="1" step="0.1" value="0.4" /></div>
+            </div>
+          </div>
+
+          <div class="sim-grid" data-lab-pane="otm" style="display:none;">
+            <div class="canvas-wrap"><canvas id="canvas-m4-otm" width="740" height="340"></canvas></div>
+            <div class="controles-painel">
+              <div class="slider-grupo"><div class="slider-label"><span>Velocidade $v$</span><span class="slider-val" id="val-otm-v">60 km/h</span></div><input id="otm-v" type="range" min="25" max="135" step="1" value="60" /></div>
+              <div class="telemetria-grid">
+                <div class="telemetria-item"><div class="telemetria-rot">Consumo</div><div class="telemetria-num" id="tel-otm-c">33,9 Wh/km</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$C'(v)$</div><div class="telemetria-num" id="tel-otm-dc">-0,204</div></div>
+                <div class="telemetria-item"><div class="telemetria-rot">$v^*$ ótimo</div><div class="telemetria-num" id="tel-otm-opt">73,7 km/h</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div><span class="kicker">Roteiro Prático • Cálculo Experimental</span><h2 class="card-title">Análise de Perfis de Velocidade (Phyphox)</h2></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M4</button>
+              <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m4-derivadas.html&amp;origemNome=M4%20%E2%80%A2%20Derivadas" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
+            </div>
+          </div>
+          <p class="text-sec" style="margin-top:0.65rem;">Ajuste uma curva quadrática aos dados de posição obtidos com o smartphone e derive analiticamente a função obtida para estimar a velocidade instantânea em qualquer ponto da trajetória.</p>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M4',
+      titulo: 'Derivadas na Cinemática & Otimização',
+      resumo: 'Velocidade instantânea v=ds/dt, aceleração a=dv/dt, regra da potência, pontos críticos (máximos/mínimos) e otimização energética (ODS 7).',
+      equacoes: ['v(t) = ds/dt', 'a(t) = dv/dt = d²s/dt²', 'd(t^n)/dt = n t^(n-1)'],
+      topicos: ['Derivada', 'Tangente', 'Pontos Críticos', 'Otimização ODS 7']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m4-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m4-labs.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.CFIS_PRATICA.iniciar({ dados: window.M4_QUESTOES, storageKey: 'cfis_m4_banco_v1' });
+      var bv = document.getElementById('btn-bancada-voltar');
+      if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+  </script>
+</body>
+</html>

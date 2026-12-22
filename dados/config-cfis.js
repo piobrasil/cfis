@@ -1,0 +1,32 @@
+/* =========================================================================
+   CFIS — Central de Física • Configurações Gerais
+   Prof. Dr. Pedro Ivo Brasil
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  window.CFIS_CONFIG = {
+    sigla: 'CFIS',
+    titulo: 'CFIS — Central de Física',
+    subtitulo: 'Física Teórica e Experimental para o 1º semestre das Engenharias — 2027',
+    professor: {
+      nome: 'Prof. Dr. Pedro Ivo Brasil',
+      email: 'pedro.brasil@fho.edu.br',
+      foto: 'assets/img/prof-pedro-ivo.png',
+      apresentacao: 'Doutor em Física e docente de Ciências Exatas e Engenharia. Apaixonado por conectar modelagem matemática, experimentação de bancada e tecnologia para formar engenheiros críticos e práticos.'
+    },
+    semestrePadrao: '2027/1',
+    // Controla a exibição do Ato 4 (Mentoria de Turma) na Aula Inaugural
+    exibirMentoria: true,
+    // URL do Google Apps Script Web App implantado a partir de scripts/cfis-forms-gas.gs
+    // Se vazia (''), o fluxo "+ Nova Turma" entra automaticamente em Modo Demonstração Local.
+    formsWebAppUrl: '',
+    // URL do Google Apps Script Web App implantado a partir de scripts/cfis-guru-gas.gs (Proxy Gemini)
+    // Se vazia (''), o Guru atua em Modo Offline/Demo com dicas socráticas locais e cópia de prompt.
+    guruWebAppUrl: '',
+    // Senha local do professor para desbloqueio rápido dos cadeados em sala (Base64 de "cfis")
+    senhaProfessorB64: 'Y2Zpcw==',
+    // Versão do armazenamento local
+    storageVersion: 'v1'
+  };
+})();

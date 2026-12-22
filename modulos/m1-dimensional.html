@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M1 — Análise Dimensional ("Momento LEGO") • CFIS</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m1-dimensional.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo"><span>Unidade 1</span><span>›</span><strong>M1 • Dimensional</strong></nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?origem=modulos/m1-dimensional.html&amp;origemNome=M1%20%E2%80%A2%20Dimensional" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor (amplia tipografia e ativa tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div><strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong><span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span></div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">Análise Dimensional ("Momento LEGO")</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Dimensões fundamentais $[M]$, $[L]$, $[T]$, princípio da homogeneidade, validação de equações e escalonamento em Engenharia.</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada Experimental</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <section class="tab-panel ativo" data-panel="conceito">
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • O "Momento LEGO"</span>
+              <h2 class="card-title">Dimensões Fundamentais: $[M]$, $[L]$, $[T]$</h2>
+              <p class="text-sec">Toda grandeza da Mecânica pode ser desmontada em apenas três peças básicas, combinadas com expoentes inteiros ou fracionários:</p>
+              <div class="latex-block">$$[G] = M^a \cdot L^b \cdot T^c$$</div>
+              <div class="exdes-box" data-exdes="m1-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-blocos" title="Clique para combinar os blocos fundamentais">
+              <svg viewBox="0 0 360 148" xmlns="http://www.w3.org/2000/svg">
+                <g class="svg-step on" data-step="0" id="m1-fig-bM">
+                  <rect x="44" y="24" width="44" height="10" rx="3" fill="#00526B"/>
+                  <rect x="26" y="34" width="88" height="80" rx="10" fill="#EBF5F8" stroke="#00526B" stroke-width="2.5"/>
+                  <text x="70" y="76" text-anchor="middle" font-size="24" font-weight="900" fill="#00526B" font-family="monospace">M</text>
+                  <text id="m1-fig-eM" x="92" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#00526B" font-family="monospace">1</text>
+                  <text x="70" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#00526B">Massa (kg)</text>
+                </g>
+                <g class="svg-step on" data-step="0" id="m1-fig-bL">
+                  <rect x="158" y="24" width="44" height="10" rx="3" fill="#D97706"/>
+                  <rect x="136" y="34" width="88" height="80" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+                  <text x="180" y="76" text-anchor="middle" font-size="24" font-weight="900" fill="#B45309" font-family="monospace">L</text>
+                  <text id="m1-fig-eL" x="202" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#B45309" font-family="monospace">1</text>
+                  <text x="180" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">Compr. (m)</text>
+                </g>
+                <g class="svg-step on" data-step="0" id="m1-fig-bT">
+                  <rect x="268" y="24" width="44" height="10" rx="3" fill="#15803D"/>
+                  <rect x="246" y="34" width="88" height="80" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2.5"/>
+                  <text x="290" y="76" text-anchor="middle" font-size="24" font-weight="900" fill="#15803D" font-family="monospace">T</text>
+                  <text id="m1-fig-eT" x="312" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#15803D" font-family="monospace">1</text>
+                  <text x="290" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Tempo (s)</text>
+                </g>
+                <text x="125" y="79" text-anchor="middle" font-size="16" font-weight="900" fill="#64748B">×</text>
+                <text x="235" y="79" text-anchor="middle" font-size="16" font-weight="900" fill="#64748B">×</text>
+                <text id="m1-fig-bLbl" x="180" y="137" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00526B">Tijolos fundamentais da Mecânica</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-blocos">$[M],\; [L],\; [T]$ — base universal</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-blocos">▶ Combinar blocos</button>
+                <span class="ilustra-passo-ind" id="ind-m1-blocos">Base (1/4)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Clique para combinar os blocos em Força, Energia e Potência</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Regra de Ouro</span>
+              <h2 class="card-title">Princípio da Homogeneidade Dimensional</h2>
+              <p class="text-sec">Só podemos <strong>somar, subtrair ou igualar</strong> termos que possuam exatamente a mesma dimensão física.</p>
+              <div class="latex-block">$$[A] + [B] = [C] \implies [A] = [B] = [C]$$</div>
+              <div class="callout callout-amber">Constantes puras ($\pi$, $2$, $1/2$, $\sin\theta$) são <strong>adimensionais</strong>.</div>
+              <div class="exdes-box" data-exdes="m1-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-balanca" title="Clique para alternar entre equação equilibrada e armadilha">
+              <svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+                <line x1="180" y1="36" x2="180" y2="122" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="138" y1="122" x2="222" y2="122" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+                <g id="m1-fig-beam" style="transform-origin:180px 48px;transition:transform 0.45s cubic-bezier(.22,1,.36,1);transform:rotate(0deg);">
+                  <line x1="60" y1="48" x2="300" y2="48" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                  <text x="91" y="38" text-anchor="middle" font-size="10" font-weight="800" fill="#00526B" font-family="sans-serif">LHS (1º membro)</text>
+                  <rect x="38" y="56" width="106" height="44" rx="8" fill="#EBF5F8" stroke="#00526B" stroke-width="2.2"/>
+                  <text id="m1-fig-lhs" x="91" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="#00526B" font-family="monospace">[ L ]</text>
+                  <text x="269" y="38" text-anchor="middle" font-size="10" font-weight="800" fill="#475569" font-family="sans-serif">RHS (2º membro)</text>
+                  <rect id="m1-fig-rhs-box" x="216" y="56" width="106" height="44" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2.2"/>
+                  <text id="m1-fig-rhs" x="269" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="#15803D" font-family="monospace">[ L ]</text>
+                </g>
+                <circle cx="180" cy="48" r="6" fill="#00526B"/>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-balanca">✓ $s = s_0 + v_0 t + \tfrac{1}{2}at^2 \implies [L] = [L]$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-balanca">▶ Testar outra equação</button>
+                <span class="ilustra-passo-ind" id="ind-m1-balanca">Homogênea (1/2)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Equilíbrio dimensional obrigatório em qualquer lei física</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Tabela de Referência</span>
+              <h2 class="card-title">Principais Grandezas Derivadas</h2>
+              <div class="latex-block">$$[v]=L T^{-1}\quad|\quad [a]=L T^{-2}\quad|\quad [F]=M L T^{-2}$$</div>
+              <div class="latex-block">$$[E]=M L^2 T^{-2}\quad|\quad [P_{\text{pot}}]=M L^2 T^{-3}\quad|\quad [p]=M L^{-1} T^{-2}$$</div>
+              <div class="exdes-box" data-exdes="m1-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-tabela" title="Clique para percorrer cada grandeza derivada">
+              <svg viewBox="0 0 360 156" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="10" width="332" height="136" rx="10" fill="#FFFFFF" stroke="#B8DCE6" stroke-width="1.8"/>
+                <g class="svg-step on" data-step="0">
+                  <rect x="26" y="20" width="308" height="26" rx="6" fill="#EBF5F8"/>
+                  <text x="38" y="37" font-size="12" font-family="sans-serif" font-weight="800" fill="#00526B">Força (N)</text>
+                  <text x="322" y="37" text-anchor="end" font-size="11.5" font-family="monospace" font-weight="800" fill="#00526B">M · L · T⁻²</text>
+                </g>
+                <g class="svg-step dim" data-step="1">
+                  <rect x="26" y="50" width="308" height="26" rx="6" fill="#FFFBEB"/>
+                  <text x="38" y="67" font-size="12" font-family="sans-serif" font-weight="800" fill="#B45309">Energia (J)</text>
+                  <text x="322" y="67" text-anchor="end" font-size="11.5" font-family="monospace" font-weight="800" fill="#B45309">M · L² · T⁻²</text>
+                </g>
+                <g class="svg-step dim" data-step="2">
+                  <rect x="26" y="80" width="308" height="26" rx="6" fill="#F0FDF4"/>
+                  <text x="38" y="97" font-size="12" font-family="sans-serif" font-weight="800" fill="#15803D">Potência (W)</text>
+                  <text x="322" y="97" text-anchor="end" font-size="11.5" font-family="monospace" font-weight="800" fill="#15803D">M · L² · T⁻³</text>
+                </g>
+                <g class="svg-step dim" data-step="3">
+                  <rect x="26" y="110" width="308" height="26" rx="6" fill="#F1F5F9"/>
+                  <text x="38" y="127" font-size="12" font-family="sans-serif" font-weight="800" fill="#334155">Pressão (Pa)</text>
+                  <text x="322" y="127" text-anchor="end" font-size="11.5" font-family="monospace" font-weight="800" fill="#334155">M · L⁻¹ · T⁻²</text>
+                </g>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-tabela">$1\,\text{N} = 1\,\text{kg}\cdot\text{m}\cdot\text{s}^{-2}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-tabela">▶ Destacar próxima</button>
+                <span class="ilustra-passo-ind" id="ind-m1-tabela">Força (1/4)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Tradução direta entre dimensões e unidades do SI</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Poder Preditivo</span>
+              <h2 class="card-title">Descobrindo Leis Físicas: Pêndulo Simples</h2>
+              <p class="text-sec">Supondo $T = k\, m^a L^b g^c$, igualando os expoentes de $M$, $L$ e $T$ descobrimos que $a=0$, $b=1/2$, $c=-1/2$:</p>
+              <div class="latex-block">$$T = 2\pi\sqrt{\frac{L}{g}}$$</div>
+              <div class="callout callout-green">O período <strong>não depende da massa $m$</strong>!</div>
+              <div class="exdes-box" data-exdes="m1-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-pendulo" title="Clique para comparar L, 4L e 3m no pêndulo">
+              <svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg">
+                <rect x="108" y="14" width="144" height="10" rx="3" fill="#334155"/>
+                <line x1="180" y1="24" x2="180" y2="140" stroke="#CBD5E1" stroke-dasharray="4,3" stroke-width="1.5"/>
+                <path d="M138 78 A68 68 0 0 0 222 78" fill="none" stroke="#CBD5E1" stroke-dasharray="3,3" stroke-width="1.4"/>
+                <g id="m1-fig-pend" style="transform-origin:180px 24px;transition:transform 0.55s cubic-bezier(.22,1,.36,1);transform:rotate(-24deg);">
+                  <line id="m1-fig-fio" x1="180" y1="24" x2="180" y2="88" stroke="#00526B" stroke-width="2.8"/>
+                  <circle id="m1-fig-bob" cx="180" cy="88" r="11" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+                <text id="m1-fig-pstat" x="180" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#00526B">Caso base: fio curto, massa 1 kg</text>
+              </svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-pendulo">$L=1\,\text{m},\; m=1\,\text{kg} \implies T = 2{,}01\,\text{s}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-pendulo">▶ Alterar $L$ / $m$</button>
+                <span class="ilustra-passo-ind" id="ind-m1-pendulo">Base (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Análise dimensional prevê a dependência exata de $L$ e $g$</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" style="grid-template-columns:repeat(3,minmax(0,1fr));" role="tablist">
+          <button type="button" class="lab-sel-btn ativo" data-lab-id="lego"><strong class="lab-sel-tit">1. Montador LEGO</strong><span class="lab-sel-sub">Combine $[M]^a [L]^b [T]^c$</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="eq"><strong class="lab-sel-tit">2. Balança Dimensional</strong><span class="lab-sel-sub">Teste homogeneidade</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="pendulo"><strong class="lab-sel-tit">3. Pêndulo Simples</strong><span class="lab-sel-sub">Independência da massa</span></button>
+        </div>
+
+        <div class="card">
+          <!-- BANCADA 1: MONTADOR LEGO DIMENSIONAL -->
+          <div class="lab-hero-stage" data-lab-pane="lego">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-lego-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-lego-mode="desafio">Desafio LEGO</button>
+              </div>
+              <div class="lab-piece-group">
+                <span class="lab-group-lbl">Presets</span>
+                <button type="button" class="lab-chip ativo" data-lego-preset="1,1,-2">Força</button>
+                <button type="button" class="lab-chip" data-lego-preset="1,2,-2">Energia</button>
+                <button type="button" class="lab-chip" data-lego-preset="1,2,-3">Potência</button>
+                <button type="button" class="lab-chip" data-lego-preset="1,-1,-2">Pressão</button>
+                <button type="button" class="lab-chip" data-lego-preset="1,-3,0">Densidade</button>
+                <button type="button" class="lab-chip" data-lego-preset="0,1,-1">Velocidade</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="lego" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="canvas-m1-lego" width="960" height="380" aria-label="Montador LEGO dimensional com blocos M, L e T"></canvas>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;">
+                <span class="mono" style="font-size:0.82rem;font-weight:800;color:#00526B;white-space:nowrap;">[M]ᵃ:</span>
+                <input id="lego-a" type="range" min="-2" max="2" step="1" value="1" aria-label="Expoente de Massa" />
+                <span class="mono" id="val-lego-a" style="font-size:0.86rem;font-weight:800;color:#00526B;min-width:24px;">1</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;">
+                <span class="mono" style="font-size:0.82rem;font-weight:800;color:#B45309;white-space:nowrap;">[L]ᵇ:</span>
+                <input id="lego-b" type="range" min="-3" max="3" step="1" value="1" aria-label="Expoente de Comprimento" />
+                <span class="mono" id="val-lego-b" style="font-size:0.86rem;font-weight:800;color:#B45309;min-width:24px;">1</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;">
+                <span class="mono" style="font-size:0.82rem;font-weight:800;color:#15803D;white-space:nowrap;">[T]ᶜ:</span>
+                <input id="lego-c" type="range" min="-3" max="2" step="1" value="-2" aria-label="Expoente de Tempo" />
+                <span class="mono" id="val-lego-c" style="font-size:0.86rem;font-weight:800;color:#15803D;min-width:24px;">-2</span>
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi destaque">
+                <span class="lab-kpi-lbl">Grandeza</span>
+                <span class="lab-kpi-val" id="tel-lego-nome" style="font-size:0.95rem;">Força (Newton)</span>
+                <span class="lab-kpi-sub">combinação atual</span>
+              </div>
+              <div class="lab-kpi">
+                <span class="lab-kpi-lbl">Equação Dimensional</span>
+                <span class="lab-kpi-val" id="tel-lego-dim" style="font-size:0.95rem;">[ M · L · T⁻² ]</span>
+                <span class="lab-kpi-sub">base [M] [L] [T]</span>
+              </div>
+              <div class="lab-kpi">
+                <span class="lab-kpi-lbl">Unidade SI</span>
+                <span class="lab-kpi-val" id="tel-lego-si" style="font-size:0.92rem;">N (kg·m/s²)</span>
+                <span class="lab-kpi-sub">sistema internacional</span>
+              </div>
+              <div class="lab-kpi">
+                <span class="lab-kpi-lbl">Expoentes (a, b, c)</span>
+                <span class="lab-kpi-val" id="tel-lego-exp">(1, 1, −2)</span>
+                <span class="lab-kpi-sub">Mᵃ · Lᵇ · Tᶜ</span>
+              </div>
+            </div>
+
+            <div class="lab-challenge-box" id="lego-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div>
+                  <strong style="color:#92400E;font-size:0.95rem;">Desafio LEGO Dimensional</strong>
+                  <span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="lego-chal-enunciado">Ajuste os sliders a, b, c para montar a grandeza pedida.</span>
+                </div>
+                <span class="mono" id="lego-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <button type="button" class="btn btn-amber btn-sm" id="btn-lego-check">Verificar montagem</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-lego-new">Nova grandeza</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-lego-hint">Ver dica</button>
+              </div>
+              <div id="lego-feedback" class="lab-feedback" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 2: BALANÇA DIMENSIONAL -->
+          <div class="lab-hero-stage" data-lab-pane="eq" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-eq-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-eq-mode="desafio">Desafio de Diagnóstico</button>
+              </div>
+              <div class="lab-piece-group" style="flex:1;min-width:220px;">
+                <span class="lab-group-lbl">Equação</span>
+                <select id="eq-select" class="select-cfis" style="padding:0.32rem 0.65rem;font-size:0.84rem;max-width:340px;">
+                  <option value="0">s = s₀ + v·t + ½·a·t²</option>
+                  <option value="1">v = v₀ + a·t² (armadilha!)</option>
+                  <option value="2">F = m·a</option>
+                  <option value="3">E = ½·m·v²</option>
+                  <option value="4">P = m·v² / t</option>
+                  <option value="5">v² = v₀² + 2·a·Δs</option>
+                  <option value="6">p = m·v² / V (armadilha!)</option>
+                  <option value="7">T = 2π·√(L / g)</option>
+                </select>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="eq" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="canvas-m1-eq" width="960" height="380" aria-label="Balança dimensional comparando LHS e RHS"></canvas>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi">
+                <span class="lab-kpi-lbl">Lado Esquerdo [LHS]</span>
+                <span class="lab-kpi-val" id="tel-eq-lhs">[ L ]</span>
+                <span class="lab-kpi-sub">dimensão do 1º membro</span>
+              </div>
+              <div class="lab-kpi">
+                <span class="lab-kpi-lbl">Lado Direito [RHS]</span>
+                <span class="lab-kpi-val" id="tel-eq-rhs">[ L ]</span>
+                <span class="lab-kpi-sub">dimensão do 2º membro</span>
+              </div>
+              <div class="lab-kpi destaque">
+                <span class="lab-kpi-lbl">Status</span>
+                <span class="lab-kpi-val" id="tel-eq-status">Homogênea</span>
+                <span class="lab-kpi-sub" id="tel-eq-sub">equilíbrio dimensional</span>
+              </div>
+              <div class="lab-kpi">
+                <span class="lab-kpi-lbl">Catálogo</span>
+                <span class="lab-kpi-val" id="tel-eq-idx">1 / 8</span>
+                <span class="lab-kpi-sub">clássicas e armadilhas</span>
+              </div>
+            </div>
+
+            <div class="lab-challenge-box" id="eq-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div>
+                  <strong style="color:#92400E;font-size:0.95rem;">Desafio de Homogeneidade</strong>
+                  <span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;">Analise a equação exibida na balança e julgue sua consistência dimensional:</span>
+                </div>
+                <span class="mono" id="eq-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-eq-ok">✓ Homogênea</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-eq-bad">✕ Inconsistente</button>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-eq-next">Próxima equação</button>
+              </div>
+              <div id="eq-feedback" class="lab-feedback" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- BANCADA 3: PÊNDULO SIMPLES -->
+          <div class="lab-hero-stage" data-lab-pane="pendulo" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Modo</span>
+                <button type="button" class="lab-chip ativo" data-pend-mode="explorar">Explorar</button>
+                <button type="button" class="lab-chip amber" data-pend-mode="desafio">Desafio</button>
+              </div>
+              <div class="lab-mode-group">
+                <span class="lab-group-lbl">Gravidade</span>
+                <button type="button" class="lab-chip" data-pend-g="1.6">Lua (1,6)</button>
+                <button type="button" class="lab-chip" data-pend-g="3.7">Marte (3,7)</button>
+                <button type="button" class="lab-chip ativo" data-pend-g="9.8">Terra (9,8)</button>
+                <button type="button" class="lab-chip" data-pend-g="24.8">Júpiter (24,8)</button>
+              </div>
+              <div class="lab-mode-group">
+                <button type="button" class="lab-chip" id="btn-pend-ghost" title="Exibe um segundo pêndulo fantasma com massa 3× maior em fase">Comparar Massa 3×: OFF</button>
+                <button type="button" class="lab-chip" id="btn-pend-toggle">Pausar</button>
+                <button type="button" class="lab-chip" id="btn-pend-reset">Reset</button>
+              </div>
+              <button type="button" class="lab-btn-sobre" data-lab-guia="pendulo" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
+            </div>
+
+            <div class="lab-canvas-interactive">
+              <canvas id="canvas-m1-pend" width="960" height="380" aria-label="Simulação animada de pêndulo simples"></canvas>
+            </div>
+
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;">
+                <span class="mono" style="font-size:0.82rem;font-weight:800;color:#00526B;white-space:nowrap;">L =</span>
+                <input id="pend-l" type="range" min="0.5" max="4.0" step="0.1" value="1.5" aria-label="Comprimento do fio em metros" />
+                <span class="mono" id="val-pend-l" style="font-size:0.84rem;font-weight:800;color:#00526B;min-width:56px;">1,50 m</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;">
+                <span class="mono" style="font-size:0.82rem;font-weight:800;color:#B45309;white-space:nowrap;">m =</span>
+                <input id="pend-m" type="range" min="0.5" max="5.0" step="0.5" value="2.0" aria-label="Massa em quilogramas" />
+                <span class="mono" id="val-pend-m" style="font-size:0.84rem;font-weight:800;color:#B45309;min-width:50px;">2,0 kg</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;">
+                <span class="mono" style="font-size:0.82rem;font-weight:800;color:#15803D;white-space:nowrap;">g =</span>
+                <input id="pend-g" type="range" min="1.6" max="25.0" step="0.1" value="9.8" aria-label="Gravidade em m/s²" />
+                <span class="mono" id="val-pend-g" style="font-size:0.84rem;font-weight:800;color:#15803D;min-width:68px;">9,8 m/s²</span>
+              </div>
+            </div>
+
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi destaque">
+                <span class="lab-kpi-lbl">Período T</span>
+                <span class="lab-kpi-val" id="tel-pend-T">2,46 s</span>
+                <span class="lab-kpi-sub">T = 2π√(L/g)</span>
+              </div>
+              <div class="lab-kpi">
+                <span class="lab-kpi-lbl">Frequência f</span>
+                <span class="lab-kpi-val" id="tel-pend-f">0,41 Hz</span>
+                <span class="lab-kpi-sub">oscilações/s</span>
+              </div>
+              <div class="lab-kpi">
+                <span class="lab-kpi-lbl">Razão L / g</span>
+                <span class="lab-kpi-val" id="tel-pend-lg">0,153 s²</span>
+                <span class="lab-kpi-sub">unidade [T²]</span>
+              </div>
+              <div class="lab-kpi">
+                <span class="lab-kpi-lbl">Influência de m</span>
+                <span class="lab-kpi-val" id="tel-pend-m">Nula (m⁰)</span>
+                <span class="lab-kpi-sub">massa eliminada</span>
+              </div>
+            </div>
+
+            <div class="lab-challenge-box" id="pend-challenge-box" style="display:none;">
+              <div class="lab-challenge-topo">
+                <div>
+                  <strong style="color:#92400E;font-size:0.95rem;">Desafio do Pêndulo</strong>
+                  <span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="pend-chal-enunciado">Calcule o período T (em segundos) para o pêndulo exibido.</span>
+                </div>
+                <span class="mono" id="pend-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
+              </div>
+              <div class="lab-challenge-form">
+                <input type="text" inputmode="decimal" class="lab-challenge-input" id="pend-ans" placeholder="ex: 2,46" aria-label="Período em segundos" />
+                <span class="mono" style="font-weight:800;color:#78350F;">s</span>
+                <button type="button" class="btn btn-amber btn-sm" id="btn-pend-check">Verificar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-pend-new">Novo desafio</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-pend-hint">Ver dica</button>
+              </div>
+              <div id="pend-feedback" class="lab-feedback" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div><span class="kicker">Roteiro Prático • Verificação de Escala</span><h2 class="card-title">Pêndulo Simples: Linearização de $T^2 \times L$</h2></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M1</button>
+              <a href="../lab-dados.html?preset=queda&amp;origem=modulos/m1-dimensional.html&amp;origemNome=M1%20%E2%80%A2%20Dimensional" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
+            </div>
+          </div>
+          <p class="text-sec" style="margin-top:0.65rem;">Meça o período $T$ para 5 comprimentos $L$ diferentes (e depois trocando a massa $m$). Eleve $T$ ao quadrado no Laboratório de Dados: da reta $T^2 = \left(\frac{4\pi^2}{g}\right)L$, extraia experimentalmente $g$.</p>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'M1',
+      titulo: 'Análise Dimensional ("Momento LEGO")',
+      resumo: 'Dimensões fundamentais [M], [L], [T], princípio da homogeneidade, tabela dimensional, arrasto aerodinâmico, número de Reynolds e pêndulo simples.',
+      equacoes: ['[F] = M L T⁻²', '[E] = M L² T⁻²', 'T = 2π √(L/g)'],
+      topicos: ['Dimensões Fundamentais', 'Homogeneidade', 'Pêndulo Simples', 'Escalonamento']
+    };
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m1-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../assets/js/m1-labs.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.CFIS_PRATICA.iniciar({ dados: window.M1_QUESTOES, storageKey: 'cfis_m1_banco_v1' });
+      var bv = document.getElementById('btn-bancada-voltar');
+      if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+  </script>
+</body>
+</html>
