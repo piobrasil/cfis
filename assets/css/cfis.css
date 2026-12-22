@@ -1709,6 +1709,11 @@ body.modo-projetor .lab-col-dir {
   max-width: 920px;
 }
 
+.modal-caixa.qr-expandido {
+  max-width: min(820px, 94vw);
+  transition: max-width 0.22s ease;
+}
+
 .modal-topo {
   display: flex;
   justify-content: space-between;
@@ -1740,10 +1745,16 @@ body.modo-projetor .lab-col-dir {
 
 .qr-canvas-box {
   background: #FFFFFF;
-  padding: 0.6rem;
+  padding: 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-sm);
+}
+
+.qr-canvas-box canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .qr-link-box {

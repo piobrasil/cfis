@@ -509,6 +509,8 @@
       turmaAtivaResultados = null;
       var qrBox = document.getElementById('turma-qr-resultado');
       if (qrBox) qrBox.style.display = 'none';
+      var caixaModal = document.getElementById('modal-turma-caixa');
+      if (caixaModal) caixaModal.classList.remove('qr-expandido');
     }
     renderizarHistorico();
   }
@@ -560,7 +562,9 @@
   function mostrarQR(turma) {
     turmaAtivaResultados = turma;
     var box = document.getElementById('turma-qr-resultado');
+    var caixa = document.getElementById('modal-turma-caixa');
     if (!box) return;
+    if (caixa) caixa.classList.add('qr-expandido');
     box.style.display = 'flex';
     document.getElementById('qr-turma-badge').textContent = turma.titulo;
     document.getElementById('qr-turma-sub').textContent = turma.modoDemo
@@ -573,11 +577,15 @@
     var canvas = document.getElementById('canvas-qr-turma');
     if (window.CFIS_QR && canvas) {
       try {
-        window.CFIS_QR.renderCanvas(canvas, turma.responderUrl, 250);
+        var tam = Math.min(460, Math.max(280, Math.floor(Math.min(window.innerWidth * 0.72, window.innerHeight * 0.56))));
+        window.CFIS_QR.renderCanvas(canvas, turma.responderUrl, tam);
       } catch (e) {
         if (window.CFIS) window.CFIS.mostrarAviso('Erro ao renderizar QR Code: ' + e.message);
       }
     }
+    setTimeout(function () {
+      try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (ignore) {}
+    }, 60);
   }
 
   function onSubmitNovaTurma(ev) {
