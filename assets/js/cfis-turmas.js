@@ -560,6 +560,80 @@
       });
   }
 
+  function aplicarTextoLink(turma) {
+    var linkEl = document.getElementById('qr-link-texto');
+    if (!linkEl) return;
+    if (turma && turma.shortUrl) {
+      linkEl.textContent = turma.shortUrl.replace(/^https?:\/\//i, '');
+      linkEl.classList.add('qr-link-curto');
+    } else if (turma) {
+      linkEl.textContent = turma.responderUrl;
+      linkEl.classList.remove('qr-link-curto');
+    }
+  }
+
+  function salvarShortUrlLocal(formId, shortUrl) {
+    var lista = lerTurmas();
+    var mudou = false;
+    lista.forEach(function (item) {
+      if (item.formId === formId) {
+        item.shortUrl = shortUrl;
+        mudou = true;
+      }
+    });
+    if (mudou) salvarTurmas(lista);
+  }
+
+  function encurtarNoNavegador(turma) {
+    if (!turma || turma.modoDemo || turma.shortUrl || !turma.responderUrl) return;
+    var enc = encodeURIComponent(turma.responderUrl);
+
+    function concluir(urlCurta) {
+      if (!urlCurta) return;
+      turma.shortUrl = urlCurta;
+      salvarShortUrlLocal(turma.formId, urlCurta);
+      if (turmaAtivaResultados && turmaAtivaResultados.formId === turma.formId) {
+        aplicarTextoLink(turma);
+      }
+    }
+
+    fetch('https://is.gd/create.php?format=json&url=' + enc)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.shorturl && /^https?:\/\/is\.gd\//i.test(d.shorturl)) {
+          concluir(d.shorturl.replace(/^http:\/\//i, 'https://'));
+          return true;
+        }
+        return false;
+      })
+      .catch(function () { return false; })
+      .then(function (ok) {
+        if (ok) return;
+        return fetch('https://da.gd/s?url=' + enc)
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (txt) {
+            var u = String(txt || '').trim();
+            if (/^https?:\/\/da\.gd\//i.test(u)) {
+              concluir(u.replace(/^http:\/\//i, 'https://'));
+              return true;
+            }
+            return false;
+          })
+          .catch(function () { return false; });
+      })
+      .then(function (ok2) {
+        if (ok2) return;
+        return fetch('https://v.gd/create.php?format=json&url=' + enc)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.shorturl && /^https?:\/\/v\.gd\//i.test(d.shorturl)) {
+              concluir(d.shorturl.replace(/^http:\/\//i, 'https://'));
+            }
+          })
+          .catch(function () {});
+      });
+  }
+
   function mostrarQR(turma) {
     turmaAtivaResultados = turma;
     var box = document.getElementById('turma-qr-resultado');
@@ -571,16 +645,13 @@
     document.getElementById('qr-turma-sub').textContent = turma.modoDemo
       ? 'QR Code de demonstração — pronto para testar leitura'
       : 'Escaneie com a câmera do celular para responder';
-    var linkEl = document.getElementById('qr-link-texto');
-    if (turma.shortUrl) {
-      linkEl.textContent = turma.shortUrl.replace(/^https?:\/\//i, '');
-      linkEl.classList.add('qr-link-curto');
-    } else {
-      linkEl.textContent = turma.responderUrl;
-      linkEl.classList.remove('qr-link-curto');
-    }
+    aplicarTextoLink(turma);
     var a = document.getElementById('btn-abrir-qr-link');
     a.href = turma.responderUrl;
+
+    if (!turma.shortUrl) {
+      encurtarNoNavegador(turma);
+    }
 
     var canvas = document.getElementById('canvas-qr-turma');
     if (window.CFIS_QR && canvas) {
