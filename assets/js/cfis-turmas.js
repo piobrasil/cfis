@@ -305,6 +305,7 @@
             '<h3 class="card-title" id="modal-turma-titulo">Formulários da Turma</h3>' +
           '</div>' +
           '<div class="btn-row" style="align-items:center;gap:0.4rem;">' +
+            '<button id="btn-abrir-votacao-no-forms" type="button" class="btn-tipos-discreto" data-abrir-votacao-rapida title="Abrir Votação Rápida por QR-Code">Votação Rápida</button>' +
             '<button id="btn-abrir-tipos-forms" type="button" class="btn-tipos-discreto" title="Resumo dos tipos de formulário (acesso docente)">Tipos</button>' +
             '<button id="btn-fechar-turma" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
           '</div>' +

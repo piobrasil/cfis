@@ -213,6 +213,7 @@
           '</div>' +
           '<div class="bw-placar">' +
             '<span class="bw-placar-txt" title="Contagem rápida por mãos levantadas ou cartões A/B/C/D">Turma: <strong>' + st.total + '</strong> nesta q. • <strong>' + resumo.totalResp + '</strong> total (' + resumo.mediaGeral + '% acerto)</span>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-bw-qr title="Abrir votação desta questão por QR-Code no celular">QR-Code</button>' +
             '<button type="button" class="btn btn-outline btn-sm" data-bw-copy title="Copiar resumo de acertos/erros">Copiar</button>' +
             '<button type="button" class="btn btn-outline btn-sm" data-bw-reset title="Zerar votos desta questão">Zerar</button>' +
           '</div>' +
@@ -294,6 +295,21 @@
         } else if (ev.target.closest('[data-bw-projetor]')) {
           if (window.CFIS && typeof window.CFIS.irParaSlideBancada === 'function') {
             window.CFIS.irParaSlideBancada('aquecimento');
+          }
+        } else if (ev.target.closest('[data-bw-qr]')) {
+          if (window.CFIS_ELEICAO && typeof window.CFIS_ELEICAO.abrirQuestao === 'function') {
+            window.CFIS_ELEICAO.abrirQuestao({
+              titulo: q.enunciado,
+              opcoes: q.opcoes,
+              onResultados: function (votosRecebidos) {
+                var vs = getVotos(q.id);
+                for (var k = 0; k < 4; k++) vs[k] = Number(votosRecebidos[k]) || 0;
+                persistirVotos();
+                renderWarmups();
+              }
+            });
+          } else {
+            avisar('Módulo de votação por QR-Code indisponível nesta página.');
           }
         } else if (ev.target.closest('[data-bw-reset]')) {
           votosPorId[q.id] = [0, 0, 0, 0];
@@ -562,6 +578,7 @@
             : '') +
           '<div class="bdk-acoes">' +
             '<button type="button" class="btn ' + (rev ? 'btn-outline' : 'btn-amber') + '" data-pl-rev>' + (rev ? 'Ocultar gabarito' : 'Revelar gabarito & explicação') + '</button>' +
+            '<button type="button" class="btn btn-outline" data-pl-qr title="Abrir votação desta questão por QR-Code no celular">QR-Code</button>' +
             '<button type="button" class="btn btn-outline" data-pl-reset>Zerar votos</button>' +
             '<button type="button" class="btn btn-outline" data-pl-copy>Copiar placar</button>' +
             '<span class="bdk-stats">Total nesta questão: <strong>' + st.total + '</strong></span>' +
@@ -616,6 +633,21 @@
         } else if (ev.target.closest('[data-pl-dica]')) {
           posState.dicaAberta[item.id] = !posState.dicaAberta[item.id];
           renderSlidePosLab(el, item);
+        } else if (ev.target.closest('[data-pl-qr]')) {
+          if (window.CFIS_ELEICAO && typeof window.CFIS_ELEICAO.abrirQuestao === 'function') {
+            window.CFIS_ELEICAO.abrirQuestao({
+              titulo: item.enunciado,
+              opcoes: item.opcoes,
+              onResultados: function (votosRecebidos) {
+                var vs = getVotos(item.id);
+                for (var k = 0; k < 4; k++) vs[k] = Number(votosRecebidos[k]) || 0;
+                persistirVotos();
+                renderSlidePosLab(el, item);
+              }
+            });
+          } else {
+            avisar('Módulo de votação por QR-Code indisponível nesta página.');
+          }
         } else if (ev.target.closest('[data-pl-reset]')) {
           votosPorId[item.id] = [0, 0, 0, 0];
           delete posState.revelado[item.id];

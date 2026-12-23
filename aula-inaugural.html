@@ -1025,6 +1025,7 @@
             '<div class="bw-nav"></div>' +
             '<div class="bw-placar">' +
               '<span class="bw-placar-txt">Turma: <strong>' + st.total + '</strong> nesta q. • <strong>' + res.total + '</strong> total (' + res.media + '% acerto)</span>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-aq-qr title="Abrir votação desta questão por QR-Code no celular">QR-Code</button>' +
               '<button type="button" class="btn btn-outline btn-sm" data-aq-copy>Copiar</button>' +
               '<button type="button" class="btn btn-outline btn-sm" data-aq-reset>Zerar</button>' +
             '</div>' +
@@ -1055,6 +1056,18 @@
           else if (ev.target.closest('[data-aq-prev]')) { if (qState.idx > 0) { qState.idx--; renderQuiz(); } else if (idxAto > 0) { mostrarAtoPorNumero(atosVisiveis[idxAto - 1]); } }
           else if (ev.target.closest('[data-aq-next]')) { if (qState.idx < QUIZ_AULA.length - 1) { qState.idx++; renderQuiz(); } else if (window.CFIS) { window.CFIS.mostrarAviso('Última questão do Aquecimento!'); } }
           else if (ev.target.closest('[data-aq-rev]')) { qState.revelado[q.id] = !qState.revelado[q.id]; renderQuiz(); }
+          else if (ev.target.closest('[data-aq-qr]')) {
+            if (window.CFIS_ELEICAO && typeof window.CFIS_ELEICAO.abrirQuestao === 'function') {
+              window.CFIS_ELEICAO.abrirQuestao({
+                titulo: q.enunciado,
+                opcoes: q.opcoes,
+                onResultados: function (votosRecebidos) {
+                  for (var k = 0; k < 4; k++) v[k] = Number(votosRecebidos[k]) || 0;
+                  renderQuiz();
+                }
+              });
+            }
+          }
           else if (ev.target.closest('[data-aq-reset]')) { qState.votos[q.id] = [0, 0, 0, 0]; delete qState.revelado[q.id]; renderQuiz(); }
           else if (ev.target.closest('[data-aq-copy]')) { if (window.CFIS) window.CFIS.copiarTexto(resumoQuiz().texto, 'Placar copiado!'); }
         });

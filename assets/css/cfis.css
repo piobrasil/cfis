@@ -4582,3 +4582,8 @@ body.modo-projetor[data-pagina="aula-inaugural.html"] #aula-quiz-wrap .bw-feedba
   font-size: 1.18rem;
   padding: 0.95rem 1.2rem;
 }
+
+/* Botão Votação na barra superior: sempre mostra ícone + texto no desktop, só ícone no mobile */
+.topbar-votacao-ico {
+  display: inline-block;
+}

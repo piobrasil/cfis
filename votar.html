@@ -197,8 +197,10 @@
         modalFundo.classList.remove('aberto');
       }
 
+      var tituloVotacao = 'Seu voto vai para:';
+
       function renderLista() {
-        tituloEl.textContent = 'Seu voto vai para:';
+        tituloEl.textContent = tituloVotacao;
         conteudoEl.className = 'votar-lista';
         conteudoEl.innerHTML = '';
         candidatos.forEach(function (nome, idx) {
@@ -286,6 +288,7 @@
             return;
           }
           candidatos = data.candidatos;
+          tituloVotacao = (data.titulo && String(data.titulo).trim()) ? String(data.titulo).trim() : 'Seu voto vai para:';
           renderLista();
         })
         .catch(function () {
