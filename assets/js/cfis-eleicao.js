@@ -327,7 +327,11 @@
 
   document.addEventListener('click', function (ev) {
     if (ev.target.closest('[data-abrir-eleicao]')) {
-      abrir();
+      if (window.CFIS && typeof window.CFIS.autenticarProfessor === 'function') {
+        window.CFIS.autenticarProfessor(abrir, 'Eleger Representante de Sala');
+      } else {
+        abrir();
+      }
     }
   });
 
