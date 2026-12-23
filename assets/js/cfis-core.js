@@ -84,6 +84,27 @@
       var h = parseInt(el.getAttribute('data-logo-h'), 10) || 36;
       el.innerHTML = gerarLogoSVG(h);
     });
+    injetarIconesTopbar();
+  }
+
+  function injetarIconesTopbar() {
+    var icoLab = '<svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path><circle cx="7" cy="15" r="1.2" fill="currentColor"></circle><circle cx="11" cy="11" r="1.2" fill="currentColor"></circle><circle cx="14" cy="14" r="1.2" fill="currentColor"></circle><circle cx="19" cy="8" r="1.2" fill="currentColor"></circle></svg>';
+    var icoForms = '<svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h5"></path><path d="M8 17h3"></path><circle cx="16.5" cy="16" r="1.6" fill="currentColor"></circle></svg>';
+
+    document.querySelectorAll('.topbar-right .topbar-link').forEach(function (el) {
+      if (el.querySelector('.topbar-link-ico')) return;
+      var href = el.getAttribute('href') || '';
+      var isLab = href.indexOf('lab-dados.html') >= 0;
+      var isForms = el.hasAttribute('data-abrir-nova-turma');
+      if (isLab) {
+        el.insertAdjacentHTML('afterbegin', icoLab);
+        if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Laboratório de Dados');
+        if (!el.getAttribute('title')) el.setAttribute('title', 'Laboratório de Dados (MMQ)');
+      } else if (isForms) {
+        el.insertAdjacentHTML('afterbegin', icoForms);
+        if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Forms & QR-Codes');
+      }
+    });
   }
 
   /* =======================================================================
@@ -315,21 +336,22 @@
 
     var html = '';
     html +=
+      '<a class="nav-item' + (pagina === 'como-usar.html' ? ' ativo' : '') + '" href="' + base + 'como-usar.html">' +
+        '<span class="nav-item-top">Como Usar a CFIS</span>' +
+      '</a>' +
       '<a class="nav-item' + (pagina === 'index.html' ? ' ativo' : '') + '" href="' + base + 'index.html">' +
         '<span class="nav-item-top">Início • Unidades e Módulos</span>' +
-        '<span class="nav-item-sub">Visão geral da disciplina</span>' +
       '</a>' +
       '<a class="nav-item' + (pagina === 'aula-inaugural.html' ? ' ativo' : '') + '" href="' + base + 'aula-inaugural.html">' +
-        '<span class="nav-item-top">Aula Inaugural Interativa</span>' +
-        '<span class="nav-item-sub">5 Atos • Mars Orbiter, Critérios 2027 e Aquecimento</span>' +
+        '<span class="nav-item-top">Aula Inaugural</span>' +
       '</a>' +
       '<a class="nav-item' + (pagina === 'lab-dados.html' ? ' ativo' : '') + '" href="' + base + 'lab-dados.html">' +
         '<span class="nav-item-top">Laboratório de Dados</span>' +
-        '<span class="nav-item-sub">Linearização, Mínimos Quadrados e Exportação PNG</span>' +
+        '<span class="nav-item-sub">Linearização, MMQ e Exportação PNG</span>' +
       '</a>' +
       '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
         '<span class="nav-item-top">Forms</span>' +
-        '<span class="nav-item-sub">QR Code e resultados em tempo real</span>' +
+        '<span class="nav-item-sub">Links, QR-Codes e resultados em tempo real</span>' +
       '</button>' +
       '<div class="gaveta-separador"></div>' +
       '<div class="gaveta-secao">Unidades &amp; Módulos</div>';
