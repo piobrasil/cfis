@@ -2214,6 +2214,59 @@ body.em-slides-secao .container {
 }
 
 /* Slides por seção em páginas de guia (ex.: Como Usar a CFIS) */
+body.em-slides-secao.em-capa-slide .tela-header[data-slide-capa="true"] {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 6.8rem);
+  padding: 2.6rem 3rem !important;
+  margin: 0 !important;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+body.em-slides-secao.em-capa-slide .tela-header[data-slide-capa="true"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-hover) 62%, var(--amber) 100%);
+}
+body.em-slides-secao.em-capa-slide .tela-header[data-slide-capa="true"] .kicker {
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+}
+body.em-slides-secao.em-capa-slide .tela-header[data-slide-capa="true"] .tela-titulo {
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  line-height: 1.08;
+  margin-bottom: 0.9rem;
+}
+body.em-slides-secao.em-capa-slide .tela-header[data-slide-capa="true"] p {
+  font-size: 1.38rem;
+  line-height: 1.62;
+  max-width: 980px !important;
+}
+body.em-slides-secao.em-capa-slide .tab-panel.ativo {
+  display: none !important;
+}
+body.em-slides-secao .guia-rotina-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+body.em-slides-secao .guia-rotina-intro {
+  display: none !important;
+}
+body.em-slides-secao .guia-rotina-grid {
+  margin-top: 0 !important;
+}
 body.em-slides-secao .secao-slide {
   display: none !important;
 }

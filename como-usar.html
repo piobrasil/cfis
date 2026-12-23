@@ -150,12 +150,26 @@
         margin-left: 0;
       }
     }
-    .guia-slide-subtitulo {
+    .guia-slide-subtitulo,
+    .guia-slide-titulo {
       display: none;
     }
     body.em-slides-secao .guia-slide-subtitulo {
       display: inline-block;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+    body.em-slides-secao .guia-slide-titulo {
+      display: block;
+      margin: 0 0 0.7rem;
+      color: var(--primary);
+    }
+    body.em-slides-secao .guia-rotina-kicker-normal {
+      display: none;
+    }
+    body.em-slides-secao .secao-slide.callout-primary,
+    body.em-slides-secao .secao-slide.callout-amber,
+    body.em-slides-secao .secao-slide.callout-green {
+      border-left-width: 6px;
     }
   </style>
 </head>
@@ -197,7 +211,7 @@
 
   <main>
     <div class="container">
-      <section class="tela-header papel-milimetrado">
+      <section class="tela-header papel-milimetrado" data-slide-capa="true">
         <span class="kicker">Guia Rápido &amp; Manual de Uso</span>
         <h1 class="tela-titulo">Como Usar a CFIS</h1>
         <p class="text-sec" style="margin-top:0.3rem;max-width:780px;">
@@ -217,7 +231,7 @@
         <div class="guia-slides-stack">
           <article class="card secao-slide">
             <span class="kicker guia-slide-subtitulo">1. Mapa das Seções • Slide 1</span>
-            <h2 class="card-title">Estrutura de cada Módulo (M0 a M9)</h2>
+            <h2 class="card-title">Estrutura de cada Módulo</h2>
             <p class="text-sec" style="margin-top:0.25rem;">
               Todo módulo segue a mesma arquitetura em <strong>4 abas</strong>, facilitando a navegação tanto para quem estuda sozinho quanto para quem acompanha a aula projetada em sala:
             </p>
@@ -312,16 +326,19 @@
 
       <!-- ==================== ABA 2: ROTEIRO DO ESTUDANTE ==================== -->
       <section class="tab-panel" data-panel="aluno">
-        <div class="card">
-          <h2 class="card-title">Como aproveitar ao máximo como Estudante</h2>
-          <p class="text-sec" style="margin-top:0.25rem;">
-            A melhor forma de aprender Física Experimental e Teórica na CFIS é tratar cada módulo como um ciclo curto em três momentos:
-          </p>
+        <div class="card guia-rotina-card">
+          <div class="guia-rotina-intro">
+            <h2 class="card-title">Como aproveitar ao máximo como Estudante</h2>
+            <p class="text-sec" style="margin-top:0.25rem;">
+              A melhor forma de aprender Física Experimental e Teórica na CFIS é tratar cada módulo como um ciclo curto em três momentos:
+            </p>
+          </div>
 
           <div class="guia-rotina-grid" style="margin-top:0.95rem;">
             <article class="callout callout-primary secao-slide" style="margin:0;">
               <span class="kicker guia-slide-subtitulo">2. Roteiro do Estudante • Slide 1</span>
-              <span class="kicker" style="margin-bottom:0.25rem;">Antes da Aula (10–15 min)</span>
+              <h2 class="card-title guia-slide-titulo">Antes da Aula <span style="font-weight:600;font-size:0.72em;color:var(--text-sec);">(10–15 min)</span></h2>
+              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Antes da Aula (10–15 min)</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Abra o módulo previsto e percorra a aba <strong>1. Conceito &amp; Síntese</strong>.</li>
                 <li>Clique nas animações SVG e abra os quadros <em>Etapas e condições aplicadas</em> para entender de onde vêm as fórmulas.</li>
@@ -331,7 +348,8 @@
 
             <article class="callout callout-amber secao-slide" style="margin:0;">
               <span class="kicker guia-slide-subtitulo">2. Roteiro do Estudante • Slide 2</span>
-              <span class="kicker" style="margin-bottom:0.25rem;">Durante a Aula &amp; Bancada</span>
+              <h2 class="card-title guia-slide-titulo">Durante a Aula &amp; Bancada</h2>
+              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Durante a Aula &amp; Bancada</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Participe da <strong>Revisão/Aquecimento</strong> inicial — use o momento para identificar dúvidas antes da prática.</li>
                 <li>Na coleta, faça as repetições indicadas ($n = 3$ ou $n = 5$) e anote as unidades corretas no SI.</li>
@@ -341,7 +359,8 @@
 
             <article class="callout callout-green secao-slide" style="margin:0;">
               <span class="kicker guia-slide-subtitulo">2. Roteiro do Estudante • Slide 3</span>
-              <span class="kicker" style="margin-bottom:0.25rem;">Após a Aula (Revisão &amp; Relatório)</span>
+              <h2 class="card-title guia-slide-titulo">Após a Aula: Revisão &amp; Relatório</h2>
+              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Após a Aula (Revisão &amp; Relatório)</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Exporte o gráfico em <strong>PNG</strong> no Laboratório de Dados (já com ajuste e incertezas) para anexar ao relatório.</li>
                 <li>Use a aba <strong>2. Laboratório Interativo</strong> (modo <em>Desafio</em>) para confirmar se consegue prever resultados sem ajuda.</li>
@@ -405,17 +424,20 @@
 
       <!-- ==================== ABA 4: ROTEIRO DOCENTE (RESTRITA) ==================== -->
       <section class="tab-panel" data-panel="docente">
-        <div class="card">
-          <span class="kicker kicker-amber" style="margin-bottom:0.25rem;">Área Restrita • Docente</span>
-          <h2 class="card-title">Fluxo recomendado em Sala de Aula</h2>
-          <p class="text-sec" style="margin-top:0.25rem;">
-            A CFIS foi projetada para conduzir aulas teóricas e experimentais diretamente no projetor, sem depender de arquivos PowerPoint ou planilhas paralelas.
-          </p>
+        <div class="card guia-rotina-card">
+          <div class="guia-rotina-intro">
+            <span class="kicker kicker-amber" style="margin-bottom:0.25rem;">Área Restrita • Docente</span>
+            <h2 class="card-title">Fluxo recomendado em Sala de Aula</h2>
+            <p class="text-sec" style="margin-top:0.25rem;">
+              A CFIS foi projetada para conduzir aulas teóricas e experimentais diretamente no projetor, sem depender de arquivos PowerPoint ou planilhas paralelas.
+            </p>
+          </div>
 
           <div class="guia-rotina-grid" style="margin-top:0.95rem;">
             <article class="callout callout-primary secao-slide" style="margin:0;">
               <span class="kicker guia-slide-subtitulo">Roteiro docente • Slide 1</span>
-              <span class="kicker" style="margin-bottom:0.25rem;">Antes da Aula</span>
+              <h2 class="card-title guia-slide-titulo">Antes da Aula: Preparação Docente</h2>
+              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Antes da Aula</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Confira na página inicial quais módulos estão liberados (cadeado local com senha do professor).</li>
                 <li>Se for aplicar coleta digital, gere o link curto e o <strong>QR-Code</strong> no botão <strong>Forms</strong> da barra superior.</li>
@@ -425,7 +447,8 @@
 
             <article class="callout callout-amber secao-slide" style="margin:0;">
               <span class="kicker guia-slide-subtitulo">Roteiro docente • Slide 2</span>
-              <span class="kicker" style="margin-bottom:0.25rem;">Durante a Aula (Modo Projetor)</span>
+              <h2 class="card-title guia-slide-titulo">Durante a Aula: Modo Projetor</h2>
+              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Durante a Aula (Modo Projetor)</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Na aba <strong>3. Bancada Experimental</strong>, clique no ícone <strong>Modo Projetor</strong> no topo direito.</li>
                 <li>Avance a sequência única: <em>Apresentação → Revisão/Aquecimento → Roteiro → Mãos à obra! → Fixação → Situações-Problema</em>.</li>
@@ -435,7 +458,8 @@
 
             <article class="callout callout-green secao-slide" style="margin:0;">
               <span class="kicker guia-slide-subtitulo">Roteiro docente • Slide 3</span>
-              <span class="kicker" style="margin-bottom:0.25rem;">Após a Aula</span>
+              <h2 class="card-title guia-slide-titulo">Após a Aula: Fechamento &amp; Análise</h2>
+              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Após a Aula</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Clique em <strong>Copiar</strong> no placar da turma para registrar participação e % de acertos/erros no seu diário ou planilha.</li>
                 <li>Use o <strong>Lab de Dados</strong> para validar gráficos enviados pelos grupos ou discutir fontes de erro sistemático vs. aleatório.</li>
@@ -462,7 +486,7 @@
     window.CFIS_MODULO_CONTEXTO = {
       codigo: 'GUIA',
       titulo: 'Como Usar a CFIS',
-      resumo: 'Guia completo de uso da Central de Física: mapa das seções (M0–M9), Laboratório de Dados com Método dos Mínimos Quadrados (MMQ), Modo Projetor em slides, Forms/QR-Code e atalhos.',
+      resumo: 'Guia completo de uso da Central de Física: mapa das seções, Laboratório de Dados com Método dos Mínimos Quadrados (MMQ), Modo Projetor em slides, Forms/QR-Code e atalhos.',
       equacoes: ['$\\bar{x} = \\frac{1}{n}\\sum x_i$', '$\\sigma_{\\bar{x}} = \\frac{s}{\\sqrt{n}}$'],
       topicos: [
         'Como funciona o Lab de Dados (MMQ)?',

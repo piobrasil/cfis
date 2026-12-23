@@ -1169,7 +1169,8 @@
       document.body.appendChild(bar);
     }
 
-    var state = { idxPorAba: {} };
+    var state = { idxPorAba: {}, emCapa: false };
+    var capaEl = document.querySelector('[data-slide-capa="true"]');
 
     function getSecoesDisponiveis() {
       return tabBtns.filter(function (b) {
@@ -1201,15 +1202,40 @@
       var secoes = getSecoesDisponiveis();
       var secIdx = secoes.findIndex(function (s) { return s.tab === abaAtual; });
 
-      document.body.classList.toggle('em-slides-secao', !!(emProjetor && slides.length));
+      var mostrarCapa = !!(emProjetor && capaEl && state.emCapa);
+      document.body.classList.toggle('em-slides-secao', !!(emProjetor && (slides.length || capaEl)));
+      document.body.classList.toggle('em-capa-slide', mostrarCapa);
       document.body.classList.toggle('em-projetor-nav', emProjetor);
 
       document.querySelectorAll('.secao-slide').forEach(function (sl) {
         sl.classList.remove('slide-atual');
       });
 
-      if (!emProjetor || !slides.length) {
+      if (!emProjetor || (!slides.length && !capaEl)) {
         bar.style.display = 'none';
+        return;
+      }
+
+      var ind = byId('cfis-slide-indicador');
+      var prev = byId('cfis-slide-prev');
+      var next = byId('cfis-slide-next');
+      var dotsWrap = bar.querySelector('.slide-dots');
+
+      if (mostrarCapa) {
+        if (dotsWrap) {
+          dotsWrap.style.display = 'flex';
+          dotsWrap.innerHTML = '<button type="button" class="slide-dot ativo" aria-label="Capa"></button>';
+        }
+        if (ind) ind.textContent = 'Apresentação • Capa';
+        if (prev) {
+          prev.disabled = true;
+          prev.textContent = '← Anterior';
+        }
+        if (next) {
+          next.disabled = secoes.length === 0;
+          next.textContent = secoes.length > 0 ? nomeLimpoCurto(secoes[0].nome) + ' →' : 'Fim do Guia';
+        }
+        bar.style.display = 'flex';
         return;
       }
 
@@ -1217,10 +1243,11 @@
       curIdx = Math.max(0, Math.min(slides.length - 1, curIdx));
       state.idxPorAba[abaAtual] = curIdx;
 
-      slides[curIdx].classList.add('slide-atual');
-      renderizarMath(slides[curIdx]);
+      if (slides[curIdx]) {
+        slides[curIdx].classList.add('slide-atual');
+        renderizarMath(slides[curIdx]);
+      }
 
-      var dotsWrap = bar.querySelector('.slide-dots');
       if (dotsWrap) {
         dotsWrap.style.display = 'flex';
         dotsWrap.innerHTML = slides.map(function (_, i) {
@@ -1228,6 +1255,7 @@
         }).join('');
         dotsWrap.querySelectorAll('[data-ss-goto]').forEach(function (dot) {
           dot.addEventListener('click', function () {
+            state.emCapa = false;
             state.idxPorAba[abaAtual] = parseInt(dot.getAttribute('data-ss-goto'), 10) || 0;
             atualizar();
             try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
@@ -1235,9 +1263,6 @@
         });
       }
 
-      var ind = byId('cfis-slide-indicador');
-      var prev = byId('cfis-slide-prev');
-      var next = byId('cfis-slide-next');
       var nomeSecao = secIdx >= 0 ? secoes[secIdx].nome : '';
 
       if (ind) {
@@ -1245,12 +1270,14 @@
       }
 
       if (prev) {
-        var semAnt = (curIdx <= 0 && secIdx <= 0);
+        var semAnt = (curIdx <= 0 && secIdx <= 0 && !capaEl);
         prev.disabled = semAnt;
         if (curIdx > 0) {
           prev.textContent = '← Anterior';
         } else if (secIdx > 0) {
           prev.textContent = '← ' + nomeLimpoCurto(secoes[secIdx - 1].nome);
+        } else if (capaEl) {
+          prev.textContent = '← Capa';
         } else {
           prev.textContent = '← Anterior';
         }
@@ -1276,6 +1303,19 @@
     }
 
     function navegar(delta) {
+      var secoes = getSecoesDisponiveis();
+
+      if (capaEl && state.emCapa) {
+        if (delta > 0 && secoes.length > 0) {
+          state.emCapa = false;
+          var primeiraTab = secoes[0].tab;
+          state.idxPorAba[primeiraTab] = 0;
+          selecionarAba(primeiraTab);
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        }
+        return;
+      }
+
       var abaAtual = getAbaAtiva();
       var slides = getSlidesDaAba(abaAtual);
       if (!slides.length) return;
@@ -1289,9 +1329,15 @@
         return;
       }
 
-      var secoes = getSecoesDisponiveis();
       var secIdx = secoes.findIndex(function (s) { return s.tab === abaAtual; });
       if (secIdx < 0) return;
+
+      if (delta < 0 && secIdx === 0 && capaEl) {
+        state.emCapa = true;
+        atualizar();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        return;
+      }
 
       var novaSecIdx = secIdx + (delta > 0 ? 1 : -1);
       if (novaSecIdx >= 0 && novaSecIdx < secoes.length) {
@@ -1307,8 +1353,18 @@
     byId('cfis-slide-next').addEventListener('click', function () { navegar(1); });
     byId('cfis-slide-exit').addEventListener('click', function () { alternarModoProjetor(false); });
 
-    document.addEventListener('cfis:projetor', atualizar);
-    document.addEventListener('cfis:tabchange', atualizar);
+    document.addEventListener('cfis:projetor', function (ev) {
+      if (ev && ev.detail && ev.detail.ativo && capaEl) {
+        state.emCapa = true;
+      } else {
+        state.emCapa = false;
+      }
+      atualizar();
+    });
+    document.addEventListener('cfis:tabchange', function () {
+      state.emCapa = false;
+      atualizar();
+    });
     document.addEventListener('keydown', function (ev) {
       if (!document.body.classList.contains('modo-projetor')) return;
       if (byId('cfis-guru-drawer') && byId('cfis-guru-drawer').classList.contains('aberto')) return;
