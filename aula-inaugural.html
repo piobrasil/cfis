@@ -58,7 +58,7 @@
           </div>
           <div class="badges">
             <span class="badge badge-primary">Prof. Dr. Pedro Ivo Brasil</span>
-            <span class="badge badge-amber" id="badge-ato-atual">Ato 1 de 5</span>
+            <span class="badge badge-amber" id="badge-ato-atual">Ato 1 de 6</span>
           </div>
         </div>
       </section>
@@ -67,9 +67,10 @@
       <nav id="atos-nav" class="atos-nav" aria-label="Atos da Aula Inaugural">
         <button type="button" class="ato-pill ativo" data-ato="1"><span class="ato-num">1</span>Mars Climate Orbiter</button>
         <button type="button" class="ato-pill" data-ato="2"><span class="ato-num">2</span>Conexão &amp; Raio-X</button>
-        <button type="button" class="ato-pill" data-ato="3"><span class="ato-num">3</span>O Jogo do Semestre</button>
-        <button type="button" class="ato-pill" data-ato="4" id="pill-ato-mentoria"><span class="ato-num">4</span>Mentoria de Turma</button>
-        <button type="button" class="ato-pill" data-ato="5"><span class="ato-num">5</span>Aquecimento (9 Ex.)</button>
+        <button type="button" class="ato-pill" data-ato="3"><span class="ato-num">3</span>Dinâmica &amp; Notas</button>
+        <button type="button" class="ato-pill" data-ato="4"><span class="ato-num">4</span>Kit &amp; Combinados</button>
+        <button type="button" class="ato-pill" data-ato="5" id="pill-ato-mentoria"><span class="ato-num">5</span>Mentoria de Turma</button>
+        <button type="button" class="ato-pill" data-ato="6"><span class="ato-num">6</span>Aquecimento (9 Ex.)</button>
       </nav>
 
       <!-- ==================== ATO 1: MARS CLIMATE ORBITER ==================== -->
@@ -134,9 +135,9 @@
               <p class="text-sec" id="prof-apresentacao">
                 Doutor em Física e docente de Ciências Exatas e Engenharia. Apaixonado por conectar modelagem matemática, experimentação de bancada e tecnologia para formar engenheiros críticos e práticos.
               </p>
-              <div class="badges" style="margin-top:0.2rem;">
-                <a class="badge badge-primary" href="mailto:pedro.brasil@fho.edu.br" style="text-decoration:none;">✉ pedro.brasil@fho.edu.br</a>
-                <span class="badge badge-amber">Quem sou eu... Alguma dúvida?</span>
+              <div class="badges prof-badges-destaque" style="margin-top:0.45rem;">
+                <a class="badge badge-primary prof-badge-lg" href="mailto:pedro.brasil@fho.edu.br" style="text-decoration:none;">✉ pedro.brasil@fho.edu.br</a>
+                <span class="badge badge-amber prof-badge-lg">Quem sou eu... Alguma dúvida?</span>
               </div>
             </div>
           </div>
@@ -266,10 +267,14 @@
           </div>
         </div>
 
+      </section>
+
+      <!-- ==================== ATO 4: KIT DO ENGENHEIRO & PACTO DE CONDUTAS ==================== -->
+      <section class="ato-panel" data-ato-panel="4">
         <!-- Kit do Engenheiro & Pacto de Condutas -->
         <div class="grid-2">
           <div class="card">
-            <span class="kicker">Kit do Engenheiro</span>
+            <span class="kicker">Ato 4 • Kit do Engenheiro</span>
             <h3 class="card-title">Calculadora Científica &amp; Smartphone</h3>
             <div class="callout callout-primary" style="margin-top:0.5rem;">
               <strong>Dica de ouro da tecla <span class="mono">EXP</span> / <span class="mono">×10ˣ</span>:</strong>
@@ -313,14 +318,14 @@
         </div>
       </section>
 
-      <!-- ==================== ATO 4: MENTORIA DE TURMA [OPCIONAL] ==================== -->
-      <section class="ato-panel" data-ato-panel="4" id="ato-mentoria-panel">
-        <div class="card">
-          <span class="kicker">Ato 4 • Apoio Acadêmico</span>
+      <!-- ==================== ATO 5: MENTORIA DE TURMA [OPCIONAL] ==================== -->
+      <section class="ato-panel" data-ato-panel="5" id="ato-mentoria-panel">
+        <div class="card mentoria-slide-card">
+          <span class="kicker">Ato 5 • Apoio Acadêmico</span>
           <h2 class="card-title">Mentoria de Turma</h2>
           <p class="text-sec" style="margin-bottom:0.85rem;">Conheça como funciona o acompanhamento da turma durante o semestre.</p>
 
-          <div class="tabs-bar" style="margin-bottom:0.9rem;">
+          <div class="tabs-bar mentoria-tabs" style="margin-bottom:1.1rem;">
             <button type="button" class="tab-btn ativo" data-tab="m-funcao">Função do Mentor</button>
             <button type="button" class="tab-btn" data-tab="m-quando">Quando Procurar</button>
             <button type="button" class="tab-btn" data-tab="m-faltas">Faltas e Notas</button>
@@ -328,51 +333,51 @@
           </div>
 
           <div class="tab-panel ativo" data-panel="m-funcao">
-            <div class="callout callout-primary">
-              <strong>Qual é a função do mentor?</strong><br />
-              Auxiliar e orientar os estudantes da turma, de forma coletiva ou individual, em suas dificuldades ou dúvidas ao longo do semestre.
+            <div class="callout callout-primary mentoria-callout">
+              <strong>Qual é a função do mentor?</strong>
+              <p>Auxiliar e orientar os estudantes da turma, de forma coletiva ou individual, em suas dificuldades ou dúvidas ao longo do semestre.</p>
             </div>
           </div>
 
           <div class="tab-panel" data-panel="m-quando">
-            <div class="grid-2">
-              <div class="callout callout-primary">
-                <strong>1. Orientações Administrativas</strong><br />
-                Para saber qual setor acadêmico trata de dúvidas sobre bolsas de estudo, crédito estudantil e procedimentos da secretaria.
+            <div class="grid-2 mentoria-grid">
+              <div class="callout callout-primary mentoria-callout">
+                <strong>1. Orientações Administrativas</strong>
+                <p>Para saber qual setor acadêmico trata de dúvidas sobre bolsas de estudo, crédito estudantil e procedimentos da secretaria.</p>
               </div>
-              <div class="callout callout-amber">
-                <strong>2. Assuntos Acadêmicos</strong><br />
-                Apoio na adaptação ao ensino superior, organização dos estudos, sugestões para melhoria das aulas e dúvidas sobre o curso ou carreira.
+              <div class="callout callout-amber mentoria-callout">
+                <strong>2. Assuntos Acadêmicos</strong>
+                <p>Apoio na adaptação ao ensino superior, organização dos estudos, sugestões para melhoria das aulas e dúvidas sobre o curso ou carreira.</p>
               </div>
             </div>
           </div>
 
           <div class="tab-panel" data-panel="m-faltas">
-            <div class="grid-2">
-              <div class="callout callout-primary">
-                <strong>Monitoramento de Notas</strong><br />
-                O(a) mentor(a) acompanha o desempenho da turma nas disciplinas para orientar os alunos e apoiar a coordenação quando necessário.
+            <div class="grid-2 mentoria-grid">
+              <div class="callout callout-primary mentoria-callout">
+                <strong>Monitoramento de Notas</strong>
+                <p>O(a) mentor(a) acompanha o desempenho da turma nas disciplinas para orientar os alunos e apoiar a coordenação quando necessário.</p>
               </div>
-              <div class="callout callout-amber">
-                <strong>Acompanhamento de Faltas</strong><br />
-                Em caso de ausência durante uma semana, o(a) mentor(a) poderá entrar em contato via e-mail, sala virtual ou WhatsApp. Se já souber que precisará faltar, <strong>avise com antecedência!</strong>
+              <div class="callout callout-amber mentoria-callout">
+                <strong>Acompanhamento de Faltas</strong>
+                <p>Em caso de ausência durante uma semana, o(a) mentor(a) poderá entrar em contato via e-mail, sala virtual ou WhatsApp. Se já souber que precisará faltar, <strong>avise com antecedência!</strong></p>
               </div>
             </div>
           </div>
 
           <div class="tab-panel" data-panel="m-rep">
-            <div class="callout callout-green">
-              <strong>O apoio do Representante de Sala</strong><br />
-              Se a turma já possui um representante, informe o(a) mentor(a) para trabalharem em parceria. O representante atua como ponte para levar dificuldades coletivas e acelerar soluções durante o semestre.
+            <div class="callout callout-green mentoria-callout">
+              <strong>O apoio do Representante de Sala</strong>
+              <p>Se a turma já possui um representante, informe o(a) mentor(a) para trabalharem em parceria. O representante atua como ponte para levar dificuldades coletivas e acelerar soluções durante o semestre.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== ATO 5: AQUECIMENTO PRÁTICO (9 EXERCÍCIOS) ==================== -->
-      <section class="ato-panel" data-ato-panel="5">
+      <!-- ==================== ATO 6: AQUECIMENTO PRÁTICO (9 EXERCÍCIOS) ==================== -->
+      <section class="ato-panel" data-ato-panel="6">
         <div class="card">
-          <span class="kicker kicker-amber">Ato 5 • "Se sobrar tempo..."</span>
+          <span class="kicker kicker-amber">Ato 6 • "Se sobrar tempo..."</span>
           <h2 class="card-title">Aquecimento Prático: Potência de 10, Ordem de Grandeza &amp; SI</h2>
           <p class="text-sec">Use a regra padrão da ordem de grandeza: em notação científica <span class="eq-inline">a × 10ⁿ</span>, se <span class="mono">a ≥ √10 (≈ 3,16)</span> arredonda-se para <span class="mono">10ⁿ⁺¹</span>; caso contrário, mantém-se <span class="mono">10ⁿ</span>.</p>
         </div>
@@ -382,7 +387,7 @@
       <!-- Navegação Inferior Anterior / Próximo Ato -->
       <div class="ato-rodape-nav">
         <button id="btn-ato-ant" type="button" class="btn btn-outline">← Ato Anterior</button>
-        <span class="text-muted mono" id="txt-ato-rodape">1 / 5</span>
+        <span class="text-muted mono" id="txt-ato-rodape">1 / 6</span>
         <button id="btn-ato-prox" type="button" class="btn btn-primary">Próximo Ato →</button>
       </div>
     </div>
@@ -408,7 +413,7 @@
 
       var cfg = window.CFIS_CONFIG || {};
       var exibirMentoria = cfg.exibirMentoria !== false;
-      var atosVisiveis = exibirMentoria ? [1, 2, 3, 4, 5] : [1, 2, 3, 5];
+      var atosVisiveis = exibirMentoria ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 6];
       var idxAto = 0;
 
       if (!exibirMentoria) {
