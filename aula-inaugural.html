@@ -206,7 +206,7 @@
         </div>
 
         <!-- Simulador de Notas 2027 (Portaria nº 039/2026) -->
-        <div class="card">
+        <div class="card" id="card-criterios-notas" style="visibility:hidden;opacity:0;pointer-events:none;transition:opacity 0.28s ease;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem;">
             <div>
               <span class="kicker kicker-amber">Critérios de Avaliação 2027 • Portaria nº 039/2026</span>
@@ -362,7 +362,7 @@
             </div>
           </div>
 
-          <div class="card">
+          <div class="card" id="card-pacto-condutas" style="visibility:hidden;opacity:0;pointer-events:none;transition:opacity 0.28s ease;">
             <span class="kicker">Pacto de Condutas</span>
             <h3 class="card-title">Clique em um card para revelar todos do grupo</h3>
             <div style="margin-top:0.55rem;">
@@ -463,7 +463,7 @@
             $$N = a \times 10^n \qquad (1 \le |a| < 10,\quad n \in \mathbb{Z})$$
             <div class="latex-leg">Cada casa que a vírgula anda para a <strong>esquerda</strong> soma $+1$ no expoente $n$; para a <strong>direita</strong>, soma $-1$.</div>
           </div>
-          <div class="grid-3" style="margin-top:0.9rem;">
+          <div class="grid-3 aula-ex-grid" style="margin-top:0.9rem;">
             <div class="callout callout-primary" style="margin:0;">
               <strong>Número grande</strong><br />
               $6.370.000 = 6{,}37 \times 10^6$<br />
@@ -506,7 +506,7 @@
               <text x="358" y="112" text-anchor="end" font-size="11" font-family="monospace" font-weight="700" fill="#475569">10</text>
             </svg>
           </div>
-          <div class="grid-3" style="margin-top:0.95rem;">
+          <div class="grid-3 aula-ex-grid" style="margin-top:0.95rem;">
             <div class="callout callout-primary" style="margin:0;"><strong>$2{,}4 \times 10^5$</strong><br />$2{,}4 < 3{,}16 \implies \mathbf{10^5}$</div>
             <div class="callout callout-amber" style="margin:0;"><strong>$6{,}37 \times 10^6$</strong><br />$6{,}37 \ge 3{,}16 \implies \mathbf{10^7}$</div>
             <div class="callout callout-green" style="margin:0;"><strong>$3{,}85 \times 10^5$</strong><br />$3{,}85 \ge 3{,}16 \implies \mathbf{10^6}$</div>
@@ -554,26 +554,33 @@
       var atosVisiveis = exibirMentoria ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [0, 1, 2, 3, 4, 6, 7, 8];
       var mentoriaTabs = ['m-funcao', 'm-quando', 'm-faltas', 'm-rep'];
       var idxMentoria = 0;
-      var raioXVisivel = false;
+      var revelaveis = {
+        2: { id: 'card-raio-x-turma', vis: false },
+        3: { id: 'card-criterios-notas', vis: false },
+        4: { id: 'card-pacto-condutas', vis: false }
+      };
 
-      function atualizarRaioX() {
-        var el = document.getElementById('card-raio-x-turma');
+      function atualizarRevelavel(atoNum) {
+        var r = revelaveis[atoNum];
+        if (!r) return;
+        var el = document.getElementById(r.id);
         if (!el) return;
-        el.style.visibility = raioXVisivel ? 'visible' : 'hidden';
-        el.style.opacity = raioXVisivel ? '1' : '0';
-        el.style.pointerEvents = raioXVisivel ? 'auto' : 'none';
+        el.style.visibility = r.vis ? 'visible' : 'hidden';
+        el.style.opacity = r.vis ? '1' : '0';
+        el.style.pointerEvents = r.vis ? 'auto' : 'none';
       }
 
-      var ato2El = document.querySelector('.ato-panel[data-ato-panel="2"]');
-      if (ato2El) {
-        ato2El.addEventListener('click', function (ev) {
-          if (ev.target.closest('a, button')) return;
-          if (!raioXVisivel) {
-            raioXVisivel = true;
-            atualizarRaioX();
+      [2, 3, 4].forEach(function (atoNum) {
+        var panelEl = document.querySelector('.ato-panel[data-ato-panel="' + atoNum + '"]');
+        if (!panelEl) return;
+        panelEl.addEventListener('click', function (ev) {
+          if (ev.target.closest('a, button, input, select, label')) return;
+          if (!revelaveis[atoNum].vis) {
+            revelaveis[atoNum].vis = true;
+            atualizarRevelavel(atoNum);
           }
         });
-      }
+      });
       var idxAto = 0;
 
       if (!exibirMentoria) {
@@ -1122,42 +1129,44 @@
       document.querySelectorAll('.ato-pill[data-ato]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var n = Number(btn.getAttribute('data-ato'));
-          if (n === 2) { raioXVisivel = false; atualizarRaioX(); }
+          if (revelaveis[n]) { revelaveis[n].vis = false; atualizarRevelavel(n); }
           mostrarAtoPorNumero(n);
         });
       });
 
       function avancarFluxo() {
-        if (atosVisiveis[idxAto] === 2 && !raioXVisivel) {
-          raioXVisivel = true;
-          atualizarRaioX();
+        var cur = atosVisiveis[idxAto];
+        if (revelaveis[cur] && !revelaveis[cur].vis) {
+          revelaveis[cur].vis = true;
+          atualizarRevelavel(cur);
           return;
         }
-        if (atosVisiveis[idxAto] === 5 && idxMentoria < mentoriaTabs.length - 1) {
+        if (cur === 5 && idxMentoria < mentoriaTabs.length - 1) {
           selecionarSubAbaMentoria(mentoriaTabs[idxMentoria + 1]);
           return;
         }
         if (idxAto < atosVisiveis.length - 1) {
           var proxAto = atosVisiveis[idxAto + 1];
-          if (proxAto === 2) { raioXVisivel = false; atualizarRaioX(); }
+          if (revelaveis[proxAto]) { revelaveis[proxAto].vis = false; atualizarRevelavel(proxAto); }
           if (proxAto === 5) selecionarSubAbaMentoria(mentoriaTabs[0]);
           mostrarAtoPorNumero(proxAto);
         }
       }
 
       function voltarFluxo() {
-        if (atosVisiveis[idxAto] === 2 && raioXVisivel) {
-          raioXVisivel = false;
-          atualizarRaioX();
+        var cur = atosVisiveis[idxAto];
+        if (revelaveis[cur] && revelaveis[cur].vis) {
+          revelaveis[cur].vis = false;
+          atualizarRevelavel(cur);
           return;
         }
-        if (atosVisiveis[idxAto] === 5 && idxMentoria > 0) {
+        if (cur === 5 && idxMentoria > 0) {
           selecionarSubAbaMentoria(mentoriaTabs[idxMentoria - 1]);
           return;
         }
         if (idxAto > 0) {
           var antAto = atosVisiveis[idxAto - 1];
-          if (antAto === 2) { raioXVisivel = true; atualizarRaioX(); }
+          if (revelaveis[antAto]) { revelaveis[antAto].vis = true; atualizarRevelavel(antAto); }
           if (antAto === 5) selecionarSubAbaMentoria(mentoriaTabs[mentoriaTabs.length - 1]);
           mostrarAtoPorNumero(antAto);
         }

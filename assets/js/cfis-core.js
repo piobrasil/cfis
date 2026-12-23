@@ -374,12 +374,23 @@
     var pagina = getPaginaAtual();
 
     var html = '';
+    var gavetaTopo = document.querySelector('#gaveta .gaveta-topo');
+    if (gavetaTopo && !gavetaTopo.querySelector('a.gaveta-topo-link')) {
+      var topoDiv = gavetaTopo.querySelector(':scope > div');
+      if (topoDiv) {
+        var topoLink = document.createElement('a');
+        topoLink.href = base + 'index.html';
+        topoLink.className = 'gaveta-topo-link';
+        topoLink.title = 'Ir para a página inicial (Unidades e Módulos)';
+        topoLink.style.cssText = 'text-decoration:none;color:inherit;display:block;flex:1;min-width:0;';
+        topoLink.innerHTML = topoDiv.innerHTML;
+        topoDiv.parentNode.replaceChild(topoLink, topoDiv);
+      }
+    }
+
     html +=
       '<a class="nav-item' + (pagina === 'como-usar.html' ? ' ativo' : '') + '" href="' + base + 'como-usar.html">' +
         '<span class="nav-item-top">Como Usar a CFIS</span>' +
-      '</a>' +
-      '<a class="nav-item' + (pagina === 'index.html' ? ' ativo' : '') + '" href="' + base + 'index.html">' +
-        '<span class="nav-item-top">Início • Unidades e Módulos</span>' +
       '</a>' +
       '<a class="nav-item' + (pagina === 'lab-dados.html' ? ' ativo' : '') + '" href="' + base + 'lab-dados.html">' +
         '<span class="nav-item-top">Laboratório de Dados</span>' +
