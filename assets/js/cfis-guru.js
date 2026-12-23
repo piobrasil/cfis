@@ -18,13 +18,16 @@
 
   function getContexto() {
     if (window.CFIS_MODULO_CONTEXTO) return window.CFIS_MODULO_CONTEXTO;
+    var pagina = (document.body && document.body.getAttribute('data-pagina')) || '';
+    var ehInicio = pagina === 'index.html';
     var h1 = document.querySelector('h1');
     return {
       codigo: 'CFIS',
       titulo: (h1 && h1.textContent.trim()) || document.title || 'Central de Física',
       resumo: 'Física Teórica e Experimental para o 1º semestre das Engenharias (2027).',
       equacoes: ['$v_m = \\frac{\\Delta s}{\\Delta t}$', '$s(t) = s_0 + vt$'],
-      topicos: ['Sistema Internacional', 'Modelagem Cinemática', 'Análise Gráfica']
+      topicos: ['Sistema Internacional', 'Modelagem Cinemática', 'Análise Gráfica'],
+      ehInicio: ehInicio
     };
   }
 
@@ -42,8 +45,10 @@
       'Resumo: ' + (ctx.resumo || ''),
       'Equações-chave: ' + (ctx.equacoes || []).join(' ; '),
       'Dúvida do estudante: ' + (pergunta || 'Quero revisar este conteúdo passo a passo.'),
-      'Responda de forma clara, didática, com equações em LaTeX, guiando o raciocínio antes de entregar a resposta final.'
-    ].join('\n');
+      'Responda de forma clara, didática, em português do Brasil, com equações em LaTeX, cobrando unidades no SI e guiando o raciocínio antes de entregar a resposta final.',
+      ctx.ehInicio ? 'Como o estudante está na página inicial da CFIS, estimule-o a escolher um módulo que esteja estudando ou o assunto em que tem dúvidas.' : '',
+      'Evite assuntos pessoais sobre o aluno, o professor, colegas ou terceiros. Responda dúvidas técnicas e curiosidades sobre o uso da CFIS, mas não explique como a plataforma foi construída, por quem, quando, nem forneça códigos-fonte ou detalhes internos.'
+    ].filter(Boolean).join('\n');
   }
 
   function respostaOffline(pergunta) {
@@ -82,6 +87,10 @@
       return 'Regra de ouro do **Sistema Internacional (SI)**:\n' +
         '$$\\text{km/h} \\xrightarrow{\\div 3{,}6} \\text{m/s} \\qquad \\text{m/s} \\xrightarrow{\\times 3{,}6} \\text{km/h}$$\n' +
         'Sempre confira se tempo está em $\\text{s}$ (ou $\\text{h}$) e distância em $\\text{m}$ (ou $\\text{km}$) antes de substituir na fórmula!';
+    }
+    if (ctx.ehInicio) {
+      return 'Estou no **Modo Offline/Demo** na página inicial da **CFIS — Central de Física**.\n\n' +
+        'Escolha um dos módulos da grade (ex.: Metrologia, Análise Dimensional, MRU, MUV, Leis de Newton) ou me diga **em qual assunto você tem dúvidas** para começarmos!';
     }
     return 'Estou no **Modo Offline/Demo** conectado ao contexto de **' + formatarTituloCtx(ctx) + '**.\n\n' +
       'Para avançar nessa questão, me diga: **(1)** quais dados você já extraiu no SI, **(2)** qual equação do módulo pretende usar e **(3)** onde travou.\n' +
@@ -137,6 +146,14 @@
 
   function saudacaoInicial() {
     var ctx = getContexto();
+    if (ctx.ehInicio) {
+      adicionarMensagem(
+        'bot',
+        'Olá! Sou o <strong>Guru</strong>, seu tutor socrático na <strong>CFIS — Central de Física</strong>.<br>' +
+        'Você está na página inicial: que tal escolher um módulo que esteja estudando ou me contar em qual assunto você tem dúvidas? Também posso tirar curiosidades sobre o portal e seus conteúdos.'
+      );
+      return;
+    }
     adicionarMensagem(
       'bot',
       'Olá! Sou o <strong>Guru</strong>, seu tutor socrático em <strong>' + escaparHtml(formatarTituloCtx(ctx)) + '</strong>.<br>' +
