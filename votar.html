@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Votação • Representante de Sala — CFIS</title>
+  <link rel="stylesheet" href="assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    body {
+      background: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .votar-wrap {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary-border);
+      border-top: 6px solid var(--primary);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 1.6rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .votar-titulo {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+    }
+    .votar-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .votar-cand {
+      width: 100%;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 1.12rem;
+      font-weight: 700;
+      padding: 0.95rem 1.1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .votar-cand:hover,
+    .votar-cand:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .votar-msg {
+      text-align: center;
+      color: var(--text-sec);
+      font-size: 1rem;
+      line-height: 1.5;
+      padding: 0.5rem 0;
+    }
+    .votar-msg.ok {
+      color: var(--green);
+      font-weight: 700;
+    }
+    .votar-msg.erro {
+      color: var(--red);
+      font-weight: 700;
+    }
+    /* Menu menor de confirmação */
+    .confirma-fundo {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 1000;
+    }
+    .confirma-fundo.aberto {
+      display: flex;
+    }
+    .confirma-caixa {
+      width: 100%;
+      max-width: 320px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      border-top: 5px solid var(--amber);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      padding: 1.25rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      text-align: center;
+    }
+    .confirma-titulo {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+    .confirma-nome {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--primary);
+      word-break: break-word;
+    }
+    .confirma-acoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="votar-wrap" id="votar-wrap">
+    <h1 class="votar-titulo" id="votar-titulo">Seu voto vai para:</h1>
+    <div id="votar-conteudo" class="votar-msg">Carregando candidatos…</div>
+  </main>
+
+  <div class="confirma-fundo" id="confirma-fundo" role="dialog" aria-modal="true" aria-labelledby="confirma-titulo">
+    <div class="confirma-caixa">
+      <h2 class="confirma-titulo" id="confirma-titulo">Confirma?</h2>
+      <div class="confirma-nome" id="confirma-nome"></div>
+      <div class="confirma-acoes">
+        <button type="button" class="btn btn-outline" id="btn-conf-nao">Não</button>
+        <button type="button" class="btn btn-green" id="btn-conf-sim">Sim</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dados/config-cfis.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var cfg = window.CFIS_CONFIG || {};
+      var webAppUrl = String(cfg.formsWebAppUrl || '').trim();
+      var params = new URLSearchParams(window.location.search || '');
+      var eleicaoId = String(params.get('eleicao') || '').trim();
+
+      var tituloEl = document.getElementById('votar-titulo');
+      var conteudoEl = document.getElementById('votar-conteudo');
+      var modalFundo = document.getElementById('confirma-fundo');
+      var confNomeEl = document.getElementById('confirma-nome');
+      var btnNao = document.getElementById('btn-conf-nao');
+      var btnSim = document.getElementById('btn-conf-sim');
+
+      var chaveVotou = 'cfis_eleicao_votou_' + eleicaoId;
+      var chaveToken = 'cfis_dispositivo_token_v1';
+      var selecionadoIdx = null;
+      var candidatos = [];
+
+      function getTokenDispositivo() {
+        try {
+          var t = localStorage.getItem(chaveToken);
+          if (!t) {
+            t = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+            localStorage.setItem(chaveToken, t);
+          }
+          return t;
+        } catch (e) {
+          return 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+        }
+      }
+
+      function jaVotouLocal() {
+        try { return localStorage.getItem(chaveVotou) === '1'; } catch (e) { return false; }
+      }
+
+      function marcarVotouLocal() {
+        try { localStorage.setItem(chaveVotou, '1'); } catch (e) {}
+      }
+
+      function mostrarJaVotou() {
+        tituloEl.textContent = 'Voto já registrado';
+        conteudoEl.className = 'votar-msg erro';
+        conteudoEl.textContent = 'Este dispositivo já enviou um voto nesta eleição.';
+      }
+
+      function mostrarErro(msg) {
+        tituloEl.textContent = 'Atenção';
+        conteudoEl.className = 'votar-msg erro';
+        conteudoEl.textContent = msg;
+      }
+
+      function fecharConfirmacao() {
+        selecionadoIdx = null;
+        modalFundo.classList.remove('aberto');
+      }
+
+      function renderLista() {
+        tituloEl.textContent = 'Seu voto vai para:';
+        conteudoEl.className = 'votar-lista';
+        conteudoEl.innerHTML = '';
+        candidatos.forEach(function (nome, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'votar-cand';
+          btn.textContent = nome;
+          btn.addEventListener('click', function () {
+            selecionadoIdx = idx;
+            confNomeEl.textContent = nome;
+            modalFundo.classList.add('aberto');
+          });
+          conteudoEl.appendChild(btn);
+        });
+      }
+
+      btnNao.addEventListener('click', fecharConfirmacao);
+      modalFundo.addEventListener('click', function (ev) {
+        if (ev.target === modalFundo) fecharConfirmacao();
+      });
+
+      btnSim.addEventListener('click', function () {
+        if (selecionadoIdx === null) return;
+        btnSim.disabled = true;
+        btnNao.disabled = true;
+        btnSim.textContent = 'Enviando…';
+
+        var url = webAppUrl
+          + '?acao=eleicao_votar'
+          + '&id=' + encodeURIComponent(eleicaoId)
+          + '&idx=' + encodeURIComponent(selecionadoIdx)
+          + '&token=' + encodeURIComponent(getTokenDispositivo());
+
+        fetch(url, { method: 'GET' })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            modalFundo.classList.remove('aberto');
+            if (data && data.jaVotou) {
+              marcarVotouLocal();
+              mostrarJaVotou();
+              return;
+            }
+            if (!data || !data.ok) {
+              btnSim.disabled = false;
+              btnNao.disabled = false;
+              btnSim.textContent = 'Sim';
+              mostrarErro((data && data.erro) || 'Não foi possível registrar seu voto.');
+              return;
+            }
+            marcarVotouLocal();
+            tituloEl.textContent = 'Voto computado!';
+            conteudoEl.className = 'votar-msg ok';
+            conteudoEl.textContent = 'Obrigado por participar. Você já pode fechar esta tela.';
+            setTimeout(function () {
+              try { window.close(); } catch (ignore) {}
+            }, 900);
+          })
+          .catch(function () {
+            btnSim.disabled = false;
+            btnNao.disabled = false;
+            btnSim.textContent = 'Sim';
+            modalFundo.classList.remove('aberto');
+            mostrarErro('Erro de conexão. Verifique sua internet e tente novamente.');
+          });
+      });
+
+      if (!eleicaoId) {
+        mostrarErro('Link de votação inválido (eleição não informada).');
+        return;
+      }
+      if (jaVotouLocal()) {
+        mostrarJaVotou();
+        return;
+      }
+      if (!webAppUrl) {
+        mostrarErro('Serviço de votação ainda não configurado.');
+        return;
+      }
+
+      fetch(webAppUrl + '?acao=eleicao_obter&id=' + encodeURIComponent(eleicaoId), { method: 'GET' })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data || !data.ok || !Array.isArray(data.candidatos) || data.candidatos.length < 2) {
+            mostrarErro((data && data.erro) || 'Eleição não encontrada ou encerrada.');
+            return;
+          }
+          candidatos = data.candidatos;
+          renderLista();
+        })
+        .catch(function () {
+          mostrarErro('Não foi possível carregar os candidatos. Tente recarregar a página.');
+        });
+    })();
+  </script>
+</body>
+</html>
