@@ -93,7 +93,8 @@
         var link = eleicaoAtiva.shortUrl || eleicaoAtiva.url;
         if (window.CFIS && window.CFIS.copiarTexto) window.CFIS.copiarTexto(link, 'Link de votação copiado!');
       } else if (ev.target.closest('[data-el-resultados]')) {
-        carregarResultados();
+        var btnRes = ev.target.closest('[data-el-resultados]');
+        carregarResultados(btnRes.getAttribute('data-el-email') === '1');
       } else if (ev.target.closest('[data-el-voltar-qr]')) {
         if (eleicaoAtiva) renderQR();
       } else if (ev.target.closest('[data-el-nova]')) {
@@ -217,7 +218,7 @@
 
     rodape.innerHTML =
       '<button type="button" class="btn btn-outline btn-sm" data-el-close>Fechar</button>' +
-      '<button type="button" class="btn btn-amber" data-el-resultados>Revelar Resultados →</button>';
+      '<button type="button" class="btn btn-amber" data-el-resultados data-el-email="1">Revelar Resultados →</button>';
 
     var canvas = document.getElementById('canvas-qr-eleicao');
     if (window.CFIS_QR && canvas) {
@@ -229,19 +230,23 @@
     }
   }
 
-  function carregarResultados() {
+  function carregarResultados(enviarEmail) {
     if (!eleicaoAtiva) return;
     var btn = modal && modal.querySelector('[data-el-resultados]');
     if (btn) { btn.disabled = true; btn.textContent = 'Apurando…'; }
 
     var urlGas = getWebAppUrl();
-    fetch(urlGas + '?acao=eleicao_resultados&id=' + encodeURIComponent(eleicaoAtiva.id), { method: 'GET' })
+    var reqUrl = urlGas + '?acao=eleicao_resultados&id=' + encodeURIComponent(eleicaoAtiva.id) + (enviarEmail ? '&enviarEmail=1' : '');
+    fetch(reqUrl, { method: 'GET' })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (!data || !data.ok) {
           avisar((data && data.erro) || 'Erro ao buscar resultados.');
           if (btn) { btn.disabled = false; btn.textContent = 'Revelar Resultados →'; }
           return;
+        }
+        if (data.emailEnviadoAgora) {
+          avisar('Resultado enviado para pedro.brasil@docente.fho.edu.br!');
         }
         renderResultados(data.candidatos || [], data.votos || [], data.total || 0);
       })
