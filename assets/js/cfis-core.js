@@ -102,6 +102,11 @@
       btnVot.setAttribute('aria-label', 'Votação Rápida');
       btnVot.style.cursor = 'pointer';
       btnVot.innerHTML = icoVotacao + '<span class="topbar-link-lbl">Votação</span>';
+      btnVot.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        abrirVotacaoRapidaGlobal();
+      });
       var proj = topbarRight.querySelector('#btn-projetor');
       if (proj) topbarRight.insertBefore(btnVot, proj);
       else topbarRight.appendChild(btnVot);
@@ -121,6 +126,24 @@
         if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Forms & QR-Codes');
       }
     });
+  }
+
+  function abrirVotacaoRapidaGlobal() {
+    if (window.CFIS_TURMAS && typeof window.CFIS_TURMAS.fecharModais === 'function') {
+      window.CFIS_TURMAS.fecharModais();
+    }
+    if (window.CFIS_ELEICAO && typeof window.CFIS_ELEICAO.abrirRapida === 'function') {
+      autenticarProfessor(function () { window.CFIS_ELEICAO.abrirRapida(); }, 'Votação Rápida');
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = getBase() + 'assets/js/cfis-eleicao.js?v=' + Date.now();
+    s.onload = function () {
+      if (window.CFIS_ELEICAO && typeof window.CFIS_ELEICAO.abrirRapida === 'function') {
+        autenticarProfessor(function () { window.CFIS_ELEICAO.abrirRapida(); }, 'Votação Rápida');
+      }
+    };
+    document.body.appendChild(s);
   }
 
   /* =======================================================================
@@ -358,9 +381,6 @@
       '<a class="nav-item' + (pagina === 'index.html' ? ' ativo' : '') + '" href="' + base + 'index.html">' +
         '<span class="nav-item-top">Início • Unidades e Módulos</span>' +
       '</a>' +
-      '<a class="nav-item' + (pagina === 'aula-inaugural.html' ? ' ativo' : '') + '" href="' + base + 'aula-inaugural.html">' +
-        '<span class="nav-item-top">Aula Inaugural</span>' +
-      '</a>' +
       '<a class="nav-item' + (pagina === 'lab-dados.html' ? ' ativo' : '') + '" href="' + base + 'lab-dados.html">' +
         '<span class="nav-item-top">Laboratório de Dados</span>' +
         '<span class="nav-item-sub">Linearização, MMQ e Exportação PNG</span>' +
@@ -373,6 +393,9 @@
         '<span class="nav-item-top">Votação Rápida</span>' +
         '<span class="nav-item-sub">Enquete ao vivo por QR-Code (voto único)</span>' +
       '</button>' +
+      '<a class="nav-item' + (pagina === 'aula-inaugural.html' ? ' ativo' : '') + '" href="' + base + 'aula-inaugural.html">' +
+        '<span class="nav-item-top">Aula Inaugural</span>' +
+      '</a>' +
       '<div class="gaveta-separador"></div>' +
       '<div class="gaveta-secao">Unidades &amp; Módulos</div>';
 
@@ -432,8 +455,10 @@
 
     var btnGavetaVot = byId('btn-gaveta-votacao');
     if (btnGavetaVot) {
-      btnGavetaVot.addEventListener('click', function () {
+      btnGavetaVot.addEventListener('click', function (ev) {
+        ev.stopPropagation();
         fecharGaveta();
+        abrirVotacaoRapidaGlobal();
       });
     }
 

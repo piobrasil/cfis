@@ -463,6 +463,19 @@
     // Eventos
     fundo.addEventListener('click', fecharModais);
     document.getElementById('modal-turma-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+    var btnVotForms = document.getElementById('btn-abrir-votacao-no-forms');
+    if (btnVotForms) {
+      btnVotForms.addEventListener('click', function () {
+        fecharModais();
+        if (window.CFIS_ELEICAO && typeof window.CFIS_ELEICAO.abrirRapida === 'function') {
+          if (window.CFIS && typeof window.CFIS.autenticarProfessor === 'function') {
+            window.CFIS.autenticarProfessor(function () { window.CFIS_ELEICAO.abrirRapida(); }, 'Votação Rápida');
+          } else {
+            window.CFIS_ELEICAO.abrirRapida();
+          }
+        }
+      });
+    }
     document.getElementById('btn-fechar-turma').addEventListener('click', fecharModais);
     document.getElementById('btn-abrir-tipos-forms').addEventListener('click', solicitarGuiaTipos);
     document.getElementById('form-nova-turma').addEventListener('submit', onSubmitNovaTurma);

@@ -160,7 +160,7 @@
           </div>
         </div>
 
-        <div class="card papel-milimetrado">
+        <div class="card papel-milimetrado" id="card-raio-x-turma" style="visibility:hidden;opacity:0;transition:opacity 0.28s ease;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
             <div style="max-width:600px;">
               <span class="kicker kicker-amber">Sobre Vocês</span>
@@ -554,6 +554,26 @@
       var atosVisiveis = exibirMentoria ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [0, 1, 2, 3, 4, 6, 7, 8];
       var mentoriaTabs = ['m-funcao', 'm-quando', 'm-faltas', 'm-rep'];
       var idxMentoria = 0;
+      var raioXVisivel = false;
+
+      function atualizarRaioX() {
+        var el = document.getElementById('card-raio-x-turma');
+        if (!el) return;
+        el.style.visibility = raioXVisivel ? 'visible' : 'hidden';
+        el.style.opacity = raioXVisivel ? '1' : '0';
+        el.style.pointerEvents = raioXVisivel ? 'auto' : 'none';
+      }
+
+      var ato2El = document.querySelector('.ato-panel[data-ato-panel="2"]');
+      if (ato2El) {
+        ato2El.addEventListener('click', function (ev) {
+          if (ev.target.closest('a, button')) return;
+          if (!raioXVisivel) {
+            raioXVisivel = true;
+            atualizarRaioX();
+          }
+        });
+      }
       var idxAto = 0;
 
       if (!exibirMentoria) {
@@ -1101,29 +1121,43 @@
 
       document.querySelectorAll('.ato-pill[data-ato]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          mostrarAtoPorNumero(btn.getAttribute('data-ato'));
+          var n = Number(btn.getAttribute('data-ato'));
+          if (n === 2) { raioXVisivel = false; atualizarRaioX(); }
+          mostrarAtoPorNumero(n);
         });
       });
 
       function avancarFluxo() {
+        if (atosVisiveis[idxAto] === 2 && !raioXVisivel) {
+          raioXVisivel = true;
+          atualizarRaioX();
+          return;
+        }
         if (atosVisiveis[idxAto] === 5 && idxMentoria < mentoriaTabs.length - 1) {
           selecionarSubAbaMentoria(mentoriaTabs[idxMentoria + 1]);
           return;
         }
         if (idxAto < atosVisiveis.length - 1) {
           var proxAto = atosVisiveis[idxAto + 1];
+          if (proxAto === 2) { raioXVisivel = false; atualizarRaioX(); }
           if (proxAto === 5) selecionarSubAbaMentoria(mentoriaTabs[0]);
           mostrarAtoPorNumero(proxAto);
         }
       }
 
       function voltarFluxo() {
+        if (atosVisiveis[idxAto] === 2 && raioXVisivel) {
+          raioXVisivel = false;
+          atualizarRaioX();
+          return;
+        }
         if (atosVisiveis[idxAto] === 5 && idxMentoria > 0) {
           selecionarSubAbaMentoria(mentoriaTabs[idxMentoria - 1]);
           return;
         }
         if (idxAto > 0) {
           var antAto = atosVisiveis[idxAto - 1];
+          if (antAto === 2) { raioXVisivel = true; atualizarRaioX(); }
           if (antAto === 5) selecionarSubAbaMentoria(mentoriaTabs[mentoriaTabs.length - 1]);
           mostrarAtoPorNumero(antAto);
         }
