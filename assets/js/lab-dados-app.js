@@ -518,5 +518,30 @@
         window.LAB_PLOT.renderizar(canvas, ultimoCalculo, hoverIdx);
       }, 100);
     });
+
+    // Modal "Sobre" do Laboratório de Dados
+    var btnSobre = byId('btn-lab-sobre');
+    var modalSobre = byId('modal-lab-sobre-fundo');
+    var caixaSobre = byId('modal-lab-sobre-caixa');
+    var btnFecharSobre = byId('btn-fechar-lab-sobre');
+    var btnEntendiSobre = byId('btn-entendi-lab-sobre');
+
+    function abrirSobre() {
+      if (modalSobre) modalSobre.classList.add('aberto');
+    }
+    function fecharSobre() {
+      if (modalSobre) modalSobre.classList.remove('aberto');
+    }
+
+    if (btnSobre) btnSobre.addEventListener('click', abrirSobre);
+    if (btnFecharSobre) btnFecharSobre.addEventListener('click', fecharSobre);
+    if (btnEntendiSobre) btnEntendiSobre.addEventListener('click', fecharSobre);
+    if (modalSobre) modalSobre.addEventListener('click', fecharSobre);
+    if (caixaSobre) caixaSobre.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalSobre && modalSobre.classList.contains('aberto')) {
+        fecharSobre();
+      }
+    });
   });
 })();

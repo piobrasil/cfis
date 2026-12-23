@@ -36,7 +36,7 @@
         parecer: '$f = 4500/60 = \\mathbf{75\\,\\text{Hz}}$.<br>$v = 2\\pi f R = 2(3)(75)(0{,}30) = \\mathbf{135\\,\\text{m/s}} = \\mathbf{486\\,\\text{km/h}} < 150\\,\\text{m/s}$ (<strong>seguro</strong>, margem de $15\\,\\text{m/s}$).<br>Com raio $+10\\%$ ($0{,}33\\,\\text{m}$), o velocímetro <strong>subestima</strong> a velocidade em $10\\%$ ($v_{\\text{real}} = 534{,}6\\,\\text{km/h}$ se mantivesse $4\\,500\\,\\text{rpm}$). Para manter $135\\,\\text{m/s}$, a rotação cai para $\\sim 4\\,091\\,\\text{rpm}$, facilitando o controle térmico.'
       },
       {
-        id: 'm9sp2', tag: 'SP2 • ODS 9 • Transição Energética (M9SP2)', titulo: 'Caixa de Engrenagens (Gearbox) de Turbina Eólica', bloom: 'Projeto & Avaliação',
+        id: 'm9sp2', tag: 'SP2 • Transição Energética (M9SP2)', titulo: 'Caixa de Engrenagens (Gearbox) de Turbina Eólica', bloom: 'Projeto & Avaliação',
         texto: 'Um protótipo possui três engrenagens acopladas: $A$ ($32$ dentes), $B$ ($64$) e $C$ ($96$ dentes, $R_C = 12\\,\\text{cm}$, $\\omega_C = 6\\,\\text{rad/s}$). Determine $v_B$ e $\\omega_A$. Se $A$ for substituída por $16$ dentes, qual a nova $\\omega_A$? Avalie se $v_B = 72\\,\\text{cm/s}$ atende ao limite de cavitação do óleo ($100\\,\\text{cm/s}$) e explique o papel de $B$.',
         parecer: '$v_B = v_C = 6\\cdot 12 = \\mathbf{72\\,\\text{cm/s}} < 100\\,\\text{cm/s}$ (<strong>adequado</strong>, sem cavitação).<br>$\\omega_A = 6\\cdot(96/32) = \\mathbf{18\\,\\text{rad/s}}$. Com $Z_A = 16$: $\\omega_A = 6\\cdot(96/16) = \\mathbf{36\\,\\text{rad/s}}$ (dobra!).<br>A engrenagem intermediária $B$ <strong>não altera</strong> a razão $\\omega_A/\\omega_C$; seu papel é estrutural (distância entre eixos) e faz $A$ e $C$ girarem no <strong>mesmo sentido</strong>.'
       }

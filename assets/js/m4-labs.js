@@ -2,7 +2,7 @@
    CFIS — Módulo M4 • Laboratório Interativo (3 Bancadas 960px + Desafio)
    1. Secante → Tangente (Limite Δt → 0 + Desafio)
    2. Polinômio Cinemático (s, v, a + Pontos Críticos + Desafio)
-   3. Otimizador ODS 7 (Consumo mínimo C(v) + Tangente + Desafio)
+   3. Otimizador Energético (Consumo mínimo C(v) + Tangente + Desafio)
    + 4 Figuras Clicáveis em Conceito & Síntese (LaTeX via KaTeX)
    + EXDES_M4 (4 tópicos × 5 pares = 20 pares Exemplo / Desafio)
    Prof. Dr. Pedro Ivo Brasil
@@ -185,7 +185,7 @@
     wm(ctx, w, h);
   }
 
-  /* 3. OTIMIZADOR ODS 7 (960×400) */
+  /* 3. OTIMIZADOR ENERGÉTICO (960×400) */
   function drawOtm() {
     var sc = setupCanvas('canvas-m4-otm', 960, 400); if (!sc) return;
     var ctx = sc.ctx, w = sc.w, h = sc.h, s = state.otm;
@@ -199,7 +199,7 @@
 
     ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#00526B'; ctx.font = '800 16px -apple-system, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('Otimização Energética (ODS 7) — Consumo C(v) = α/v + βv²', 28, 32);
+    ctx.fillText('Otimização Energética — Consumo C(v) = α/v + βv²', 28, 32);
 
     var gx = 76, gy = 62, gw = 820, gh = 278;
     ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
@@ -361,7 +361,7 @@
       { ex: 'Abaixo de $v^*$, $C\'(v) < 0$: as perdas fixas do sistema ainda dominam o consumo por km.', ch: 'Acima de $v^*$, qual é o sinal de $C\'(v)$ e por quê?', re: '<strong>Positivo ($C\' > 0$)</strong>: o arrasto aerodinâmico ($\propto v^2$) faz o consumo subir!' },
       { ex: 'Em veículos com maior arrasto ou massa ($\beta$ maior), a velocidade ótima $v^*$ diminui.', ch: 'Se $\\beta$ dobra mantendo $\\alpha$ fixo, $v^*$ aumenta ou diminui?', re: '<strong>Diminui</strong> pelo fator $1/\\sqrt[3]{2} \\approx 0{,}79$.' },
       { ex: 'Para um veículo aerodinâmico ($\\alpha = 1000, \\beta = 0{,}001$): $v^* = \\sqrt[3]{500.000} \\approx \\mathbf{79{,}4\\,\\text{km/h}}$.', ch: 'Calcule $v^*$ para um SUV com $\\alpha = 2000$ e $\\beta = 0{,}004$.', re: '$v^* = \\sqrt[3]{2000/0{,}008} = \\sqrt[3]{250.000} \\approx \\mathbf{63{,}0\\,\\text{km/h}}$.' },
-      { ex: 'Otimizar consumo energético reduz tanto o custo operacional quanto as emissões (ODS 7).', ch: 'A derivada de segunda ordem $C\'\'(v^*) = \\frac{2\\alpha}{(v^*)^3} + 2\\beta$ é positiva ou negativa?', re: '<strong>Sempre positiva</strong> (para $\\alpha,\\beta,v>0$), provando que $v^*$ é um <em>mínimo global</em>!' }
+      { ex: 'Otimizar consumo energético reduz tanto o custo operacional quanto as emissões.', ch: 'A derivada de segunda ordem $C\'\'(v^*) = \\frac{2\\alpha}{(v^*)^3} + 2\\beta$ é positiva ou negativa?', re: '<strong>Sempre positiva</strong> (para $\\alpha,\\beta,v>0$), provando que $v^*$ é um <em>mínimo global</em>!' }
     ]
   };
 
@@ -392,7 +392,7 @@
       dica: 'Onde $v(t)$ cruza o eixo zero, $s(t)$ apresenta tangente horizontal!'
     },
     otm: {
-      titulo: 'Otimizador Energético (ODS 7)',
+      titulo: 'Otimizador Energético',
       subtitulo: 'Minimização de $C(v) = \\alpha/v + \\beta v^2$',
       conceitos: ['<strong>Velocidade ótima:</strong> $C\'(v^*) = 0 \\implies v^* = \\sqrt[3]{\\alpha/(2\\beta)}$.', '<strong>Significado físico:</strong> equilíbrio entre perdas fixas e arrasto aerodinâmico ($\\propto v^2$).'],
       passos: ['Escolha um perfil de veículo.', 'Arraste $v$ até a tangente ficar horizontal ($C\'(v) = 0$).', 'No modo <strong>Desafio</strong>, calcule $v^*$ analiticamente.'],

@@ -38,7 +38,7 @@
         parecer: 'MRU: $T = \\mathbf{5\\,000\\,\\text{N}}$. Subida acelerada e descida retardada: $T = 500(10 + 2) = \\mathbf{6\\,000\\,\\text{N}}$.<br>Com $+100\\,\\text{kg}$ ($600\\,\\text{kg}$): $T = 600(12) = \\mathbf{7\\,200\\,\\text{N}} > 7\\,000\\,\\text{N}$ (<strong>inseguro!</strong> Exige reduzir a aceleração ou trocar o cabo).'
       },
       {
-        id: 'm7sp2', tag: 'SP2 • ODS 9 • TBL Mars 2020 & Homem-Aranha (M7SP2)', titulo: 'Aterrissagem Autônoma em Calisto & Força Impulsiva', bloom: 'Modelagem & Decisão',
+        id: 'm7sp2', tag: 'SP2 • TBL Mars 2020 & Homem-Aranha (M7SP2)', titulo: 'Aterrissagem Autônoma em Calisto & Força Impulsiva', bloom: 'Modelagem & Decisão',
         texto: 'Um módulo lunar aproxima-se de Calisto: com empuxo de $3\\,260\\,\\text{N}$ desce a velocidade constante; com $2\\,200\\,\\text{N}$ desce acelerado a $0{,}4\\,\\text{m/s}^2$. Determine a massa e a gravidade local. Se o limite de impacto for $2\\,\\text{m/s}$ em queda livre total, qual a altura máxima segura?',
         parecer: '$P = 3\\,260\\,\\text{N}$; $3260 - 2200 = m(0{,}4) \\implies m = \\mathbf{2\\,650\\,\\text{kg}}$ e $g = 3260/2650 \\approx \\mathbf{1{,}23\\,\\text{m/s}^2}$.<br>Altura máxima: $h = v^2/(2g) = 4/(2{,}46) \\approx \\mathbf{1{,}63\\,\\text{m}}$. Na Lua ($g=1{,}6$), o peso é $4\\,240\\,\\text{N} > 3\\,260\\,\\text{N}$ (motor insuficiente!).'
       }

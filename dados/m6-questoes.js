@@ -31,7 +31,7 @@
         parecer: '$\\sin(2\\theta) = \\frac{34{,}6\\cdot 10}{400} = 0{,}865 \\implies 2\\theta = 60^\\circ$ ou $120^\\circ$, logo $\\theta = \\mathbf{30^\\circ}$ ou $\\mathbf{60^\\circ}$.<br>Em $x = 15\\,\\text{m}$: para $30^\\circ$, $y \\approx 4{,}9\\,\\text{m} < 6\\,\\text{m}$ (<strong>colide!</strong>); para $60^\\circ$, $y \\approx \\mathbf{14{,}7\\,\\text{m}} > 6\\,\\text{m}$ (passa com ampla folga!).'
       },
       {
-        id: 'm6sp2', tag: 'SP2 • ODS 3 • Segurança Balística (M6SP2)', titulo: 'Trajetória de Jato d’Água em Combate a Incêndio', bloom: 'Aplicação & Decisão',
+        id: 'm6sp2', tag: 'SP2 • Segurança Balística (M6SP2)', titulo: 'Trajetória de Jato d’Água em Combate a Incêndio', bloom: 'Aplicação & Decisão',
         texto: 'Um esguicho lança água a $v_0 = 20\\,\\text{m/s}$ sobre o piso térreo ($g = 10\\,\\text{m/s}^2$). Desprezando o arrasto, calcule o alcance máximo horizontal e a altura máxima nesse ângulo ótimo. Explique por que a resistência do ar reduz o alcance real e exige margem de segurança operacional.',
         parecer: 'Em $45^\\circ$: $A_{\\max} = 400/10 = \\mathbf{40\\,\\text{m}}$ e $H_{\\max} = \\mathbf{10\\,\\text{m}}$.<br>A resistência do ar dissipa energia cinética durante o voo, reduzindo tanto $x$ quanto $y$ e exigindo aproximação ou maior pressão na bomba.'
       }

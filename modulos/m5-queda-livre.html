@@ -364,13 +364,81 @@
       <section class="tab-panel" data-panel="bancada">
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div><span class="kicker">Roteiro Prático • Queda Livre</span><h2 class="card-title">Tempo de Reação com Régua &amp; Determinação de $g$</h2></div>
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Queda Livre &amp; Lançamento Horizontal</span>
+              <h2 class="card-title">Lançamento Horizontal (Baixo Custo) &amp; Determinação de $g$</h2>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M5</button>
               <a href="../lab-dados.html?preset=queda&amp;origem=modulos/m5-queda-livre.html&amp;origemNome=M5%20%E2%80%A2%20Queda%20Livre" class="btn btn-amber">Abrir no Laboratório de Dados (Preset Queda) →</a>
             </div>
           </div>
-          <p class="text-sec" style="margin-top:0.65rem;">Repita o experimento da régua $5$ vezes por integrante, calcule $\bar{d}$ e $\sigma_{\bar{d}} = s/\sqrt{n}$ e estime o tempo de reação $t_r = \sqrt{2\bar{d}/g}$. Em seguida, use o preset <strong>Queda Livre</strong> no Laboratório de Dados para linearizar $h \times t^2$ e obter $g = 2 \times \text{inclinação}$.</p>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia — Independência de Movimentos &amp; Segurança Operacional:</strong> em linhas de envase, sistemas de descarga em rios e análise de quedas, a trajetória resulta da combinação de um avanço horizontal (MRU) com uma queda vertical acelerada (MUV). Comparar o alcance previsto com o medido permite validar o modelo e identificar perdas por atrito ou desalinhamento.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Parte A — Queda Livre &amp; Tempo de Reação</h3>
+              <p class="text-sec">Repita o experimento da régua $5$ vezes por integrante, calcule $\bar{d}$ e $\sigma_{\bar{d}} = s/\sqrt{n}$ e estime o tempo de reação $t_r = \sqrt{2\bar{d}/g}$. Em seguida, use o preset <strong>Queda Livre</strong> no Laboratório de Dados para linearizar $h \times t^2$ e obter $g = 2 \times \text{inclinação}$.</p>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Parte B — Lançamento Horizontal (Recicláveis)</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.3rem;">
+                <li><strong>Materiais:</strong> rampa/calha de papelão ou PVC apoiada na borda da bancada, esfera metálica ou bolinha de gude, fio de prumo, trena e folha de papel com carbono (ou areia/farinha fina) no piso.</li>
+                <li><strong>Velocidade de saída ($v_0$):</strong> meça um trecho plano final sobre a mesa ($v_0 = \Delta x_{\text{mesa}} / \Delta t$) com $n = 3$ repetições.</li>
+                <li><strong>Coleta ($n = 5$):</strong> solte a esfera sempre da mesma altura da rampa, meça o alcance horizontal $x_{\text{exp}}$ a partir da projeção vertical da borda e compare com $x_{\text{teo}}$.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$t_{\text{queda}} = \sqrt{\frac{2h}{g}} \qquad\text{e}\qquad x_{\text{teo}} = v_0\sqrt{\frac{2h}{g}} \qquad\text{e}\qquad \text{Erro}_{\%} = \frac{|x_{\text{exp}} - x_{\text{teo}}|}{x_{\text{teo}}}\times 100\%$$
+            <div class="latex-leg">Use a sub-aba <strong>Medidas Repetidas</strong> do Laboratório de Dados para calcular $\bar{x}_{\text{exp}} \pm \sigma_{\bar{x}}$ e avalie a compatibilidade com o valor teórico.</div>
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Grandeza</th>
+                  <th>Valor medido / $n$ repetições</th>
+                  <th>$\bar{x} \pm \sigma_{\bar{x}}$</th>
+                  <th>Referência / Comparação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Altura da mesa ($h$)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">medir da borda ao piso</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\pm$ resolução da trena</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calcular $t_{\text{queda}} = \sqrt{2h/g}$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Velocidade de saída ($v_0$)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$n = 3$ no trecho plano</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calcular $x_{\text{teo}} = v_0 \cdot t_{\text{queda}}$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Alcance ($x_{\text{exp}}$)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$n = 5$ marcas no papel</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calcular $\text{Erro}_{\%}$ vs. $x_{\text{teo}}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; análise crítica:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Inclinação na saída da calha:</strong> se o trecho final não estiver bem horizontal, haverá uma pequena componente $v_{0y} \neq 0$, alterando o tempo de queda e o alcance.</li>
+              <li><strong>Atrito, rotação e resistência do ar:</strong> reduzem a velocidade real de saída e encurtam o alcance experimental em relação ao modelo ideal.</li>
+              <li><strong>Paralaxe e referência vertical:</strong> use o fio de prumo para marcar com precisão o ponto $x = 0$ no piso diretamente abaixo da borda de lançamento.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -433,5 +501,7 @@
       if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     });
   </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
 </body>
 </html>

@@ -601,13 +601,90 @@
       <section class="tab-panel" data-panel="bancada">
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div><span class="kicker">Roteiro Prático • Metrologia</span><h2 class="card-title">Paquímetro &amp; Estatística de Medidas Repetidas</h2></div>
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Metrologia &amp; Qualidade</span>
+              <h2 class="card-title">Paquímetro, Micrômetro &amp; Controle de Tolerância</h2>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M0</button>
               <a href="../lab-dados.html?origem=modulos/m0-metrologia.html&amp;origemNome=M0%20%E2%80%A2%20Metrologia" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
             </div>
           </div>
-          <p class="text-sec" style="margin-top:0.65rem;">Meça o diâmetro e a altura de um cilindro metálico 5 vezes com paquímetro ($0{,}05\,\text{mm}$). Use a sub-aba <strong>Medidas Repetidas</strong> do Laboratório de Dados para calcular $\bar{x}$, $s$ e $\sigma_{\bar{x}} = s/\sqrt{n}$ e propague a incerteza do volume.</p>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Situação-problema — Inspeção de Frasco Cilíndrico para Coleta de Água:</strong> um laboratório ambiental precisa validar se um lote de frascos cilíndricos atende à capacidade nominal especificada antes de utilizá-lo em coletas de campo. Seu grupo deve medir as dimensões do frasco com paquímetro (e, quando disponível, a espessura da parede com micrômetro), calcular o volume com algarismos significativos corretos e emitir um parecer técnico (<strong>Aprovado</strong> ou <strong>Reprovado</strong>).
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Medir grandezas lineares com resolução de instrumento adequada, distinguindo <strong>precisão</strong> e <strong>exatidão</strong>.</li>
+                <li>Frasco cilíndrico (ou corpo de prova metálico/polímero), paquímetro ($0{,}05\,\text{mm}$ ou $0{,}1\,\text{mm}$) e micrômetro externo ($0{,}01\,\text{mm}$, opcional para espessura de parede/chapa).</li>
+                <li>Calculadora científica e acesso à sub-aba <strong>Medidas Repetidas</strong> do Laboratório de Dados.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta ($n = 5$)</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Antes de medir, feche os bicos do paquímetro e verifique se o zero do nônio coincide com o zero da escala fixa (<em>erro de zero</em>).</li>
+                <li>Meça o <strong>diâmetro interno/externo ($D$)</strong> e a <strong>altura útil ($h$)</strong> em $5$ posições diferentes do frasco, registrando todos os dígitos permitidos pela resolução.</li>
+                <li>Digite as $5$ leituras na sub-aba <strong>Medidas Repetidas</strong> do Laboratório de Dados para obter $\bar{x}$, $s$ e $\sigma_{\bar{x}} = s/\sqrt{n}$.</li>
+                <li>Calcule o volume médio e compare com a faixa de tolerância informada pelo docente (ex.: $V_{\text{nom}} \pm 2\%$).</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$V = \frac{\pi\,D^2}{4}\,h \qquad \left(1\,\text{cm}^3 = 1\,\text{mL},\quad 1\,\text{m}^3 = 1.000\,\text{L}\right)$$
+            <div class="latex-leg">Aplique as regras de algarismos significativos e arredondamento apenas ao final do cálculo.</div>
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Grandeza</th>
+                  <th>Instrumento</th>
+                  <th>Leituras ($1$ a $5$)</th>
+                  <th>$\bar{x} \pm \sigma_{\bar{x}}$</th>
+                  <th>Status / Tolerância</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.45rem 0.6rem;font-weight:700;">Diâmetro $D$ (mm)</td>
+                  <td style="padding:0.45rem 0.6rem;">Paquímetro</td>
+                  <td style="padding:0.45rem 0.6rem;color:var(--text-sec);">ex.: $d_1, d_2, d_3, d_4, d_5$</td>
+                  <td style="padding:0.45rem 0.6rem;color:var(--text-sec);">$\bar{D} \pm \sigma_{\bar{D}}$</td>
+                  <td style="padding:0.45rem 0.6rem;color:var(--text-sec);">Comparar com $D_{\text{nom}}$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.45rem 0.6rem;font-weight:700;">Altura $h$ (mm)</td>
+                  <td style="padding:0.45rem 0.6rem;">Paquímetro</td>
+                  <td style="padding:0.45rem 0.6rem;color:var(--text-sec);">ex.: $h_1, h_2, h_3, h_4, h_5$</td>
+                  <td style="padding:0.45rem 0.6rem;color:var(--text-sec);">$\bar{h} \pm \sigma_{\bar{h}}$</td>
+                  <td style="padding:0.45rem 0.6rem;color:var(--text-sec);">Comparar com $h_{\text{nom}}$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.45rem 0.6rem;font-weight:700;">Espessura $e$ (mm) <span style="font-weight:400;color:var(--text-sec);">(opc.)</span></td>
+                  <td style="padding:0.45rem 0.6rem;">Micrômetro</td>
+                  <td style="padding:0.45rem 0.6rem;color:var(--text-sec);">ex.: $e_1, e_2, e_3, e_4, e_5$</td>
+                  <td style="padding:0.45rem 0.6rem;color:var(--text-sec);">$\bar{e} \pm \sigma_{\bar{e}}$</td>
+                  <td style="padding:0.45rem 0.6rem;color:var(--text-sec);">Uniformidade da parede</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Análise crítica &amp; impacto de erro:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li>O que acontece se o volume coletado for <strong>subestimado</strong> ou <strong>superestimado</strong> na hora de calcular a concentração ($C = m/V$) de uma amostra de água?</li>
+              <li>Quais erros são <strong>sistemáticos</strong> (erro de zero, calibração) e quais são <strong>aleatórios</strong> (força de aperto no bico, paralaxe, variação de diâmetro ao longo do frasco)?</li>
+              <li>Se a faixa $(\bar{V} \pm \Delta V)$ ultrapassar a tolerância, justifique se o lote deve ser aprovado, recalibrado ou rejeitado.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -669,5 +746,7 @@
       if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     });
   </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
 </body>
 </html>

@@ -53,7 +53,10 @@
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;">
           <div>
             <span class="kicker">Tratamento Experimental &amp; Regressão Linear</span>
-            <h1 class="tela-titulo">Laboratório de Dados</h1>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.7rem;">
+              <h1 class="tela-titulo" style="margin:0;">Laboratório de Dados</h1>
+              <button id="btn-lab-sobre" type="button" class="btn btn-green btn-sm">Como usar</button>
+            </div>
             <p class="text-sec" style="margin-top:0.25rem;">Cole dados do Excel, Sheets ou Phyphox, aplique linearizações, ajuste por mínimos quadrados e exporte gráficos em alta resolução.</p>
           </div>
           <div class="btn-row">
@@ -215,6 +218,189 @@
       </div>
     </div>
   </main>
+
+  <!-- Modal Sobre — Guia completo do Laboratório de Dados -->
+  <div id="modal-lab-sobre-fundo" class="modal-fundo">
+    <div id="modal-lab-sobre-caixa" class="modal-caixa modal-largo" role="dialog" aria-modal="true" aria-labelledby="modal-lab-sobre-titulo">
+      <div class="modal-topo">
+        <div>
+          <span class="kicker" style="color:var(--green);">Guia Completo do Estudante</span>
+          <h3 class="card-title" id="modal-lab-sobre-titulo">Como usar o Laboratório de Dados</h3>
+          <p class="text-sec" style="font-size:0.86rem;margin-top:0.2rem;">Tudo o que você precisa saber para transformar medidas da bancada em gráficos e resultados confiáveis ao longo do semestre.</p>
+        </div>
+        <button id="btn-fechar-lab-sobre" type="button" class="btn-fechar" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="callout callout-primary" style="font-size:0.84rem;">
+        <strong>Para que serve?</strong> O Laboratório de Dados substitui cálculos manuais demorados: você digita ou cola seus dados experimentais, escolhe uma <em>linearização</em> (se a relação não for uma reta), o sistema calcula a melhor reta pelo método dos <strong>Mínimos Quadrados</strong>, mostra a qualidade do ajuste (<strong>R²</strong>) e gera um gráfico em papel milimetrado pronto para o seu relatório.
+      </div>
+
+      <!-- 1. Mapa da Tela -->
+      <section class="sobre-secao">
+        <h4 class="sobre-titulo">1. Estrutura da Tela (onde fica cada coisa)</h4>
+        <div class="sobre-grid">
+          <div class="sobre-card">
+            <strong>Coluna Esquerda — Entrada e Controles</strong>
+            <p>Contém a caixa de dados (com 3 sub-abas: <em>Tabela</em>, <em>Colar em Lote</em> e <em>Medidas Repetidas</em>) e, logo abaixo, o cartão <em>Linearização &amp; Opções</em>.</p>
+          </div>
+          <div class="sobre-card">
+            <strong>Coluna Direita — Gráfico e Resultados</strong>
+            <p>No topo fica o gráfico interativo em papel milimetrado (com botões para baixar imagem e copiar texto). Logo abaixo aparecem a equação da reta e as 4 métricas estatísticas.</p>
+          </div>
+          <div class="sobre-card">
+            <strong>No Celular (3 abas)</strong>
+            <p>Em telas pequenas, a tela se divide em <strong>1. Dados</strong>, <strong>2. Gráfico</strong> e <strong>3. Resultados</strong> para facilitar o uso na bancada do laboratório.</p>
+          </div>
+          <div class="sobre-card">
+            <strong>Salvamento Automático e Retorno</strong>
+            <p>Tudo o que você digita fica salvo automaticamente neste navegador. Se você veio de um módulo (ex.: M2 ou M7), o botão âmbar <em>← Voltar para o Módulo</em> aparece no topo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Roteiro rápido -->
+      <section class="sobre-secao">
+        <h4 class="sobre-titulo">2. Passo a Passo Rápido (para qualquer aula experimental)</h4>
+        <ol class="sobre-passos">
+          <li><strong>Escolha um ponto de partida:</strong> clique em um <em>Preset</em> no topo para ver um exemplo pronto ou clique em <em>Limpar</em> na tabela para começar com seus próprios dados.</li>
+          <li><strong>Nomeie e informe as unidades (SI):</strong> preencha <em>Título</em>, <em>Variável X / Unidade</em> e <em>Variável Y / Unidade</em> (ex.: <code>t</code> em <code>s</code>, <code>Δs</code> em <code>m</code>).</li>
+          <li><strong>Insira suas medidas:</strong> digite na <em>Tabela</em>, cole tudo de uma vez em <em>Colar em Lote</em> ou trate leituras repetidas na sub-aba <em>Medidas Repetidas</em>.</li>
+          <li><strong>Ajuste a reta:</strong> observe o valor de <strong>R²</strong>. Se os pontos formarem uma curva, teste uma transformação em <em>Linearização &amp; Opções</em> (ex.: <code>x²</code> ou <code>√x</code>).</li>
+          <li><strong>Exporte para seu relatório:</strong> clique em <em>Baixar Gráfico (PNG 2x)</em> para salvar a imagem nítida e em <em>Copiar Resumo Técnico</em> para colar equação, incertezas e R² no seu texto.</li>
+        </ol>
+      </section>
+
+      <!-- 3. Presets -->
+      <section class="sobre-secao">
+        <h4 class="sobre-titulo">3. Presets Prontos (exemplos para treinar)</h4>
+        <p class="text-sec" style="font-size:0.83rem;margin:0 0 0.55rem;">Os botões no topo da página carregam dados reais simulados já configurados. Use-os para entender como o gráfico funciona antes de lançar os dados do seu grupo:</p>
+        <div class="sobre-tabela-wrap">
+          <table class="sobre-tabela">
+            <thead>
+              <tr><th>Preset</th><th>Experimento</th><th>Eixos e linearização</th><th>O que a inclinação (a) representa</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MRU</strong></td><td>Trilho de Ar / Viscosidade</td><td><code>s</code> × <code>t</code> (original)</td><td>Velocidade constante <code>v</code> (m/s)</td></tr>
+              <tr><td><strong>MRUV</strong></td><td>Plano Inclinado (Phyphox)</td><td><code>Δs</code> × <code>t²</code> (reta na origem)</td><td>Metade da aceleração <code>a/2</code> (m/s²)</td></tr>
+              <tr><td><strong>Hooke</strong></td><td>Mola Helicoidal</td><td><code>F</code> × <code>Δx</code> (reta na origem)</td><td>Constante elástica <code>k</code> (N/m)</td></tr>
+              <tr><td><strong>Queda</strong></td><td>Queda Livre</td><td><code>h</code> × <code>t²</code></td><td>Metade da gravidade <code>g/2</code> (m/s²)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Formas de inserir dados -->
+      <section class="sobre-secao">
+        <h4 class="sobre-titulo">4. As 3 Formas de Inserir seus Dados</h4>
+        <div class="sobre-grid">
+          <div class="sobre-card">
+            <strong>Sub-aba 1: Tabela</strong>
+            <p>Ideal para digitar poucos pontos ou corrigir uma medida específica.</p>
+            <ul>
+              <li>Colunas: <strong>X</strong>, <strong>Y</strong> e <strong>± Δy</strong> (incerteza opcional em Y).</li>
+              <li>Aceita <strong>vírgula</strong> (<code>0,52</code>) ou <strong>ponto</strong> (<code>0.52</code>).</li>
+              <li>Use <strong>+ Adicionar ponto</strong>, o <strong>✕</strong> para apagar uma linha ou <strong>Limpar</strong> para recomeçar.</li>
+              <li><em>Atalho:</em> se você copiar células do Excel/Google Sheets e colar dentro de qualquer célula da tabela, todas as linhas são preenchidas de uma vez.</li>
+            </ul>
+          </div>
+          <div class="sobre-card">
+            <strong>Sub-aba 2: Colar em Lote</strong>
+            <p>Ideal para grandes listas vindas do <strong>Phyphox</strong>, Excel ou Google Sheets.</p>
+            <ul>
+              <li>Separe as colunas por <strong>tabulação</strong>, <strong>ponto-e-vírgula (<code>;</code>)</strong> ou espaços múltiplos.</li>
+              <li>Uma <strong>3ª coluna opcional</strong> é lida automaticamente como barra de erro <code>± Δy</code>.</li>
+              <li>Cabeçalhos com texto (ex.: <code>Tempo; Posição</code>) são ignorados automaticamente.</li>
+              <li>Clique em <strong>Importar para a Tabela</strong>.</li>
+            </ul>
+          </div>
+          <div class="sobre-card" style="grid-column: 1 / -1;">
+            <strong>Sub-aba 3: Medidas Repetidas</strong>
+            <p>Use quando o seu grupo mediu <strong>o mesmo ponto várias vezes</strong> (por exemplo, 5 cronometragens para a mesma distância):</p>
+            <ul>
+              <li>Em <em>Valor de X associado</em>, informe o valor de X daquele experimento (ex.: <code>1,00</code>).</li>
+              <li>Em <em>Leituras de Y</em>, cole todas as medições separadas por espaço, <code>;</code> ou Enter.</li>
+              <li>Clique em <strong>Calcular Estatística</strong> para obter: quantidade <code>n</code>, média (<code>x̄</code>), desvio padrão amostral (<code>s</code>) e incerteza da média (<code>s/√n</code>).</li>
+              <li>Clique em <strong>Enviar para Tabela Principal</strong>: o par <code>(X, média ± s/√n)</code> entra direto na sua tabela e já atualiza o gráfico!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Linearização & Opções -->
+      <section class="sobre-secao">
+        <h4 class="sobre-titulo">5. Linearização &amp; Opções (transformando curvas em retas)</h4>
+        <p class="text-sec" style="font-size:0.83rem;margin:0 0 0.55rem;">Muitas leis da Física não são retas no papel comum (por exemplo, a queda livre forma uma parábola). Ao transformar um dos eixos, a curva vira uma reta e fica muito mais fácil extrair constantes físicas.</p>
+        <div class="sobre-tabela-wrap">
+          <table class="sobre-tabela">
+            <thead>
+              <tr><th>Opção</th><th>Fórmula aplicada</th><th>Restrição matemática</th><th>Quando costuma ajudar</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Original</strong></td><td><code>x</code> ou <code>y</code></td><td>Nenhuma</td><td>Relações diretas (MRU, Lei de Hooke)</td></tr>
+              <tr><td><strong>Quadrado</strong></td><td><code>x²</code> ou <code>y²</code></td><td>Nenhuma</td><td>Parábolas como MRUV (<code>Δs ∝ t²</code>) e Queda Livre</td></tr>
+              <tr><td><strong>Raiz</strong></td><td><code>√x</code> ou <code>√y</code></td><td>Exige valor <strong>≥ 0</strong></td><td>Pêndulo simples (<code>T ∝ √L</code>) ou tempo de queda</td></tr>
+              <tr><td><strong>Inverso</strong></td><td><code>1/x</code> ou <code>1/y</code></td><td>Exige valor <strong>≠ 0</strong></td><td>Relações inversamente proporcionais</td></tr>
+              <tr><td><strong>Logaritmo</strong></td><td><code>ln(x)</code> ou <code>ln(y)</code></td><td>Exige valor <strong>&gt; 0</strong></td><td>Decaimentos exponenciais ou leis de potência</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sobre-grid" style="margin-top:0.65rem;">
+          <div class="sobre-card">
+            <strong>Forçar reta na origem (<code>y = a·x</code>)</strong>
+            <p>Marque <em>apenas</em> quando a teoria garantir que <code>y = 0</code> se <code>x = 0</code> (ex.: mola sem deformação tem força zero). Se houver posição inicial ou erro sistemático constante, deixe desmarcado.</p>
+          </div>
+          <div class="sobre-card">
+            <strong>Exibir barras de erro (<code>± Δy</code>)</strong>
+            <p>Mostra verticalmente a incerteza de cada ponto. Se você aplicar uma linearização no eixo Y, o Laboratório <strong>propaga automaticamente</strong> a incerteza para o novo eixo!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Gráfico e Resultados -->
+      <section class="sobre-secao">
+        <h4 class="sobre-titulo">6. Como Ler o Gráfico e os Resultados</h4>
+        <div class="sobre-grid">
+          <div class="sobre-card">
+            <strong>Gráfico em Papel Milimetrado</strong>
+            <ul>
+              <li>Passe o mouse sobre qualquer ponto para ver os valores exatos de <code>X</code>, <code>Y</code>, o valor previsto pela reta (<code>ŷ</code>) e o <strong>resíduo</strong> (distância até a reta).</li>
+              <li><strong>Baixar Gráfico (PNG 2x):</strong> gera imagem em alta definição para relatórios e slides.</li>
+              <li><strong>Copiar Resumo Técnico:</strong> copia equação, <code>a ± σa</code>, <code>b ± σb</code>, <code>R²</code>, <code>σy</code> e <code>n</code> em texto pronto.</li>
+            </ul>
+          </div>
+          <div class="sobre-card">
+            <strong>Significado das Métricas</strong>
+            <ul>
+              <li><strong>Coef. Angular (<code>a ± σa</code>):</strong> inclinação da reta e sua incerteza (frequentemente é a grandeza física procurada: <code>v</code>, <code>a/2</code>, <code>k</code> ou <code>g/2</code>).</li>
+              <li><strong>Coef. Linear (<code>b ± σb</code>):</strong> ponto onde a reta cruza o eixo vertical (<code>x = 0</code>).</li>
+              <li><strong>Desvio Residual (<code>σy</code>):</strong> dispersão típica dos pontos ao redor da reta (quanto menor, mais próximos da reta estão os dados).</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.65rem;">
+          <span class="sobre-cor-pill verde"><strong>Verde (R² ≥ 0,98):</strong> Excelente ajuste linear</span>
+          <span class="sobre-cor-pill ambar"><strong>Âmbar (0,90 ≤ R² &lt; 0,98):</strong> Ajuste moderado</span>
+          <span class="sobre-cor-pill vermelho"><strong>Vermelho (R² &lt; 0,90):</strong> Ajuste fraco — teste uma linearização!</span>
+        </div>
+      </section>
+
+      <!-- 7. Alertas e Dicas -->
+      <section class="sobre-secao">
+        <h4 class="sobre-titulo">7. Problemas Comuns e Como Resolver</h4>
+        <div class="callout callout-amber" style="font-size:0.82rem;margin:0;">
+          <ul style="margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.3rem;">
+            <li><strong>Aviso vermelho abaixo das opções:</strong> aparece se alguma linha tiver texto inválido ou violar uma transformação (ex.: zero em <code>1/x</code>, número negativo em <code>√x</code> ou <code>≤ 0</code> em <code>ln</code>). Corrija ou remova a linha indicada.</li>
+            <li><strong>"Insira pelo menos 2 pontos válidos":</strong> para traçar uma reta com <code>a</code> e <code>b</code> livres são necessários no mínimo 2 pontos com valores de X diferentes.</li>
+            <li><strong>Dica de ouro para o relatório:</strong> um <code>R²</code> alto não garante que a física está certa sozinho — sempre confira se os <em>pontos</em> se distribuem ao acaso acima e abaixo da reta (sem formar curva).</li>
+          </ul>
+        </div>
+      </section>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:0.2rem;">
+        <button id="btn-entendi-lab-sobre" type="button" class="btn btn-green">Entendi, voltar ao Laboratório</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 

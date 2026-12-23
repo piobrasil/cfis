@@ -11,6 +11,7 @@
   var turmaAtivaResultados = null;
   var ultimoDadosLive = null;
   var graficosOcultos = {};
+  var formsDesbloqueado = false;
   var tiposDesbloqueado = false;
   var tickDemo = 0;
 
@@ -394,6 +395,28 @@
 
     document.body.appendChild(resFundo);
 
+    // Modal de senha para acesso ao painel "Forms"
+    var formsSenhaFundo = document.createElement('div');
+    formsSenhaFundo.id = 'modal-forms-senha-fundo';
+    formsSenhaFundo.className = 'modal-fundo';
+    formsSenhaFundo.innerHTML =
+      '<div id="modal-forms-senha-caixa" class="modal-caixa" style="max-width:380px;" role="dialog" aria-modal="true" aria-labelledby="modal-forms-senha-titulo">' +
+        '<div class="modal-topo">' +
+          '<div>' +
+            '<span class="kicker">Acesso Docente</span>' +
+            '<h3 class="card-title" id="modal-forms-senha-titulo">Google Forms</h3>' +
+          '</div>' +
+          '<button id="btn-fechar-forms-senha" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
+        '</div>' +
+        '<p class="text-sec" style="font-size:0.84rem;margin:0;">Informe a senha do professor para criar formulários, gerar QR Codes e consultar resultados da turma.</p>' +
+        '<form id="form-forms-senha" style="display:flex;flex-direction:column;gap:0.65rem;">' +
+          '<input id="inp-forms-senha" class="input-cfis" type="password" placeholder="Senha do professor" autocomplete="off" required />' +
+          '<div id="forms-senha-erro" class="modal-erro" role="alert"></div>' +
+          '<button type="submit" class="btn btn-primary" style="width:100%;">Acessar Forms</button>' +
+        '</form>' +
+      '</div>';
+    document.body.appendChild(formsSenhaFundo);
+
     // Modal de senha para o guia "Tipos"
     var senhaFundo = document.createElement('div');
     senhaFundo.id = 'modal-tipos-senha-fundo';
@@ -442,6 +465,11 @@
     document.getElementById('btn-fechar-turma').addEventListener('click', fecharModais);
     document.getElementById('btn-abrir-tipos-forms').addEventListener('click', solicitarGuiaTipos);
     document.getElementById('form-nova-turma').addEventListener('submit', onSubmitNovaTurma);
+
+    formsSenhaFundo.addEventListener('click', fecharModalFormsSenha);
+    document.getElementById('modal-forms-senha-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+    document.getElementById('btn-fechar-forms-senha').addEventListener('click', fecharModalFormsSenha);
+    document.getElementById('form-forms-senha').addEventListener('submit', onSubmitSenhaForms);
 
     senhaFundo.addEventListener('click', fecharModalTiposSenha);
     document.getElementById('modal-tipos-senha-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
@@ -1078,8 +1106,7 @@
     });
   }
 
-  function abrirModal() {
-    garantirModais();
+  function abrirModalFormsDireto() {
     var aviso = document.getElementById('turma-aviso-modo');
     if (aviso) aviso.style.display = getWebAppUrl() ? 'none' : 'block';
     document.getElementById('turma-erro').style.display = 'none';
@@ -1089,6 +1116,40 @@
       var inp = document.getElementById('turma-nome');
       if (inp) inp.focus();
     }, 60);
+  }
+
+  function fecharModalFormsSenha() {
+    var f = document.getElementById('modal-forms-senha-fundo');
+    if (f) f.classList.remove('aberto');
+  }
+
+  function onSubmitSenhaForms(ev) {
+    ev.preventDefault();
+    var inp = document.getElementById('inp-forms-senha');
+    var erro = document.getElementById('forms-senha-erro');
+    if (validarSenhaDocente(inp && inp.value)) {
+      formsDesbloqueado = true;
+      fecharModalFormsSenha();
+      abrirModalFormsDireto();
+    } else if (erro) {
+      erro.textContent = 'Senha incorreta.';
+      erro.style.display = 'block';
+      if (inp) { inp.value = ''; inp.focus(); }
+    }
+  }
+
+  function abrirModal() {
+    garantirModais();
+    if (!formsDesbloqueado) {
+      var erro = document.getElementById('forms-senha-erro');
+      var inp = document.getElementById('inp-forms-senha');
+      if (erro) erro.style.display = 'none';
+      if (inp) inp.value = '';
+      document.getElementById('modal-forms-senha-fundo').classList.add('aberto');
+      setTimeout(function () { if (inp) inp.focus(); }, 60);
+      return;
+    }
+    abrirModalFormsDireto();
   }
 
   function solicitarGuiaTipos() {
@@ -1165,6 +1226,7 @@
   function fecharModais() {
     var f = document.getElementById('modal-turma-fundo');
     if (f) f.classList.remove('aberto');
+    fecharModalFormsSenha();
     fecharModalTiposSenha();
     fecharModalTiposGuia();
     fecharResultadosAoVivo();

@@ -44,7 +44,7 @@
       <section class="tela-header papel-milimetrado">
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.45rem;">
           <span class="badge badge-primary">M8</span>
-          <span class="badge badge-amber">ODS 9 • ODS 10</span>
+          <span class="badge badge-amber">Engenharia &amp; Acessibilidade</span>
           <span class="badge badge-green">Lab: Ângulo Limite ($\mu_e = \tan\theta$)</span>
         </div>
         <h1 class="tela-titulo">Força de Atrito &amp; Plano Inclinado</h1>
@@ -168,7 +168,7 @@
         <article class="card conceito-slide">
           <div class="conceito-grid">
             <div class="conceito-texto">
-              <span class="kicker">Tópico 4 de 4 • ODS 10 • Engenharia Inclusiva</span>
+              <span class="kicker">Tópico 4 de 4 • Engenharia Inclusiva</span>
               <h2 class="card-title">Acessibilidade &amp; Rampas (NBR 9050)</h2>
               <p class="text-sec">Uma rampa acessível ($8{,}33\%$, $\theta \approx 4{,}8^\circ$) multiplica o comprimento horizontal, mas reduz em <strong>mais de $7\times$</strong> a força necessária ($P_x$) para vencer o mesmo desnível.</p>
               <div class="latex-block">$$i = \frac{h}{c} \le 8{,}33\% \implies P_x \approx 0{,}083\,P \quad (\text{vs. } 0{,}60\,P \text{ a } 37^\circ)$$</div>
@@ -185,7 +185,7 @@
                 <text id="m8-od-tit" x="148" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">Rampa Íngreme (37°)</text>
                 <text id="m8-od-sub" x="148" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">Esforço Pₓ = 60% do peso!</text>
                 <rect x="34" y="86" width="90" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-                <text x="79" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#00526B">ODS 10 • Inclusão</text>
+                <text x="79" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#00526B">NBR 9050 • Inclusão</text>
               </svg>
               <div class="ilustra-latex-badge" id="ltx-m8-ods10">Sem norma ($37^\circ$): $P_x = 0{,}60\,P$ (inviável p/ cadeira de rodas)</div>
               <div class="ilustra-ctrl"><button type="button" class="btn-ilustra" data-anim-step="m8-ods10">▶ Comparar NBR 9050</button><span class="ilustra-passo-ind" id="ind-m8-ods10">37° (1/2)</span></div>
@@ -313,13 +313,84 @@
       <section class="tab-panel" data-panel="bancada">
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div><span class="kicker">Roteiro Prático • Unidade 3</span><h2 class="card-title">Ângulo Limite ($\mu_e = \tan\theta$)</h2></div>
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Dinâmica &amp; Plano Inclinado</span>
+              <h2 class="card-title">Ângulo Limite ($\mu_e = \tan\theta$), Atrito &amp; Estabilidade de Encostas</h2>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M8</button>
               <a href="../lab-dados.html?origem=modulos/m8-atrito.html&amp;origemNome=M8%20%E2%80%A2%20Atrito" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
             </div>
           </div>
-          <p class="text-sec" style="margin-top:0.65rem;">Incline lentamente uma prancha de madeira com um bloco apoiado e meça com transferidor ou inclinômetro do smartphone o ângulo $\theta_{\lim}$ do início do escorregamento. Repita 5 vezes e use a sub-aba <strong>Medidas Repetidas</strong> do Laboratório de Dados para calcular $\bar{\theta}$ e $s/\sqrt{n}$.</p>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia — Segurança de Encostas &amp; Deslizamentos:</strong> em rampas e taludes, a estabilidade depende do equilíbrio entre a componente tangencial do peso ($P_x = mg\sin\theta$) e o atrito estático ($f_{at,e,\max} = \mu_e N$). Quando a superfície fica úmida ou lisa, $\mu_e$ diminui e o deslizamento ocorre em ângulos bem menores.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Determinar o coeficiente de atrito estático $\mu_e$ (e opcionalmente o cinético $\mu_c$) por decomposição de forças no plano inclinado.</li>
+                <li>Prancha/rampa de madeira ou MDF, bloco de massa conhecida, transferidor ou inclinômetro do smartphone (ex.: Phyphox).</li>
+                <li>Superfícies alternativas para comparação (ex.: lixa, plástico ou superfície levemente umedecida).</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta ($n = 5$)</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Apoie o bloco sobre a prancha na horizontal e eleve uma das extremidades <strong>lentamente e sem vibrações</strong>.</li>
+                <li>Anote o ângulo limite $\theta_{\lim}$ no exato instante em que o bloco inicia o escorregamento.</li>
+                <li>Repita $5$ vezes em pontos próximos da prancha e use a sub-aba <strong>Medidas Repetidas</strong> do Laboratório de Dados para calcular $\bar{\theta}$ e $\sigma_{\bar{\theta}} = s/\sqrt{n}$.</li>
+                <li><em>Opcional (atrito cinético):</em> fixe $\theta &gt; \theta_{\lim}$, meça a aceleração $a$ da descida e calcule $\mu_c$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$P_x = mg\sin\theta \qquad N = P_y = mg\cos\theta \qquad \mu_e = \tan\theta_{\lim} \qquad \mu_c = \tan\theta - \frac{a}{g\cos\theta}$$
+            <div class="latex-leg">Na iminência do escorregamento, $P_x = f_{at,e,\max} = \mu_e N$, portanto a massa $m$ se cancela!</div>
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Superfície</th>
+                  <th>Leituras $\theta_{\lim}$ ($^\circ$, $n = 5$)</th>
+                  <th>$\bar{\theta}_{\lim} \pm \sigma_{\bar{\theta}}$ ($^\circ$)</th>
+                  <th>$\mu_e = \tan\bar{\theta}_{\lim}$</th>
+                  <th>$\mu_c$ (opcional, $\theta &gt; \theta_{\lim}$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Madeira seca (referência)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">registrar 5 ângulos</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">$\tan\bar{\theta}_{\lim}$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via aceleração $a$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Superfície alternativa (lixa / úmida)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">registrar 5 ângulos</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar redução/aumento</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar com $a_{\text{ideal}} = g\sin\theta$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Heterogeneidade da superfície:</strong> poeira, umidade ou riscos alteram localmente o atrito e aumentam a dispersão entre repetições.</li>
+              <li><strong>Vibrações ao erguer a prancha:</strong> provocam escorregamento prematuro, subestimando $\theta_{\lim}$ e $\mu_e$.</li>
+              <li><strong>Calibração do inclinômetro:</strong> verifique a leitura de $0^\circ$ com a prancha nivelada antes de iniciar a série de medidas.</li>
+              <li><strong>Comparação com o M3:</strong> compare a aceleração real medida na descida com $a_{\text{ideal}} = g\sin\theta$ para quantificar o efeito do atrito.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -358,9 +429,9 @@
     window.CFIS_MODULO_CONTEXTO = {
       codigo: 'M8',
       titulo: 'Força de Atrito & Plano Inclinado',
-      resumo: 'Atrito estático e cinético, decomposição em rampas, ângulo limite, sistemas acoplados e acessibilidade NBR 9050 (ODS 10).',
+      resumo: 'Atrito estático e cinético, decomposição em rampas, ângulo limite, sistemas acoplados e acessibilidade NBR 9050.',
       equacoes: ['Fat,e,max = μe·N', 'Fat,c = μc·N', 'Px = mg·sinθ', 'μe = tanθ'],
-      topicos: ['Atrito', 'Plano Inclinado', 'Ângulo Limite', 'NBR 9050 (ODS 10)']
+      topicos: ['Atrito', 'Plano Inclinado', 'Ângulo Limite', 'NBR 9050']
     };
   </script>
   <script src="../assets/vendor/katex/katex.min.js"></script>
@@ -381,5 +452,7 @@
       if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     });
   </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
 </body>
 </html>

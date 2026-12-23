@@ -36,7 +36,7 @@
         parecer: '$P_x = 300\\,\\text{N}$ e $F_{at,e,\\max} = 0{,}40(400) = 160\\,\\text{N}$ $\\implies$ <strong>inicia sozinho!</strong><br>$F_{at,c} = 120\\,\\text{N} \\implies a = (300 - 120)/50 = \\mathbf{3{,}6\\,\\text{m/s}^2}$ e $v = \\sqrt{2(3{,}6)(12)} \\approx \\mathbf{9{,}3\\,\\text{m/s}} > 8\\,\\text{m/s}$ (<strong>acima do limite!</strong>).<br>Solução: reduzir o ângulo para $\\theta \\le 33^\\circ$ ou revestir a rampa com material de maior $\\mu_c$ ($\\ge 0{,}42$).'
       },
       {
-        id: 'm8sp2', tag: 'SP2 • ODS 9 & ODS 10 • Transporte & Acessibilidade (M8SP2)', titulo: 'Escorregamento de Módulo na Carroceria & NBR 9050', bloom: 'Avaliação & Projeto',
+        id: 'm8sp2', tag: 'SP2 • Transporte & Acessibilidade (M8SP2)', titulo: 'Escorregamento de Módulo na Carroceria & NBR 9050', bloom: 'Avaliação & Projeto',
         texto: 'Um módulo de controle elétrico segue numa carroceria com $\\mu_e = 0{,}40$ e $\\mu_c = 0{,}25$ ($g = 10$). Qual a aceleração máxima sem escorregar? A $20\\,\\text{m/s}$, se deslizar, quanto percorre até parar? É melhor adicionar lastro (mais peso) ou usar mantas de borracha (maior $\\mu_e$) para suportar acelerações $50\\%$ maiores?',
         parecer: '$a_{\\max} = \\mu_e g = \\mathbf{4{,}0\\,\\text{m/s}^2}$. Frenagem no atrito cinético: $d = 20^2/(2\\cdot 2{,}5) = \\mathbf{80\\,\\text{m}}$.<br>Diretriz: <strong>usar mantas de borracha</strong> ($\\mu_e \\ge 0{,}60$), pois adicionar lastro <strong>não altera</strong> $a_{\\max} = \\mu_e g$ e ainda sobrecarrega o veículo.'
       }

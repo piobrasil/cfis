@@ -328,7 +328,7 @@
         '<span class="nav-item-sub">Linearização, Mínimos Quadrados e Exportação PNG</span>' +
       '</a>' +
       '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
-        '<span class="nav-item-top">+ Nova Turma (Forms)</span>' +
+        '<span class="nav-item-top">Forms</span>' +
         '<span class="nav-item-sub">QR Code e resultados em tempo real</span>' +
       '</button>' +
       '<div class="gaveta-separador"></div>' +
@@ -379,6 +379,13 @@
       html += '</div></details>';
     });
 
+    html +=
+      '<div class="gaveta-separador"></div>' +
+      '<button type="button" id="btn-gaveta-modo" class="nav-item">' +
+        '<span class="nav-item-top" style="display:inline-flex;align-items:center;gap:0.38rem;">' + svgLock + ' Modo</span>' +
+        '<span class="nav-item-sub">' + (estrutura.disciplina || 'Selecionar perfil curricular') + '</span>' +
+      '</button>';
+
     container.innerHTML = html;
 
     var btnNT = byId('btn-gaveta-nova-turma');
@@ -390,6 +397,14 @@
         } else {
           mostrarAviso('Módulo Nova Turma indisponível nesta página.');
         }
+      });
+    }
+
+    var btnModo = byId('btn-gaveta-modo');
+    if (btnModo) {
+      btnModo.addEventListener('click', function () {
+        fecharGaveta();
+        autenticarProfessor(abrirModalModo, 'Alternar Modo Curricular');
       });
     }
 
@@ -706,6 +721,177 @@
     pratica: '4. Exercícios'
   };
 
+  var bancadaSlideState = { slides: [], idx: 0, total: 0, built: false };
+
+  function construirSlidesBancada() {
+    if (bancadaSlideState.built) return;
+    var painel = document.querySelector('.tab-panel[data-panel="bancada"]');
+    if (!painel) return;
+    var cardOrig = painel.querySelector(':scope > .card');
+    if (!cardOrig) return;
+
+    var filhos = Array.from(cardOrig.children);
+    if (!filhos.length) return;
+
+    var wrap = byId('cfis-bancada-slides');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'cfis-bancada-slides';
+      wrap.className = 'bancada-slides-wrap';
+      painel.appendChild(wrap);
+    }
+    wrap.innerHTML = '';
+
+    var grupos = [];
+    var abertura = [];
+    var equacaoETabela = [];
+    var erros = [];
+
+    filhos.forEach(function (el) {
+      if (el.hasAttribute && el.hasAttribute('data-bancada-skip-clone')) return;
+      if (el.classList.contains('grid-2')) {
+        if (abertura.length) {
+          grupos.push({ kicker: 'Apresentação da Prática', nodes: abertura.slice() });
+          abertura = [];
+        }
+        var cols = Array.from(el.children);
+        cols.forEach(function (col) {
+          var h = col.querySelector('h2, h3');
+          grupos.push({
+            kicker: h ? h.textContent.trim() : 'Etapa do Roteiro',
+            nodes: [col],
+            singleCol: true
+          });
+        });
+      } else if (el.classList.contains('latex-block') || el.classList.contains('dados-tabela-wrap')) {
+        equacaoETabela.push(el);
+      } else if (el.classList.contains('callout-amber')) {
+        erros.push(el);
+      } else {
+        abertura.push(el);
+      }
+    });
+
+    if (abertura.length) {
+      grupos.unshift({ kicker: 'Apresentação da Prática', nodes: abertura });
+    }
+    if (equacaoETabela.length) {
+      var temTabela = equacaoETabela.some(function (n) { return n.classList.contains('dados-tabela-wrap'); });
+      grupos.push({
+        kicker: temTabela ? 'Modelo Matemático & Registro de Dados' : 'Modelo Matemático',
+        nodes: equacaoETabela
+      });
+    }
+    if (erros.length) {
+      grupos.push({ kicker: 'Análise Crítica & Discussão', nodes: erros });
+    }
+
+    if (grupos.length <= 1) {
+      grupos = [{ kicker: 'Bancada Experimental', nodes: filhos }];
+    }
+
+    grupos.forEach(function (g, idx) {
+      var art = document.createElement('article');
+      art.className = 'card bancada-slide';
+      var inner = document.createElement('div');
+      inner.className = 'bancada-slide-corpo';
+
+      if (idx > 0 && g.kicker) {
+        var kick = document.createElement('span');
+        kick.className = 'kicker bancada-slide-kicker';
+        kick.textContent = 'Etapa ' + idx + ' de ' + (grupos.length - 1) + ' • ' + g.kicker;
+        inner.appendChild(kick);
+      }
+
+      g.nodes.forEach(function (n) {
+        var clone = n.cloneNode(true);
+        // Remove id duplicado para não interferir com botões originais
+        clone.querySelectorAll('[id]').forEach(function (c) { c.removeAttribute('id'); });
+        if (clone.id) clone.removeAttribute('id');
+        if (idx > 0 && g.singleCol) {
+          var tituloDup = clone.querySelector(':scope > h2, :scope > h3');
+          if (tituloDup) tituloDup.style.fontSize = '1.8rem';
+        }
+        inner.appendChild(clone);
+      });
+
+      art.appendChild(inner);
+      wrap.appendChild(art);
+    });
+
+    if (window.CFIS_BANCADA_ATIV_EXT && typeof window.CFIS_BANCADA_ATIV_EXT.injetarSlides === 'function') {
+      window.CFIS_BANCADA_ATIV_EXT.injetarSlides(wrap);
+    }
+
+    bancadaSlideState.slides = Array.from(wrap.querySelectorAll('.bancada-slide'));
+    bancadaSlideState.total = bancadaSlideState.slides.length;
+    bancadaSlideState.idx = 0;
+    bancadaSlideState.built = true;
+
+    renderizarMath(wrap);
+  }
+
+  function irParaSlideBancada(alvo) {
+    if (typeof selecionarAba === 'function') {
+      selecionarAba('bancada');
+    }
+    if (!document.body.classList.contains('modo-projetor')) {
+      alternarModoProjetor(true);
+    }
+    construirSlidesBancada();
+    var idx = 0;
+    if (typeof alvo === 'number' && isFinite(alvo)) {
+      idx = Math.max(0, Math.min(bancadaSlideState.total - 1, alvo));
+    } else if (typeof alvo === 'string') {
+      var found = bancadaSlideState.slides.findIndex(function (sl) {
+        return sl.getAttribute('data-bancada-slide-key') === alvo;
+      });
+      if (found >= 0) idx = found;
+    }
+    bancadaSlideState.idx = idx;
+    atualizarSlidesConceito();
+  }
+
+  function avancarSlideBancada(delta) {
+    if (!document.body.classList.contains('modo-projetor')) return false;
+    construirSlidesBancada();
+    var novo = bancadaSlideState.idx + (delta || 1);
+    if (novo >= 0 && novo < bancadaSlideState.total) {
+      bancadaSlideState.idx = novo;
+      atualizarSlidesConceito();
+      return true;
+    }
+    return false;
+  }
+
+  function renderizarDotsBarra(total, idxAtivo, modoPrefixo) {
+    if (!slideState.bar) return;
+    var dotsWrap = slideState.bar.querySelector('.slide-dots');
+    if (!dotsWrap) return;
+    if (dotsWrap.getAttribute('data-modo') !== modoPrefixo || dotsWrap.children.length !== total) {
+      dotsWrap.setAttribute('data-modo', modoPrefixo);
+      dotsWrap.innerHTML = Array.from({ length: total }).map(function (_, i) {
+        return '<button type="button" class="slide-dot' + (i === idxAtivo ? ' ativo' : '') + '" data-slide-goto="' + i + '" aria-label="Ir para o slide ' + (i + 1) + '"></button>';
+      }).join('');
+      dotsWrap.querySelectorAll('[data-slide-goto]').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var alvo = parseInt(dot.getAttribute('data-slide-goto'), 10) || 0;
+          if (getAbaAtiva() === 'bancada') {
+            bancadaSlideState.idx = alvo;
+          } else {
+            slideState.idx = alvo;
+          }
+          atualizarSlidesConceito();
+        });
+      });
+    } else {
+      dotsWrap.querySelectorAll('.slide-dot').forEach(function (dot, i) {
+        dot.classList.toggle('ativo', i === idxAtivo);
+      });
+    }
+    dotsWrap.style.display = 'flex';
+  }
+
   function getAbaAtiva() {
     var ativo = document.querySelector('.tab-panel.ativo[data-panel]');
     return ativo ? ativo.getAttribute('data-panel') : 'conceito';
@@ -717,15 +903,29 @@
     var abaAtual = getAbaAtiva();
     var emConceito = (abaAtual === 'conceito');
     var modoSlide = !!(emProjetor && emConceito);
+    var modoBancada = !!(emProjetor && abaAtual === 'bancada');
     var painel = document.querySelector('.tab-panel[data-panel="conceito"]');
 
+    if (modoBancada) construirSlidesBancada();
+
     document.body.classList.toggle('em-slides-conceito', modoSlide);
+    document.body.classList.toggle('em-projetor-bancada', modoBancada);
     document.body.classList.toggle('em-projetor-nav', emProjetor);
     if (painel) painel.classList.toggle('slides-ativos', modoSlide);
 
     slideState.slides.forEach(function (sl, i) {
       sl.classList.toggle('slide-atual', modoSlide && i === slideState.idx);
     });
+
+    bancadaSlideState.slides.forEach(function (sl, i) {
+      sl.classList.toggle('slide-atual', modoBancada && i === bancadaSlideState.idx);
+    });
+
+    var revCard = byId('cfis-revisao-dinamica');
+    if (revCard) {
+      revCard.style.display = (!modoSlide || slideState.idx === 0) ? '' : 'none';
+      if (modoSlide && slideState.idx !== 0) revCard.open = false;
+    }
 
     if (slideState.bar) {
       slideState.bar.style.display = emProjetor ? 'flex' : 'none';
@@ -737,7 +937,7 @@
       if (tabIdx < 0) tabIdx = 0;
 
       if (modoSlide) {
-        if (dotsWrap) dotsWrap.style.display = 'flex';
+        renderizarDotsBarra(slideState.total, slideState.idx, 'conceito');
         if (ind) ind.textContent = (slideState.idx + 1) + ' / ' + slideState.total;
         if (prev) {
           prev.disabled = slideState.idx <= 0;
@@ -747,9 +947,17 @@
           next.disabled = false;
           next.textContent = (slideState.idx >= slideState.total - 1) ? 'Laboratório →' : 'Próximo →';
         }
-        slideState.bar.querySelectorAll('.slide-dot').forEach(function (dot, i) {
-          dot.classList.toggle('ativo', i === slideState.idx);
-        });
+      } else if (modoBancada && bancadaSlideState.total > 0) {
+        renderizarDotsBarra(bancadaSlideState.total, bancadaSlideState.idx, 'bancada');
+        if (ind) ind.textContent = (bancadaSlideState.idx + 1) + ' / ' + bancadaSlideState.total;
+        if (prev) {
+          prev.disabled = false;
+          prev.textContent = bancadaSlideState.idx <= 0 ? '← Laboratório' : '← Anterior';
+        }
+        if (next) {
+          next.disabled = false;
+          next.textContent = (bancadaSlideState.idx >= bancadaSlideState.total - 1) ? 'Exercícios →' : 'Próximo →';
+        }
       } else {
         if (dotsWrap) dotsWrap.style.display = 'none';
         if (ind) ind.textContent = TAB_NOMES[abaAtual] || ('Seção ' + (tabIdx + 1) + ' / ' + slideState.tabOrder.length);
@@ -791,11 +999,38 @@
       return;
     }
 
+    if (abaAtual === 'bancada' && document.body.classList.contains('modo-projetor') && bancadaSlideState.total > 0) {
+      var bTarget = bancadaSlideState.idx + delta;
+      if (bTarget >= bancadaSlideState.total) {
+        var proxB = slideState.tabOrder[tabIdx + 1];
+        if (proxB) {
+          selecionarAba(proxB);
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        }
+        return;
+      }
+      if (bTarget < 0) {
+        var antB = slideState.tabOrder[tabIdx - 1];
+        if (antB) {
+          selecionarAba(antB);
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        }
+        return;
+      }
+      bancadaSlideState.idx = bTarget;
+      atualizarSlidesConceito();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      return;
+    }
+
     var novoTabIdx = tabIdx + delta;
     if (novoTabIdx >= 0 && novoTabIdx < slideState.tabOrder.length) {
       var novaAba = slideState.tabOrder[novoTabIdx];
       if (novaAba === 'conceito' && delta < 0) {
         slideState.idx = slideState.total - 1;
+      }
+      if (novaAba === 'bancada' && delta < 0 && bancadaSlideState.total > 0) {
+        bancadaSlideState.idx = bancadaSlideState.total - 1;
       }
       selecionarAba(novaAba);
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
@@ -858,7 +1093,7 @@
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
       var abaAtual = getAbaAtiva();
-      if (abaAtual === 'conceito') {
+      if (abaAtual === 'conceito' || abaAtual === 'bancada') {
         if (ev.key === 'ArrowRight' || ev.key === 'PageDown' || ev.key === ' ') {
           if (ev.key === ' ' && ev.target && ev.target.closest && ev.target.closest('.exemplo-revelavel')) return;
           ev.preventDefault();
@@ -1095,6 +1330,174 @@
   }
 
   /* =======================================================================
+     REVISÃO DINÂMICA & RESGATE RÁPIDO (ADAPTADA AO PERFIL CURRICULAR ATIVO)
+     ======================================================================= */
+  function injetarRevisaoDinamica(est, pagAtual) {
+    if (!est || !Array.isArray(est.unidades) || !pagAtual) return;
+    if (pagAtual.indexOf('modulos/') !== 0) return;
+
+    var painelConceito = document.querySelector('section.tab-panel[data-panel="conceito"]');
+    if (!painelConceito || byId('cfis-revisao-dinamica')) return;
+
+    var sequencia = [];
+    est.unidades.forEach(function (u) {
+      if (u.visivel === false || !Array.isArray(u.modulos)) return;
+      u.modulos.forEach(function (m) {
+        if (m.visivel !== false) sequencia.push({ mod: m, unid: u });
+      });
+    });
+
+    var idx = sequencia.findIndex(function (item) { return item.mod.arquivo === pagAtual; });
+    if (idx === -1) return;
+
+    var atual = sequencia[idx].mod;
+    var anterior = idx > 0 ? sequencia[idx - 1].mod : null;
+    var mapaRev = est.revisaoPorModulo || {};
+    var revAtual = mapaRev[atual.id];
+    var revAnt = anterior ? mapaRev[anterior.id] : null;
+    if (!revAtual && !revAnt) return;
+
+    var base = getBase();
+    var sufixoPerfil = '';
+    try {
+      var qp = new URLSearchParams(window.location.search || '').get('perfil');
+      if (qp && est.perfis && est.perfis[qp]) sufixoPerfil = '?perfil=' + encodeURIComponent(qp);
+    } catch (_) {}
+
+    var posTexto = 'Módulo ' + (idx + 1) + ' de ' + sequencia.length + ' na trilha <strong>' + est.disciplina + '</strong>';
+    var resumoTitulo = anterior
+      ? ('Revisão rápida: ' + anterior.codigo + ' → ' + atual.codigo + ' • Resgate de pré-requisitos')
+      : ('Resgate rápido de entrada • ' + atual.codigo);
+
+    var html =
+      '<summary style="cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.78rem 1.05rem;font-weight:700;color:var(--primary);font-size:0.9rem;">' +
+        '<span>↺ ' + resumoTitulo + '</span>' +
+        '<span class="text-sec" style="font-size:0.78rem;font-weight:600;">' + posTexto + ' ▾</span>' +
+      '</summary>' +
+      '<div style="padding:0 1.05rem 1rem;border-top:1px solid var(--border);margin-top:0.1rem;">' +
+        '<div class="grid-2" style="margin-top:0.8rem;gap:0.9rem;">';
+
+    if (anterior && revAnt && Array.isArray(revAnt.sintese) && revAnt.sintese.length) {
+      html +=
+          '<div class="callout callout-primary" style="margin:0;padding:0.75rem 0.9rem;">' +
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">' +
+              '<strong style="font-size:0.86rem;">Do módulo anterior (' + anterior.codigo + '):</strong>' +
+              '<a href="' + base + anterior.arquivo + sufixoPerfil + '" class="btn btn-outline btn-sm" style="padding:0.18rem 0.55rem;font-size:0.74rem;">← Revisar ' + anterior.codigo + '</a>' +
+            '</div>' +
+            '<ul style="margin:0;padding-left:1.1rem;font-size:0.83rem;line-height:1.45;display:flex;flex-direction:column;gap:0.22rem;">' +
+              revAnt.sintese.map(function (item) { return '<li>' + item + '</li>'; }).join('') +
+            '</ul>' +
+          '</div>';
+    } else if (anterior) {
+      html +=
+          '<div class="callout callout-primary" style="margin:0;padding:0.75rem 0.9rem;">' +
+            '<strong style="font-size:0.86rem;">Módulo anterior:</strong> ' +
+            '<a href="' + base + anterior.arquivo + sufixoPerfil + '">' + anterior.codigo + ' — ' + anterior.titulo + '</a>' +
+          '</div>';
+    }
+
+    if (revAtual && Array.isArray(revAtual.resgate) && revAtual.resgate.length) {
+      html +=
+          '<div class="callout callout-amber" style="margin:0;padding:0.75rem 0.9rem;">' +
+            '<strong style="display:block;font-size:0.86rem;margin-bottom:0.35rem;">Resgate rápido para ' + atual.codigo + ' (matemática &amp; física):</strong>' +
+            '<ul style="margin:0;padding-left:1.1rem;font-size:0.83rem;line-height:1.45;display:flex;flex-direction:column;gap:0.22rem;">' +
+              revAtual.resgate.map(function (item) { return '<li>' + item + '</li>'; }).join('') +
+            '</ul>' +
+          '</div>';
+    }
+
+    html += '</div></div>';
+
+    var box = document.createElement('details');
+    box.id = 'cfis-revisao-dinamica';
+    box.className = 'card';
+    box.style.cssText = 'padding:0;margin-bottom:0.95rem;border-left:4px solid var(--primary);';
+    box.innerHTML = html;
+
+    painelConceito.insertBefore(box, painelConceito.firstChild);
+    box.addEventListener('toggle', function () {
+      if (box.open) renderizarMath(box);
+    });
+  }
+
+  /* =======================================================================
+     MODAL DE ALTERNÂNCIA DE MODO (PERFIS CURRICULARES • COM SENHA)
+     ======================================================================= */
+  function fecharModalModo() {
+    var f = byId('modal-modo-fundo');
+    if (f) f.classList.remove('aberto');
+  }
+
+  function abrirModalModo() {
+    var est = window.CFIS_ESTRUTURA;
+    if (!est || !est.perfis) return;
+
+    var f = byId('modal-modo-fundo');
+    if (!f) {
+      f = document.createElement('div');
+      f.id = 'modal-modo-fundo';
+      f.className = 'modal-fundo';
+      f.innerHTML =
+        '<div id="modal-modo-caixa" class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-modo-titulo">' +
+          '<div class="modal-topo">' +
+            '<div>' +
+              '<span class="kicker">Área do Professor • Estrutura Curricular</span>' +
+              '<h3 class="card-title" id="modal-modo-titulo">Selecionar Modo da CFIS</h3>' +
+            '</div>' +
+            '<button id="btn-fechar-modo-x" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
+          '</div>' +
+          '<p class="text-sec" style="margin-bottom:0.75rem;font-size:0.88rem;">A escolha é salva neste navegador e adapta automaticamente o índice, a ordem dos módulos e as revisões dinâmicas.</p>' +
+          '<div id="modal-modo-lista" style="display:flex;flex-direction:column;gap:0.55rem;"></div>' +
+        '</div>';
+      document.body.appendChild(f);
+      f.addEventListener('click', fecharModalModo);
+      byId('modal-modo-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+      byId('btn-fechar-modo-x').addEventListener('click', fecharModalModo);
+    }
+
+    var lista = byId('modal-modo-lista');
+    var ativo = est.perfilAtivo;
+    var ordem = ['2027-integrada', 'teorica', 'experimental', 'completo'];
+    Object.keys(est.perfis).forEach(function (k) {
+      if (ordem.indexOf(k) === -1) ordem.push(k);
+    });
+
+    lista.innerHTML = ordem.filter(function (k) { return !!est.perfis[k]; }).map(function (k) {
+      var p = est.perfis[k];
+      var isAtivo = (k === ativo);
+      return (
+        '<button type="button" data-selecionar-modo="' + k + '" class="btn ' + (isAtivo ? 'btn-primary' : 'btn-outline') + '" style="justify-content:space-between;text-align:left;padding:0.75rem 0.95rem;width:100%;height:auto;">' +
+          '<span style="display:flex;flex-direction:column;gap:0.15rem;">' +
+            '<strong style="font-size:0.9rem;">' + p.nome + '</strong>' +
+            '<span style="font-size:0.77rem;font-weight:400;opacity:0.88;">' + (p.descricao || '') + '</span>' +
+          '</span>' +
+          '<span class="badge ' + (isAtivo ? 'badge-amber' : 'badge-green') + '" style="flex-shrink:0;margin-left:0.6rem;">' + (isAtivo ? 'Ativo' : 'Usar') + '</span>' +
+        '</button>'
+      );
+    }).join('');
+
+    lista.querySelectorAll('[data-selecionar-modo]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var chave = btn.getAttribute('data-selecionar-modo');
+        if (!chave || !est.perfis[chave]) return;
+        try {
+          window.localStorage.setItem('cfis_perfil_ativo_v1', chave);
+        } catch (e) {}
+        fecharModalModo();
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.delete('perfil');
+          window.location.href = url.toString();
+        } catch (e) {
+          window.location.reload();
+        }
+      });
+    });
+
+    f.classList.add('aberto');
+  }
+
+  /* =======================================================================
      API PÚBLICA E BOOT
      ======================================================================= */
   window.CFIS = {
@@ -1112,6 +1515,8 @@
     gerarLogoSVG: gerarLogoSVG,
     renderizarMath: renderizarMath,
     iniciarSlidesConceito: iniciarSlidesConceito,
+    irParaSlideBancada: irParaSlideBancada,
+    avancarSlideBancada: avancarSlideBancada,
     autenticarProfessor: autenticarProfessor,
     professorAutenticado: professorAutenticado,
     unidadeEstaLiberada: unidadeEstaLiberada,
@@ -1134,10 +1539,11 @@
     if (window.CFIS_ESTRUTURA) renderizarMenuLateral(window.CFIS_ESTRUTURA);
     iniciarAbas();
     iniciarSlidesConceito();
+    var pagAtual = getPaginaAtual();
+    if (window.CFIS_ESTRUTURA) injetarRevisaoDinamica(window.CFIS_ESTRUTURA, pagAtual);
     renderizarMath(document.body);
 
     // Salva último módulo visitado para o botão "Voltar ao Módulo" no Lab de Dados
-    var pagAtual = getPaginaAtual();
     if (pagAtual.indexOf('modulos/') === 0) {
       try {
         var modCtx = window.CFIS_MODULO_CONTEXTO;
@@ -1201,6 +1607,7 @@
         fecharModalCadeado();
         fecharModalInfo();
         fecharGuiaBancada();
+        fecharModalModo();
         if (window.CFIS_TURMAS && typeof window.CFIS_TURMAS.fecharModais === 'function') {
           window.CFIS_TURMAS.fecharModais();
         }

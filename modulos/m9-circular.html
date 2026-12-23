@@ -44,7 +44,6 @@
       <section class="tela-header papel-milimetrado">
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.45rem;">
           <span class="badge badge-primary">M9</span>
-          <span class="badge badge-amber">ODS 9</span>
           <span class="badge badge-green">Lab: Polias / Pêndulo Cônico</span>
         </div>
         <h1 class="tela-titulo">Movimento Circular (MCU), Polias e Engrenagens</h1>
@@ -335,13 +334,86 @@
       <section class="tab-panel" data-panel="bancada">
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div><span class="kicker">Roteiro Prático • Unidade 2</span><h2 class="card-title">Transmissão por Polias &amp; Pêndulo Cônico</h2></div>
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Cinemática Rotacional</span>
+              <h2 class="card-title">Transmissão por Polias &amp; Pêndulo Cônico</h2>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M9</button>
               <a href="../lab-dados.html?origem=modulos/m9-circular.html&amp;origemNome=M9%20%E2%80%A2%20Circular" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
             </div>
           </div>
-          <p class="text-sec" style="margin-top:0.65rem;">Meça com paquímetro os diâmetros $D_A$ e $D_B$ de duas polias acopladas sem escorregamento. Registre o tempo de $10$ voltas completas de cada polia e plote $f_B \times f_A$ no Laboratório de Dados para validar que a inclinação coincide com $R_A/R_B$.</p>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia — Máquinas Rotativas &amp; Transmissões:</strong> correias, correntes e engrenagens acopladas são a base de bicicletas, elevadores, tornos e motores industriais. Garantir a relação correta entre raios e frequências ($f_B/f_A = R_A/R_B$) define o ganho de rotação ou de torque do sistema.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Validar experimentalmente a condição de acoplamento sem escorregamento ($v_A = v_B \implies f_B = \frac{R_A}{R_B} f_A$).</li>
+                <li>Duas polias (ou rodas/engrenagens) de diâmetros distintos ligadas por correia ou elástico, paquímetro ou régua.</li>
+                <li>Etiqueta adesiva de referência em cada polia e cronômetro digital (ou smartphone).</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta ($n = 3$)</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Meça com paquímetro (ou régua) os diâmetros $D_A$ e $D_B$ das duas polias e calcule a razão teórica $D_A / D_B$.</li>
+                <li>Fixe uma marca visível em cada polia. Gire a polia motora ($A$) em ritmo aproximadamente constante para $5$ velocidades diferentes.</li>
+                <li>Em cada regime, meça o tempo de $10$ voltas completas de $A$ e conte (ou cronometre) o número de voltas correspondentes de $B$, calculando $f_A$ e $f_B$ em $\text{Hz}$ (ou $\text{rpm}$).</li>
+                <li>No <strong>Laboratório de Dados</strong>, plote $f_A$ no eixo $x$ e $f_B$ no eixo $y$: a inclinação da reta deve concordar com $D_A / D_B$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$v_A = v_B \implies \omega_A R_A = \omega_B R_B \implies f_B = \left(\frac{D_A}{D_B}\right) f_A \qquad\text{e}\qquad a_c = \omega^2 R = \frac{v^2}{R}$$
+            <div class="latex-leg">Compare a inclinação experimental de $f_B \times f_A$ com a razão geométrica $D_A / D_B$ medida com o paquímetro.</div>
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Regime</th>
+                  <th>$D_A / D_B$ (geom.)</th>
+                  <th>$t_{10,A}$ (s)</th>
+                  <th>$f_A = 10/t_{10,A}$ (Hz)</th>
+                  <th>$f_B$ medida (Hz)</th>
+                  <th>Razão $f_B / f_A$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$1$ (lento)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">valor fixo</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">registrar tempo</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calcular</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calcular</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar com $D_A/D_B$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$2 \dots 5$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">valor fixo</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ritmos crescentes</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calcular</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calcular</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">validar linearidade</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Escorregamento da correia:</strong> se a tensão estiver baixa, a razão medida $f_B/f_A$ fica sistematicamente menor que $D_A/D_B$.</li>
+              <li><strong>Variação no ritmo manual:</strong> dificulta manter $\omega$ constante; contar voltas simultaneamente (razão de voltas) reduz esse efeito.</li>
+              <li><strong>Diâmetro efetivo:</strong> meça no fundo do sulco onde a correia realmente apoia, e não apenas na borda externa da polia.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -403,5 +475,7 @@
       if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     });
   </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
 </body>
 </html>

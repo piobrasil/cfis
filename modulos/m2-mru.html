@@ -751,34 +751,82 @@
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
             <div>
-              <span class="kicker">Roteiro Prático • Bancada Real / Digital</span>
-              <h2 class="card-title">Trilho de Ar ou Tubo de Viscosidade (MRU)</h2>
+              <span class="kicker">Roteiro Prático in loco • MRU</span>
+              <h2 class="card-title">Bolha de Ar em Plano Inclinado ($\approx 5^\circ$) &amp; Análise de Erros</h2>
             </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M2</button>
               <a href="../lab-dados.html?preset=mru&amp;origem=modulos/m2-mru.html&amp;origemNome=M2%20%E2%80%A2%20MRU" class="btn btn-amber">Abrir no Laboratório de Dados (Preset MRU) →</a>
             </div>
           </div>
-          <div class="grid-2" style="margin-top:0.85rem;">
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> a subida de uma bolha de ar em um tubo inclinado com água atinge rapidamente uma velocidade praticamente constante — um análogo didático de <em>esteiras industriais em regime estacionário</em> ou do <em>transporte de partículas em tubulações</em>.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
             <div>
               <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
               <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
-                <li>Determinar experimentalmente a velocidade constante $v$ e a posição inicial $s_0$.</li>
-                <li>Trilho de ar com sensores fotoelétricos (ou proveta com glicerina + esfera de aço).</li>
-                <li>Cronômetro digital (ou Phyphox / vídeo em câmera lenta) e trena/régua graduada.</li>
+                <li>Investigar se o movimento é uniforme comparando a velocidade média em cada trecho e ajustando $s(t) = s_0 + vt$.</li>
+                <li>Tubo transparente preenchido com água (com pequena bolha de ar) e suporte/calço para inclinação suave ($\approx 5^\circ$).</li>
+                <li><strong>Ímã</strong> (para auxiliar no posicionamento e liberação reproduzível do marcador/guia, quando aplicável no kit).</li>
+                <li>Régua/trena milimetrada e cronômetro digital (ou smartphone em câmera lenta / Phyphox).</li>
               </ul>
             </div>
             <div>
               <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
               <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
-                <li>Marque ao menos $6$ posições igualmente espaçadas ao longo da trajetória.</li>
-                <li>Repita cada passagem $3$ vezes para estimar a incerteza média $\sigma_{\bar{x}} = s/\sqrt{n}$.</li>
-                <li>Envie os pares $(t,\, s,\, \pm \Delta s)$ ao Laboratório de Dados e obtenha $v$ pelo coeficiente angular da reta ajustada.</li>
+                <li>Ajuste o tubo com inclinação suave ($\approx 5^\circ$) e marque ao menos $6$ posições igualmente espaçadas (ex.: $0{,}10;\, 0{,}20;\, \dots;\, 0{,}60\,\text{m}$).</li>
+                <li>Posicione a bolha na origem e libere-a de forma repetível (usando o ímã no kit, se houver). Se notar aceleração inicial, comece a cronometrar após uma pequena folga.</li>
+                <li>Meça o tempo acumulado em cada marcação repetindo cada corrida $n = 3$ vezes. Use a sub-aba <strong>Medidas Repetidas</strong> do Laboratório de Dados para obter $\bar{t}$ e a incerteza.</li>
+                <li>No <strong>Laboratório de Dados (Preset MRU)</strong>, insira os pares $(t,\, s,\, \pm \Delta s)$: a inclinação ($a$) fornece $v$ e o intercepto ($b$) fornece $s_0$.</li>
               </ol>
             </div>
           </div>
+
           <div class="latex-block" style="margin-top:0.9rem;">
-            $$s(t) = v\,t + s_0 \qquad (\text{critério de linearidade esperado: } R^2 \ge 0{,}98)$$
+            $$v_m = \frac{\Delta s}{\Delta t} \qquad\text{e}\qquad s(t) = v\,t + s_0 \qquad (\text{critério de linearidade: } R^2 \ge 0{,}98)$$
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Trecho</th>
+                  <th>Posição $s$ (m)</th>
+                  <th>$t_1,\; t_2,\; t_3$ (s)</th>
+                  <th>$\bar{t} \pm \sigma_{\bar{t}}$ (s)</th>
+                  <th>$v_m = \Delta s/\Delta t$ (m/s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$0 \to 1$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ex.: $0{,}10$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">registrar 3 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">verificar constância</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$1 \to 2 \dots 5 \to 6$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ex.: $0{,}20 \dots 0{,}60$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">registrar 3 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar com $a$ da reta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Tempo de reação humano</strong> ao acionar/parar o cronômetro (minimizável com vídeo em câmera lenta ou Phyphox).</li>
+              <li><strong>Paralaxe</strong> na observação da frente da bolha em relação às marcações da régua.</li>
+              <li><strong>Variação local da inclinação</strong> ou pequenas oscilações/aderência da bolha às paredes do tubo.</li>
+              <li><strong>Alternativa clássica:</strong> o mesmo roteiro e o preset <strong>MRU</strong> do Laboratório de Dados se aplicam ao <em>trilho de ar com sensores fotoelétricos</em> ou à <em>esfera em proveta com glicerina</em>.</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -991,5 +1039,7 @@
       });
     })();
   </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
 </body>
 </html>

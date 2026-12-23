@@ -184,7 +184,7 @@
         <article class="card conceito-slide">
           <div class="conceito-grid">
             <div class="conceito-texto">
-              <span class="kicker">Tópico 4 de 4 • ODS 7</span>
+              <span class="kicker">Tópico 4 de 4 • Eficiência Energética</span>
               <h2 class="card-title">Otimização &amp; Eficiência Energética</h2>
               <p class="text-sec">Modelos de consumo por quilômetro combinam perdas fixas ($\alpha/v$) e arrasto aerodinâmico ($\beta v^2$). A derivada aponta a velocidade mais econômica:</p>
               <div class="latex-block">$$C(v) = \frac{\alpha}{v} + \beta v^2 \implies C'(v^*) = 0$$</div>
@@ -223,7 +223,7 @@
         <div class="lab-selector-bar" style="grid-template-columns:repeat(3,minmax(0,1fr));" role="tablist">
           <button type="button" class="lab-sel-btn ativo" data-lab-id="tangente"><strong class="lab-sel-tit">1. Secante → Tangente</strong><span class="lab-sel-sub">Limite $\Delta t \to 0$</span></button>
           <button type="button" class="lab-sel-btn" data-lab-id="poli"><strong class="lab-sel-tit">2. Polinômio Cinemático</strong><span class="lab-sel-sub">Gráficos $s, v, a$</span></button>
-          <button type="button" class="lab-sel-btn" data-lab-id="otm"><strong class="lab-sel-tit">3. Otimizador ODS 7</strong><span class="lab-sel-sub">Consumo mínimo $C(v)$</span></button>
+          <button type="button" class="lab-sel-btn" data-lab-id="otm"><strong class="lab-sel-tit">3. Otimizador Energético</strong><span class="lab-sel-sub">Consumo mínimo $C(v)$</span></button>
         </div>
 
         <div class="card">
@@ -314,7 +314,7 @@
             </div>
           </div>
 
-          <!-- BANCADA 3: OTIMIZADOR ODS 7 -->
+          <!-- BANCADA 3: OTIMIZADOR ENERGÉTICO -->
           <div class="lab-hero-stage" data-lab-pane="otm" style="display:none;">
             <div class="lab-toolbar">
               <div class="lab-mode-group">
@@ -338,11 +338,11 @@
               <div class="lab-kpi"><span class="lab-kpi-lbl">Consumo $C(v)$</span><span class="lab-kpi-val" id="tel-otm-c">33,9 Wh/km</span><span class="lab-kpi-sub">$\alpha/v + \beta v^2$</span></div>
               <div class="lab-kpi"><span class="lab-kpi-lbl">Derivada $C'(v)$</span><span class="lab-kpi-val" id="tel-otm-dc">−0,204</span><span class="lab-kpi-sub">inclinação da tangente</span></div>
               <div class="lab-kpi destaque"><span class="lab-kpi-lbl">$v^*$ Ótimo</span><span class="lab-kpi-val" id="tel-otm-opt">73,7 km/h</span><span class="lab-kpi-sub">$C'(v^*) = 0$</span></div>
-              <div class="lab-kpi"><span class="lab-kpi-lbl">Status</span><span class="lab-kpi-val" id="tel-otm-st" style="font-size:0.88rem;">Abaixo ótimo</span><span class="lab-kpi-sub">ODS 7 eficiência</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Status</span><span class="lab-kpi-val" id="tel-otm-st" style="font-size:0.88rem;">Abaixo ótimo</span><span class="lab-kpi-sub">Eficiência energética</span></div>
             </div>
             <div class="lab-challenge-box" id="otm-challenge-box" style="display:none;">
               <div class="lab-challenge-topo">
-                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio de Otimização ODS 7</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="otm-chal-enunciado">Calcule a velocidade ótima v* (km/h) onde C'(v*) = 0.</span></div>
+                <div><strong style="color:#92400E;font-size:0.95rem;">Desafio de Otimização Energética</strong><span style="color:#78350F;font-size:0.84rem;margin-left:0.5rem;" id="otm-chal-enunciado">Calcule a velocidade ótima v* (km/h) onde C'(v*) = 0.</span></div>
                 <span class="mono" id="otm-score" style="font-size:0.82rem;font-weight:800;color:#92400E;">Acertos: 0 / 0</span>
               </div>
               <div class="lab-challenge-form">
@@ -361,13 +361,86 @@
       <section class="tab-panel" data-panel="bancada">
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div><span class="kicker">Roteiro Prático • Cálculo Experimental</span><h2 class="card-title">Análise de Perfis de Velocidade (Phyphox)</h2></div>
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Cálculo Experimental</span>
+              <h2 class="card-title">Análise de Perfis de Velocidade (Phyphox &amp; Derivadas)</h2>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M4</button>
               <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m4-derivadas.html&amp;origemNome=M4%20%E2%80%A2%20Derivadas" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
             </div>
           </div>
-          <p class="text-sec" style="margin-top:0.65rem;">Ajuste uma curva quadrática aos dados de posição obtidos com o smartphone e derive analiticamente a função obtida para estimar a velocidade instantânea em qualquer ponto da trajetória.</p>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia — Telemetria &amp; Derivação Numérica:</strong> sensores embarcados (acelerômetros de celular, carros e drones) registram séries discretas de posição ou aceleração. Saber comparar a <em>taxa média</em> ($\Delta s/\Delta t$) com a <em>derivada instantânea</em> ($ds/dt$) permite estimar picos de velocidade e frenagem com segurança.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Comparar a velocidade média em intervalos finitos ($\Delta s/\Delta t$) com a derivada instantânea $v(t) = ds/dt$ obtida de uma curva ajustada.</li>
+                <li>Smartphone com aplicativo <strong>Phyphox</strong> (ou vídeo em câmera lenta de um carrinho/elevador/caminhada).</li>
+                <li>Trena para calibrar a escala espacial e acesso ao <strong>Laboratório de Dados</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Escolha um movimento com aceleração perceptível (ex.: carrinho descendo rampa, arranque de bicicleta ou caminhada acelerada).</li>
+                <li>Registre ao menos $6$ pares $(t_i,\, s_i)$ ou exporte os dados do <strong>Phyphox</strong> e leve-os ao <strong>Laboratório de Dados (Preset MRUV)</strong>.</li>
+                <li>Calcule as velocidades médias por secante $v_{m} = (s_{i+1} - s_i)/(t_{i+1} - t_i)$ associadas ao instante médio $\bar{t}_i = (t_i + t_{i+1})/2$.</li>
+                <li>Ajuste o modelo parabólico $s(t) = s_0 + v_0 t + \tfrac{1}{2}a t^2$, derive analiticamente para obter $v(t) = v_0 + at$ e compare os valores.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$v_{\text{méd}} = \frac{\Delta s}{\Delta t} \;\xrightarrow{\;\Delta t \to 0\;}\; v(t) = \frac{ds}{dt} \qquad\text{e}\qquad a(t) = \frac{dv}{dt} = \frac{d^2 s}{dt^2}$$
+            <div class="latex-leg">No gráfico $s \times t$, a velocidade média é a inclinação da reta secante e a instantânea é a inclinação da tangente.</div>
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Intervalo</th>
+                  <th>$t_i \to t_{i+1}$ (s)</th>
+                  <th>$s_i \to s_{i+1}$ (m)</th>
+                  <th>Secante $v_m = \Delta s/\Delta t$ (m/s)</th>
+                  <th>Derivada $v(\bar{t}_i)$ (m/s)</th>
+                  <th>Desvio $|v_m - v(\bar{t}_i)|$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$1$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ex.: $0{,}0 \to 0{,}5$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ler no vídeo/sensor</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">taxa média</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">avaliar em $\bar{t}_1$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$2 \dots 5$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">passos seguintes</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ler no vídeo/sensor</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">taxa média</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">avaliar em $\bar{t}_i$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">testar $\Delta t$ menor</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Ruído na derivação numérica:</strong> dividir pequenas diferenças $\Delta s$ por $\Delta t$ muito curto amplifica qualquer erro de leitura; por isso ajustar uma curva suave antes de derivar costuma ser mais estável.</li>
+              <li><strong>Taxa de amostragem:</strong> vídeos em $30\,\text{fps}$ geram borramento em movimentos rápidos; prefira $60$–$120\,\text{fps}$ ou os sensores internos via Phyphox.</li>
+              <li><strong>Perspectiva da câmera:</strong> mantenha o celular perpendicular ao plano do movimento para evitar distorções de escala.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -406,9 +479,9 @@
     window.CFIS_MODULO_CONTEXTO = {
       codigo: 'M4',
       titulo: 'Derivadas na Cinemática & Otimização',
-      resumo: 'Velocidade instantânea v=ds/dt, aceleração a=dv/dt, regra da potência, pontos críticos (máximos/mínimos) e otimização energética (ODS 7).',
+      resumo: 'Velocidade instantânea v=ds/dt, aceleração a=dv/dt, regra da potência, pontos críticos (máximos/mínimos) e otimização energética.',
       equacoes: ['v(t) = ds/dt', 'a(t) = dv/dt = d²s/dt²', 'd(tⁿ)/dt = n·tⁿ⁻¹'],
-      topicos: ['Derivada', 'Tangente', 'Pontos Críticos', 'Otimização ODS 7']
+      topicos: ['Derivada', 'Tangente', 'Pontos Críticos', 'Otimização Energética']
     };
   </script>
   <script src="../assets/vendor/katex/katex.min.js"></script>
@@ -429,5 +502,7 @@
       if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     });
   </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
 </body>
 </html>

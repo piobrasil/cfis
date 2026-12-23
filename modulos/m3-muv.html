@@ -463,13 +463,87 @@
       <section class="tab-panel" data-panel="bancada">
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div><span class="kicker">Roteiro Prático • Plano Inclinado</span><h2 class="card-title">Plano Inclinado com Smartphone / Phyphox</h2></div>
+            <div>
+              <span class="kicker">Roteiro Prático in loco • MRUV</span>
+              <h2 class="card-title">Plano Inclinado ($s \times t$, $v \times t$) &amp; Linearização em $t^2$</h2>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M3</button>
               <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m3-muv.html&amp;origemNome=M3%20%E2%80%A2%20MUV" class="btn btn-amber">Abrir no Laboratório de Dados (Preset MRUV) →</a>
             </div>
           </div>
-          <p class="text-sec" style="margin-top:0.65rem;">Solte um carrinho em rampa com inclinação fixa e meça $\Delta s$ e $t$. No Laboratório de Dados, linearize o eixo X em $t^2$: da reta $\Delta s = \frac{a}{2}t^2$, obtenha a aceleração $a = 2 \times \text{coeficiente angular}$.</p>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia:</strong> determinar a aceleração constante a partir de dados reais de posição e tempo é a base de <em>testes de arrancada e frenagem de veículos</em> e de estudos de <em>escoamento em rampas e encostas</em>.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Construir e interpretar os gráficos $s \times t$ (parábola) e $v \times t$ (reta crescente), além de extrair a aceleração $a$ por regressão linear.</li>
+                <li>Plano inclinado (rampa/kit didático de ângulo fixo), carrinho ou esfera lisa e trena/régua.</li>
+                <li>Cronômetro digital ou smartphone com <strong>Phyphox</strong> / vídeo em câmera lenta.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta (Preset MRUV)</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Fixe a inclinação da rampa e marque $s_0 = 0$ no ponto de partida. Solte o móvel <strong>a partir do repouso</strong> ($v_0 \approx 0$), sem empurrar.</li>
+                <li>Marque $6$ a $7$ deslocamentos $\Delta s$ ao longo da rampa (ex.: $0{,}10;\, 0{,}20;\, \dots;\, 0{,}70\,\text{m}$, como no preset <strong>MRUV</strong>).</li>
+                <li>Repita cada soltura $n = 3$ vezes e utilize a sub-aba <strong>Medidas Repetidas</strong> para obter $\bar{t}$ e a incerteza média.</li>
+                <li>No <strong>Laboratório de Dados (Preset MRUV)</strong>, mantenha <strong>Transformar Eixo X: Quadrado ($t^2$)</strong> e <strong>Forçar reta na origem ($y = a_{\text{lin}} \cdot x$)</strong>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$\Delta s = \frac{a}{2}\,t^2 \implies a = 2 \times (\text{inclinação de } \Delta s \times t^2) \qquad\text{e}\qquad v(t) = a\,t$$
+            <div class="latex-leg">Compare o comportamento parabólico em $s \times t$ com a reta linearizada em $\Delta s \times t^2$ (critério esperado: $R^2 \ge 0{,}98$).</div>
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Trecho</th>
+                  <th>Posição $\Delta s$ (m)</th>
+                  <th>$t_1,\; t_2,\; t_3$ (s)</th>
+                  <th>$\bar{t} \pm \sigma_{\bar{t}}$ (s)</th>
+                  <th>$\bar{t}^2$ ($\text{s}^2$)</th>
+                  <th>$a = 2\Delta s / \bar{t}^2$ ($\text{m/s}^2$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$1$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ex.: $0{,}10$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">registrar 3 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calculado no Lab</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">verificar constância</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$2 \dots 7$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ex.: $0{,}20 \dots 0{,}70$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">registrar 3 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">calculado no Lab</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar com $2 \times a_{\text{lin}}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; verificação:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Atrito e resistência do ar:</strong> reduzem a aceleração medida em relação ao caso ideal ($a_{\text{ideal}} = g\sin\theta$).</li>
+              <li><strong>Impulso inicial acidental ($v_0 \neq 0$):</strong> desloca os pontos acima da parábola esperada e piora o ajuste forçado na origem.</li>
+              <li><strong>Tempo de reação humano e paralaxe:</strong> ao acionar o cronômetro manualmente; prefira sensores ou câmera lenta/Phyphox sempre que disponível.</li>
+              <li><strong>Instabilidade da rampa:</strong> verifique se a inclinação não mudou durante a coleta; compare também $v_{\text{inst}} = a\,t$ com $v_m = \Delta s/\Delta t$ em cada intervalo.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -531,5 +605,7 @@
       if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     });
   </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
 </body>
 </html>

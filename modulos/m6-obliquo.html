@@ -44,7 +44,6 @@
       <section class="tela-header papel-milimetrado">
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.45rem;">
           <span class="badge badge-primary">M6</span>
-          <span class="badge badge-amber">ODS 3</span>
           <span class="badge badge-green">Lab: Alvo Balístico</span>
         </div>
         <h1 class="tela-titulo">Vetores &amp; Lançamento Oblíquo</h1>
@@ -277,13 +276,88 @@
       <section class="tab-panel" data-panel="bancada">
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div><span class="kicker">Roteiro Prático • Balística</span><h2 class="card-title">Alvo Balístico: Verificação de $A(\theta)$</h2></div>
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Balística &amp; Materiais Recicláveis</span>
+              <h2 class="card-title">Lançamento Oblíquo: Alcance $A(\theta)$, Altura Máxima &amp; Tempo de Voo</h2>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M6</button>
               <a href="../lab-dados.html?origem=modulos/m6-obliquo.html&amp;origemNome=M6%20%E2%80%A2%20Obl%C3%ADquo" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
             </div>
           </div>
-          <p class="text-sec" style="margin-top:0.65rem;">Dispare um projétil em ângulos complementares ($30^\circ$/$60^\circ$) e em $45^\circ$. Registre os alcances médios e incertezas no Laboratório de Dados comparando com $A = \frac{v_0^2}{g}\sin(2\theta)$.</p>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Protótipo de Baixo Custo:</strong> utilize um lançador didático ou protótipo feito com materiais recicláveis (por exemplo, canhão de ar comprimido com garrafa PET, base com elástico ou calha inclinada), mantendo o mesmo padrão de disparo em cada série de medidas.
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Verificar experimentalmente o alcance máximo próximo de $45^\circ$ e a simetria entre ângulos complementares ($30^\circ$ e $60^\circ$).</li>
+                <li>Lançador (kit ou protótipo reciclável), projétil leve e seguro, transferidor ou inclinômetro do smartphone, trena e cronômetro.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta ($n = 5$ por ângulo)</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Ajuste o ângulo $\theta$ ($30^\circ$, $45^\circ$ e $60^\circ$) mantendo a mesma pressão/tensão inicial em todos os disparos.</li>
+                <li>Dispare $5$ vezes para cada ângulo e registre o alcance $A$ e, se possível, o tempo de voo $t_{\text{voo}}$.</li>
+                <li>Use a sub-aba <strong>Medidas Repetidas</strong> do Laboratório de Dados para calcular $\bar{A} \pm \sigma_{\bar{A}}$ e estime $v_0$ a partir do disparo de referência.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$A = \frac{v_0^2\,\sin(2\theta)}{g} \qquad H_{\max} = \frac{v_0^2\,\sin^2\theta}{2g} \qquad t_{\text{voo}} = \frac{2v_0\,\sin\theta}{g}$$
+            <div class="latex-leg">Equações válidas para mesmo nível de lançamento e chegada ($y_f = y_0$) com arrasto desprezível.</div>
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Ângulo $\theta$</th>
+                  <th>Alcances $A_1 \dots A_5$ (m)</th>
+                  <th>$\bar{A} \pm \sigma_{\bar{A}}$ (m)</th>
+                  <th>$A_{\text{teo}}$ (m)</th>
+                  <th>Erro relativo (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$30^\circ$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">5 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar com $60^\circ$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">—</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$45^\circ$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">5 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">alcance máximo esperado</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">—</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$60^\circ$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">5 leituras</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">simétrico a $30^\circ$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Arrasto aerodinâmico:</strong> reduz o alcance real e desloca o ângulo de máximo alcance para valores ligeiramente menores que $45^\circ$.</li>
+              <li><strong>Reprodutibilidade do disparo:</strong> variações de pressão/tensão ou atrito no tubo alteram $v_0$ de um lançamento para outro.</li>
+              <li><strong>Desnível lançamento–piso ($y_0 \neq y_f$):</strong> se a boca do lançador estiver acima do chão, o projétil voa um pouco mais e o alcance real supera o previsto para o mesmo nível.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -345,5 +419,7 @@
       if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     });
   </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
 </body>
 </html>

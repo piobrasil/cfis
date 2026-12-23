@@ -472,13 +472,86 @@
       <section class="tab-panel" data-panel="bancada">
         <div class="card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div><span class="kicker">Roteiro Prático • Verificação de Escala</span><h2 class="card-title">Pêndulo Simples: Linearização de $T^2 \times L$</h2></div>
+            <div>
+              <span class="kicker">Roteiro Prático in loco • Verificação de Escala</span>
+              <h2 class="card-title">Pêndulo Simples: Linearização de $T^2 \times L$</h2>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar ao Módulo M1</button>
               <a href="../lab-dados.html?preset=queda&amp;origem=modulos/m1-dimensional.html&amp;origemNome=M1%20%E2%80%A2%20Dimensional" class="btn btn-amber">Abrir no Laboratório de Dados →</a>
             </div>
           </div>
-          <p class="text-sec" style="margin-top:0.65rem;">Meça o período $T$ para 5 comprimentos $L$ diferentes (e depois trocando a massa $m$). Eleve $T$ ao quadrado no Laboratório de Dados: da reta $T^2 = \left(\frac{4\pi^2}{g}\right)L$, extraia experimentalmente $g$.</p>
+
+          <div class="callout callout-primary" style="margin-top:0.85rem;">
+            <strong>Contexto de Engenharia — Leis de Escala &amp; Validação Dimensional:</strong> antes de construir uma ponte, um pêndulo sísmico ou um modelo em túnel de vento, a Engenharia usa a análise dimensional para prever <em>quais variáveis realmente importam</em>. No pêndulo simples, a dimensão prevê $T \propto \sqrt{L/g}$ — independente da massa $m$!
+          </div>
+
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Objetivo &amp; Materiais</h3>
+              <ul class="text-sec" style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Validar experimentalmente a previsão dimensional $T = 2\pi\sqrt{L/g}$, verificando a independência em relação à massa $m$.</li>
+                <li>Suporte fixo, barbante fino inextensível, duas massas distintas (ex.: arruelas ou chumbadas), trena milimetrada e transferidor.</li>
+                <li>Cronômetro digital (ou smartphone) e acesso ao <strong>Laboratório de Dados</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Procedimento de Coleta ($n = 3$)</h3>
+              <ol class="text-sec" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.35rem;">
+                <li>Meça o comprimento $L$ do ponto de fixação até o <strong>centro de massa</strong> do corpo suspenso para $5$ valores distintos (ex.: $0{,}25;\, 0{,}40;\, 0{,}55;\, 0{,}70;\, 0{,}85\,\text{m}$).</li>
+                <li>Desloque o pêndulo em ângulo pequeno ($\theta \le 10^\circ$) e cronometre o tempo de <strong>$10$ oscilações completas</strong> ($t_{10}$), dividindo por $10$ para obter $T = t_{10}/10$.</li>
+                <li>Repita $n = 3$ vezes para cada comprimento e depois repita um dos comprimentos trocando a massa $m$ para testar se $T$ muda.</li>
+                <li>No <strong>Laboratório de Dados</strong>, plote $L$ no eixo $x$ e $T^2$ no eixo $y$: a inclinação $a$ fornece $g_{\text{exp}} = 4\pi^2 / a$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="latex-block" style="margin-top:0.9rem;">
+            $$[T] = [L]^{\alpha}\,[M]^{\beta}\,[L\,T^{-2}]^{\gamma} \implies \alpha = \tfrac{1}{2},\; \beta = 0,\; \gamma = -\tfrac{1}{2} \qquad\text{e}\qquad T^2 = \left(\frac{4\pi^2}{g}\right)L$$
+            <div class="latex-leg">A inclinação da reta linearizada $T^2 \times L$ permite extrair $g_{\text{exp}} = 4\pi^2 / a$ (critério esperado: $R^2 \ge 0{,}98$).</div>
+          </div>
+
+          <div class="dados-tabela-wrap" style="margin-top:0.85rem;">
+            <table class="dados-tabela">
+              <thead>
+                <tr>
+                  <th>Ensaio</th>
+                  <th>Comprimento $L$ (m)</th>
+                  <th>Massa $m$ (g)</th>
+                  <th>$t_{10}$ ($3$ leituras, s)</th>
+                  <th>$T = \bar{t}_{10}/10$ (s)</th>
+                  <th>$T^2$ ($\text{s}^2$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">$1 \dots 5$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ex.: $0{,}25 \dots 0{,}85$</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">massa 1 (fixa)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">registrar $3$ séries</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">via Medidas Repetidas</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">plotar $T^2 \times L$</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.42rem 0.6rem;font-weight:700;">Teste de massa</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">ex.: $0{,}55$ (repetir $L$)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">massa 2 ($\neq m_1$)</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">registrar $3$ séries</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">comparar com massa 1</td>
+                  <td style="padding:0.42rem 0.6rem;color:var(--text-sec);">confirmar $\beta = 0$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-amber" style="margin-top:0.85rem;">
+            <strong>Fontes de erro &amp; discussão:</strong>
+            <ul style="margin:0.35rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:0.25rem;">
+              <li><strong>Ângulos grandes ($\theta &gt; 15^\circ$):</strong> quebram a aproximação $\sin\theta \approx \theta$ e aumentam ligeiramente o período medido.</li>
+              <li><strong>Medição incorreta de $L$:</strong> medir apenas o barbante sem incluir o raio até o centro de massa gera erro sistemático em $g_{\text{exp}}$.</li>
+              <li><strong>Tempo de reação humano:</strong> contar $10$ oscilações em vez de $1$ divide a incerteza do cronômetro por $10$.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -540,5 +613,7 @@
       if (bv) bv.addEventListener('click', function () { window.CFIS.selecionarAba('conceito'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     });
   </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
 </body>
 </html>

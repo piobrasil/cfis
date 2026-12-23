@@ -1,5 +1,5 @@
 /* =========================================================================
-   CFIS — Módulo M4 • Derivadas na Cinemática & Otimização (ODS 7)
+   CFIS — Módulo M4 • Derivadas na Cinemática & Otimização
    Exercícios do Professor, Aluno, SP1/SP2 e Banco (21 itens: 11/6/4)
    Prof. Dr. Pedro Ivo Brasil
    ========================================================================= */
@@ -30,9 +30,9 @@
         parecer: '$v(t) = -12 + 4t - 0{,}5t^2$ e $a(t) = 4 - t$.<br>Como $a(t)$ varia suavemente até zero em $t=4\\,\\text{s}$, evitam-se trancos bruscos (alta variação de força) sobre os sensores e a estrutura do drone.'
       },
       {
-        id: 'm4sp2', tag: 'SP2 • ODS 7 • Frota Elétrica (M4SP2)', titulo: 'Velocidade de Consumo Mínimo Energético', bloom: 'Otimização & Sustentabilidade',
+        id: 'm4sp2', tag: 'SP2 • Frota Elétrica (M4SP2)', titulo: 'Velocidade de Consumo Mínimo Energético', bloom: 'Otimização & Sustentabilidade',
         texto: 'O consumo específico (em $\\text{Wh/km}$) de um utilitário elétrico foi modelado por $C(v) = \\frac{1600}{v} + 0{,}002\\,v^2$ ($v$ em $\\text{km/h}$). Use derivada para determinar a velocidade ótima $v^*$ que minimiza o consumo por quilômetro e compare com o gasto a $120\\,\\text{km/h}$.',
-        parecer: '$C\'(v) = -\\frac{1600}{v^2} + 0{,}004v = 0 \\implies v^3 = 400.000 \\implies v^* \\approx \\mathbf{73{,}7\\,\\text{km/h}}$ ($C \\approx 32{,}6\\,\\text{Wh/km}$).<br>A $120\\,\\text{km/h}$, $C \\approx 42{,}1\\,\\text{Wh/km}$ (+29% de consumo!). Reduzir a velocidade de cruzeiro gera ganho direto de eficiência energética (<strong>ODS 7</strong>).'
+        parecer: '$C\'(v) = -\\frac{1600}{v^2} + 0{,}004v = 0 \\implies v^3 = 400.000 \\implies v^* \\approx \\mathbf{73{,}7\\,\\text{km/h}}$ ($C \\approx 32{,}6\\,\\text{Wh/km}$).<br>A $120\\,\\text{km/h}$, $C \\approx 42{,}1\\,\\text{Wh/km}$ (+29% de consumo!). Reduzir a velocidade de cruzeiro gera ganho direto de <strong>eficiência energética</strong>.'
       }
     ],
 
