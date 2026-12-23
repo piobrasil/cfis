@@ -101,6 +101,8 @@
         candidatos = ['', ''];
         eleicaoAtiva = null;
         renderCadastro();
+      } else if (ev.target.closest('[data-el-excluir]')) {
+        excluirEleicao();
       }
     });
 
@@ -211,7 +213,7 @@
         '<a data-el-link href="' + esc(linkExib) + '" target="_blank" rel="noopener" style="font-size:1.05rem;font-weight:800;color:#2563EB;word-break:break-all;">' + esc(linkExib) + '</a>' +
         '<div class="btn-row" style="justify-content:center;">' +
           '<button type="button" class="btn btn-outline btn-sm" data-el-copiar>Copiar link</button>' +
-          '<button type="button" class="btn btn-outline btn-sm" data-el-nova>Nova eleição</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-el-excluir style="color:var(--red);border-color:var(--red-border);">Excluir eleição</button>' +
         '</div>' +
         '<span class="text-muted" style="font-size:0.86rem;">Candidatos: ' + eleicaoAtiva.candidatos.map(esc).join(' • ') + '</span>' +
       '</div>';
@@ -230,6 +232,21 @@
     }
   }
 
+  function excluirEleicao() {
+    if (!eleicaoAtiva) return;
+    if (!window.confirm('Excluir esta eleição para iniciar uma nova?')) return;
+    var idParaExcluir = eleicaoAtiva.id;
+    var urlGas = getWebAppUrl();
+    eleicaoAtiva = null;
+    candidatos = ['', ''];
+    renderCadastro();
+    if (urlGas && idParaExcluir) {
+      fetch(urlGas + '?acao=eleicao_excluir&id=' + encodeURIComponent(idParaExcluir), { method: 'GET' })
+        .catch(function () {});
+    }
+    avisar('Eleição excluída. Pronto para iniciar uma nova!');
+  }
+
   function carregarResultados(enviarEmail) {
     if (!eleicaoAtiva) return;
     var btn = modal && modal.querySelector('[data-el-resultados]');
@@ -246,7 +263,7 @@
           return;
         }
         if (data.emailEnviadoAgora) {
-          avisar('Resultado enviado para pedro.brasil@docente.fho.edu.br!');
+          avisar('Resultado Salvo!');
         }
         renderResultados(data.candidatos || [], data.votos || [], data.total || 0);
       })
@@ -290,7 +307,10 @@
       '</div>';
 
     rodape.innerHTML =
-      '<button type="button" class="btn btn-outline btn-sm" data-el-voltar-qr>← Ver QR-Code</button>' +
+      '<div style="display:flex;gap:0.5rem;align-items:center;">' +
+        '<button type="button" class="btn btn-outline btn-sm" data-el-voltar-qr>← Ver QR-Code</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-el-excluir style="color:var(--red);border-color:var(--red-border);">Excluir eleição</button>' +
+      '</div>' +
       '<button type="button" class="btn btn-primary" data-el-resultados>↻ Atualizar</button>';
   }
 
