@@ -2195,16 +2195,83 @@ body.em-slides-conceito footer,
 body.em-projetor-bancada .topbar,
 body.em-projetor-bancada .tela-header,
 body.em-projetor-bancada .tabs-bar,
-body.em-projetor-bancada footer {
+body.em-projetor-bancada footer,
+body.em-slides-secao .topbar,
+body.em-slides-secao .tela-header,
+body.em-slides-secao .tabs-bar,
+body.em-slides-secao footer {
   display: none !important;
 }
 body.em-slides-conceito main,
-body.em-projetor-bancada main {
+body.em-projetor-bancada main,
+body.em-slides-secao main {
   padding: 0.75rem 1.4rem 5.4rem;
 }
 body.em-slides-conceito .container,
-body.em-projetor-bancada .container {
+body.em-projetor-bancada .container,
+body.em-slides-secao .container {
   max-width: 1380px;
+}
+
+/* Slides por seção em páginas de guia (ex.: Como Usar a CFIS) */
+body.em-slides-secao .secao-slide {
+  display: none !important;
+}
+body.em-slides-secao .secao-slide.slide-atual {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 6.8rem);
+  padding: 2rem 2.4rem !important;
+  margin-top: 0 !important;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  gap: 1.1rem;
+  font-size: 1.18rem;
+  line-height: 1.62;
+  animation: cfisFadeSlide 0.22s ease;
+}
+body.em-slides-secao .secao-slide.slide-atual::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-hover) 62%, var(--amber) 100%);
+}
+body.em-slides-secao .secao-slide.slide-atual .card-title {
+  font-size: 1.95rem;
+  margin-bottom: 0.25rem;
+}
+body.em-slides-secao .secao-slide.slide-atual h3 {
+  font-size: 1.32rem;
+}
+body.em-slides-secao .secao-slide.slide-atual .text-sec,
+body.em-slides-secao .secao-slide.slide-atual p,
+body.em-slides-secao .secao-slide.slide-atual li {
+  font-size: 1.14rem;
+  line-height: 1.62;
+}
+body.em-slides-secao .secao-slide.slide-atual .callout {
+  padding: 1.3rem 1.5rem;
+}
+body.em-slides-secao .secao-slide.slide-atual .guia-faq-corpo {
+  font-size: 1.06rem;
+}
+@media (max-width: 760px) {
+  body.em-slides-secao .secao-slide.slide-atual {
+    padding: 1.3rem 1.2rem !important;
+    min-height: calc(100vh - 6.2rem);
+    font-size: 1.02rem;
+  }
+  body.em-slides-secao .secao-slide.slide-atual .card-title {
+    font-size: 1.4rem;
+  }
 }
 
 .bancada-slides-wrap {

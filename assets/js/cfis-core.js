@@ -576,13 +576,22 @@
     botoes.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var alvo = btn.getAttribute('data-tab');
-        if (alvo) selecionarAba(alvo);
+        if (!alvo) return;
+        if (btn.getAttribute('data-requer-senha') === 'true' && !professorAutenticado()) {
+          autenticarProfessor(function () {
+            selecionarAba(alvo);
+          }, btn.getAttribute('data-auth-titulo') || 'Área Restrita do Docente');
+          return;
+        }
+        selecionarAba(alvo);
       });
     });
 
     var hash = (window.location.hash || '').replace('#', '');
     var padrao = document.body.getAttribute('data-aba-inicial') || botoes[0].getAttribute('data-tab');
-    var inicial = (hash && document.querySelector('.tab-btn[data-tab="' + hash + '"]')) ? hash : padrao;
+    var btnHash = hash ? document.querySelector('.tab-btn[data-tab="' + hash + '"]') : null;
+    var hashPermitido = btnHash && (btnHash.getAttribute('data-requer-senha') !== 'true' || professorAutenticado());
+    var inicial = hashPermitido ? hash : padrao;
     selecionarAba(inicial);
   }
 
@@ -1134,6 +1143,192 @@
   }
 
   /* =======================================================================
+     MODO SLIDES POR SEÇÃO (PÁGINAS DE GUIA / CONTEÚDO MULTI-ABA)
+     Ativado quando <body data-slides-por-secao="true">
+     ======================================================================= */
+  function iniciarSlidesPorSecao() {
+    if (!document.body || document.body.getAttribute('data-slides-por-secao') !== 'true') return;
+    var tabBtns = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
+    if (!tabBtns.length) return;
+
+    var bar = byId('cfis-slide-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'cfis-slide-bar';
+      bar.className = 'slide-ctrl-bar';
+      bar.innerHTML =
+        '<button type="button" id="cfis-slide-prev" class="btn btn-outline btn-sm">← Anterior</button>' +
+        '<div style="display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;justify-content:center;">' +
+          '<div class="slide-dots"></div>' +
+          '<span id="cfis-slide-indicador" class="mono" style="font-size:0.85rem;font-weight:800;color:var(--primary);"></span>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:0.4rem;">' +
+          '<button type="button" id="cfis-slide-next" class="btn btn-primary btn-sm">Próximo →</button>' +
+          '<button type="button" id="cfis-slide-exit" class="btn btn-outline btn-sm" title="Sair do modo slides">Sair</button>' +
+        '</div>';
+      document.body.appendChild(bar);
+    }
+
+    var state = { idxPorAba: {} };
+
+    function getSecoesDisponiveis() {
+      return tabBtns.filter(function (b) {
+        var req = b.getAttribute('data-requer-senha') === 'true';
+        if (req && !professorAutenticado()) return false;
+        var tab = b.getAttribute('data-tab');
+        var p = document.querySelector('.tab-panel[data-panel="' + tab + '"]');
+        return p && p.querySelectorAll('.secao-slide').length > 0;
+      }).map(function (b) {
+        var tab = b.getAttribute('data-tab');
+        var nomeLimpo = (b.getAttribute('data-slide-label') || b.textContent || tab)
+          .replace(/[🔒]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return { tab: tab, nome: nomeLimpo };
+      });
+    }
+
+    function getSlidesDaAba(tab) {
+      var p = document.querySelector('.tab-panel[data-panel="' + tab + '"]');
+      if (!p) return [];
+      return Array.from(p.querySelectorAll('.secao-slide'));
+    }
+
+    function atualizar() {
+      var emProjetor = document.body.classList.contains('modo-projetor');
+      var abaAtual = getAbaAtiva();
+      var slides = getSlidesDaAba(abaAtual);
+      var secoes = getSecoesDisponiveis();
+      var secIdx = secoes.findIndex(function (s) { return s.tab === abaAtual; });
+
+      document.body.classList.toggle('em-slides-secao', !!(emProjetor && slides.length));
+      document.body.classList.toggle('em-projetor-nav', emProjetor);
+
+      document.querySelectorAll('.secao-slide').forEach(function (sl) {
+        sl.classList.remove('slide-atual');
+      });
+
+      if (!emProjetor || !slides.length) {
+        bar.style.display = 'none';
+        return;
+      }
+
+      var curIdx = state.idxPorAba[abaAtual] || 0;
+      curIdx = Math.max(0, Math.min(slides.length - 1, curIdx));
+      state.idxPorAba[abaAtual] = curIdx;
+
+      slides[curIdx].classList.add('slide-atual');
+      renderizarMath(slides[curIdx]);
+
+      var dotsWrap = bar.querySelector('.slide-dots');
+      if (dotsWrap) {
+        dotsWrap.style.display = 'flex';
+        dotsWrap.innerHTML = slides.map(function (_, i) {
+          return '<button type="button" class="slide-dot' + (i === curIdx ? ' ativo' : '') + '" data-ss-goto="' + i + '" aria-label="Ir para o slide ' + (i + 1) + '"></button>';
+        }).join('');
+        dotsWrap.querySelectorAll('[data-ss-goto]').forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            state.idxPorAba[abaAtual] = parseInt(dot.getAttribute('data-ss-goto'), 10) || 0;
+            atualizar();
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+          });
+        });
+      }
+
+      var ind = byId('cfis-slide-indicador');
+      var prev = byId('cfis-slide-prev');
+      var next = byId('cfis-slide-next');
+      var nomeSecao = secIdx >= 0 ? secoes[secIdx].nome : '';
+
+      if (ind) {
+        ind.textContent = (nomeLimpoCurto(nomeSecao) ? nomeLimpoCurto(nomeSecao) + ' • ' : '') + (curIdx + 1) + ' / ' + slides.length;
+      }
+
+      if (prev) {
+        var semAnt = (curIdx <= 0 && secIdx <= 0);
+        prev.disabled = semAnt;
+        if (curIdx > 0) {
+          prev.textContent = '← Anterior';
+        } else if (secIdx > 0) {
+          prev.textContent = '← ' + nomeLimpoCurto(secoes[secIdx - 1].nome);
+        } else {
+          prev.textContent = '← Anterior';
+        }
+      }
+
+      if (next) {
+        var semProx = (curIdx >= slides.length - 1 && (secIdx < 0 || secIdx >= secoes.length - 1));
+        next.disabled = semProx;
+        if (curIdx < slides.length - 1) {
+          next.textContent = 'Próximo →';
+        } else if (secIdx >= 0 && secIdx < secoes.length - 1) {
+          next.textContent = nomeLimpoCurto(secoes[secIdx + 1].nome) + ' →';
+        } else {
+          next.textContent = 'Fim do Guia';
+        }
+      }
+
+      bar.style.display = 'flex';
+    }
+
+    function nomeLimpoCurto(s) {
+      return String(s || '').replace(/^\d+\.\s*/, '').trim();
+    }
+
+    function navegar(delta) {
+      var abaAtual = getAbaAtiva();
+      var slides = getSlidesDaAba(abaAtual);
+      if (!slides.length) return;
+      var curIdx = state.idxPorAba[abaAtual] || 0;
+      var alvo = curIdx + delta;
+
+      if (alvo >= 0 && alvo < slides.length) {
+        state.idxPorAba[abaAtual] = alvo;
+        atualizar();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        return;
+      }
+
+      var secoes = getSecoesDisponiveis();
+      var secIdx = secoes.findIndex(function (s) { return s.tab === abaAtual; });
+      if (secIdx < 0) return;
+
+      var novaSecIdx = secIdx + (delta > 0 ? 1 : -1);
+      if (novaSecIdx >= 0 && novaSecIdx < secoes.length) {
+        var novaTab = secoes[novaSecIdx].tab;
+        var novosSlides = getSlidesDaAba(novaTab);
+        state.idxPorAba[novaTab] = delta > 0 ? 0 : Math.max(0, novosSlides.length - 1);
+        selecionarAba(novaTab);
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      }
+    }
+
+    byId('cfis-slide-prev').addEventListener('click', function () { navegar(-1); });
+    byId('cfis-slide-next').addEventListener('click', function () { navegar(1); });
+    byId('cfis-slide-exit').addEventListener('click', function () { alternarModoProjetor(false); });
+
+    document.addEventListener('cfis:projetor', atualizar);
+    document.addEventListener('cfis:tabchange', atualizar);
+    document.addEventListener('keydown', function (ev) {
+      if (!document.body.classList.contains('modo-projetor')) return;
+      if (byId('cfis-guru-drawer') && byId('cfis-guru-drawer').classList.contains('aberto')) return;
+      var tag = (ev.target && ev.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (ev.key === 'ArrowRight' || ev.key === 'PageDown' || ev.key === ' ') {
+        if (ev.key === ' ' && ev.target && ev.target.closest && ev.target.closest('summary, button, a')) return;
+        ev.preventDefault();
+        navegar(1);
+      } else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') {
+        ev.preventDefault();
+        navegar(-1);
+      }
+    });
+
+    atualizar();
+  }
+
+  /* =======================================================================
      FORMATAÇÃO CIENTÍFICA (EXPOENTES EM SUPERÍNDICE — SEM ^ E SEM e+)
      ======================================================================= */
   var MAPA_SUPER = {
@@ -1537,6 +1732,7 @@
     gerarLogoSVG: gerarLogoSVG,
     renderizarMath: renderizarMath,
     iniciarSlidesConceito: iniciarSlidesConceito,
+    iniciarSlidesPorSecao: iniciarSlidesPorSecao,
     irParaSlideBancada: irParaSlideBancada,
     avancarSlideBancada: avancarSlideBancada,
     autenticarProfessor: autenticarProfessor,
@@ -1561,6 +1757,7 @@
     if (window.CFIS_ESTRUTURA) renderizarMenuLateral(window.CFIS_ESTRUTURA);
     iniciarAbas();
     iniciarSlidesConceito();
+    iniciarSlidesPorSecao();
     var pagAtual = getPaginaAtual();
     if (window.CFIS_ESTRUTURA) injetarRevisaoDinamica(window.CFIS_ESTRUTURA, pagAtual);
     renderizarMath(document.body);

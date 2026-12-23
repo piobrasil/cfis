@@ -4,27 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Como Usar a CFIS — Guia Completo • CFIS</title>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="assets/css/cfis.css" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
-    .guia-hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.7rem;
-    }
-    .guia-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
     .guia-card-num {
       display: inline-flex;
       align-items: center;
@@ -112,6 +95,11 @@
       font-size: 0.82rem;
       font-weight: 700;
     }
+    .guia-slides-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
     .guia-rotina-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -120,9 +108,58 @@
     @media (max-width: 860px) {
       .guia-rotina-grid { grid-template-columns: 1fr; }
     }
+    /* No Modo Projetor, cada etapa da rotina vira um slide individual amplo */
+    body.em-slides-secao .guia-rotina-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    body.em-slides-secao .guia-rotina-grid .callout {
+      font-size: 1.18rem;
+    }
+    body.em-slides-secao .guia-rotina-grid .guia-passo-lista {
+      font-size: 1.16rem;
+      gap: 0.75rem;
+      line-height: 1.65;
+    }
+    /* Aba Roteiro docente — última posição, tom bem apagado e protegida por senha */
+    .tabs-bar .tab-btn.tab-btn-docente-discreto {
+      margin-left: auto;
+      opacity: 0.42;
+      color: var(--text-muted);
+      border-color: transparent;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: opacity 0.18s ease, color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .tabs-bar .tab-btn.tab-btn-docente-discreto:hover {
+      opacity: 0.78;
+      color: var(--text-sec);
+      background: var(--bg-subtle);
+      border-color: var(--border);
+    }
+    .tabs-bar .tab-btn.tab-btn-docente-discreto.ativo {
+      opacity: 1;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+    @media (max-width: 680px) {
+      .tabs-bar .tab-btn.tab-btn-docente-discreto {
+        margin-left: 0;
+      }
+    }
+    .guia-slide-subtitulo {
+      display: none;
+    }
+    body.em-slides-secao .guia-slide-subtitulo {
+      display: inline-block;
+      margin-bottom: 0.35rem;
+    }
   </style>
 </head>
-<body data-base="./" data-pagina="como-usar.html" data-aba-inicial="mapa">
+<body data-base="./" data-pagina="como-usar.html" data-aba-inicial="mapa" data-slides-por-secao="true">
 
   <header class="topbar">
     <div class="topbar-left">
@@ -164,108 +201,112 @@
         <span class="kicker">Guia Rápido &amp; Manual de Uso</span>
         <h1 class="tela-titulo">Como Usar a CFIS</h1>
         <p class="text-sec" style="margin-top:0.3rem;max-width:780px;">
-          A <strong>Central de Física (CFIS)</strong> reúne teoria em slides, laboratórios virtuais interativos, roteiros experimentais de bancada, exercícios guiados, tratamento de dados por MMQ e integração com formulários — tudo direto no navegador, leve e otimizado para computador, tablet e celular.
+          A <strong>Central de Física (CFIS)</strong> reúne teoria em slides, laboratórios virtuais interativos, roteiros experimentais de bancada, exercícios guiados, tratamento de dados pelo Método dos Mínimos Quadrados (MMQ) e integração com formulários — tudo direto no navegador, leve e otimizado para computador, tablet e celular.
         </p>
-        <div class="guia-hero-tags">
-          <span class="guia-tag">Teoria + Simulação</span>
-          <span class="guia-tag">Bancada Experimental (M0–M9)</span>
-          <span class="guia-tag">Lab de Dados (MMQ)</span>
-          <span class="guia-tag">Modo Projetor</span>
-          <span class="guia-tag">100% no navegador</span>
-        </div>
       </section>
 
       <nav class="tabs-bar" role="tablist" aria-label="Seções do guia">
-        <button type="button" class="tab-btn ativo" data-tab="mapa" role="tab">1. Mapa das Seções</button>
-        <button type="button" class="tab-btn" data-tab="aluno" role="tab">2. Roteiro do Estudante</button>
-        <button type="button" class="tab-btn" data-tab="docente" role="tab">3. Roteiro do Docente</button>
-        <button type="button" class="tab-btn" data-tab="duvidas" role="tab">4. Dicas &amp; Atalhos</button>
+        <button type="button" class="tab-btn ativo" data-tab="mapa" data-slide-label="1. Mapa das Seções" role="tab">1. Mapa das Seções</button>
+        <button type="button" class="tab-btn" data-tab="aluno" data-slide-label="2. Roteiro do Estudante" role="tab">2. Roteiro do Estudante</button>
+        <button type="button" class="tab-btn" data-tab="duvidas" data-slide-label="3. Dicas &amp; Atalhos" role="tab">3. Dicas &amp; Atalhos</button>
+        <button type="button" class="tab-btn tab-btn-docente-discreto" data-tab="docente" data-slide-label="Roteiro docente" data-requer-senha="true" data-auth-titulo="Roteiro docente (Acesso Restrito)" role="tab" title="Acesso restrito ao docente">🔒 Roteiro docente</button>
       </nav>
 
       <!-- ==================== ABA 1: MAPA DAS SEÇÕES ==================== -->
       <section class="tab-panel ativo" data-panel="mapa">
-        <div class="card">
-          <h2 class="card-title">Estrutura de cada Módulo (M0 a M9)</h2>
-          <p class="text-sec" style="margin-top:0.25rem;">
-            Todo módulo segue a mesma arquitetura em <strong>4 abas</strong>, facilitando a navegação tanto para quem estuda sozinho quanto para quem acompanha a aula projetada em sala:
-          </p>
+        <div class="guia-slides-stack">
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">1. Mapa das Seções • Slide 1</span>
+            <h2 class="card-title">Estrutura de cada Módulo (M0 a M9)</h2>
+            <p class="text-sec" style="margin-top:0.25rem;">
+              Todo módulo segue a mesma arquitetura em <strong>4 abas</strong>, facilitando a navegação tanto para quem estuda sozinho quanto para quem acompanha a aula projetada em sala:
+            </p>
 
-          <div class="grid-2" style="margin-top:0.9rem;">
-            <div class="callout callout-primary" style="margin:0;">
-              <div class="guia-titulo-linha">
-                <span class="guia-card-num">1</span>
-                <h3>Conceito &amp; Síntese</h3>
+            <div class="grid-2" style="margin-top:0.9rem;">
+              <div class="callout callout-primary" style="margin:0;">
+                <div class="guia-titulo-linha">
+                  <span class="guia-card-num">1</span>
+                  <h3>Conceito &amp; Síntese</h3>
+                </div>
+                <p class="text-sec" style="margin:0;font-size:0.91rem;">
+                  Slides objetivos com equações formatadas, diagramas SVG animados passo a passo, <em>Etapas e condições aplicadas</em> recolhíveis e exemplos rápidos para revisão. No <strong>Modo Projetor</strong>, cada tópico vira um slide de tela cheia.
+                </p>
               </div>
-              <p class="text-sec" style="margin:0;font-size:0.91rem;">
-                Slides objetivos com equações em LaTeX, diagramas SVG animados passo a passo, <em>Etapas e condições aplicadas</em> recolhíveis e exemplos rápidos para revisão. No <strong>Modo Projetor</strong>, cada tópico vira um slide de tela cheia.
-              </p>
-            </div>
 
-            <div class="callout callout-amber" style="margin:0;">
-              <div class="guia-titulo-linha">
-                <span class="guia-card-num amber">2</span>
-                <h3>Laboratório Interativo</h3>
+              <div class="callout callout-amber" style="margin:0;">
+                <div class="guia-titulo-linha">
+                  <span class="guia-card-num amber">2</span>
+                  <h3>Laboratório Interativo</h3>
+                </div>
+                <p class="text-sec" style="margin:0;font-size:0.91rem;">
+                  Simulações virtuais em tempo real com sliders, gráficos sincronizados e modo <strong>Desafio</strong> (para testar previsões antes de conferir a resposta). As grandezas seguem as equações físicas reais guardadas as escalas da tela.
+                </p>
               </div>
-              <p class="text-sec" style="margin:0;font-size:0.91rem;">
-                Simulações virtuais em tempo real com sliders, gráficos sincronizados e modo <strong>Desafio</strong> (para testar previsões antes de conferir a resposta). As grandezas seguem as equações físicas reais guardadas as escalas da tela.
-              </p>
-            </div>
 
-            <div class="callout callout-green" style="margin:0;">
-              <div class="guia-titulo-linha">
-                <span class="guia-card-num green">3</span>
-                <h3>Bancada Experimental</h3>
+              <div class="callout callout-green" style="margin:0;">
+                <div class="guia-titulo-linha">
+                  <span class="guia-card-num green">3</span>
+                  <h3>Bancada Experimental</h3>
+                </div>
+                <p class="text-sec" style="margin:0;font-size:0.91rem;">
+                  Roteiro prático completo (contexto de engenharia, materiais, coleta, equações, tabela-modelo e fontes de erro), <strong>Revisão/Aquecimento</strong> com contagem rápida da turma, botão azul para o <strong>Lab de Dados</strong> e bloco de <strong>Fixação/Situação-Problema</strong>.
+                </p>
               </div>
-              <p class="text-sec" style="margin:0;font-size:0.91rem;">
-                Roteiro prático completo (contexto de engenharia, materiais, coleta, equações, tabela-modelo e fontes de erro), <strong>Revisão/Aquecimento</strong> com contagem rápida da turma, botão azul para o <strong>Lab de Dados</strong> e bloco de <strong>Fixação/Situação-Problema</strong>.
-              </p>
-            </div>
 
-            <div class="callout" style="margin:0;border-color:var(--border-strong);background:var(--bg-page);">
-              <div class="guia-titulo-linha">
-                <span class="guia-card-num blue">4</span>
-                <h3>Exercícios &amp; Prática</h3>
+              <div class="callout" style="margin:0;border-color:var(--border-strong);background:var(--bg-page);">
+                <div class="guia-titulo-linha">
+                  <span class="guia-card-num blue">4</span>
+                  <h3>Exercícios &amp; Prática</h3>
+                </div>
+                <p class="text-sec" style="margin:0;font-size:0.91rem;">
+                  Banco de questões organizadas por nível e aplicação, com resoluções passo a passo, feedback imediato e suporte a revisão antes de provas e relatórios.
+                </p>
               </div>
-              <p class="text-sec" style="margin:0;font-size:0.91rem;">
-                Banco de questões organizadas por nível e aplicação, com resoluções passo a passo, feedback imediato e suporte a revisão antes de provas e relatórios.
-              </p>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <div class="card" style="margin-top:1rem;">
-          <h2 class="card-title">Ferramentas Globais (Menu ≡ e Barra Superior)</h2>
-          <div class="grid-3" style="margin-top:0.85rem;">
-            <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
-              <strong style="color:var(--primary);display:block;margin-bottom:0.3rem;">Início • Unidades e Módulos</strong>
-              <p class="text-sec" style="margin:0;font-size:0.89rem;">Visão geral das Unidades 1, 2 e 3, status de liberação dos módulos (cadeado local do professor) e acesso rápido ao perfil curricular ativo.</p>
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">1. Mapa das Seções • Slide 2</span>
+            <h2 class="card-title">Ferramentas Globais — Navegação &amp; Dados</h2>
+            <div class="grid-3" style="margin-top:0.85rem;">
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);display:block;margin-bottom:0.3rem;">Início • Unidades e Módulos</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Visão geral das Unidades 1, 2 e 3, status de liberação dos módulos (cadeado local do professor) e acesso rápido ao perfil curricular ativo.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);display:block;margin-bottom:0.3rem;">Aula Inaugural</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Apresentação de abertura da disciplina com contexto de engenharia, critérios de avaliação e diagnóstico inicial da turma.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:#2563EB;display:block;margin-bottom:0.3rem;">Laboratório de Dados (MMQ)</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Inserção de medidas repetidas ($\bar{x}$, $s$, $\sigma_{\bar{x}}$), linearização, regressão pelo Método dos Mínimos Quadrados (MMQ), presets de experimento e exportação do gráfico em PNG.</p>
+              </div>
             </div>
-            <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
-              <strong style="color:var(--primary);display:block;margin-bottom:0.3rem;">Aula Inaugural</strong>
-              <p class="text-sec" style="margin:0;font-size:0.89rem;">Apresentação de abertura da disciplina com contexto de engenharia, critérios de avaliação e diagnóstico inicial da turma.</p>
-            </div>
-            <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
-              <strong style="color:#2563EB;display:block;margin-bottom:0.3rem;">Laboratório de Dados (MMQ)</strong>
-              <p class="text-sec" style="margin:0;font-size:0.89rem;">Inserção de medidas repetidas ($\bar{x}, s, \sigma_{\bar{x}}$), linearização, regressão por Mínimos Quadrados (MMQ), presets de experimento e exportação do gráfico em PNG.</p>
-            </div>
-            <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
-              <strong style="color:var(--primary);display:block;margin-bottom:0.3rem;">Forms &amp; QR-Codes</strong>
-              <p class="text-sec" style="margin:0;font-size:0.89rem;">Geração de links curtos e QR-Codes projetáveis para coleta de respostas da turma em formulários Google e acompanhamento em tempo real.</p>
-            </div>
-            <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
-              <strong style="color:var(--amber-hover);display:block;margin-bottom:0.3rem;">Modo Projetor (ícone no topo)</strong>
-              <p class="text-sec" style="margin:0;font-size:0.89rem;">Amplia a tipografia, ativa tela cheia e transforma <em>Conceito &amp; Síntese</em> e <em>Bancada Experimental</em> em slides sequenciais com navegação na barra inferior.</p>
-            </div>
-            <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
-              <strong style="color:var(--green);display:block;margin-bottom:0.3rem;">Uso em Celular &amp; Tablet</strong>
-              <p class="text-sec" style="margin:0;font-size:0.89rem;">Em telas menores, a barra superior mantém os ícones de <strong>Índice</strong>, <strong>Lab de Dados</strong>, <strong>Forms</strong> e <strong>Projetor</strong> para acesso rápido com uma mão durante a prática.</p>
-            </div>
-          </div>
+          </article>
 
-          <div class="btn-row" style="margin-top:1rem;">
-            <a href="index.html" class="btn btn-primary">Ir para Unidades &amp; Módulos →</a>
-            <a href="lab-dados.html?origem=como-usar.html&amp;origemNome=Como%20Usar" class="btn btn-amber">Abrir Laboratório de Dados →</a>
-          </div>
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">1. Mapa das Seções • Slide 3</span>
+            <h2 class="card-title">Ferramentas Globais — Sala, Tutoria &amp; Mobile</h2>
+            <div class="grid-3" style="margin-top:0.85rem;">
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);display:block;margin-bottom:0.3rem;">Forms &amp; QR-Codes</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Geração de links curtos e QR-Codes projetáveis para coleta de respostas da turma em formulários Google e acompanhamento em tempo real.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--amber-hover);display:block;margin-bottom:0.3rem;">Modo Projetor (ícone no topo)</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Amplia a tipografia, ativa tela cheia e transforma as seções em slides sequenciais com navegação fluida na barra inferior.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--green);display:block;margin-bottom:0.3rem;">Guru &amp; Uso Mobile</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">O botão <strong>Guru</strong> abre o tutor de Física integrado à página atual. Em telas menores, a barra superior mantém acesso rápido a <strong>Índice</strong>, <strong>Lab</strong>, <strong>Forms</strong>, <strong>Guru</strong> e <strong>Projetor</strong>.</p>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:1rem;">
+              <a href="index.html" class="btn btn-primary">Ir para Unidades &amp; Módulos →</a>
+              <a href="lab-dados.html?origem=como-usar.html&amp;origemNome=Como%20Usar" class="btn btn-amber">Abrir Laboratório de Dados →</a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -278,126 +319,162 @@
           </p>
 
           <div class="guia-rotina-grid" style="margin-top:0.95rem;">
-            <div class="callout callout-primary" style="margin:0;">
+            <article class="callout callout-primary secao-slide" style="margin:0;">
+              <span class="kicker guia-slide-subtitulo">2. Roteiro do Estudante • Slide 1</span>
               <span class="kicker" style="margin-bottom:0.25rem;">Antes da Aula (10–15 min)</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Abra o módulo previsto e percorra a aba <strong>1. Conceito &amp; Síntese</strong>.</li>
                 <li>Clique nas animações SVG e abra os quadros <em>Etapas e condições aplicadas</em> para entender de onde vêm as fórmulas.</li>
                 <li>Leia o objetivo e a tabela da aba <strong>3. Bancada Experimental</strong> para chegar sabendo quais grandezas vai medir.</li>
               </ol>
-            </div>
+            </article>
 
-            <div class="callout callout-amber" style="margin:0;">
+            <article class="callout callout-amber secao-slide" style="margin:0;">
+              <span class="kicker guia-slide-subtitulo">2. Roteiro do Estudante • Slide 2</span>
               <span class="kicker" style="margin-bottom:0.25rem;">Durante a Aula &amp; Bancada</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Participe da <strong>Revisão/Aquecimento</strong> inicial — use o momento para identificar dúvidas antes da prática.</li>
                 <li>Na coleta, faça as repetições indicadas ($n = 3$ ou $n = 5$) e anote as unidades corretas no SI.</li>
-                <li>Toque no botão azul <strong>Abrir no Laboratório de Dados</strong> para calcular média, incerteza e ajuste linear (MMQ) na hora.</li>
+                <li>Toque no botão azul <strong>Abrir no Laboratório de Dados</strong> para calcular média, incerteza e ajuste linear pelo Método dos Mínimos Quadrados (MMQ).</li>
               </ol>
-            </div>
+            </article>
 
-            <div class="callout callout-green" style="margin:0;">
+            <article class="callout callout-green secao-slide" style="margin:0;">
+              <span class="kicker guia-slide-subtitulo">2. Roteiro do Estudante • Slide 3</span>
               <span class="kicker" style="margin-bottom:0.25rem;">Após a Aula (Revisão &amp; Relatório)</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Exporte o gráfico em <strong>PNG</strong> no Laboratório de Dados (já com ajuste e incertezas) para anexar ao relatório.</li>
                 <li>Use a aba <strong>2. Laboratório Interativo</strong> (modo <em>Desafio</em>) para confirmar se consegue prever resultados sem ajuda.</li>
                 <li>Resolva a aba <strong>4. Exercícios &amp; Prática</strong> e revise as <strong>Situações-Problema</strong> para provas e avaliações.</li>
               </ol>
-            </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- ==================== ABA 3: ROTEIRO DO DOCENTE ==================== -->
+      <!-- ==================== ABA 3: DICAS & ATALHOS ==================== -->
+      <section class="tab-panel" data-panel="duvidas">
+        <div class="guia-slides-stack">
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">3. Dicas &amp; Atalhos • Slide 1</span>
+            <h2 class="card-title">Atalhos Úteis de Teclado</h2>
+            <div class="grid-2" style="margin-top:0.75rem;">
+              <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);">Modo Projetor &amp; Slides</strong>
+                <ul class="guia-passo-lista" style="margin-top:0.45rem;list-style:none;padding-left:0;">
+                  <li><span class="guia-kbd">←</span> / <span class="guia-kbd">→</span> — alternar slides e atravessar seções</li>
+                  <li><span class="guia-kbd">PgUp</span> / <span class="guia-kbd">PgDn</span> — avançar ou voltar rapidamente</li>
+                  <li><span class="guia-kbd">Esc</span> — fechar janelas sobrepostas e sair da tela cheia</li>
+                </ul>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);">Contagem Rápida de Votos (A–D)</strong>
+                <ul class="guia-passo-lista" style="margin-top:0.45rem;list-style:none;padding-left:0;">
+                  <li><span class="guia-kbd">Tab</span> ou <span class="guia-kbd">Enter</span> — pula direto para a alternativa abaixo</li>
+                  <li>No campo <strong>D</strong>, <span class="guia-kbd">Tab</span> / <span class="guia-kbd">Enter</span> aciona <strong>Revelar gabarito</strong></li>
+                  <li><span class="guia-kbd">Shift</span> + <span class="guia-kbd">Tab</span> — volta para a alternativa anterior</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">3. Dicas &amp; Atalhos • Slide 2</span>
+            <h2 class="card-title">Perguntas Frequentes</h2>
+            <div class="guia-faq" style="margin-top:0.75rem;">
+              <details>
+                <summary>Preciso criar conta ou instalar algum aplicativo para usar?</summary>
+                <div class="guia-faq-corpo">Não. A CFIS funciona diretamente no navegador (Chrome, Edge, Safari ou Firefox), tanto em computador quanto em celular ou tablet. Os votos da bancada e preferências ficam salvos apenas localmente no seu navegador.</div>
+              </details>
+              <details>
+                <summary>O que fazer se uma atualização não aparecer imediatamente?</summary>
+                <div class="guia-faq-corpo">Recarregue a página forçando a atualização do cache: no Windows/Linux pressione <span class="guia-kbd">Ctrl</span> + <span class="guia-kbd">Shift</span> + <span class="guia-kbd">R</span>; no Mac pressione <span class="guia-kbd">Cmd</span> + <span class="guia-kbd">Shift</span> + <span class="guia-kbd">R</span>.</div>
+              </details>
+              <details>
+                <summary>Como levar os dados medidos na bancada para o gráfico?</summary>
+                <div class="guia-faq-corpo">Use o botão azul <strong>Abrir no Laboratório de Dados</strong> dentro da aba <strong>3. Bancada Experimental</strong> (ou o ícone de gráfico no topo). Na sub-aba <em>Medidas Repetidas</em> você obtém média e incerteza ($\bar{x}$, $s$, $\sigma_{\bar{x}}$); na aba de regressão você aplica linearização e o Método dos Mínimos Quadrados (MMQ), podendo exportar o gráfico em PNG.</div>
+              </details>
+              <details>
+                <summary>Os valores das simulações correspondem à física real?</summary>
+                <div class="guia-faq-corpo">Sim. No modelo ideal (sem resistência do ar), posições, velocidades, tempos e acelerações são calculados em tempo real pelas equações exatas da cinemática e dinâmica — guardadas apenas as escalas visuais de tela e o limite de comprimento das setas de vetor para não vazarem do quadro.</div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 4: ROTEIRO DOCENTE (RESTRITA) ==================== -->
       <section class="tab-panel" data-panel="docente">
         <div class="card">
-          <h2 class="card-title">Fluxo recomendado em Sala de Aula (Docente)</h2>
+          <span class="kicker kicker-amber" style="margin-bottom:0.25rem;">Área Restrita • Docente</span>
+          <h2 class="card-title">Fluxo recomendado em Sala de Aula</h2>
           <p class="text-sec" style="margin-top:0.25rem;">
             A CFIS foi projetada para conduzir aulas teóricas e experimentais diretamente no projetor, sem depender de arquivos PowerPoint ou planilhas paralelas.
           </p>
 
           <div class="guia-rotina-grid" style="margin-top:0.95rem;">
-            <div class="callout callout-primary" style="margin:0;">
+            <article class="callout callout-primary secao-slide" style="margin:0;">
+              <span class="kicker guia-slide-subtitulo">Roteiro docente • Slide 1</span>
               <span class="kicker" style="margin-bottom:0.25rem;">Antes da Aula</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Confira na página inicial quais módulos estão liberados (cadeado local com senha do professor).</li>
                 <li>Se for aplicar coleta digital, gere o link curto e o <strong>QR-Code</strong> no botão <strong>Forms</strong> da barra superior.</li>
                 <li>Teste o botão <strong>Lab de Dados</strong> do módulo para confirmar o preset correto (MRU, MRUV, Queda Livre ou Hooke).</li>
               </ol>
-            </div>
+            </article>
 
-            <div class="callout callout-amber" style="margin:0;">
+            <article class="callout callout-amber secao-slide" style="margin:0;">
+              <span class="kicker guia-slide-subtitulo">Roteiro docente • Slide 2</span>
               <span class="kicker" style="margin-bottom:0.25rem;">Durante a Aula (Modo Projetor)</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Na aba <strong>3. Bancada Experimental</strong>, clique no ícone <strong>Modo Projetor</strong> no topo direito.</li>
                 <li>Avance a sequência única: <em>Apresentação → Revisão/Aquecimento → Roteiro → Mãos à obra! → Fixação → Situações-Problema</em>.</li>
                 <li>Nos votos da turma, digite os números e pressione <span class="guia-kbd">Tab</span> ou <span class="guia-kbd">Enter</span> para pular de alternativa; no último campo (D), revela o gabarito automaticamente.</li>
               </ol>
-            </div>
+            </article>
 
-            <div class="callout callout-green" style="margin:0;">
+            <article class="callout callout-green secao-slide" style="margin:0;">
+              <span class="kicker guia-slide-subtitulo">Roteiro docente • Slide 3</span>
               <span class="kicker" style="margin-bottom:0.25rem;">Após a Aula</span>
               <ol class="guia-passo-lista" style="margin-top:0.4rem;">
                 <li>Clique em <strong>Copiar</strong> no placar da turma para registrar participação e % de acertos/erros no seu diário ou planilha.</li>
                 <li>Use o <strong>Lab de Dados</strong> para validar gráficos enviados pelos grupos ou discutir fontes de erro sistemático vs. aleatório.</li>
                 <li>Libere o próximo módulo no painel inicial quando desejar orientar o estudo prévio da semana seguinte.</li>
               </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== ABA 4: DICAS & ATALHOS ==================== -->
-      <section class="tab-panel" data-panel="duvidas">
-        <div class="card">
-          <h2 class="card-title">Atalhos Úteis de Teclado</h2>
-          <div class="grid-2" style="margin-top:0.75rem;">
-            <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:var(--bg-page);">
-              <strong style="color:var(--primary);">Modo Projetor &amp; Slides</strong>
-              <ul class="guia-passo-lista" style="margin-top:0.45rem;list-style:none;padding-left:0;">
-                <li><span class="guia-kbd">←</span> / <span class="guia-kbd">→</span> — alternar slides na apresentação</li>
-                <li><span class="guia-kbd">Esc</span> — fechar janelas sobrepostas e sair da tela cheia</li>
-              </ul>
-            </div>
-            <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:var(--bg-page);">
-              <strong style="color:var(--primary);">Contagem Rápida de Votos (A–D)</strong>
-              <ul class="guia-passo-lista" style="margin-top:0.45rem;list-style:none;padding-left:0;">
-                <li><span class="guia-kbd">Tab</span> ou <span class="guia-kbd">Enter</span> — pula direto para a alternativa abaixo</li>
-                <li>No campo <strong>D</strong>, <span class="guia-kbd">Tab</span> / <span class="guia-kbd">Enter</span> aciona <strong>Revelar gabarito</strong></li>
-                <li><span class="guia-kbd">Shift</span> + <span class="guia-kbd">Tab</span> — volta para a alternativa anterior</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:1rem;">
-          <h2 class="card-title">Perguntas Frequentes</h2>
-          <div class="guia-faq" style="margin-top:0.75rem;">
-            <details>
-              <summary>Preciso criar conta ou instalar algum aplicativo para usar?</summary>
-              <div class="guia-faq-corpo">Não. A CFIS funciona diretamente no navegador (Chrome, Edge, Safari ou Firefox), tanto em computador quanto em celular ou tablet. Os votos da bancada e preferências ficam salvos apenas localmente no seu navegador.</div>
-            </details>
-            <details>
-              <summary>O que fazer se uma atualização não aparecer imediatamente?</summary>
-              <div class="guia-faq-corpo">Recarregue a página forçando a atualização do cache: no Windows/Linux pressione <span class="guia-kbd">Ctrl</span> + <span class="guia-kbd">Shift</span> + <span class="guia-kbd">R</span>; no Mac pressione <span class="guia-kbd">Cmd</span> + <span class="guia-kbd">Shift</span> + <span class="guia-kbd">R</span>.</div>
-            </details>
-            <details>
-              <summary>Como levar os dados medidos na bancada para o gráfico?</summary>
-              <div class="guia-faq-corpo">Use o botão azul <strong>Abrir no Laboratório de Dados</strong> dentro da aba <strong>3. Bancada Experimental</strong> (ou o ícone de gráfico no topo). Na sub-aba <em>Medidas Repetidas</em> você obtém média e incerteza; na aba de regressão você aplica linearização e MMQ e pode exportar o gráfico em PNG.</div>
-            </details>
-            <details>
-              <summary>Os valores das simulações correspondem à física real?</summary>
-              <div class="guia-faq-corpo">Sim. No modelo ideal (sem resistência do ar), posições, velocidades, tempos e acelerações são calculados em tempo real pelas equações exatas da cinemática e dinâmica — guardadas apenas as escalas visuais de tela e o limite de comprimento das setas de vetor para não vazarem do quadro.</div>
-            </details>
+            </article>
           </div>
         </div>
       </section>
     </div>
   </main>
 
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
   <script src="dados/config-cfis.js"></script>
   <script src="dados/estrutura-fisica.js"></script>
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'GUIA',
+      titulo: 'Como Usar a CFIS',
+      resumo: 'Guia completo de uso da Central de Física: mapa das seções (M0–M9), Laboratório de Dados com Método dos Mínimos Quadrados (MMQ), Modo Projetor em slides, Forms/QR-Code e atalhos.',
+      equacoes: ['$\\bar{x} = \\frac{1}{n}\\sum x_i$', '$\\sigma_{\\bar{x}} = \\frac{s}{\\sqrt{n}}$'],
+      topicos: [
+        'Como funciona o Lab de Dados (MMQ)?',
+        'Atalhos do Modo Projetor',
+        'Como estudar antes da aula',
+        'Como usar os QR-Codes e Forms'
+      ]
+    };
+  </script>
   <script src="assets/js/cfis-core.js"></script>
+  <script src="assets/js/cfis-guru.js"></script>
+  <script src="assets/js/cfis-qrcode.js"></script>
   <script src="assets/js/cfis-turmas.js"></script>
 </body>
 </html>
