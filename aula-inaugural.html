@@ -65,16 +65,33 @@
 
       <!-- BARRA DE ATOS -->
       <nav id="atos-nav" class="atos-nav" aria-label="Atos da Aula Inaugural">
-        <button type="button" class="ato-pill ativo" data-ato="1"><span class="ato-num">1</span>Mars Climate Orbiter</button>
+        <button type="button" class="ato-pill ativo" data-ato="0"><span class="ato-num">★</span>Capa</button>
+        <button type="button" class="ato-pill" data-ato="1"><span class="ato-num">1</span>Mars Orbiter</button>
         <button type="button" class="ato-pill" data-ato="2"><span class="ato-num">2</span>Conexão &amp; Raio-X</button>
         <button type="button" class="ato-pill" data-ato="3"><span class="ato-num">3</span>Dinâmica &amp; Notas</button>
         <button type="button" class="ato-pill" data-ato="4"><span class="ato-num">4</span>Kit &amp; Combinados</button>
-        <button type="button" class="ato-pill" data-ato="5" id="pill-ato-mentoria"><span class="ato-num">5</span>Mentoria de Turma</button>
-        <button type="button" class="ato-pill" data-ato="6"><span class="ato-num">6</span>Aquecimento (9 Ex.)</button>
+        <button type="button" class="ato-pill" data-ato="5" id="pill-ato-mentoria"><span class="ato-num">5</span>Mentoria</button>
+        <button type="button" class="ato-pill" data-ato="6"><span class="ato-num">6</span>Notação Científica</button>
+        <button type="button" class="ato-pill" data-ato="7"><span class="ato-num">7</span>Ordem de Grandeza</button>
+        <button type="button" class="ato-pill" data-ato="8"><span class="ato-num">8</span>Aquecimento (9 Ex.)</button>
       </nav>
 
+      <!-- ==================== CAPA INICIAL (ATO 0) ==================== -->
+      <section class="ato-panel ativo" data-ato-panel="0">
+        <div class="card papel-milimetrado aula-capa-card">
+          <div class="aula-capa-logo" data-cfis-logo data-logo-h="68"></div>
+          <span class="kicker kicker-amber aula-capa-kicker">2027/1 • Engenharia</span>
+          <h1 class="aula-capa-titulo">Aula Inaugural</h1>
+          <p class="aula-capa-sub">Física Teórica e Experimental - FHO</p>
+          <div class="aula-capa-meta">
+            <span class="badge badge-primary prof-badge-lg">Prof. Dr. Pedro Ivo Brasil</span>
+            <button type="button" class="btn btn-primary aula-capa-btn" id="btn-capa-comecar">Começar →</button>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== ATO 1: MARS CLIMATE ORBITER ==================== -->
-      <section class="ato-panel ativo" data-ato-panel="1">
+      <section class="ato-panel" data-ato-panel="1">
         <div class="card">
           <span class="kicker kicker-amber">Ato 1 • Gancho de Impacto</span>
           <h2 class="card-title" style="font-size:1.35rem;">O Erro de US$ 327 Milhões: Mars Climate Orbiter (1999)</h2>
@@ -271,27 +288,86 @@
 
       <!-- ==================== ATO 4: KIT DO ENGENHEIRO & PACTO DE CONDUTAS ==================== -->
       <section class="ato-panel" data-ato-panel="4">
-        <!-- Kit do Engenheiro & Pacto de Condutas -->
-        <div class="grid-2">
-          <div class="card">
+        <div class="grid-2 kit-pacto-grid">
+          <div class="card kit-card">
             <span class="kicker">Ato 4 • Kit do Engenheiro</span>
-            <h3 class="card-title">Calculadora Científica &amp; Smartphone</h3>
-            <div class="callout callout-primary" style="margin-top:0.5rem;">
-              <strong>Dica de ouro da tecla <span class="mono">EXP</span> / <span class="mono">×10ˣ</span>:</strong>
-              Para digitar <span class="mono">3,0 × 10⁸</span>, pressione <span class="mono">3</span> <span class="mono">[EXP]</span> <span class="mono">8</span> (sem digitar <span class="mono">× 10</span>). Isso evita erros clássicos de ordem de operações em divisões!
+            <h3 class="card-title">Ferramentas Essenciais de Sala &amp; Bancada</h3>
+
+            <div class="kit-ilustra-grid">
+              <!-- Calculadora Científica SVG com tecla EXP pulsante -->
+              <div class="kit-item">
+                <svg class="kit-svg" viewBox="0 0 110 120" xmlns="http://www.w3.org/2000/svg" aria-label="Calculadora científica">
+                  <rect x="18" y="8" width="74" height="104" rx="11" fill="#00526B" stroke="#003E52" stroke-width="2.5"/>
+                  <rect x="27" y="18" width="56" height="22" rx="4" fill="#EBF5F8"/>
+                  <text x="77" y="34" text-anchor="end" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#00526B">3.0×10⁸</text>
+                  <g fill="#B8DCE6">
+                    <rect x="28" y="48" width="14" height="10" rx="2"/><rect x="48" y="48" width="14" height="10" rx="2"/><rect x="68" y="48" width="14" height="10" rx="2"/>
+                    <rect x="28" y="64" width="14" height="10" rx="2"/><rect x="48" y="64" width="14" height="10" rx="2"/><rect x="68" y="64" width="14" height="10" rx="2"/>
+                    <rect x="28" y="80" width="14" height="10" rx="2"/><rect x="48" y="80" width="14" height="10" rx="2"/><rect x="68" y="80" width="14" height="10" rx="2"/>
+                  </g>
+                  <rect class="kit-pulse" x="28" y="95" width="34" height="11" rx="3" fill="#D97706"/>
+                  <text x="45" y="103.5" text-anchor="middle" font-family="sans-serif" font-size="7.2" font-weight="900" fill="#FFFFFF">EXP</text>
+                  <rect x="68" y="95" width="14" height="11" rx="3" fill="#15803D"/>
+                  <text x="75" y="103.5" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="900" fill="#FFFFFF">=</text>
+                </svg>
+                <div class="kit-item-txt">
+                  <strong>Calculadora Científica</strong>
+                  <span>Indispensável para provas e bancada. Use <span class="mono">3 [EXP] 8</span> em vez de digitar <span class="mono">× 10</span>.</span>
+                </div>
+              </div>
+
+              <!-- Smartphone + Sensores / CFIS -->
+              <div class="kit-item">
+                <svg class="kit-svg" viewBox="0 0 110 120" xmlns="http://www.w3.org/2000/svg" aria-label="Smartphone com sensores e CFIS">
+                  <rect x="28" y="8" width="54" height="104" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2.5"/>
+                  <rect x="33" y="20" width="44" height="76" rx="4" fill="#F8FAFC"/>
+                  <circle cx="55" cy="103" r="3.5" fill="#64748B"/>
+                  <path class="kit-wave" d="M38 62 Q45 40 52 62 T66 56 T73 48" fill="none" stroke="#3B76F6" stroke-width="2.8" stroke-linecap="round"/>
+                  <rect x="39" y="27" width="32" height="9" rx="3" fill="#00526B"/>
+                  <text x="55" y="34" text-anchor="middle" font-family="sans-serif" font-size="6.4" font-weight="800" fill="#FFFFFF">CFIS</text>
+                  <circle cx="44" cy="80" r="4" fill="#D97706"/><circle cx="56" cy="80" r="4" fill="#15803D"/><circle cx="68" cy="80" r="4" fill="#3B76F6"/>
+                </svg>
+                <div class="kit-item-txt">
+                  <strong>Smartphone &amp; Sensores</strong>
+                  <span>Acesso à CFIS, câmera lenta e apps como <em>Phyphox</em> na prática. Na explicação, foco total!</span>
+                </div>
+              </div>
+
+              <!-- Régua / Metrologia -->
+              <div class="kit-item">
+                <svg class="kit-svg" viewBox="0 0 110 120" xmlns="http://www.w3.org/2000/svg" aria-label="Caderno e régua de laboratório">
+                  <rect x="18" y="16" width="58" height="86" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+                  <line x1="28" y1="34" x2="66" y2="34" stroke="#B45309" stroke-width="2"/>
+                  <line x1="28" y1="48" x2="60" y2="48" stroke="#F59E0B" stroke-width="1.8"/>
+                  <line x1="28" y1="62" x2="64" y2="62" stroke="#F59E0B" stroke-width="1.8"/>
+                  <polyline points="28,88 39,76 49,80 65,68" fill="none" stroke="#15803D" stroke-width="2.6" stroke-linecap="round"/>
+                  <g class="kit-float">
+                    <rect x="68" y="28" width="22" height="78" rx="4" fill="#EBF5F8" stroke="#00526B" stroke-width="2.2"/>
+                    <line x1="68" y1="40" x2="77" y2="40" stroke="#00526B" stroke-width="1.8"/>
+                    <line x1="68" y1="52" x2="74" y2="52" stroke="#00526B" stroke-width="1.5"/>
+                    <line x1="68" y1="64" x2="77" y2="64" stroke="#00526B" stroke-width="1.8"/>
+                    <line x1="68" y1="76" x2="74" y2="76" stroke="#00526B" stroke-width="1.5"/>
+                    <line x1="68" y1="88" x2="77" y2="88" stroke="#00526B" stroke-width="1.8"/>
+                  </g>
+                </svg>
+                <div class="kit-item-txt">
+                  <strong>Caderno &amp; Anotações</strong>
+                  <span>Registre medidas com <strong>unidade no SI</strong>, tabelas e incertezas desde a primeira aula.</span>
+                </div>
+              </div>
             </div>
-            <div class="callout callout-amber" style="margin-top:0.65rem;">
-              <strong>Uso pedagógico do smartphone:</strong>
-              No laboratório usamos sensores do celular (ex.: Phyphox) e a CFIS para simulações e coleta de dados. Durante explicações e provas, o acordo é foco total e bom senso.
+
+            <div class="kit-dica-compacta">
+              <strong>Atalho rápido:</strong> na calculadora, use <span class="mono">[EXP]</span> / <span class="mono">[×10ˣ]</span> para evitar erros de parênteses em divisões.
             </div>
           </div>
 
           <div class="card">
             <span class="kicker">Pacto de Condutas</span>
-            <h3 class="card-title">Clique nos cards para revelar os combinados</h3>
-            <div style="margin-top:0.45rem;">
-              <div class="gaveta-secao">Condutas do Professor</div>
-              <div class="conduta-grid">
+            <h3 class="card-title">Clique em um card para revelar todos do grupo</h3>
+            <div style="margin-top:0.55rem;">
+              <div class="gaveta-secao">Condutas do Professor (clique p/ revelar/ocultar todas)</div>
+              <div class="conduta-grid" data-conduta-grupo="prof">
                 <button type="button" class="conduta-card" data-conduta="Disposição">?</button>
                 <button type="button" class="conduta-card" data-conduta="Respeito">?</button>
                 <button type="button" class="conduta-card" data-conduta="Atenção">?</button>
@@ -299,9 +375,9 @@
                 <button type="button" class="conduta-card" data-conduta="Pontualidade">?</button>
               </div>
             </div>
-            <div style="margin-top:0.75rem;">
-              <div class="gaveta-secao">Condutas dos Estudantes</div>
-              <div class="conduta-grid">
+            <div style="margin-top:0.85rem;">
+              <div class="gaveta-secao">Condutas dos Estudantes (clique p/ revelar/ocultar todas)</div>
+              <div class="conduta-grid" data-conduta-grupo="aluno">
                 <button type="button" class="conduta-card estudante" data-conduta="Interesse">?</button>
                 <button type="button" class="conduta-card estudante" data-conduta="Curiosidade">?</button>
                 <button type="button" class="conduta-card estudante" data-conduta="Responsabilidade">?</button>
@@ -311,7 +387,7 @@
                 <button type="button" class="conduta-card estudante" data-conduta="Respeito">?</button>
               </div>
             </div>
-            <div class="callout callout-green" style="margin-top:0.85rem;font-size:0.84rem;text-align:center;">
+            <div class="callout callout-green" style="margin-top:0.9rem;font-size:0.88rem;text-align:center;">
               <em>"Lembre-se: você representa, além de você mesmo, sua família e todos os que acreditam e colaboram para a sua educação."</em>
             </div>
           </div>
@@ -374,14 +450,72 @@
         </div>
       </section>
 
-      <!-- ==================== ATO 6: AQUECIMENTO PRÁTICO (9 EXERCÍCIOS) ==================== -->
+      <!-- ==================== ATO 6: NOTAÇÃO CIENTÍFICA ==================== -->
       <section class="ato-panel" data-ato-panel="6">
         <div class="card">
-          <span class="kicker kicker-amber">Ato 6 • "Se sobrar tempo..."</span>
-          <h2 class="card-title">Aquecimento Prático: Potência de 10, Ordem de Grandeza &amp; SI</h2>
-          <p class="text-sec">Use a regra padrão da ordem de grandeza: em notação científica <span class="eq-inline">a × 10ⁿ</span>, se <span class="mono">a ≥ √10 (≈ 3,16)</span> arredonda-se para <span class="mono">10ⁿ⁺¹</span>; caso contrário, mantém-se <span class="mono">10ⁿ</span>.</p>
+          <span class="kicker">Ato 6 • Conceito Rápido (1/2)</span>
+          <h2 class="card-title">Notação Científica</h2>
+          <p class="text-sec">Escrevemos qualquer número muito grande ou muito pequeno como o produto de uma <strong>mantissa</strong> $a$ por uma <strong>potência de 10</strong>:</p>
+          <div class="latex-block" style="margin:0.9rem 0;">
+            $$N = a \times 10^n \qquad (1 \le |a| < 10,\quad n \in \mathbb{Z})$$
+            <div class="latex-leg">Cada casa que a vírgula anda para a <strong>esquerda</strong> soma $+1$ no expoente $n$; para a <strong>direita</strong>, soma $-1$.</div>
+          </div>
+          <div class="grid-3" style="margin-top:0.9rem;">
+            <div class="callout callout-primary" style="margin:0;">
+              <strong>Número grande</strong><br />
+              $6.370.000 = 6{,}37 \times 10^6$<br />
+              <span class="text-muted" style="font-size:0.86rem;">6 casas para a esquerda → $n = +6$</span>
+            </div>
+            <div class="callout callout-amber" style="margin:0;">
+              <strong>Número pequeno</strong><br />
+              $0{,}00045 = 4{,}5 \times 10^{-4}$<br />
+              <span class="text-muted" style="font-size:0.86rem;">4 casas para a direita → $n = -4$</span>
+            </div>
+            <div class="callout callout-green" style="margin:0;">
+              <strong>Na calculadora</strong><br />
+              <span class="mono">6.37 [EXP] 6</span><br />
+              <span class="text-muted" style="font-size:0.86rem;">Evita erro em multiplicações e divisões</span>
+            </div>
+          </div>
         </div>
-        <div id="grid-exercicios-aquecimento" class="grid-2"></div>
+      </section>
+
+      <!-- ==================== ATO 7: ORDEM DE GRANDEZA ==================== -->
+      <section class="ato-panel" data-ato-panel="7">
+        <div class="card">
+          <span class="kicker kicker-amber">Ato 7 • Conceito Rápido (2/2)</span>
+          <h2 class="card-title">Ordem de Grandeza</h2>
+          <p class="text-sec">É a potência de $10$ mais próxima do número em <strong>escala logarítmica</strong>. Por isso o ponto de corte é $\sqrt{10} \approx 3{,}16$ (e não $5$).</p>
+          <div class="grid-2" style="margin-top:0.95rem;align-items:center;">
+            <div class="latex-block" style="margin:0;">
+              $$\text{OG}(a \times 10^n) = \begin{cases} 10^n, & |a| < \sqrt{10} \approx 3{,}16 \\ 10^{n+1}, & |a| \ge \sqrt{10} \approx 3{,}16 \end{cases}$$
+              <div class="latex-leg">Regra adotada na CFIS e nos cursos de Engenharia.</div>
+            </div>
+            <svg viewBox="0 0 380 132" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:460px;margin:0 auto;display:block;" aria-label="Escala logarítmica de ordem de grandeza">
+              <rect x="20" y="42" width="170" height="44" rx="6" fill="rgba(0,82,107,0.14)" stroke="#00526B" stroke-width="2"/>
+              <rect x="190" y="42" width="170" height="44" rx="6" fill="rgba(217,119,6,0.18)" stroke="#D97706" stroke-width="2"/>
+              <line x1="190" y1="22" x2="190" y2="104" stroke="#B91C1C" stroke-width="2.8" stroke-dasharray="5,3"/>
+              <text x="190" y="16" text-anchor="middle" font-size="12" font-weight="800" fill="#B91C1C">√10 ≈ 3,16</text>
+              <text x="105" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="#00526B">Mantém 10ⁿ</text>
+              <text x="275" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">Sobe p/ 10ⁿ⁺¹</text>
+              <text x="22" y="112" font-size="11" font-family="monospace" font-weight="700" fill="#475569">1</text>
+              <text x="190" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">ponto médio logarítmico</text>
+              <text x="358" y="112" text-anchor="end" font-size="11" font-family="monospace" font-weight="700" fill="#475569">10</text>
+            </svg>
+          </div>
+          <div class="grid-3" style="margin-top:0.95rem;">
+            <div class="callout callout-primary" style="margin:0;"><strong>$2{,}4 \times 10^5$</strong><br />$2{,}4 < 3{,}16 \implies \mathbf{10^5}$</div>
+            <div class="callout callout-amber" style="margin:0;"><strong>$6{,}37 \times 10^6$</strong><br />$6{,}37 \ge 3{,}16 \implies \mathbf{10^7}$</div>
+            <div class="callout callout-green" style="margin:0;"><strong>$3{,}85 \times 10^5$</strong><br />$3{,}85 \ge 3{,}16 \implies \mathbf{10^6}$</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ATO 8: REVISÃO/AQUECIMENTO (9 EXERCÍCIOS) ==================== -->
+      <section class="ato-panel" data-ato-panel="8">
+        <div class="card">
+          <div id="aula-quiz-wrap" class="bancada-warmup"></div>
+        </div>
       </section>
 
       <!-- Navegação Inferior Anterior / Próximo Ato -->
@@ -413,7 +547,9 @@
 
       var cfg = window.CFIS_CONFIG || {};
       var exibirMentoria = cfg.exibirMentoria !== false;
-      var atosVisiveis = exibirMentoria ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 6];
+      var atosVisiveis = exibirMentoria ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [0, 1, 2, 3, 4, 6, 7, 8];
+      var mentoriaTabs = ['m-funcao', 'm-quando', 'm-faltas', 'm-rep'];
+      var idxMentoria = 0;
       var idxAto = 0;
 
       if (!exibirMentoria) {
@@ -422,6 +558,28 @@
         if (pillM) pillM.style.display = 'none';
         if (panelM) panelM.style.display = 'none';
       }
+
+      function selecionarSubAbaMentoria(tabId) {
+        var pos = mentoriaTabs.indexOf(tabId);
+        if (pos === -1) return;
+        idxMentoria = pos;
+        var painelM = document.getElementById('ato-mentoria-panel');
+        if (!painelM) return;
+        painelM.querySelectorAll('.mentoria-tabs .tab-btn[data-tab]').forEach(function (b) {
+          b.classList.toggle('ativo', b.getAttribute('data-tab') === tabId);
+        });
+        painelM.querySelectorAll('.tab-panel[data-panel]').forEach(function (p) {
+          p.classList.toggle('ativo', p.getAttribute('data-panel') === tabId);
+        });
+      }
+
+      document.querySelectorAll('#ato-mentoria-panel .mentoria-tabs .tab-btn[data-tab]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-tab');
+          var pos = mentoriaTabs.indexOf(id);
+          if (pos >= 0) idxMentoria = pos;
+        });
+      });
 
       function mostrarAtoPorNumero(num) {
         var pos = atosVisiveis.indexOf(Number(num));
@@ -436,12 +594,17 @@
         });
 
         var rot = (idxAto + 1) + ' / ' + atosVisiveis.length;
-        document.getElementById('badge-ato-atual').textContent = 'Ato ' + (idxAto + 1) + ' de ' + atosVisiveis.length;
+        var labelBadge = atosVisiveis[idxAto] === 0 ? 'Capa' : ('Slide ' + (idxAto + 1) + ' de ' + atosVisiveis.length);
+        document.getElementById('badge-ato-atual').textContent = labelBadge;
         document.getElementById('txt-ato-rodape').textContent = rot;
         document.getElementById('btn-ato-ant').disabled = (idxAto === 0);
         document.getElementById('btn-ato-prox').disabled = (idxAto === atosVisiveis.length - 1);
 
         if (atosVisiveis[idxAto] === 1) desenharMars();
+        if (window.CFIS && typeof window.CFIS.renderizarMath === 'function') {
+          var ativo = document.querySelector('.ato-panel.ativo');
+          if (ativo) window.CFIS.renderizarMath(ativo);
+        }
       }
 
       // Fallback elegante para a foto do professor
@@ -699,121 +862,273 @@
         document.getElementById(id).addEventListener('input', atualizarNotas);
       });
 
-      // Cards reveláveis de condutas
-      document.querySelectorAll('.conduta-card').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var rev = btn.classList.toggle('revelada');
-          btn.textContent = rev ? btn.getAttribute('data-conduta') : '?';
+      // Cards reveláveis de condutas — clique em qualquer um revela/oculta TODOS do seu grupo
+      document.querySelectorAll('[data-conduta-grupo]').forEach(function (grupo) {
+        var cards = Array.from(grupo.querySelectorAll('.conduta-card'));
+        cards.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var todosRevelados = cards.every(function (c) { return c.classList.contains('revelada'); });
+            var revelar = !todosRevelados;
+            cards.forEach(function (c) {
+              c.classList.toggle('revelada', revelar);
+              c.textContent = revelar ? c.getAttribute('data-conduta') : '?';
+            });
+          });
         });
       });
 
-      // ================= ATO 5: OS 9 EXERCÍCIOS DE AQUECIMENTO =================
-      var EXERCICIOS = [
+      // ================= ATO 8: REVISÃO/AQUECIMENTO (9 EXERCÍCIOS — MESMO ESQUEMA DA BANCADA) =================
+      var LETRAS_Q = ['A', 'B', 'C', 'D'];
+      var QUIZ_AULA = [
         {
-          n: 1,
-          enunciado: 'O raio médio da Terra é cerca de 6.370.000 m. Escreva esse número em notação científica e sua ordem de grandeza.',
-          gab: '6,37 × 10⁶ m • Ordem de grandeza: 10⁷ m',
-          res: '6.370.000 = 6,37 × 10⁶ m. Como 6,37 ≥ √10 (≈ 3,16), a ordem de grandeza sobe uma potência: 10⁶⁺¹ = 10⁷ m.'
+          id: 'ai-q1',
+          tag: 'Exercício 1 • Notação Científica & OG',
+          enunciado: 'O raio médio da Terra é cerca de $6.370.000\\,\\text{m}$. Em notação científica e ordem de grandeza, temos:',
+          opcoes: ['$6{,}37 \\times 10^6\\,\\text{m}$ e $10^6\\,\\text{m}$', '$6{,}37 \\times 10^6\\,\\text{m}$ e $10^7\\,\\text{m}$', '$63{,}7 \\times 10^5\\,\\text{m}$ e $10^5\\,\\text{m}$', '$6{,}37 \\times 10^7\\,\\text{m}$ e $10^7\\,\\text{m}$'],
+          correta: 1,
+          explicacao: '$6.370.000 = 6{,}37 \\times 10^6\\,\\text{m}$. Como $6{,}37 \\ge \\sqrt{10}\\,(\\approx 3{,}16)$, a ordem de grandeza sobe para $10^7\\,\\text{m}$.'
         },
         {
-          n: 2,
-          enunciado: 'A Lua é o único satélite natural da Terra. Como sua órbita não é perfeitamente circular, a distância Terra–Lua varia, sendo máxima no apogeu (~406.000 km) e mínima no perigeu (~363.000 km). A ordem de grandeza da distância média, em km, é:',
-          alternativas: 'a) 10⁴   b) 10⁵   c) 10⁶   d) 10⁷   e) 10⁸',
-          gab: 'Alternativa b) 10⁵ km',
-          res: 'Média = (406.000 + 363.000) / 2 = 384.500 km = 3,845 × 10⁵ km. Nota do slide original: gabarito indicado como b) 10⁵ (pelo critério de 5,5).'
+          id: 'ai-q2',
+          tag: 'Exercício 2 • Ordem de Grandeza',
+          enunciado: 'A distância Terra–Lua varia entre $406.000\\,\\text{km}$ e $363.000\\,\\text{km}$ (média $\\approx 384.500\\,\\text{km}$). Pelo critério $\\sqrt{10} \\approx 3{,}16$, a ordem de grandeza em km é:',
+          opcoes: ['$10^4\\,\\text{km}$', '$10^5\\,\\text{km}$', '$10^6\\,\\text{km}$', '$10^7\\,\\text{km}$'],
+          correta: 2,
+          explicacao: '$384.500 = 3{,}845 \\times 10^5\\,\\text{km}$. Como $3{,}845 \\ge 3{,}16$, pela regra geométrica a ordem de grandeza é $10^6\\,\\text{km}$ (pelo critério antigo de $5{,}5$ seria $10^5\\,\\text{km}$).'
         },
         {
-          n: 3,
-          enunciado: 'Um foguete se deslocou, percorrendo, em média, 40.000 km/h. Qual foi a ordem de grandeza do deslocamento, em metros, realizado pelo foguete durante 9 h?',
-          gab: '10⁹ m',
-          res: 'Δs = 40.000 × 9 = 360.000 km = 3,6 × 10⁵ km = 3,6 × 10⁸ m. Como 3,6 ≥ 3,16, a ordem de grandeza é 10⁹ m.'
+          id: 'ai-q3',
+          tag: 'Exercício 3 • Deslocamento & OG',
+          enunciado: 'Um foguete percorre em média $40.000\\,\\text{km/h}$ durante $9\\,\\text{h}$. A ordem de grandeza do deslocamento em <strong>metros</strong> é:',
+          opcoes: ['$10^6\\,\\text{m}$', '$10^7\\,\\text{m}$', '$10^8\\,\\text{m}$', '$10^9\\,\\text{m}$'],
+          correta: 3,
+          explicacao: '$\\Delta s = 40.000 \\times 9 = 360.000\\,\\text{km} = 3{,}6 \\times 10^8\\,\\text{m}$. Como $3{,}6 \\ge 3{,}16$, a ordem de grandeza é $10^9\\,\\text{m}$.'
         },
         {
-          n: 4,
-          enunciado: 'Um elevador tem capacidade máxima para 8 pessoas. Supondo cada pessoa com 80 kg, em média, determine a ordem de grandeza, em quilogramas, que o elevador pode transportar.',
-          gab: '10³ kg',
-          res: 'm = 8 × 80 = 640 kg = 6,4 × 10² kg. Como 6,4 ≥ 3,16, a ordem de grandeza é 10³ kg.'
+          id: 'ai-q4',
+          tag: 'Exercício 4 • Estimativa & OG',
+          enunciado: 'Um elevador comporta $8$ pessoas com massa média de $80\\,\\text{kg}$ cada. A ordem de grandeza da massa máxima em $\\text{kg}$ é:',
+          opcoes: ['$10^1\\,\\text{kg}$', '$10^2\\,\\text{kg}$', '$10^3\\,\\text{kg}$', '$10^4\\,\\text{kg}$'],
+          correta: 2,
+          explicacao: '$m = 8 \\times 80 = 640\\,\\text{kg} = 6{,}4 \\times 10^2\\,\\text{kg}$. Como $6{,}4 \\ge 3{,}16$, a ordem de grandeza é $10^3\\,\\text{kg}$.'
         },
         {
-          n: 5,
-          enunciado: 'O intervalo de tempo de 2,4 minutos equivale, no Sistema Internacional de Unidades (SI), a:',
-          alternativas: 'a) 24 s   b) 124 s   c) 144 s   d) 160 s   e) 240 s',
-          gab: 'Alternativa c) 144 s',
-          res: 'No SI, tempo é medido em segundos: Δt = 2,4 × 60 s = 144 s.'
+          id: 'ai-q5',
+          tag: 'Exercício 5 • Sistema Internacional',
+          enunciado: 'O intervalo de tempo de $2{,}4\\,\\text{minutos}$ equivale, no Sistema Internacional (SI), a:',
+          opcoes: ['$24\\,\\text{s}$', '$124\\,\\text{s}$', '$144\\,\\text{s}$', '$240\\,\\text{s}$'],
+          correta: 2,
+          explicacao: 'No SI, tempo é em segundos: $\\Delta t = 2{,}4 \\times 60\\,\\text{s} = 144\\,\\text{s}$.'
         },
         {
-          n: 6,
-          enunciado: 'Como transformamos 1 m³ em cm³?',
-          gab: '1 m³ = 10⁶ cm³ (1.000.000 cm³)',
-          res: 'Como 1 m = 10² cm, elevando os dois lados ao cubo: 1 m³ = (10² cm)³ = 10⁶ cm³.'
+          id: 'ai-q6',
+          tag: 'Exercício 6 • Conversão de Volume',
+          enunciado: 'Ao converter $1\\,\\text{m}^3$ para $\\text{cm}^3$, obtemos:',
+          opcoes: ['$10^2\\,\\text{cm}^3$', '$10^3\\,\\text{cm}^3$', '$10^4\\,\\text{cm}^3$', '$10^6\\,\\text{cm}^3$'],
+          correta: 3,
+          explicacao: 'Como $1\\,\\text{m} = 10^2\\,\\text{cm}$, elevando ao cubo: $1\\,\\text{m}^3 = (10^2\\,\\text{cm})^3 = 10^6\\,\\text{cm}^3$.'
         },
         {
-          n: 7,
-          enunciado: 'Qual a relação entre o metro cúbico e o litro?',
-          gab: '1 m³ = 1.000 L (1 L = 1 dm³ = 10⁻³ m³)',
-          res: 'Um cubo de 1 m de aresta comporta 10 × 10 × 10 = 1.000 cubos de 1 dm (1 L cada).'
+          id: 'ai-q7',
+          tag: 'Exercício 7 • Volume & Litro',
+          enunciado: 'Qual é a relação correta entre metro cúbico ($\\text{m}^3$) e litro ($\\text{L}$)?',
+          opcoes: ['$1\\,\\text{m}^3 = 10\\,\\text{L}$', '$1\\,\\text{m}^3 = 100\\,\\text{L}$', '$1\\,\\text{m}^3 = 1.000\\,\\text{L}$', '$1\\,\\text{m}^3 = 10^6\\,\\text{L}$'],
+          correta: 2,
+          explicacao: 'Um cubo de $1\\,\\text{m}$ de aresta comporta $10 \\times 10 \\times 10 = 1.000$ cubos de $1\\,\\text{dm}$ ($1\\,\\text{L}$ cada).'
         },
         {
-          n: 8,
-          enunciado: 'Qual a ordem de grandeza, em km/h, da velocidade orbital da Terra em torno do Sol? Dado: R = 1,5 × 10⁸ km e v = 2πR / Δt.',
-          alternativas: 'a) 10⁶   b) 10⁵   c) 10⁴   d) 10³   e) 10²',
-          gab: 'Alternativa b) 10⁵ km/h',
-          res: 'Δt ≈ 365 × 24 = 8.760 h. v = (2 × 3,14 × 1,5 × 10⁸) / 8.760 ≈ 1,075 × 10⁵ km/h → ordem de grandeza 10⁵ km/h.'
+          id: 'ai-q8',
+          tag: 'Exercício 8 • Velocidade Orbital & OG',
+          enunciado: 'Qual a ordem de grandeza, em $\\text{km/h}$, da velocidade orbital da Terra ($R = 1{,}5 \\times 10^8\\,\\text{km}$, $v = 2\\pi R / \\Delta t$)?',
+          opcoes: ['$10^3\\,\\text{km/h}$', '$10^4\\,\\text{km/h}$', '$10^5\\,\\text{km/h}$', '$10^6\\,\\text{km/h}$'],
+          correta: 2,
+          explicacao: '$\\Delta t \\approx 365 \\times 24 = 8.760\\,\\text{h}$. $v \\approx \\frac{2\\pi (1{,}5 \\times 10^8)}{8.760} \\approx 1{,}08 \\times 10^5\\,\\text{km/h} \\Rightarrow \\text{OG} = 10^5\\,\\text{km/h}$.'
         },
         {
-          n: 9,
-          enunciado: 'Considere que você está viajando a uma velocidade de 1 km/min. Sua velocidade em km/h é:',
-          alternativas: 'a) 3600   b) 1/60   c) 3,6   d) 60   e) 1/3600',
-          gab: 'Alternativa d) 60 km/h',
-          res: 'Em 1 hora há 60 minutos, logo: v = 1 km/min × 60 min/h = 60 km/h.'
+          id: 'ai-q9',
+          tag: 'Exercício 9 • Conversão de Velocidade',
+          enunciado: 'Viajando a uma velocidade de $1\\,\\text{km/min}$, sua velocidade em $\\text{km/h}$ é:',
+          opcoes: ['$3{,}6\\,\\text{km/h}$', '$60\\,\\text{km/h}$', '$360\\,\\text{km/h}$', '$3600\\,\\text{km/h}$'],
+          correta: 1,
+          explicacao: 'Em $1$ hora há $60$ minutos: $v = 1\\,\\text{km/min} \\times 60\\,\\text{min/h} = 60\\,\\text{km/h}$.'
         }
       ];
 
-      function montarExercicios() {
-        var grid = document.getElementById('grid-exercicios-aquecimento');
-        if (!grid) return;
-        grid.innerHTML = EXERCICIOS.map(function (ex) {
+      var qState = { idx: 0, revelado: {}, votos: {} };
+      function getVotosQ(id) {
+        if (!Array.isArray(qState.votos[id])) qState.votos[id] = [0, 0, 0, 0];
+        return qState.votos[id];
+      }
+      function statsQ(votos, corr) {
+        var tot = votos.reduce(function (a, b) { return a + (b || 0); }, 0);
+        var ac = votos[corr] || 0;
+        return { total: tot, acertos: ac, erros: Math.max(0, tot - ac), pctAcerto: tot ? Math.round((ac / tot) * 100) : 0, pctErro: tot ? (100 - Math.round((ac / tot) * 100)) : 0 };
+      }
+      function resumoQuiz() {
+        var tot = 0, ac = 0, linhas = ['Resumo — Aula Inaugural (Aquecimento)'];
+        QUIZ_AULA.forEach(function (q, i) {
+          var s = statsQ(getVotosQ(q.id), q.correta);
+          tot += s.total; ac += s.acertos;
+          if (s.total) linhas.push('Q' + (i + 1) + ': ' + s.total + ' resp. | ' + s.pctAcerto + '% acertos');
+        });
+        var med = tot ? Math.round((ac / tot) * 100) : 0;
+        linhas.push('TOTAL: ' + tot + ' resp. | Acerto médio: ' + med + '%');
+        return { texto: linhas.join('\n'), total: tot, media: med };
+      }
+      function renderQuiz() {
+        var wrap = document.getElementById('aula-quiz-wrap');
+        if (!wrap) return;
+        var q = QUIZ_AULA[qState.idx];
+        var v = getVotosQ(q.id);
+        var st = statsQ(v, q.correta);
+        var rev = !!qState.revelado[q.id];
+        var res = resumoQuiz();
+        var opts = q.opcoes.map(function (opt, i) {
+          var pct = st.total ? Math.round(((v[i] || 0) / st.total) * 100) : 0;
+          var cls = 'bw-opt' + (rev ? (i === q.correta ? ' correta' : ((v[i] || 0) > 0 ? ' errada' : '')) : '');
           return (
-            '<article class="exercicio-card">' +
-              '<div class="badges"><span class="badge badge-primary">Exercício ' + ex.n + '</span><span class="badge badge-muted">SI &amp; Ordem de Grandeza</span></div>' +
-              '<p style="font-size:0.9rem;">' + ex.enunciado + '</p>' +
-              (ex.alternativas ? '<p class="mono" style="font-size:0.8rem;color:var(--text-sec);">' + ex.alternativas + '</p>' : '') +
-              '<div><button type="button" class="btn btn-outline btn-sm" data-toggle-res="res-aq-' + ex.n + '">Revelar Gabarito / Resolução</button></div>' +
-              '<div id="res-aq-' + ex.n + '" class="resolucao-box">' +
-                '<strong>' + ex.gab + '</strong><br />' + ex.res +
+            '<div class="' + cls + '">' +
+              '<div class="bw-opt-bar" style="width:' + pct + '%;"></div>' +
+              '<div class="bw-opt-content">' +
+                '<span class="bw-opt-letra">' + LETRAS_Q[i] + '</span>' +
+                '<span class="bw-opt-texto">' + opt + '</span>' +
+                '<span class="bw-opt-votos">' +
+                  '<button type="button" class="bw-vote-btn" data-aq-dec="' + i + '">−</button>' +
+                  '<input type="number" min="0" step="1" inputmode="numeric" class="bw-vote-input" data-aq-inp="' + i + '" value="' + (v[i] || 0) + '" aria-label="Votos em ' + LETRAS_Q[i] + '" />' +
+                  '<span class="bw-vote-pct">' + (st.total ? pct + '%' : '') + '</span>' +
+                  '<button type="button" class="bw-vote-btn plus" data-aq-inc="' + i + '">+</button>' +
+                '</span>' +
               '</div>' +
-            '</article>'
+            '</div>'
           );
         }).join('');
+        wrap.innerHTML =
+          '<div class="bw-topo">' +
+            '<div class="bw-topo-esq">' +
+              '<span class="kicker bw-kicker-grande">Revisão/Aquecimento</span>' +
+              '<span class="bw-meta">' + q.tag + ' • <strong>' + (qState.idx + 1) + '/' + QUIZ_AULA.length + '</strong></span>' +
+            '</div>' +
+            '<div class="bw-topo-dir">' +
+              '<button type="button" class="btn btn-outline bw-nav-btn-lg" data-aq-prev aria-label="Anterior">←</button>' +
+              '<button type="button" class="btn btn-outline bw-nav-btn-lg" data-aq-next aria-label="Próxima">→</button>' +
+              '<button type="button" class="btn bw-rev-btn-lg ' + (rev ? 'btn-outline' : 'btn-amber') + '" data-aq-rev>' + (rev ? 'Ocultar gabarito' : 'Revelar gabarito') + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bw-pergunta">' + q.enunciado + '</div>' +
+          '<div class="bw-opcoes">' + opts + '</div>' +
+          (rev ? '<div class="bw-feedback"><strong>Gabarito: ' + LETRAS_Q[q.correta] + '</strong> — ' + q.explicacao + (st.total ? ' <span class="bw-stats-inline">(' + st.pctAcerto + '% acertos • ' + st.pctErro + '% erros • ' + st.total + ' respostas)</span>' : '') + '</div>' : '') +
+          '<div class="bw-rodape">' +
+            '<div class="bw-nav"></div>' +
+            '<div class="bw-placar">' +
+              '<span class="bw-placar-txt">Turma: <strong>' + st.total + '</strong> nesta q. • <strong>' + res.total + '</strong> total (' + res.media + '% acerto)</span>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-aq-copy>Copiar</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-aq-reset>Zerar</button>' +
+            '</div>' +
+          '</div>';
+        if (window.CFIS && typeof window.CFIS.renderizarMath === 'function') window.CFIS.renderizarMath(wrap);
+      }
+      function atualizarVisQuiz(wrap) {
+        var q = QUIZ_AULA[qState.idx];
+        var v = getVotosQ(q.id);
+        var st = statsQ(v, q.correta);
+        wrap.querySelectorAll('.bw-opt').forEach(function (el, i) {
+          var pct = st.total ? Math.round(((v[i] || 0) / st.total) * 100) : 0;
+          var bar = el.querySelector('.bw-opt-bar'), pe = el.querySelector('.bw-vote-pct');
+          if (bar) bar.style.width = pct + '%';
+          if (pe) pe.textContent = st.total ? (pct + '%') : '';
+        });
+        var res = resumoQuiz();
+        var pt = wrap.querySelector('.bw-placar-txt');
+        if (pt) pt.innerHTML = 'Turma: <strong>' + st.total + '</strong> nesta q. • <strong>' + res.total + '</strong> total (' + res.media + '% acerto)';
+      }
+      var quizWrap = document.getElementById('aula-quiz-wrap');
+      if (quizWrap) {
+        quizWrap.addEventListener('click', function (ev) {
+          var q = QUIZ_AULA[qState.idx], v = getVotosQ(q.id);
+          var inc = ev.target.closest('[data-aq-inc]'), dec = ev.target.closest('[data-aq-dec]');
+          if (inc) { var i1 = +inc.getAttribute('data-aq-inc'); v[i1] = (v[i1] || 0) + 1; renderQuiz(); }
+          else if (dec) { var i2 = +dec.getAttribute('data-aq-dec'); v[i2] = Math.max(0, (v[i2] || 0) - 1); renderQuiz(); }
+          else if (ev.target.closest('[data-aq-prev]')) { if (qState.idx > 0) { qState.idx--; renderQuiz(); } else if (idxAto > 0) { mostrarAtoPorNumero(atosVisiveis[idxAto - 1]); } }
+          else if (ev.target.closest('[data-aq-next]')) { if (qState.idx < QUIZ_AULA.length - 1) { qState.idx++; renderQuiz(); } else if (window.CFIS) { window.CFIS.mostrarAviso('Última questão do Aquecimento!'); } }
+          else if (ev.target.closest('[data-aq-rev]')) { qState.revelado[q.id] = !qState.revelado[q.id]; renderQuiz(); }
+          else if (ev.target.closest('[data-aq-reset]')) { qState.votos[q.id] = [0, 0, 0, 0]; delete qState.revelado[q.id]; renderQuiz(); }
+          else if (ev.target.closest('[data-aq-copy]')) { if (window.CFIS) window.CFIS.copiarTexto(resumoQuiz().texto, 'Placar copiado!'); }
+        });
+        quizWrap.addEventListener('input', function (ev) {
+          var inp = ev.target.closest('[data-aq-inp]');
+          if (!inp) return;
+          var q = QUIZ_AULA[qState.idx], v = getVotosQ(q.id);
+          var i = +inp.getAttribute('data-aq-inp'), val = parseInt(inp.value, 10);
+          v[i] = (!isFinite(val) || val < 0) ? 0 : val;
+          atualizarVisQuiz(quizWrap);
+        });
+        quizWrap.addEventListener('focus', function (ev) {
+          var inp = ev.target.closest('[data-aq-inp]');
+          if (inp && inp.select) inp.select();
+        }, true);
+        quizWrap.addEventListener('keydown', function (ev) {
+          var inp = ev.target.closest('[data-aq-inp]');
+          if (!inp || (ev.key !== 'Tab' && ev.key !== 'Enter')) return;
+          var inputs = Array.from(quizWrap.querySelectorAll('[data-aq-inp]'));
+          var idx = inputs.indexOf(inp);
+          if (ev.key === 'Tab' && ev.shiftKey) { if (idx > 0) { ev.preventDefault(); inputs[idx - 1].focus(); inputs[idx - 1].select(); } return; }
+          ev.preventDefault();
+          if (idx < inputs.length - 1) { inputs[idx + 1].focus(); inputs[idx + 1].select(); }
+          else { var rb = quizWrap.querySelector('[data-aq-rev]'); if (rb) rb.click(); }
+        });
       }
 
-      // Eventos de navegação
+      // Eventos de navegação (inclui sub-abas da Mentoria por setas/passador!)
+      var btnCapa = document.getElementById('btn-capa-comecar');
+      if (btnCapa) btnCapa.addEventListener('click', function () { mostrarAtoPorNumero(1); });
+
       document.querySelectorAll('.ato-pill[data-ato]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           mostrarAtoPorNumero(btn.getAttribute('data-ato'));
         });
       });
-      document.getElementById('btn-ato-ant').addEventListener('click', function () {
-        if (idxAto > 0) mostrarAtoPorNumero(atosVisiveis[idxAto - 1]);
-      });
-      document.getElementById('btn-ato-prox').addEventListener('click', function () {
-        if (idxAto < atosVisiveis.length - 1) mostrarAtoPorNumero(atosVisiveis[idxAto + 1]);
-      });
+
+      function avancarFluxo() {
+        if (atosVisiveis[idxAto] === 5 && idxMentoria < mentoriaTabs.length - 1) {
+          selecionarSubAbaMentoria(mentoriaTabs[idxMentoria + 1]);
+          return;
+        }
+        if (idxAto < atosVisiveis.length - 1) {
+          var proxAto = atosVisiveis[idxAto + 1];
+          if (proxAto === 5) selecionarSubAbaMentoria(mentoriaTabs[0]);
+          mostrarAtoPorNumero(proxAto);
+        }
+      }
+
+      function voltarFluxo() {
+        if (atosVisiveis[idxAto] === 5 && idxMentoria > 0) {
+          selecionarSubAbaMentoria(mentoriaTabs[idxMentoria - 1]);
+          return;
+        }
+        if (idxAto > 0) {
+          var antAto = atosVisiveis[idxAto - 1];
+          if (antAto === 5) selecionarSubAbaMentoria(mentoriaTabs[mentoriaTabs.length - 1]);
+          mostrarAtoPorNumero(antAto);
+        }
+      }
+
+      document.getElementById('btn-ato-ant').addEventListener('click', voltarFluxo);
+      document.getElementById('btn-ato-prox').addEventListener('click', avancarFluxo);
 
       document.addEventListener('keydown', function (ev) {
         var tag = (ev.target && ev.target.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        if (ev.key === 'ArrowRight' && idxAto < atosVisiveis.length - 1) {
-          mostrarAtoPorNumero(atosVisiveis[idxAto + 1]);
-        } else if (ev.key === 'ArrowLeft' && idxAto > 0) {
-          mostrarAtoPorNumero(atosVisiveis[idxAto - 1]);
+        if (ev.key === 'ArrowRight' || ev.key === 'PageDown') {
+          avancarFluxo();
+        } else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') {
+          voltarFluxo();
         }
       });
 
       // Inicialização
-      montarExercicios();
+      renderQuiz();
       atualizarNotas();
-      mostrarAtoPorNumero(1);
+      mostrarAtoPorNumero(0);
     })();
   </script>
 </body>
