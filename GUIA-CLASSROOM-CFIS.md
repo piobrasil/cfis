@@ -22,7 +22,35 @@ Arquitetura **híbrida**: a **Planilha-Mestre** (`CFIS • Classroom 2027`) no G
    classroomWebAppUrl: 'https://script.google.com/macros/s/SEU_ID/exec',
    ```
 
-> **Segurança:** nunca coloque o `CLASSROOM_ADMIN_TOKEN` dentro de `config-cfis.js` nem no GitHub. Ao clicar em **Classroom** na CFIS, você digita o token uma única vez por aba (ele fica apenas em `sessionStorage`). Se precisar trocar o token, rode `rotacionarAdminTokenCFIS()` no Apps Script.
+> **Segurança:** nunca coloque o `CLASSROOM_ADMIN_TOKEN` (nem *Client Secret*) dentro de `config-cfis.js` ou no GitHub. No painel **Classroom**, o acesso fica salvo apenas em `sessionStorage` na aba aberta. Se precisar trocar o token, rode `rotacionarAdminTokenCFIS()` no Apps Script.
+
+---
+
+## 1.1. Ativar o botão "Entrar com Google" (sem digitar token — 5 min)
+
+O back-end já suporta **autenticação dupla**: `id_token` oficial do Google (**preferencial**, validando `email_verified`, `aud` e `pedro.brasil@fho.edu.br`) ou `ADMIN_TOKEN` (*fallback*).
+
+1. Acesse [Google Cloud Console → Credenciais](https://console.cloud.google.com/apis/credentials) *(pode ser em uma conta Google pessoal ou institucional; o que vale é o e-mail validado no servidor)*.
+2. Crie um projeto (ex.: `CFIS Login`) e configure a **Tela de permissão OAuth** (tipo *Externo*, nome `CFIS — Central de Física`, seu e-mail de suporte).
+3. Clique em **+ Criar credenciais → ID do cliente OAuth**:
+   - **Tipo de aplicativo:** `Aplicativo da Web`
+   - **Nome:** `CFIS GitHub Pages`
+   - **Origens JavaScript autorizadas:**
+     - `https://piobrasil.github.io`
+     - *(opcional, se testar localmente)* `http://localhost:8000`
+   - *(Não precisa preencher URIs de redirecionamento.)*
+4. Copie o **ID do cliente** gerado (termina em `.apps.googleusercontent.com` — ele é **público**, não precisa esconder).
+5. Cole esse `Client ID` em **2 lugares**:
+   - No Apps Script **`CFIS — Classroom 2027`** → **Configurações do projeto → Propriedades do script**, adicione:
+     - `GOOGLE_OAUTH_CLIENT_ID = seu_client_id.apps.googleusercontent.com`
+     - *(Opcional)* `CLASSROOM_ALLOWED_EMAILS = pedro.brasil@fho.edu.br` *(aceita vários separados por vírgula)*
+   - Em [`dados/config-cfis.js`](dados/config-cfis.js):
+     ```js
+     classroomGoogleClientId: 'seu_client_id.apps.googleusercontent.com',
+     ```
+6. Atualize o código do Apps Script com [`scripts/cfis-classroom-gas.gs`](scripts/cfis-classroom-gas.gs) e publique uma **Nova versão** em **Implantar → Gerenciar implantações → Editar (lápis) → Versão: Nova versão → Implantar** *(isso mantém a mesma URL `/exec`!)*.
+
+> Pronto: ao clicar em **Classroom** na CFIS, aparecerá o botão oficial **"Fazer login com o Google"**. O script do Google só carrega quando você clica em **Classroom**, preservando o resto do portal 100% offline.
 
 ---
 

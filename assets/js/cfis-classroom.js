@@ -9,11 +9,16 @@
   'use strict';
 
   var CHAVE_TOKEN = 'cfis_gclass_admin_token_v1';
+  var CHAVE_ID_TOKEN = 'cfis_gclass_id_token_v1';
+  var CHAVE_EMAIL = 'cfis_gclass_user_email_v1';
+  var gsiCarregando = null;
   var estado = {
     abaAtiva: 'turmas',
     planilhaUrl: '',
     turmas: [],
     publicacoes: [],
+    metodoAuth: '',
+    emailAuth: '',
     topicosPadrao: [
       { codigo: 'AVISOS', nome: 'Avisos & Cronograma' },
       { codigo: 'AVAL', nome: 'Avaliações (P1, P2 & AF)' },
@@ -37,14 +42,94 @@
     return String(cfg.classroomWebAppUrl || '').trim();
   }
 
+  function getGoogleClientId() {
+    var cfg = window.CFIS_CONFIG || {};
+    return String(cfg.classroomGoogleClientId || '').trim();
+  }
+
+  function getIdToken() {
+    try {
+      var tok = String(window.sessionStorage.getItem(CHAVE_ID_TOKEN) || '').trim();
+      if (!tok) return '';
+      var payload = decodificarJwtSemValidar(tok);
+      if (payload && payload.exp && (payload.exp * 1000) <= (Date.now() + 15000)) {
+        limparSessaoAuth();
+        return '';
+      }
+      return tok;
+    } catch (e) { return ''; }
+  }
+
+  function getEmailSalvo() {
+    try { return String(window.sessionStorage.getItem(CHAVE_EMAIL) || '').trim(); } catch (e) { return ''; }
+  }
+
+  function setSessaoGoogle(idToken, email) {
+    try {
+      window.sessionStorage.setItem(CHAVE_ID_TOKEN, String(idToken || '').trim());
+      if (email) window.sessionStorage.setItem(CHAVE_EMAIL, String(email).trim());
+      window.sessionStorage.removeItem(CHAVE_TOKEN);
+    } catch (e) {}
+  }
+
+  function limparSessaoAuth() {
+    try {
+      window.sessionStorage.removeItem(CHAVE_ID_TOKEN);
+      window.sessionStorage.removeItem(CHAVE_EMAIL);
+      window.sessionStorage.removeItem(CHAVE_TOKEN);
+    } catch (e) {}
+    estado.carregado = false;
+    estado.metodoAuth = '';
+    estado.emailAuth = '';
+  }
+
+  function temCredencialLocal() {
+    return !!(getIdToken() || getToken());
+  }
+
+  function decodificarJwtSemValidar(jwt) {
+    try {
+      var parts = String(jwt || '').split('.');
+      if (parts.length < 2) return null;
+      var b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      return JSON.parse(atob(b64));
+    } catch (e) { return null; }
+  }
+
+  function carregarScriptGsi() {
+    if (window.google && window.google.accounts && window.google.accounts.id) {
+      return Promise.resolve();
+    }
+    if (gsiCarregando) return gsiCarregando;
+    gsiCarregando = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client?hl=pt-BR';
+      s.async = true;
+      s.defer = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () {
+        gsiCarregando = null;
+        reject(new Error('Não foi possível carregar o script de login do Google.'));
+      };
+      document.head.appendChild(s);
+    });
+    return gsiCarregando;
+  }
+
   function getToken() {
     try { return String(window.sessionStorage.getItem(CHAVE_TOKEN) || '').trim(); } catch (e) { return ''; }
   }
 
   function setToken(t) {
     try {
-      if (t) window.sessionStorage.setItem(CHAVE_TOKEN, String(t).trim());
-      else window.sessionStorage.removeItem(CHAVE_TOKEN);
+      if (t) {
+        window.sessionStorage.setItem(CHAVE_TOKEN, String(t).trim());
+        window.sessionStorage.removeItem(CHAVE_ID_TOKEN);
+        window.sessionStorage.removeItem(CHAVE_EMAIL);
+      } else {
+        window.sessionStorage.removeItem(CHAVE_TOKEN);
+      }
     } catch (e) {}
   }
 
@@ -70,7 +155,8 @@
   function chamarApi(payload) {
     var url = getWebAppUrl();
     if (!url) return Promise.reject(new Error('classroomWebAppUrl não configurada em dados/config-cfis.js.'));
-    var body = Object.assign({}, payload, { token: getToken() });
+    var idTok = getIdToken();
+    var body = Object.assign({}, payload, idTok ? { idToken: idTok } : { token: getToken() });
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -79,10 +165,9 @@
       .then(function (r) { return r.json(); })
       .then(function (resp) {
         if (resp && resp.authErro) {
-          setToken('');
-          estado.carregado = false;
-          renderizarTelaLogin('Token inválido ou expirado. Informe o CLASSROOM_ADMIN_TOKEN novamente.');
-          throw new Error(resp.erro || 'Token inválido.');
+          limparSessaoAuth();
+          renderizarTelaLogin(resp.erro || 'Sessão expirada ou acesso negado. Entre novamente.');
+          throw new Error(resp.erro || 'Autenticação necessária.');
         }
         return resp;
       });
@@ -431,32 +516,94 @@
     document.getElementById('gclass-btn-refresh').style.display = 'none';
     var auth = document.getElementById('gclass-area-auth');
     auth.style.display = 'flex';
-    auth.innerHTML =
-      '<div class="callout callout-primary" style="font-size:0.84rem;">' +
-        '<strong>Acesso protegido:</strong> informe o <code>CLASSROOM_ADMIN_TOKEN</code> gerado por <code>setupCFISClassroom()</code>. Ele fica salvo apenas nesta aba (<code>sessionStorage</code>) e nunca é gravado no repositório.' +
-      '</div>' +
-      '<form id="gclass-form-token" style="display:flex;flex-direction:column;gap:0.65rem;">' +
-        '<input id="gclass-inp-token" class="input-cfis mono" type="password" placeholder="cfis_gc_..." autocomplete="off" required />' +
+
+    var clientId = getGoogleClientId();
+    var blocoGoogle = clientId
+      ? (
+        '<div class="callout callout-primary" style="font-size:0.84rem;">' +
+          '<strong>Acesso docente:</strong> clique abaixo para entrar com sua conta institucional <strong>pedro.brasil@fho.edu.br</strong> — sem digitar senha nem token.' +
+        '</div>' +
+        '<div style="display:flex;justify-content:center;padding:0.45rem 0;">' +
+          '<div id="gclass-gsi-btn"></div>' +
+        '</div>' +
         '<div id="gclass-token-erro" class="modal-erro" role="alert" style="' + (msgErro ? 'display:block;' : '') + '">' + escHtml(msgErro || '') + '</div>' +
-        '<button id="gclass-btn-entrar" type="submit" class="btn btn-primary">Conectar ao Google Classroom</button>' +
-      '</form>';
+        '<details style="border-top:1px solid var(--border);padding-top:0.6rem;font-size:0.8rem;color:var(--text-sec);">' +
+          '<summary style="cursor:pointer;font-weight:600;">Alternativa: entrar com ADMIN_TOKEN</summary>' +
+          '<form id="gclass-form-token" style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.6rem;">' +
+            '<input id="gclass-inp-token" class="input-cfis mono" type="password" placeholder="cfis_gc_..." autocomplete="off" required />' +
+            '<button id="gclass-btn-entrar" type="submit" class="btn btn-outline btn-sm">Entrar com Token</button>' +
+          '</form>' +
+        '</details>'
+      )
+      : (
+        '<div class="callout callout-primary" style="font-size:0.84rem;">' +
+          '<strong>Acesso protegido:</strong> informe o <code>CLASSROOM_ADMIN_TOKEN</code> (fica apenas em <code>sessionStorage</code> nesta aba). ' +
+          'Para ativar o botão <strong>Entrar com Google</strong> sem digitar token, preencha <code>classroomGoogleClientId</code> em <code>dados/config-cfis.js</code> (veja <code>GUIA-CLASSROOM-CFIS.md</code>).' +
+        '</div>' +
+        '<form id="gclass-form-token" style="display:flex;flex-direction:column;gap:0.65rem;">' +
+          '<input id="gclass-inp-token" class="input-cfis mono" type="password" placeholder="cfis_gc_..." autocomplete="off" required />' +
+          '<div id="gclass-token-erro" class="modal-erro" role="alert" style="' + (msgErro ? 'display:block;' : '') + '">' + escHtml(msgErro || '') + '</div>' +
+          '<button id="gclass-btn-entrar" type="submit" class="btn btn-primary">Conectar ao Google Classroom</button>' +
+        '</form>'
+      );
+
+    auth.innerHTML = blocoGoogle;
+
+    if (clientId) {
+      carregarScriptGsi()
+        .then(function () {
+          var host = document.getElementById('gclass-gsi-btn');
+          if (!host || !window.google || !window.google.accounts || !window.google.accounts.id) return;
+          window.google.accounts.id.initialize({
+            client_id: clientId,
+            auto_select: false,
+            cancel_on_tap_outside: true,
+            callback: function (resp) {
+              if (!resp || !resp.credential) return;
+              var info = decodificarJwtSemValidar(resp.credential) || {};
+              setSessaoGoogle(resp.credential, info.email || '');
+              estado.metodoAuth = 'Google';
+              estado.emailAuth = info.email || '';
+              carregarEstado();
+            }
+          });
+          host.innerHTML = '';
+          window.google.accounts.id.renderButton(host, {
+            theme: 'outline',
+            size: 'large',
+            text: 'signin_with',
+            shape: 'pill',
+            locale: 'pt-BR'
+          });
+        })
+        .catch(function (err) {
+          var erroEl = document.getElementById('gclass-token-erro');
+          if (erroEl) {
+            erroEl.textContent = err.message + ' Você pode usar o ADMIN_TOKEN abaixo.';
+            erroEl.style.display = 'block';
+          }
+        });
+    }
 
     var form = document.getElementById('gclass-form-token');
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var val = document.getElementById('gclass-inp-token').value.trim();
-      if (!val) return;
-      setToken(val);
-      var btn = document.getElementById('gclass-btn-entrar');
-      btn.disabled = true;
-      btn.textContent = 'Validando...';
-      carregarEstado().finally(function () {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = 'Conectar ao Google Classroom';
-        }
+    if (form) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var val = document.getElementById('gclass-inp-token').value.trim();
+        if (!val) return;
+        setToken(val);
+        estado.metodoAuth = 'ADMIN_TOKEN';
+        estado.emailAuth = '';
+        var btn = document.getElementById('gclass-btn-entrar');
+        if (btn) { btn.disabled = true; btn.textContent = 'Validando...'; }
+        carregarEstado().finally(function () {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = clientId ? 'Entrar com Token' : 'Conectar ao Google Classroom';
+          }
+        });
       });
-    });
+    }
   }
 
   /* =======================================================================
@@ -497,7 +644,7 @@
       })
       .catch(function (err) {
         if (st) st.innerHTML = '';
-        if (getToken()) {
+        if (temCredencialLocal()) {
           var msg = '<div class="callout callout-amber" style="font-size:0.82rem;">Erro ao sincronizar: ' + escHtml(err.message) + '</div>';
           if (st) st.innerHTML = msg;
         }
@@ -931,9 +1078,13 @@
   function renderizarConfig() {
     var box = document.getElementById('gclass-config-body');
     if (!box) return;
+    var emailAtual = estado.emailAuth || getEmailSalvo();
+    var viaGoogle = !!getIdToken();
     box.innerHTML =
       '<div class="text-sec" style="font-size:0.84rem;display:flex;flex-direction:column;gap:0.45rem;">' +
-        '<div><strong>Status:</strong> <span class="badge badge-green">Conectado</span></div>' +
+        '<div><strong>Status:</strong> <span class="badge badge-green">Conectado</span> ' +
+          (viaGoogle ? ('<span class="badge badge-primary">Google • ' + escHtml(emailAtual || 'verificado') + '</span>') : '<span class="badge badge-muted">ADMIN_TOKEN</span>') +
+        '</div>' +
         '<div><strong>Web App:</strong> <code class="mono" style="word-break:break-all;font-size:0.75rem;">' + escHtml(getWebAppUrl()) + '</code></div>' +
         '<div><strong>Planilha-Mestre:</strong> ' + (estado.planilhaUrl ? ('<a href="' + escHtml(estado.planilhaUrl) + '" target="_blank" rel="noopener noreferrer">Abrir no Google Sheets ↗</a>') : '—') + '</div>' +
         '<div><strong>Turmas registradas:</strong> ' + estado.turmas.length + ' · <strong>Publicações ativas:</strong> ' + estado.publicacoes.length + '</div>' +
@@ -942,12 +1093,16 @@
         '<strong>Lembrete de fuso e permissão:</strong> todos os prazos digitados aqui são em horário de Brasília (UTC-3) e convertidos automaticamente para UTC antes de enviar ao Google Classroom. Tarefas criadas manualmente na web não podem ser editadas por este painel (regra do <em>Projeto Criador</em>).' +
       '</div>' +
       '<div class="btn-row">' +
-        '<button id="gc-btn-logout" type="button" class="btn btn-outline btn-sm" style="color:var(--red);border-color:var(--red-border);">Encerrar sessão (limpar token)</button>' +
+        '<button id="gc-btn-logout" type="button" class="btn btn-outline btn-sm" style="color:var(--red);border-color:var(--red-border);">Encerrar sessão</button>' +
       '</div>';
 
     document.getElementById('gc-btn-logout').addEventListener('click', function () {
-      setToken('');
-      estado.carregado = false;
+      try {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          window.google.accounts.id.disableAutoSelect();
+        }
+      } catch (ignore) {}
+      limparSessaoAuth();
       renderizarTelaLogin('Sessão encerrada neste navegador.');
     });
   }
@@ -963,7 +1118,7 @@
       renderizarTelaSemUrl();
       return;
     }
-    if (!getToken()) {
+    if (!temCredencialLocal()) {
       renderizarTelaLogin('');
       return;
     }
