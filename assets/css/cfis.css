@@ -4611,3 +4611,172 @@ body.modo-projetor[data-pagina="aula-inaugural.html"] .aula-ex-grid .callout .te
 .gaveta-topo-link:hover strong {
   text-decoration: underline;
 }
+
+/* =========================================================================
+   GOOGLE CLASSROOM HUB (PAINEL DOCENTE HÍBRIDO)
+   ========================================================================= */
+.gclass-modal {
+  max-width: 860px;
+}
+
+.gclass-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+}
+
+.gclass-tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-alt, #F8FAFC);
+  color: var(--text-sec);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.gclass-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.gclass-tab.ativa {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.gclass-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.gclass-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt, #F8FAFC);
+}
+
+.gclass-card-titulo {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.gclass-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gclass-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.gclass-grid-titulo {
+  grid-template-columns: minmax(0, 1fr) 130px;
+}
+
+.gclass-check-linha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-sec);
+  cursor: pointer;
+}
+
+.gclass-input-acao {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.gclass-input-acao .input-cfis {
+  flex: 1;
+  min-width: 0;
+}
+
+.gclass-alvos-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.gclass-alvos-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.gclass-alvos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.gc-alvo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.32rem 0.45rem;
+  border-radius: 6px;
+  background: var(--surface-alt, #F8FAFC);
+}
+
+.gclass-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
+.gclass-item {
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.gclass-codigo-grande {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-top: 0.15rem;
+}
+
+#modal-gclass-qr-fundo,
+#modal-gclass-edit-fundo {
+  z-index: 1200;
+}
+
+@media (max-width: 720px) {
+  .gclass-grid-3,
+  .gclass-grid-4,
+  .gclass-grid-titulo {
+    grid-template-columns: 1fr;
+  }
+  .gclass-input-acao {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
