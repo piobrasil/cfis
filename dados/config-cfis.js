@@ -29,7 +29,7 @@
     classroomWebAppUrl: 'https://script.google.com/macros/s/AKfycbyFeh8eUqgtdUVrmgYFo2-vm20Xtpc0NDgrU16qQ5a6ftDBVTCd_gEY_Ne2xo9OqENJ/exec',
     // OAuth 2.0 Client ID (Aplicativo da Web) para o botão "Entrar com Google" no painel Classroom.
     // É um identificador público (NUNCA coloque Client Secret aqui!).
-    classroomGoogleClientId: '',
+    classroomGoogleClientId: '969767408018-2h7fsnu0ts71tl9oo4835ns9q8260vj8.apps.googleusercontent.com',
     // Senha local do professor para desbloqueio rápido dos cadeados em sala (Base64 de "cfis")
     senhaProfessorB64: 'Y2Zpcw==',
     // Versão do armazenamento local
