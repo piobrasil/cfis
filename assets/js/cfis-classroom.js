@@ -190,8 +190,7 @@
       '<div id="modal-gclass-caixa" class="modal-caixa modal-largo gclass-modal" role="dialog" aria-modal="true" aria-labelledby="modal-gclass-titulo">' +
         '<div class="modal-topo">' +
           '<div>' +
-            '<span class="kicker">Google Classroom Hub</span>' +
-            '<h3 class="card-title" id="modal-gclass-titulo">Turmas, Avisos &amp; Tarefas (1→4)</h3>' +
+            '<span class="kicker" id="modal-gclass-titulo">Google Classroom Hub</span>' +
           '</div>' +
           '<div class="btn-row" style="align-items:center;gap:0.4rem;">' +
             '<a id="gclass-link-planilha" href="#" target="_blank" rel="noopener noreferrer" class="btn-tipos-discreto" style="display:none;text-decoration:none;">Planilha-Mestre ↗</a>' +
@@ -235,7 +234,10 @@
                 '</div>' +
                 '<div class="field-group">' +
                   '<label for="gc-turma-campus">Campus</label>' +
-                  '<input id="gc-turma-campus" class="input-cfis" type="text" placeholder="ex.: SBO / Araras" value="SBO" />' +
+                  '<select id="gc-turma-campus" class="select-cfis">' +
+                    '<option value="SBO">SBO</option>' +
+                    '<option value="ARR">ARR</option>' +
+                  '</select>' +
                 '</div>' +
                 '<div class="field-group">' +
                   '<label for="gc-turma-dia">Dia</label>' +
