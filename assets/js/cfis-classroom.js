@@ -14,7 +14,7 @@
   var CHAVE_EMAIL = 'cfis_gclass_user_email_v1';
   var gsiCarregando = null;
   var estado = {
-    abaAtiva: 'turmas',
+    abaAtiva: 'publicar',
     planilhaUrl: '',
     turmas: [],
     publicacoes: [],
@@ -196,6 +196,7 @@
           '<div class="btn-row" style="align-items:center;gap:0.4rem;">' +
             '<a id="gclass-link-planilha" href="#" target="_blank" rel="noopener noreferrer" class="btn-tipos-discreto" style="display:none;text-decoration:none;">Planilha-Mestre ↗</a>' +
             '<button id="gclass-btn-refresh" type="button" class="btn-tipos-discreto" style="display:none;" title="Recarregar dados da Planilha-Mestre">Atualizar</button>' +
+            '<button id="gclass-btn-logout" type="button" class="btn-tipos-discreto" style="display:none;color:var(--red);" title="Encerrar sessão">Sair</button>' +
             '<button id="gclass-btn-fechar" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
           '</div>' +
         '</div>' +
@@ -208,67 +209,22 @@
         // Bloco principal autenticado
         '<div id="gclass-area-app" style="display:none;flex-direction:column;gap:0.9rem;">' +
           '<div class="gclass-tabs" role="tablist">' +
-            '<button type="button" class="gclass-tab ativa" data-gclass-tab="turmas">Turmas</button>' +
-            '<button type="button" class="gclass-tab" data-gclass-tab="publicar">Publicar</button>' +
+            '<button type="button" class="gclass-tab ativa" data-gclass-tab="publicar">Publicar</button>' +
             '<button type="button" class="gclass-tab" data-gclass-tab="publicacoes">Publicações &amp; Prazos</button>' +
-            '<button type="button" class="gclass-tab" data-gclass-tab="config">Config</button>' +
+            '<button type="button" class="gclass-tab" data-gclass-tab="turmas">Turmas</button>' +
           '</div>' +
 
-          // ABA 1: TURMAS
-          '<section id="gclass-pane-turmas" class="gclass-pane">' +
-            '<form id="gclass-form-turma" class="gclass-card-form">' +
-              '<div class="gclass-card-titulo">Criar nova turma (ativa automaticamente + 12 tópicos M0–M9)</div>' +
-              '<div class="field-grid">' +
-                '<div class="field-group">' +
-                  '<label for="gc-turma-nome">Disciplina / Nome no Classroom</label>' +
-                  '<input id="gc-turma-nome" class="input-cfis" type="text" value="Física Teórica e Experimental I" required />' +
-                '</div>' +
-                '<div class="field-group">' +
-                  '<label for="gc-turma-secao">Turma / Seção</label>' +
-                  '<input id="gc-turma-secao" class="input-cfis" type="text" placeholder="ex.: 1A, 1B, 1C, 1D" required />' +
-                '</div>' +
-              '</div>' +
-              '<div class="field-grid gclass-grid-4">' +
-                '<div class="field-group">' +
-                  '<label for="gc-turma-sem">Semestre</label>' +
-                  '<input id="gc-turma-sem" class="input-cfis" type="text" value="' + escHtml(semPadrao) + '" />' +
-                '</div>' +
-                '<div class="field-group">' +
-                  '<label for="gc-turma-campus">Campus</label>' +
-                  '<select id="gc-turma-campus" class="select-cfis">' +
-                    '<option value="SBO">SBO</option>' +
-                    '<option value="ARR">ARR</option>' +
-                  '</select>' +
-                '</div>' +
-                '<div class="field-group">' +
-                  '<label for="gc-turma-dia">Dia</label>' +
-                  '<select id="gc-turma-dia" class="select-cfis">' +
-                    '<option value="Segunda">Segunda</option>' +
-                    '<option value="Terça">Terça</option>' +
-                    '<option value="Quarta">Quarta</option>' +
-                    '<option value="Quinta">Quinta</option>' +
-                    '<option value="Sexta">Sexta</option>' +
-                    '<option value="Sábado">Sábado</option>' +
-                  '</select>' +
-                '</div>' +
-                '<div class="field-group">' +
-                  '<label for="gc-turma-hora">Horário</label>' +
-                  '<input id="gc-turma-hora" class="input-cfis" type="text" value="19h00–22h30" />' +
-                '</div>' +
-              '</div>' +
-              '<label class="gclass-check-linha">' +
-                '<input id="gc-turma-topicos" type="checkbox" checked />' +
-                '<span>Criar automaticamente os <strong>12 tópicos</strong> (Avisos, Avaliações e M0–M9)</span>' +
-              '</label>' +
-              '<div id="gc-turma-erro" class="modal-erro" role="alert"></div>' +
-              '<button id="gc-btn-criar-turma" type="submit" class="btn btn-primary">Criar Turma no Google Classroom</button>' +
-            '</form>' +
-            '<div id="gclass-lista-turmas" class="gclass-lista"></div>' +
-          '</section>' +
-
-          // ABA 2: PUBLICAR EM LOTE (1→4)
-          '<section id="gclass-pane-publicar" class="gclass-pane" style="display:none;">' +
+          // ABA 1: PUBLICAR
+          '<section id="gclass-pane-publicar" class="gclass-pane">' +
             '<form id="gclass-form-pub" class="gclass-card-form">' +
+              '<div class="gclass-alvos-wrap">' +
+                '<div class="gclass-alvos-topo">' +
+                  '<span><strong>Turmas de destino</strong> (você pode ajustar o prazo de cada turma individualmente):</span>' +
+                  '<button id="gc-btn-marcar-todas" type="button" class="btn-tipos-discreto">Marcar todas</button>' +
+                '</div>' +
+                '<div id="gc-alvos-lista" class="gclass-alvos-lista"></div>' +
+              '</div>' +
+
               '<div class="field-grid gclass-grid-3">' +
                 '<div class="field-group">' +
                   '<label for="gc-pub-tipo">Tipo</label>' +
@@ -340,27 +296,66 @@
                 '</div>' +
               '</div>' +
 
-              '<div class="gclass-alvos-wrap">' +
-                '<div class="gclass-alvos-topo">' +
-                  '<span><strong>Turmas de destino</strong> (você pode ajustar o prazo de cada turma individualmente):</span>' +
-                  '<button id="gc-btn-marcar-todas" type="button" class="btn-tipos-discreto">Marcar todas</button>' +
-                '</div>' +
-                '<div id="gc-alvos-lista" class="gclass-alvos-lista"></div>' +
-              '</div>' +
-
               '<div id="gc-pub-erro" class="modal-erro" role="alert"></div>' +
               '<button id="gc-btn-publicar" type="submit" class="btn btn-amber">Disparar para as turmas selecionadas</button>' +
             '</form>' +
           '</section>' +
 
-          // ABA 3: PUBLICAÇÕES & PRAZOS
+          // ABA 2: PUBLICAÇÕES & PRAZOS
           '<section id="gclass-pane-publicacoes" class="gclass-pane" style="display:none;">' +
             '<div id="gclass-lista-pubs" class="gclass-lista"></div>' +
           '</section>' +
 
-          // ABA 4: CONFIG
-          '<section id="gclass-pane-config" class="gclass-pane" style="display:none;">' +
-            '<div id="gclass-config-body" class="gclass-card-form"></div>' +
+          // ABA 3: TURMAS
+          '<section id="gclass-pane-turmas" class="gclass-pane" style="display:none;">' +
+            '<form id="gclass-form-turma" class="gclass-card-form">' +
+              '<div class="gclass-card-titulo">Criar nova turma (ativa automaticamente + 12 tópicos M0–M9)</div>' +
+              '<div class="field-grid">' +
+                '<div class="field-group">' +
+                  '<label for="gc-turma-nome">Disciplina / Nome no Classroom</label>' +
+                  '<input id="gc-turma-nome" class="input-cfis" type="text" value="Física Teórica e Experimental I" required />' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label for="gc-turma-secao">Turma / Seção</label>' +
+                  '<input id="gc-turma-secao" class="input-cfis" type="text" placeholder="ex.: 1A, 1B, 1C, 1D" required />' +
+                '</div>' +
+              '</div>' +
+              '<div class="field-grid gclass-grid-4">' +
+                '<div class="field-group">' +
+                  '<label for="gc-turma-sem">Semestre</label>' +
+                  '<input id="gc-turma-sem" class="input-cfis" type="text" value="' + escHtml(semPadrao) + '" />' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label for="gc-turma-campus">Campus</label>' +
+                  '<select id="gc-turma-campus" class="select-cfis">' +
+                    '<option value="SBO">SBO</option>' +
+                    '<option value="ARR">ARR</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label for="gc-turma-dia">Dia</label>' +
+                  '<select id="gc-turma-dia" class="select-cfis">' +
+                    '<option value="Segunda">Segunda</option>' +
+                    '<option value="Terça">Terça</option>' +
+                    '<option value="Quarta">Quarta</option>' +
+                    '<option value="Quinta">Quinta</option>' +
+                    '<option value="Sexta">Sexta</option>' +
+                    '<option value="Sábado">Sábado</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label for="gc-turma-hora">Horário</label>' +
+                  '<input id="gc-turma-hora" class="input-cfis" type="text" value="19h00–22h30" />' +
+                '</div>' +
+              '</div>' +
+              '<label class="gclass-check-linha">' +
+                '<input id="gc-turma-topicos" type="checkbox" checked />' +
+                '<span>Criar automaticamente os <strong>12 tópicos</strong> (Avisos, Avaliações e M0–M9)</span>' +
+              '</label>' +
+              '<div id="gc-turma-erro" class="modal-erro" role="alert"></div>' +
+              '<button id="gc-btn-criar-turma" type="submit" class="btn btn-primary">Criar Turma no Google Classroom</button>' +
+            '</form>' +
+            '<div id="gclass-lista-turmas" class="gclass-lista"></div>' +
           '</section>' +
         '</div>' +
       '</div>';
@@ -451,6 +446,7 @@
     document.getElementById('modal-gclass-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
     document.getElementById('gclass-btn-fechar').addEventListener('click', fecharModais);
     document.getElementById('gclass-btn-refresh').addEventListener('click', carregarEstado);
+    document.getElementById('gclass-btn-logout').addEventListener('click', encerrarSessao);
 
     fundo.querySelectorAll('[data-gclass-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -490,13 +486,23 @@
     fundo.querySelectorAll('[data-gclass-tab]').forEach(function (b) {
       b.classList.toggle('ativa', b.getAttribute('data-gclass-tab') === nome);
     });
-    ['turmas', 'publicar', 'publicacoes', 'config'].forEach(function (p) {
+    ['publicar', 'publicacoes', 'turmas'].forEach(function (p) {
       var pane = document.getElementById('gclass-pane-' + p);
       if (pane) pane.style.display = (p === nome) ? 'flex' : 'none';
     });
     if (nome === 'publicar') renderizarAlvosPublicacao();
     if (nome === 'publicacoes') renderizarPublicacoes();
-    if (nome === 'config') renderizarConfig();
+    if (nome === 'turmas') renderizarTurmas();
+  }
+
+  function encerrarSessao() {
+    try {
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.disableAutoSelect();
+      }
+    } catch (ignore) {}
+    limparSessaoAuth();
+    renderizarTelaLogin('Sessão encerrada neste navegador.');
   }
 
   /* =======================================================================
@@ -506,6 +512,8 @@
     document.getElementById('gclass-area-app').style.display = 'none';
     document.getElementById('gclass-link-planilha').style.display = 'none';
     document.getElementById('gclass-btn-refresh').style.display = 'none';
+    var btnOut = document.getElementById('gclass-btn-logout');
+    if (btnOut) btnOut.style.display = 'none';
     var auth = document.getElementById('gclass-area-auth');
     auth.style.display = 'flex';
     auth.innerHTML =
@@ -525,6 +533,8 @@
     document.getElementById('gclass-area-app').style.display = 'none';
     document.getElementById('gclass-link-planilha').style.display = 'none';
     document.getElementById('gclass-btn-refresh').style.display = 'none';
+    var btnOut = document.getElementById('gclass-btn-logout');
+    if (btnOut) btnOut.style.display = 'none';
     var auth = document.getElementById('gclass-area-auth');
     auth.style.display = 'flex';
 
@@ -640,6 +650,13 @@
         document.getElementById('gclass-area-auth').style.display = 'none';
         document.getElementById('gclass-area-app').style.display = 'flex';
         document.getElementById('gclass-btn-refresh').style.display = 'inline-flex';
+        var btnOut = document.getElementById('gclass-btn-logout');
+        if (btnOut) {
+          var emailAtual = estado.emailAuth || getEmailSalvo();
+          var viaGoogle = !!getIdToken();
+          btnOut.style.display = 'inline-flex';
+          btnOut.title = (viaGoogle ? ('Conectado via Google • ' + (emailAtual || 'verificado')) : 'Conectado via ADMIN_TOKEN') + ' — clique para sair';
+        }
         var linkPlan = document.getElementById('gclass-link-planilha');
         if (estado.planilhaUrl) {
           linkPlan.href = estado.planilhaUrl;
@@ -650,7 +667,6 @@
         renderizarTurmas();
         renderizarAlvosPublicacao();
         renderizarPublicacoes();
-        renderizarConfig();
         atualizarVisibilidadeCamposPub();
       })
       .catch(function (err) {
@@ -1094,41 +1110,6 @@
         btn.disabled = false;
         btn.textContent = 'Salvar alterações no Classroom';
       });
-  }
-
-  /* =======================================================================
-     ABA 4: CONFIG
-     ======================================================================= */
-  function renderizarConfig() {
-    var box = document.getElementById('gclass-config-body');
-    if (!box) return;
-    var emailAtual = estado.emailAuth || getEmailSalvo();
-    var viaGoogle = !!getIdToken();
-    box.innerHTML =
-      '<div class="text-sec" style="font-size:0.84rem;display:flex;flex-direction:column;gap:0.45rem;">' +
-        '<div><strong>Status:</strong> <span class="badge badge-green">Conectado</span> ' +
-          (viaGoogle ? ('<span class="badge badge-primary">Google • ' + escHtml(emailAtual || 'verificado') + '</span>') : '<span class="badge badge-muted">ADMIN_TOKEN</span>') +
-        '</div>' +
-        '<div><strong>Web App:</strong> <code class="mono" style="word-break:break-all;font-size:0.75rem;">' + escHtml(getWebAppUrl()) + '</code></div>' +
-        '<div><strong>Planilha-Mestre:</strong> ' + (estado.planilhaUrl ? ('<a href="' + escHtml(estado.planilhaUrl) + '" target="_blank" rel="noopener noreferrer">Abrir no Google Sheets ↗</a>') : '—') + '</div>' +
-        '<div><strong>Turmas registradas:</strong> ' + estado.turmas.length + ' · <strong>Publicações ativas:</strong> ' + estado.publicacoes.length + '</div>' +
-      '</div>' +
-      '<div class="callout callout-primary" style="font-size:0.8rem;">' +
-        '<strong>Lembrete de fuso e permissão:</strong> todos os prazos digitados aqui são em horário de Brasília (UTC-3) e convertidos automaticamente para UTC antes de enviar ao Google Classroom. Tarefas criadas manualmente na web não podem ser editadas por este painel (regra do <em>Projeto Criador</em>).' +
-      '</div>' +
-      '<div class="btn-row">' +
-        '<button id="gc-btn-logout" type="button" class="btn btn-outline btn-sm" style="color:var(--red);border-color:var(--red-border);">Encerrar sessão</button>' +
-      '</div>';
-
-    document.getElementById('gc-btn-logout').addEventListener('click', function () {
-      try {
-        if (window.google && window.google.accounts && window.google.accounts.id) {
-          window.google.accounts.id.disableAutoSelect();
-        }
-      } catch (ignore) {}
-      limparSessaoAuth();
-      renderizarTelaLogin('Sessão encerrada neste navegador.');
-    });
   }
 
   /* =======================================================================
