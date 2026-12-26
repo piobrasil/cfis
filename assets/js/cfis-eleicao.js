@@ -30,15 +30,90 @@
   function montarUrlVotacao(eleicaoId) {
     var base = BASE_PUBLICA;
     if (window.location && /^https?:/i.test(window.location.origin) && window.location.hostname.indexOf('github.io') >= 0) {
-      base = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+      var dataBase = (document.body && document.body.getAttribute('data-base')) || './';
+      if (!dataBase.endsWith('/')) dataBase += '/';
+      try {
+        base = new URL(dataBase, window.location.href).href;
+      } catch (e) {
+        base = window.location.origin + window.location.pathname.replace(/\/modulos\/[^/]*$/, '/').replace(/[^/]*$/, '');
+      }
     }
     return base + 'votar.html?eleicao=' + encodeURIComponent(eleicaoId);
+  }
+
+  var SUB_MAP = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','=':'₌','(':'₍',')':'₎','n':'ₙ','m':'ₘ','x':'ₓ','y':'ᵧ','a':'ₐ','e':'ₑ','i':'ᵢ','o':'ₒ','r':'ᵣ','s':'ₛ','t':'ₜ','c':'꜀' };
+  var SUP_MAP = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾','n':'ⁿ' };
+
+  function mapChars(str, mapa) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      out += Object.prototype.hasOwnProperty.call(mapa, ch) ? mapa[ch] : ch;
+    }
+    return out;
+  }
+
+  function converterExpressaoLatex(expr) {
+    var s = String(expr || '');
+    s = s.replace(/\\text\{([^{}]*)\}/g, '$1')
+         .replace(/\\mathrm\{([^{}]*)\}/g, '$1')
+         .replace(/\\mathbf\{([^{}]*)\}/g, '$1');
+    s = s.replace(/\{,\}/g, ',').replace(/\{\.\}/g, '.');
+    s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, function (_, a, b) {
+      var limpoA = a.trim(), limpoB = b.trim();
+      if (limpoA === '1' && limpoB === '2') return '½ ';
+      var fa = /[\s+\-]/.test(limpoA) ? '(' + limpoA + ')' : limpoA;
+      var fb = /[\s+\-]/.test(limpoB) ? '(' + limpoB + ')' : limpoB;
+      return fa + '/' + fb;
+    });
+    s = s.replace(/\\sqrt\{([^{}]*)\}/g, function (_, inner) {
+      var t = inner.trim();
+      return t.length <= 2 ? '√' + t : '√(' + t + ')';
+    });
+    s = s.replace(/\\bar\{([^{}]*)\}/g, '$1̄');
+    s = s.replace(/\\vec\{([^{}]*)\}/g, '$1⃗');
+    s = s.replace(/\\max\b/g, 'max').replace(/\\min\b/g, 'min');
+    s = s.replace(/\\sin\b/g, ' sen ').replace(/\\cos\b/g, ' cos ').replace(/\\tan\b/g, ' tan ');
+    s = s.replace(/\\Delta\s*/g, 'Δ').replace(/\\theta\b/g, 'θ').replace(/\\omega\b/g, 'ω')
+         .replace(/\\mu\b/g, 'μ').replace(/\\pi\b/g, 'π').replace(/\\alpha\b/g, 'α')
+         .replace(/\\beta\b/g, 'β').replace(/\\gamma\b/g, 'γ').replace(/\\sigma\b/g, 'σ')
+         .replace(/\\rho\b/g, 'ρ').replace(/\\lambda\b/g, 'λ');
+    s = s.replace(/\^\\circ\b/g, '°').replace(/\\circ\b/g, '°');
+    s = s.replace(/\\times\b/g, ' × ').replace(/\\div\b/g, ' ÷ ')
+         .replace(/\\cdot\b/g, '·').replace(/\\pm\b/g, '±')
+         .replace(/\\approx\b/g, '≈').replace(/\\neq\b/g, '≠')
+         .replace(/\\ge\b/g, '≥').replace(/\\geq\b/g, '≥')
+         .replace(/\\le\b/g, '≤').replace(/\\leq\b/g, '≤')
+         .replace(/\\Rightarrow\b/g, '⇒').replace(/\\rightarrow\b/g, '→').replace(/\\to\b/g, '→')
+         .replace(/\\propto\b/g, '∝').replace(/\\infty\b/g, '∞').replace(/\\degree\b/g, '°');
+    s = s.replace(/\\[,;:!]/g, ' ').replace(/\\quad\b/g, ' ').replace(/\\qquad\b/g, ' ');
+    s = s.replace(/\^\{([^{}]+)\}/g, function (_, e) {
+      return /^[0-9+\-=()n]+$/.test(e) ? mapChars(e, SUP_MAP) : '^(' + e + ')';
+    });
+    s = s.replace(/\^([0-9n])/g, function (_, e) { return mapChars(e, SUP_MAP); });
+    s = s.replace(/_\{([^{}]+)\}/g, function (_, e) {
+      return /^[0-9]+$/.test(e) ? mapChars(e, SUB_MAP) : '_' + e;
+    });
+    s = s.replace(/_([0-9a-zA-Z])/g, function (_, e) {
+      return Object.prototype.hasOwnProperty.call(SUB_MAP, e) ? SUB_MAP[e] : '_' + e;
+    });
+    s = s.replace(/\\%/g, '%').replace(/[{}]/g, '').replace(/\\/g, '');
+    return s.replace(/\s+/g, ' ').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim();
+  }
+
+  function latexParaTextoLegivel(texto) {
+    var s = String(texto || '');
+    s = s.replace(/\$\$([\s\S]*?)\$\$/g, function (_, inner) { return converterExpressaoLatex(inner); });
+    s = s.replace(/\$([^$]+)\$/g, function (_, inner) { return converterExpressaoLatex(inner); });
+    s = s.replace(/\\\(([\s\S]*?)\\\)/g, function (_, inner) { return converterExpressaoLatex(inner); });
+    s = s.replace(/\\\[([\s\S]*?)\\\]/g, function (_, inner) { return converterExpressaoLatex(inner); });
+    return s.replace(/\|/g, '∣').replace(/\s+/g, ' ').trim();
   }
 
   function limparHtml(s) {
     var d = document.createElement('div');
     d.innerHTML = String(s || '');
-    return (d.textContent || d.innerText || '').replace(/\s+/g, ' ').trim();
+    return latexParaTextoLegivel(d.textContent || d.innerText || '');
   }
 
   function tentarEncurtar(urlLonga, cb) {
@@ -103,6 +178,7 @@
     modal = document.createElement('div');
     modal.id = 'modal-eleicao-fundo';
     modal.className = 'bancada-poslab-modal';
+    modal.style.zIndex = '2600';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.style.display = 'none';
@@ -158,13 +234,19 @@
     return modal;
   }
 
-  function atualizarCabecalho() {
+  function atualizarCabecalho(tituloOverride) {
     var m = garantirModal();
     var lb = labelsModo();
     var k = m.querySelector('[data-el-kicker]');
     var s = m.querySelector('[data-el-sub]');
     if (k) k.textContent = lb.kicker;
-    if (s) s.textContent = lb.subtitulo;
+    if (s) {
+      if (modoAtual === 'questao' && (tituloOverride || (eleicaoAtiva && eleicaoAtiva.titulo))) {
+        s.textContent = tituloOverride || eleicaoAtiva.titulo;
+      } else {
+        s.textContent = lb.subtitulo;
+      }
+    }
   }
 
   function sincronizarInputs() {
@@ -221,9 +303,10 @@
 
   function criarEleicao(forcarTitulo, forcarOpcoes) {
     if (typeof forcarTitulo !== 'string') sincronizarInputs();
-    var titulo = typeof forcarTitulo === 'string' ? forcarTitulo.trim() : (modoAtual === 'representante' ? '' : tituloInput.trim());
+    var tituloBruto = typeof forcarTitulo === 'string' ? forcarTitulo.trim() : (modoAtual === 'representante' ? '' : tituloInput.trim());
+    var titulo = latexParaTextoLegivel(tituloBruto);
     var listaBase = Array.isArray(forcarOpcoes) ? forcarOpcoes : candidatos;
-    var validos = listaBase.map(function (s) { return String(s || '').trim(); }).filter(function (s) { return s.length > 0; });
+    var validos = listaBase.map(function (s) { return latexParaTextoLegivel(String(s || '').trim()); }).filter(function (s) { return s.length > 0; });
 
     var lb = labelsModo();
     if (validos.length < 2) {
@@ -237,7 +320,7 @@
     }
 
     var m = garantirModal();
-    atualizarCabecalho();
+    atualizarCabecalho(titulo);
     var corpo = m.querySelector('[data-el-corpo]');
     var btn = m.querySelector('[data-el-gerar]');
     if (btn) { btn.disabled = true; btn.textContent = 'Criando votação…'; }
@@ -289,7 +372,7 @@
 
     corpo.innerHTML =
       '<div style="display:flex;flex-direction:column;align-items:center;gap:0.85rem;text-align:center;">' +
-        (eleicaoAtiva.titulo ? '<div style="font-size:1.05rem;font-weight:800;color:var(--text-main);max-width:600px;">' + esc(eleicaoAtiva.titulo) + '</div>' : '') +
+        (eleicaoAtiva.titulo && modoAtual !== 'questao' ? '<div style="font-size:1.05rem;font-weight:800;color:var(--text-main);max-width:600px;">' + esc(eleicaoAtiva.titulo) + '</div>' : '') +
         '<strong style="color:var(--primary);font-size:1.12rem;">Aponte a câmera do celular para votar</strong>' +
         '<div style="background:#FFFFFF;padding:0.85rem;border:1.5px solid var(--primary-border);border-radius:14px;box-shadow:var(--shadow-sm);">' +
           '<canvas id="canvas-qr-eleicao" width="320" height="320"></canvas>' +
@@ -348,22 +431,27 @@
   function excluirEleicao() {
     if (!eleicaoAtiva) return;
     var lb = labelsModo();
-    if (!window.confirm(lb.confirmMsg)) return;
-    var idParaExcluir = eleicaoAtiva.id;
-    var urlGas = getWebAppUrl();
-    eleicaoAtiva = null;
-    candidatos = ['', ''];
-    tituloInput = '';
-    if (modoAtual === 'questao') {
-      fechar();
-    } else {
-      renderCadastro();
-    }
-    if (urlGas && idParaExcluir) {
-      fetch(urlGas + '?acao=eleicao_excluir&id=' + encodeURIComponent(idParaExcluir), { method: 'GET' })
-        .catch(function () {});
-    }
-    avisar('Votação excluída.');
+    var confirmarFn = (window.CFIS && window.CFIS.confirmar)
+      ? window.CFIS.confirmar(lb.confirmMsg, { titulo: 'Excluir votação', confirmarTexto: 'Excluir', perigoso: true })
+      : Promise.resolve(window.confirm(lb.confirmMsg));
+    confirmarFn.then(function (ok) {
+      if (!ok || !eleicaoAtiva) return;
+      var idParaExcluir = eleicaoAtiva.id;
+      var urlGas = getWebAppUrl();
+      eleicaoAtiva = null;
+      candidatos = ['', ''];
+      tituloInput = '';
+      if (modoAtual === 'questao') {
+        fechar();
+      } else {
+        renderCadastro();
+      }
+      if (urlGas && idParaExcluir) {
+        fetch(urlGas + '?acao=eleicao_excluir&id=' + encodeURIComponent(idParaExcluir), { method: 'GET' })
+          .catch(function () {});
+      }
+      avisar('Votação excluída.');
+    });
   }
 
   function carregarResultados(enviarEmail) {

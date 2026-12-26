@@ -3,76 +3,76 @@
 Portal digital interativo para a disciplina de **Física Teórica e Experimental (1º semestre das Engenharias — 2027)**, idealizado e criado pelo **Prof. Dr. Pedro Ivo Brasil**.
 
 ## 1. Características Técnicas
-- **100% puro e offline:** HTML5, CSS3 e JavaScript (ES6+) sem frameworks nem CDNs obrigatórias.
+- **100% puro e offline (com PWA):** HTML5, CSS3 e JavaScript (ES6+) sem frameworks nem CDNs obrigatórias (KaTeX embutido em `assets/vendor/katex/`). Com `manifest.json` e `sw.js`, funciona offline no navegador após a primeira visita em HTTP/HTTPS.
 - **Pronto para GitHub Pages:** Basta publicar a raiz do repositório.
-- **Renderização nativa:** Simulações, gráficos científicos, ícones e QR Codes gerados em `<canvas>`, SVG embutido e JS puro.
-- **Marca d'água obrigatória global:** A função `CFIS.desenharMarcaDagua(ctx, width, height)` (em `assets/js/cfis-core.js`) assina automaticamente todas as simulações `<canvas>`, gráficos em tempo real e exportações PNG 2x com `"Prof. Dr. Pedro Ivo Brasil"`.
+- **Busca Global (`Ctrl+K` / `⌘K`):** Localiza instantaneamente módulos, fórmulas, sínteses, ferramentas e guias *Saiba Mais*.
+- **Progresso Local do Estudante:** Salvo em `localStorage` por módulo (slides visitados, tópicos *Saiba Mais* revisados e exercícios marcados no banco).
+- **Renderização nativa e Export PNG 2×:** Simulações, gráficos científicos, ícones e QR Codes gerados em `<canvas>`, SVG embutido e JS puro. Todos os simuladores de `M0`–`M9` possuem botão **Salvar PNG 2×** com marca d'água global (`CFIS.desenharMarcaDagua`).
+- **Diálogos estilizados:** `CFIS.confirmar(...)` substitui `window.confirm` nativo em todo o portal, inclusive em modo projetor/tela cheia.
+- **Saiba Mais integrado:** Guia expandido em todos os módulos (`M0`–`M9`), com retorno exato ao slide de origem (`?slide=N#conceito`), botão de **Copiar LaTeX**, marcação de tópico revisado e **Guru** contextual.
 
 ## 2. Estrutura de Pastas
 ```text
 CFIS/
-├── index.html                    # Tela inicial (Hero 2 colunas + Grade de Unidades/Módulos)
-├── aula-inaugural.html           # Apresentação interativa em 5 Atos
-├── lab-dados.html                # Laboratório de Dados (linearização e regressão linear)
+├── index.html                    # Tela inicial (Grade de Unidades e Módulos + progresso)
+├── aula-inaugural.html           # Apresentação interativa em Atos (Capa + Atos 1–8)
+├── lab-dados.html                # Laboratório de Dados (linearização, MMQ e PNG 2×)
+├── saiba-mais.html               # Guia Expandido (M0–M9) com deduções, SVGs e Guru
+├── votar.html                    # Página mobile de Votação Rápida / Eleição
+├── como-usar.html                # Tutorial de uso da plataforma
+├── manifest.json                 # Manifesto PWA
+├── sw.js                         # Service Worker (offline real; ignora APIs externas)
 ├── favicon.svg                   # Logotipo CFIS com arco parabólico afunilado
-├── modulos/
-│   └── m2-mru.html               # Módulo template completo (4 abas + simulação MRU)
+├── modulos/                      # 10 módulos completos (M0–M9, 4 abas cada)
+│   ├── m0-metrologia.html
+│   ├── m1-dimensional.html
+│   ├── m2-mru.html               # Refatorado para reutilizar cfis-modulo-pratica.js
+│   └── ... m9-circular.html
 ├── dados/
-│   ├── config-cfis.js            # Configurações gerais, exibirMentoria e formsWebAppUrl
-│   └── estrutura-fisica.js       # Unidades e Módulos M0–M9 (visivel / liberado / lab)
+│   ├── config-cfis.js            # URLs GAS, OAuth Client ID, assetVersion e configs
+│   ├── estrutura-fisica.js       # Unidades, perfis curriculares e revisão rápida
+│   ├── bancada-atividades.js     # Atividades experimentais de bancada
+│   ├── m0-questoes.js ... m9     # Bancos de questões (Prof., Aluno, SP e 11/6/4)
+│   └── saiba-mais/m0.js ... m9   # Conteúdo expandido, deduções e SVGs autorais
 ├── assets/
 │   ├── css/cfis.css              # Design system "Engenharia & Precisão"
-│   ├── img/prof-pedro-ivo.png    # Foto do docente (com fallback automático)
+│   ├── css/saiba-mais.css        # Estilos e impressão PDF do Saiba Mais
+│   ├── vendor/katex/             # KaTeX 100% local (sem CDN)
 │   └── js/
-│       ├── cfis-core.js          # Gaveta lateral, cadeados, projetor, abas, marca d'água
+│       ├── cfis-core.js          # Núcleo, busca Ctrl+K, progresso, PNG 2×, PWA, confirmar
+│       ├── cfis-modulo-pratica.js# Motor compartilhado da aba 4 (Exercícios & Prática)
+│       ├── cfis-bancada-atividades.js
+│       ├── cfis-classroom.js     # Hub Google Classroom (login Google + disparo 1→4)
+│       ├── cfis-eleicao.js       # Votação Rápida / Eleição com QR Code
+│       ├── cfis-guru.js          # Tutor socrático Gemini (proxy GAS + fallback offline)
 │       ├── cfis-qrcode.js        # Gerador de QR Code nativo (ISO/IEC 18004)
-│       ├── cfis-turmas.js        # Modal + Nova Turma e gráficos de resultados ao vivo
-│       ├── lab-dados-math.js     # Mínimos quadrados, incertezas, linearizações e presets
-│       ├── lab-dados-plot.js     # Plotador HiDPI milimetrado, tooltip e export PNG 2x
-│       └── lab-dados-app.js      # Controlador da interface do Laboratório de Dados
-└── scripts/
-    └── cfis-forms-gas.gs         # Back-end Google Apps Script para automação de Forms
+│       ├── cfis-turmas.js        # Google Forms & resultados ao vivo
+│       ├── saiba-mais.js         # Motor do guia expandido + copiar LaTeX + revisados
+│       ├── lab-dados-*.js        # Matemática, plotagem HiDPI e app do Lab de Dados
+│       └── m0-labs.js ... m9     # Simuladores interativos de cada módulo
+├── tools/
+│   └── check-cfis.py             # Validador automatizado (JS, HTML, módulos e paridade CFIS2)
+└── scripts/                      # Google Apps Script (fora do repositório público via .gitignore)
+    ├── cfis-classroom-gas.gs
+    ├── cfis-forms-gas.gs
+    └── cfis-guru-gas.gs
 ```
 
-## 3. Como Controlar Visibilidade, Cadeados e Mentoria
-- **Ocultar módulos ou unidades:** Em `dados/estrutura-fisica.js`, altere `visivel: false` no item desejado. Ele deixará de aparecer na grade da página inicial e no menu lateral `☰ Índice`.
-- **Liberar/fechar unidades em sala:** Clique no ícone de cadeado na tela inicial e informe a senha do professor (padrão local: `cfis`, configurável via `senhaProfessorB64` em `dados/config-cfis.js`).
-- **Exibir/ocultar Ato 4 (Mentoria):** Em `dados/config-cfis.js`, ajuste `exibirMentoria: true` ou `false`.
+## 3. Validação Automatizada
+Antes de publicar ou sincronizar com o projeto irmão `CFIS2`, execute:
+```bash
+python3 tools/check-cfis.py --parity ../CFIS2
+```
+O validador verifica sintaxe JS, referências/links locais, IDs duplicados, acessibilidade básica (`alt`, `noopener`), alinhamento 1:1 entre `.conceito-slide` e `dados/saiba-mais/m*.js`, uso obrigatório de `desenharMarcaDagua`, reutilização de `cfis-modulo-pratica.js` e paridade estrutural com `CFIS2`.
 
-## 4. Como Implantar o Guru (Tutor Gemini via Proxy Seguro)
-O botão **Guru** aparece na barra superior de todas as páginas e abre uma segunda tela lateral integrada ao contexto do módulo atual (`window.CFIS_MODULO_CONTEXTO`). Enquanto `guruWebAppUrl` estiver vazia em `dados/config-cfis.js`, ele opera em **Modo Offline/Demo** (dicas socráticas locais em LaTeX + botão *Copiar*).
+## 4. Visibilidade, Cadeados e Integrações
+- **Ocultar módulos ou unidades:** em `dados/estrutura-fisica.js`, ajuste `visivel: false`.
+- **Cadeados em sala:** clique no cadeado na tela inicial e informe a senha local (configurada via `senhaProfessorB64` em `dados/config-cfis.js`). *Nota: trata-se apenas de trava rápida de UX no cliente, não de segurança de servidor.*
+- **Cache-busting:** atualize `assetVersion` em `dados/config-cfis.js` (e `CACHE_NAME` em `sw.js`) ao publicar novidades.
+- **Integrações Google Apps Script (já configuradas em `dados/config-cfis.js`):**
+  - **Guru (Gemini):** `guruWebAppUrl` (`scripts/cfis-guru-gas.gs`). Se vazio, opera em modo offline/demo.
+  - **Forms & QR-Codes:** `formsWebAppUrl` (`scripts/cfis-forms-gas.gs` — veja [GUIA-FORMS-CFIS.md](GUIA-FORMS-CFIS.md)).
+  - **Google Classroom:** `classroomWebAppUrl` + `classroomGoogleClientId` (`scripts/cfis-classroom-gas.gs` — veja [GUIA-CLASSROOM-CFIS.md](GUIA-CLASSROOM-CFIS.md)), com autenticação real via `id_token` validado no servidor.
 
-Para ativar o Gemini real (via **Interactions API** `v1beta/interactions`) sem expor sua chave no GitHub Pages:
-1. Crie uma chave de API em [Google AI Studio](https://aistudio.google.com/apikey).
-2. Acesse [Google Apps Script](https://script.google.com), crie um novo projeto e cole `scripts/cfis-guru-gas.gs`.
-3. Em **Configurações do Projeto → Propriedades do script**, adicione:
-   - `GEMINI_API_KEY = sua_chave_aqui`
-   - *(Opcional)* `GEMINI_MODEL = gemini-3.6-flash` (o padrão já configurado é `gemini-3.5-flash-lite`, rápido e econômico para uso em sala).
-4. Clique em **Implantar → Nova implantação → Tipo: App da Web** (*Executar como: Eu*; *Acesso: Qualquer pessoa*).
-5. Teste abrindo a URL `/exec` gerada diretamente no navegador — ela deve retornar:
-   ```json
-   {"ok":true,"servico":"CFIS Guru (Gemini)","modelo":"gemini-3.5-flash-lite","configurado":true}
-   ```
-6. Cole a URL `/exec` em `dados/config-cfis.js`:
-   ```js
-   guruWebAppUrl: 'https://script.google.com/macros/s/SEU_ID/exec',
-   ```
-
-## 5. Como Implantar a Automação "+ Nova Turma" (Google Apps Script)
-Enquanto `formsWebAppUrl` estiver vazio (`''`) em `dados/config-cfis.js`, o portal opera em **Modo Demonstração Local** (gera QR Code válido e gráficos simulados em tempo real para teste imediato).
-
-Para conectar ao seu Google Drive e Google Forms reais:
-1. Crie um Google Forms-modelo para cada tipo desejado (ex.: *Raio-X da Turma*, *Diagnóstica Inicial*, *Feedback de Aula*, *Autoavaliação Bimestral*).
-2. Copie o **ID** de cada formulário da URL (trecho entre `/d/` e `/edit`).
-3. Abra `scripts/cfis-forms-gas.gs` e preencha o objeto `TEMPLATE_FORMS_MAP` (e, opcionalmente, `PASTA_DESTINO_ID`).
-4. Acesse [Google Apps Script](https://script.google.com), crie um novo projeto e cole o conteúdo de `scripts/cfis-forms-gas.gs`.
-5. Clique em **Implantar → Nova implantação → Tipo: App da Web**:
-   - **Executar como:** Eu
-   - **Quem tem acesso:** Qualquer pessoa
-6. Autorize as permissões do Google Drive e Forms quando solicitado.
-7. Copie a URL gerada (terminada em `/exec`) e cole em `dados/config-cfis.js`:
-   ```js
-   formsWebAppUrl: 'https://script.google.com/macros/s/SEU_ID/exec',
-   ```
-
-O script cria cópias nomeadas no padrão `CFIS • [Tipo] • [Turma] • [Ano] • [Campus]` via `doPost` e retorna as respostas agregadas em JSON via `doGet?formId=...` para atualização automática a cada 10s.
+## 5. Regra de Sincronização com `CFIS2`
+Toda mudança **estrutural** em `CFIS` deve ser replicada em `/Users/pedrobrasil/ANTGRVT/CFIS2`, preservando a paleta índigo (`#243E6E`), títulos, namespaces (`cfis2_`) e conteúdos específicos de Física II (veja `AGENTS.md`).

@@ -735,15 +735,21 @@
     var btnArq = card.querySelector('[data-acao="arquivar"]');
     if (btnArq) {
       btnArq.addEventListener('click', function () {
-        if (!window.confirm('Arquivar a turma "' + (t.secao || t.nome) + '" no Google Classroom?')) return;
-        btnArq.disabled = true;
-        chamarApi({ acao: 'arquivar_turma', courseId: String(t.courseId) })
-          .then(function (r) {
-            if (!r.ok) throw new Error(r.erro || 'Erro ao arquivar.');
-            avisar('Turma arquivada.');
-            return carregarEstado();
-          })
-          .catch(function (e) { avisar('Erro: ' + e.message); btnArq.disabled = false; });
+        var msg = 'Arquivar a turma "' + (t.secao || t.nome) + '" no Google Classroom?';
+        var confirmarFn = (window.CFIS && window.CFIS.confirmar)
+          ? window.CFIS.confirmar(msg, { titulo: 'Arquivar turma', confirmarTexto: 'Arquivar', perigoso: true })
+          : Promise.resolve(window.confirm(msg));
+        confirmarFn.then(function (ok) {
+          if (!ok) return;
+          btnArq.disabled = true;
+          chamarApi({ acao: 'arquivar_turma', courseId: String(t.courseId) })
+            .then(function (r) {
+              if (!r.ok) throw new Error(r.erro || 'Erro ao arquivar.');
+              avisar('Turma arquivada.');
+              return carregarEstado();
+            })
+            .catch(function (e) { avisar('Erro: ' + e.message); btnArq.disabled = false; });
+        });
       });
     }
     return card;
@@ -1076,16 +1082,22 @@
 
       card.querySelector('[data-acao="editar"]').addEventListener('click', function () { abrirEdicao(p); });
       card.querySelector('[data-acao="excluir"]').addEventListener('click', function (ev) {
-        if (!window.confirm('Remover "' + p.titulo + '" da turma ' + p.turmaNome + ' no Google Classroom?')) return;
         var b = ev.currentTarget;
-        b.disabled = true;
-        chamarApi({ acao: 'excluir_publicacao', pubId: String(p.pubId) })
-          .then(function (r) {
-            if (!r.ok) throw new Error(r.erro || 'Erro ao excluir.');
-            avisar('Publicação removida.');
-            return carregarEstado();
-          })
-          .catch(function (e) { avisar('Erro: ' + e.message); b.disabled = false; });
+        var msg = 'Remover "' + p.titulo + '" da turma ' + p.turmaNome + ' no Google Classroom?';
+        var confirmarFn = (window.CFIS && window.CFIS.confirmar)
+          ? window.CFIS.confirmar(msg, { titulo: 'Remover publicação', confirmarTexto: 'Remover', perigoso: true })
+          : Promise.resolve(window.confirm(msg));
+        confirmarFn.then(function (ok) {
+          if (!ok) return;
+          b.disabled = true;
+          chamarApi({ acao: 'excluir_publicacao', pubId: String(p.pubId) })
+            .then(function (r) {
+              if (!r.ok) throw new Error(r.erro || 'Erro ao excluir.');
+              avisar('Publicação removida.');
+              return carregarEstado();
+            })
+            .catch(function (e) { avisar('Erro: ' + e.message); b.disabled = false; });
+        });
       });
 
       cont.appendChild(card);

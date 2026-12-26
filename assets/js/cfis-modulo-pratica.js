@@ -129,6 +129,7 @@
         var tot = (D.banco || []).filter(function (b) { return !!feitos[b.id]; }).length;
         var prog = document.getElementById('banco-progresso');
         if (prog) prog.textContent = tot + ' / ' + D.banco.length + ' concluídos';
+        document.dispatchEvent(new CustomEvent('cfis:progresso-atualizado', { detail: { storageKey: chaveFeitos, feitos: tot } }));
       });
     }
 

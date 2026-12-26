@@ -4139,6 +4139,16 @@ body.em-projetor-bancada .bancada-slide.slide-atual .bw-vote-input {
   justify-content: center;
   padding: 1.25rem;
 }
+
+#modal-eleicao-fundo {
+  z-index: 2600;
+  background: #F1F5F9;
+  backdrop-filter: none;
+}
+
+#modal-auth-prof-fundo {
+  z-index: 3000;
+}
 .bancada-poslab-caixa {
   width: 100%;
   max-width: 980px;
@@ -4613,6 +4623,74 @@ body.modo-projetor[data-pagina="aula-inaugural.html"] .aula-ex-grid .callout .te
 }
 
 /* =========================================================================
+   BOTÃO "SAIBA MAIS" NO TOPO DIREITO DOS SLIDES DE CONCEITOS
+   ========================================================================= */
+.conceito-slide-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.conceito-slide-topo .kicker {
+  margin-bottom: 0;
+}
+
+.btn-saiba-mais {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background-color: var(--green);
+  color: #FFFFFF;
+  border: 1px solid var(--green-hover);
+  border-radius: 999px;
+  padding: 0.38rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.22);
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  flex-shrink: 0;
+}
+
+.btn-saiba-mais:hover {
+  background-color: var(--green-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(21, 128, 61, 0.28);
+}
+
+.btn-saiba-mais:focus-visible {
+  outline: 3px solid var(--green-border);
+  outline-offset: 2px;
+}
+
+.btn-saiba-mais svg {
+  flex-shrink: 0;
+}
+
+body.modo-projetor .btn-saiba-mais,
+:fullscreen .btn-saiba-mais,
+:-webkit-full-screen .btn-saiba-mais {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .conceito-slide-topo {
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+  .btn-saiba-mais {
+    padding: 0.34rem 0.78rem;
+    font-size: 0.79rem;
+  }
+}
+
+/* =========================================================================
    GOOGLE CLASSROOM HUB (PAINEL DOCENTE HÍBRIDO)
    ========================================================================= */
 .gclass-modal {
@@ -4778,5 +4856,233 @@ body.modo-projetor[data-pagina="aula-inaugural.html"] .aula-ex-grid .callout .te
   .gclass-input-acao {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* =========================================================================
+   BUSCA GLOBAL RÁPIDA (Ctrl+K), CONFIRMAÇÃO, PROGRESSO E EXPORT PNG
+   ========================================================================= */
+.busca-kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.08rem 0.34rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-sec);
+  margin-left: 0.12rem;
+}
+
+.topbar-btn-busca {
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .busca-kbd {
+    display: none;
+  }
+}
+
+.modal-busca-caixa {
+  max-width: 620px;
+  width: 94vw;
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.busca-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--primary);
+}
+
+#busca-global-input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+
+.busca-lista {
+  max-height: 55vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.45rem;
+  gap: 0.25rem;
+}
+
+.busca-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.62rem 0.78rem;
+  border-radius: 9px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid transparent;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.busca-item:hover,
+.busca-item.ativo {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.busca-item-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.busca-item-titulo {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--primary);
+}
+
+.busca-item-desc {
+  font-size: 0.79rem;
+  color: var(--text-sec);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.busca-vazio {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--text-sec);
+  font-size: 0.88rem;
+}
+
+.busca-rodape {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 0.74rem;
+  color: var(--text-sec);
+}
+
+.busca-rodape kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  margin-right: 0.18rem;
+}
+
+.modal-confirmar-caixa {
+  max-width: 460px;
+}
+
+.modal-confirmar-msg {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.modal-confirmar-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.btn-danger {
+  background: var(--red, #B91C1C);
+  color: #FFFFFF;
+  border: 1px solid var(--red, #B91C1C);
+}
+
+.btn-danger:hover {
+  filter: brightness(0.92);
+}
+
+#modal-confirmar-fundo {
+  z-index: 3200;
+}
+
+#modal-busca-fundo {
+  z-index: 2900;
+}
+
+.mod-progresso-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.mod-progresso-barra {
+  flex: 1;
+  height: 5px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mod-progresso-fill {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.mod-progresso-txt {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--green-hover);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  min-width: 2.3rem;
+  text-align: right;
+}
+
+.sim-png-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.4rem;
+}
+
+.btn-export-png {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+}
+
+.slide-destaque-retorno {
+  animation: cfisSlidePulse 1.6s ease;
+}
+
+@keyframes cfisSlidePulse {
+  0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.35); }
+  45% { box-shadow: 0 0 0 6px rgba(21, 128, 61, 0.14); }
+  100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+}
+
+@media print {
+  .sim-png-bar,
+  .topbar-btn-busca,
+  #modal-busca-fundo,
+  #modal-confirmar-fundo {
+    display: none !important;
   }
 }

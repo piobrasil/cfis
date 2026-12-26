@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""
+Validador automatizado da CFIS (e CFIS2).
+Verifica:
+  1. Sintaxe JavaScript (node --check)
+  2. Links/assets locais quebrados, IDs duplicados, img sem alt, target=_blank sem noopener
+  3. Alinhamento 1:1 entre slides .conceito-slide e tópicos t1..tN em dados/saiba-mais/
+  4. Integridade dos bancos de questões e chamadas de marca d'água nos simuladores
+  5. Paridade estrutural opcional com o projeto irmão (--parity ../CFIS2)
+"""
+import argparse
+import glob
+import os
+import re
+import subprocess
+import sys
+
+
+def check_js_syntax(root):
+    errors = []
+    js_files = sorted(
+        glob.glob(os.path.join(root, 'assets', 'js', '*.js'))
+        + glob.glob(os.path.join(root, 'dados', '*.js'))
+        + glob.glob(os.path.join(root, 'dados', 'saiba-mais', '*.js'))
+        + glob.glob(os.path.join(root, 'sw.js'))
+    )
+    for f in js_files:
+        proc = subprocess.run(['node', '--check', f], capture_output=True, text=True)
+        if proc.returncode != 0:
+            errors.append(f'JS syntax error in {os.path.relpath(f, root)}: {proc.stderr.strip()}')
+    return len(js_files), errors
+
+
+def check_html(root):
+    errors = []
+    html_files = sorted(
+        glob.glob(os.path.join(root, '*.html'))
+        + glob.glob(os.path.join(root, 'modulos', '*.html'))
+    )
+    for hf in html_files:
+        rel = os.path.relpath(hf, root)
+        base = os.path.dirname(hf)
+        txt = open(hf, encoding='utf-8').read()
+
+        for m in re.finditer(r'(?:src|href)=["\']([^"\'#]+)["\']', txt):
+            url = m.group(1).strip()
+            if not url or url.startswith(('mailto:', 'tel:', 'javascript:', 'data:', 'http://', 'https://', '//')):
+                continue
+            clean = url.split('?')[0]
+            if '${' in clean or "'+" in clean or '"+' in clean:
+                continue
+            target = os.path.normpath(os.path.join(base, clean))
+            if not os.path.exists(target):
+                errors.append(f'Missing ref in {rel}: {url}')
+
+        no_script = re.sub(r'<script\b[^>]*>.*?</script>', '', txt, flags=re.S | re.I)
+        ids = re.findall(r'\bid=["\']([^"\']+)["\']', no_script)
+        seen = {}
+        for i in ids:
+            seen[i] = seen.get(i, 0) + 1
+        for k, v in seen.items():
+            if v > 1:
+                errors.append(f'Duplicate ID "{k}" in {rel} ({v}x)')
+
+        for m in re.finditer(r'<img\b[^>]*>', no_script, flags=re.I):
+            if 'alt=' not in m.group(0).lower():
+                errors.append(f'Image missing alt in {rel}: {m.group(0)[:60]}')
+
+        for m in re.finditer(r'<a\b[^>]*target=["\']_blank["\'][^>]*>', no_script, flags=re.I):
+            if 'noopener' not in m.group(0).lower():
+                errors.append(f'target=_blank without noopener in {rel}: {m.group(0)[:60]}')
+
+    return len(html_files), errors
+
+
+def check_modules(root):
+    errors = []
+    warnings = []
+    mod_files = sorted(glob.glob(os.path.join(root, 'modulos', 'm*.html')))
+    for mf in mod_files:
+        name = os.path.basename(mf)
+        m = re.match(r'^(m\d+)-', name)
+        if not m:
+            continue
+        mid = m.group(1)
+        txt = open(mf, encoding='utf-8').read()
+
+        panel = re.search(r'<section[^>]*data-panel=["\']conceito["\'][^>]*>(.*?)</section>', txt, re.S)
+        n_slides = len(re.findall(r'class=["\'][^"\']*\bconceito-slide\b', panel.group(1))) if panel else 0
+
+        sm_file = os.path.join(root, 'dados', 'saiba-mais', f'{mid}.js')
+        if os.path.exists(sm_file):
+            sm_txt = open(sm_file, encoding='utf-8').read()
+            sm_ids = re.findall(r'\bid\s*:\s*[\'"](t\d+)[\'"]', sm_txt)
+            expected = [f't{k}' for k in range(1, n_slides + 1)]
+            if sm_ids != expected:
+                errors.append(f'{mid.upper()} Saiba Mais mismatch: expected {expected}, found {sm_ids}')
+            if '<svg' not in sm_txt:
+                warnings.append(f'{mid.upper()} Saiba Mais has no inline SVG illustrations')
+        else:
+            warnings.append(f'{mid.upper()} missing dados/saiba-mais/{mid}.js')
+
+        q_file = os.path.join(root, 'dados', f'{mid}-questoes.js')
+        if not os.path.exists(q_file):
+            errors.append(f'{mid.upper()} missing dados/{mid}-questoes.js')
+
+        lab_file = os.path.join(root, 'assets', 'js', f'{mid}-labs.js')
+        if os.path.exists(lab_file):
+            ltxt = open(lab_file, encoding='utf-8').read()
+            if 'desenharMarcaDagua' not in ltxt:
+                errors.append(f'{mid.upper()} lab missing desenharMarcaDagua call')
+        else:
+            warnings.append(f'{mid.upper()} missing assets/js/{mid}-labs.js')
+
+        if 'cfis-modulo-pratica.js' not in txt:
+            warnings.append(f'{mid.upper()} ({name}) does not reuse cfis-modulo-pratica.js')
+
+    return len(mod_files), errors, warnings
+
+
+def check_parity(root, other_root):
+    shared = [
+        'assets/css/cfis.css',
+        'assets/css/saiba-mais.css',
+        'assets/js/cfis-core.js',
+        'assets/js/cfis-classroom.js',
+        'assets/js/cfis-eleicao.js',
+        'assets/js/cfis-guru.js',
+        'assets/js/cfis-modulo-pratica.js',
+        'assets/js/cfis-turmas.js',
+        'assets/js/saiba-mais.js',
+        'saiba-mais.html',
+        'votar.html',
+        'manifest.json',
+        'sw.js',
+        'tools/check-cfis.py',
+    ]
+    missing = []
+    diffs = []
+    for s in shared:
+        p1 = os.path.join(root, s)
+        p2 = os.path.join(other_root, s)
+        if os.path.exists(p1) and not os.path.exists(p2):
+            missing.append(s)
+        elif os.path.exists(p1) and os.path.exists(p2):
+            l1 = len(open(p1, encoding='utf-8', errors='replace').readlines())
+            l2 = len(open(p2, encoding='utf-8', errors='replace').readlines())
+            if abs(l1 - l2) > 0:
+                diffs.append(f'{s} (base={l1}L, other={l2}L)')
+    return missing, diffs
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Validador automatizado da CFIS')
+    parser.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    parser.add_argument('--parity', default='', help='Caminho para o projeto irmão CFIS2')
+    args = parser.parse_args()
+
+    root = os.path.abspath(args.root)
+    print(f'Validando: {root}')
+
+    n_js, js_err = check_js_syntax(root)
+    print(f'  JS verificados: {n_js} | erros: {len(js_err)}')
+
+    n_html, html_err = check_html(root)
+    print(f'  HTML verificados: {n_html} | erros: {len(html_err)}')
+
+    n_mod, mod_err, mod_warn = check_modules(root)
+    print(f'  Módulos verificados: {n_mod} | erros: {len(mod_err)} | avisos: {len(mod_warn)}')
+
+    all_errors = js_err + html_err + mod_err
+    for e in all_errors:
+        print(f'  [ERRO] {e}')
+    for w in mod_warn:
+        print(f'  [AVISO] {w}')
+
+    if args.parity:
+        other = os.path.abspath(args.parity)
+        print(f'\nParidade estrutural com: {other}')
+        miss, diffs = check_parity(root, other)
+        for m in miss:
+            print(f'  [FALTANDO NO IRMÃO] {m}')
+        for d in diffs:
+            print(f'  [LINHAS DIFERENTES] {d}')
+        if not miss and not diffs:
+            print('  Paridade estrutural 100% alinhada.')
+
+    if all_errors:
+        sys.exit(1)
+    print('\nOK — todas as verificações obrigatórias passaram.')
+
+
+if __name__ == '__main__':
+    main()

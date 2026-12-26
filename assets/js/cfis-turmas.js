@@ -562,44 +562,49 @@
     var msg = turma.modoDemo
       ? 'Remover este formulário de demonstração da lista?\n\n' + turma.titulo
       : 'Excluir este formulário?\n\n' + turma.titulo + '\n\nEle será movido para a Lixeira do Google Drive (reversível por 30 dias) e removido da lista.';
-    if (!window.confirm(msg)) return;
+    var confirmarFn = (window.CFIS && window.CFIS.confirmar)
+      ? window.CFIS.confirmar(msg, { titulo: 'Excluir formulário', confirmarTexto: 'Excluir', perigoso: true })
+      : Promise.resolve(window.confirm(msg));
+    confirmarFn.then(function (ok) {
+      if (!ok) return;
 
-    var urlApp = getWebAppUrl();
-    if (turma.modoDemo || !urlApp) {
-      removerDaListaLocal(turma.formId);
-      if (window.CFIS) window.CFIS.mostrarAviso('Formulário removido da lista.');
-      return;
-    }
-
-    if (btnEl) {
-      btnEl.disabled = true;
-      btnEl.textContent = '...';
-    }
-
-    fetch(urlApp, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ acao: 'excluir', formId: turma.formId })
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (resp) {
-        if (!resp || !resp.ok) {
-          throw new Error((resp && resp.erro) || 'Não foi possível excluir no Drive.');
-        }
+      var urlApp = getWebAppUrl();
+      if (turma.modoDemo || !urlApp) {
         removerDaListaLocal(turma.formId);
-        if (window.CFIS) window.CFIS.mostrarAviso('Movido para a Lixeira do Drive e removido da lista.');
+        if (window.CFIS) window.CFIS.mostrarAviso('Formulário removido da lista.');
+        return;
+      }
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = '...';
+      }
+
+      fetch(urlApp, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ acao: 'excluir', formId: turma.formId })
       })
-      .catch(function (err) {
-        var textoErro = String(err && err.message ? err.message : err);
-        if (textoErro.indexOf('Informe turma, ano e campus') !== -1) {
-          textoErro = 'Atualize o Apps Script para a nova versão de cfis-forms-gas.gs para ativar a exclusão no Drive.';
-        }
-        if (window.CFIS) window.CFIS.mostrarAviso('Erro ao excluir: ' + textoErro);
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.textContent = 'Excluir';
-        }
-      });
+        .then(function (r) { return r.json(); })
+        .then(function (resp) {
+          if (!resp || !resp.ok) {
+            throw new Error((resp && resp.erro) || 'Não foi possível excluir no Drive.');
+          }
+          removerDaListaLocal(turma.formId);
+          if (window.CFIS) window.CFIS.mostrarAviso('Movido para a Lixeira do Drive e removido da lista.');
+        })
+        .catch(function (err) {
+          var textoErro = String(err && err.message ? err.message : err);
+          if (textoErro.indexOf('Informe turma, ano e campus') !== -1) {
+            textoErro = 'Atualize o Apps Script para a nova versão de cfis-forms-gas.gs para ativar a exclusão no Drive.';
+          }
+          if (window.CFIS) window.CFIS.mostrarAviso('Erro ao excluir: ' + textoErro);
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = 'Excluir';
+          }
+        });
+    });
   }
 
   function aplicarTextoLink(turma) {

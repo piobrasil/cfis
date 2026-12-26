@@ -1,0 +1,20 @@
+{
+  "name": "CFIS — Central de Física",
+  "short_name": "CFIS",
+  "description": "Portal digital interativo de Física Teórica e Experimental para Engenharia — Prof. Dr. Pedro Ivo Brasil.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#00526B",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

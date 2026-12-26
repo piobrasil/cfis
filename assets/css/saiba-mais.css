@@ -1,0 +1,766 @@
+/* =========================================================================
+   CFIS — Página Dedicada "Saiba Mais" (Guia Expandido do Módulo)
+   100% Offline • Compatível com impressão/PDF (@media print)
+   ========================================================================= */
+
+#sm-link-voltar-topo {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary-hover);
+  box-shadow: 0 2px 6px rgba(0, 82, 107, 0.22);
+}
+
+#sm-link-voltar-topo:hover {
+  background-color: var(--primary-hover);
+  color: #FFFFFF;
+  border-color: var(--primary-hover);
+}
+
+#sm-link-voltar-topo:focus-visible {
+  outline: 3px solid var(--primary-border);
+  outline-offset: 2px;
+}
+
+.sm-hero {
+  background-color: var(--bg-card);
+  border: 1px solid var(--green-border);
+  border-top: 5px solid var(--green);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.9rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.sm-hero-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--green-soft);
+  color: var(--green-hover);
+  border: 1px solid var(--green-border);
+  border-radius: 999px;
+  padding: 0.25rem 0.78rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sm-hero-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.sm-titulo {
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.22;
+}
+
+.sm-subtitulo {
+  font-size: 1rem;
+  color: var(--text-sec);
+  max-width: 72ch;
+}
+
+.sm-dica-leitura {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 0.2rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.84rem;
+  color: var(--text-sec);
+}
+
+.sm-dica-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.16rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Layout 2 colunas: sumário lateral fixo + leitura confortável */
+.sm-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.sm-toc {
+  position: sticky;
+  top: calc(var(--header-h) + 1.1rem);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.sm-toc-titulo {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.sm-toc-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.sm-toc-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.46rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-sec);
+  text-decoration: none;
+  line-height: 1.3;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.sm-toc-link:hover {
+  background: var(--bg-subtle);
+  color: var(--primary);
+}
+
+.sm-toc-link.ativo {
+  background: var(--green-soft);
+  color: var(--green-hover);
+  font-weight: 700;
+}
+
+.sm-toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-sec);
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sm-toc-link.ativo .sm-toc-num {
+  background: var(--green);
+  color: #FFFFFF;
+}
+
+.sm-toc-sep {
+  border-top: 1px solid var(--border);
+  margin: 0.6rem 0;
+}
+
+.sm-toc-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sm-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+  min-width: 0;
+}
+
+/* Card de cada tópico expandido */
+.sm-topico {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem 1.85rem;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.sm-topico-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sm-topico-titulo {
+  font-size: clamp(1.22rem, 2vw, 1.5rem);
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.25;
+  margin-top: 0.2rem;
+}
+
+.sm-voltar-slide {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 999px;
+  padding: 0.3rem 0.72rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sm-voltar-slide:hover {
+  background: #DDEEF4;
+}
+
+/* Blocos internos */
+.sm-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sm-bloco-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.sm-bloco-titulo .sm-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.sm-resumo {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.1rem;
+  color: #14532D;
+  font-size: 0.98rem;
+  line-height: 1.62;
+}
+
+.sm-resumo strong {
+  color: #14532D;
+}
+
+.sm-intro {
+  font-size: 0.97rem;
+  color: var(--text-main);
+  line-height: 1.68;
+}
+
+.sm-intro p + p {
+  margin-top: 0.55rem;
+}
+
+/* Ponte Matemática */
+.sm-ponte {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.sm-ponte ul {
+  margin: 0.45rem 0 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+}
+
+/* Ilustração SVG */
+.sm-figura {
+  background: #F8FAFC;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sm-figura svg {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  display: block;
+}
+
+.sm-figura-legenda {
+  font-size: 0.85rem;
+  color: var(--text-sec);
+  text-align: center;
+  font-weight: 600;
+  max-width: 68ch;
+}
+
+/* Dedução passo a passo */
+.sm-deducao {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.sm-deducao > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.82rem 1.05rem;
+  background: var(--bg-subtle);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  user-select: none;
+}
+
+.sm-deducao > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sm-deducao > summary::after {
+  content: '▾';
+  font-size: 0.95rem;
+  transition: transform 0.16s ease;
+}
+
+.sm-deducao:not([open]) > summary::after {
+  transform: rotate(-90deg);
+}
+
+.sm-deducao-corpo {
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sm-passo {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.sm-passo:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.sm-passo-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sm-passo-tit {
+  font-weight: 800;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.sm-passo-eq {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.48rem 0.75rem;
+  margin: 0.3rem 0;
+  overflow-x: auto;
+}
+
+.sm-passo-exp {
+  font-size: 0.9rem;
+  color: var(--text-sec);
+  line-height: 1.56;
+}
+
+/* Aplicações na Engenharia */
+.sm-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.sm-app-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.88rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sm-app-card strong {
+  color: var(--primary);
+  font-size: 0.93rem;
+}
+
+.sm-app-card p {
+  font-size: 0.88rem;
+  color: var(--text-sec);
+  line-height: 1.54;
+}
+
+/* Checagem dimensional / Significado dos símbolos */
+.sm-simbolos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.65rem;
+}
+
+.sm-simbolo-card {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.62rem 0.78rem;
+  font-size: 0.86rem;
+}
+
+.sm-simbolo-card .sm-simb-eq {
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.15rem;
+}
+
+/* Detalhes Históricos */
+.sm-historia {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.08rem;
+  font-size: 0.92rem;
+  color: #78350F;
+  line-height: 1.6;
+}
+
+/* Onde a maioria trava (Erros comuns) */
+.sm-erros {
+  background: var(--red-soft);
+  border: 1px solid var(--red-border);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.08rem;
+  font-size: 0.91rem;
+  color: #7F1D1D;
+}
+
+.sm-erros ul {
+  margin: 0.45rem 0 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Referências */
+.sm-refs {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.sm-refs-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.sm-refs-item {
+  padding: 0.65rem 0.85rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.sm-refs-item strong {
+  color: var(--primary);
+}
+
+.sm-refs-nota {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-sec);
+  margin-top: 0.2rem;
+}
+
+/* Responsividade */
+@media (max-width: 960px) {
+  .sm-layout {
+    grid-template-columns: 1fr;
+  }
+  .sm-toc {
+    position: static;
+  }
+  .sm-toc-lista {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .sm-toc-link {
+    background: var(--bg-subtle);
+    padding: 0.36rem 0.62rem;
+    font-size: 0.8rem;
+  }
+  .sm-toc-acoes {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 680px) {
+  .sm-hero,
+  .sm-topico,
+  .sm-refs {
+    padding: 1.15rem 1rem;
+  }
+  .sm-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .sm-passo {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+}
+
+/* Impressão limpa em PDF / apostila */
+@media print {
+  .topbar,
+  .gaveta,
+  .gaveta-fundo,
+  .sm-toc,
+  .sm-hero-acoes,
+  .sm-voltar-slide,
+  .sm-btn-revisado,
+  .btn-copiar-latex,
+  footer,
+  #aviso-flutuante {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    font-size: 10.5pt;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .sm-layout {
+    display: block !important;
+  }
+  .sm-hero,
+  .sm-topico,
+  .sm-refs {
+    box-shadow: none !important;
+    border-color: #CBD5E1 !important;
+    break-inside: auto;
+    margin-bottom: 14pt;
+    padding: 12pt 14pt;
+  }
+  .sm-figura,
+  .sm-passo,
+  .sm-app-card,
+  .sm-resumo,
+  .sm-ponte,
+  .sm-historia,
+  .sm-erros {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .sm-topico {
+    page-break-before: auto;
+  }
+}
+
+/* Botões Copiar LaTeX & Marcar Revisado */
+.sm-topico-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.sm-btn-revisado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-sec);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.sm-btn-revisado:hover {
+  border-color: var(--green-border);
+  color: var(--green-hover);
+}
+
+.sm-btn-revisado.ativo {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green-hover);
+}
+
+.sm-toc-link.revisado .sm-toc-num {
+  background: var(--green-soft);
+  color: var(--green-hover);
+}
+
+.sm-toc-progresso {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--green-hover);
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: 999px;
+  padding: 0.24rem 0.65rem;
+  text-align: center;
+}
+
+.sm-eq-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sm-eq-wrap .sm-passo-eq {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-copiar-latex {
+  flex-shrink: 0;
+  padding: 0.24rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--text-sec);
+  font-size: 0.69rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.btn-copiar-latex:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.btn-copiar-latex.copiado {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green-hover);
+}
+
+.sm-exemplo-box {
+  background: var(--amber-soft, #FFFBEB);
+  border: 1px solid var(--amber-border, #FCD34D);
+  border-left: 4px solid var(--amber, #D97706);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sm-exemplo-enunciado {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.sm-exemplo-solucao {
+  font-size: 0.88rem;
+  color: var(--text-sec);
+  line-height: 1.55;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--amber-border, #FCD34D);
+}
