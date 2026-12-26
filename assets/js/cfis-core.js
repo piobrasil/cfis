@@ -846,7 +846,7 @@
     resumoModulo: function (cod) {
       var k = normModCod(cod);
       var reg = progressoApi.obter(k);
-      var smCfg = SAIBA_MAIS_DISPONIVEIS[k];
+      var smCfg = (typeof SAIBA_MAIS_DISPONIVEIS !== 'undefined' && SAIBA_MAIS_DISPONIVEIS[k]) || null;
       var totalSaiba = smCfg ? smCfg.total : 0;
       var feitosSaiba = Array.isArray(reg.saiba) ? reg.saiba.length : 0;
       var feitosSlides = Array.isArray(reg.slides) ? reg.slides.length : 0;
@@ -2502,8 +2502,18 @@
     injetarBotoesSaibaMais();
     injetarBotoesExportPNG();
     aplicarProgressoNosCards();
+    window.setTimeout(aplicarProgressoNosCards, 0);
     registrarPWA();
     var pagAtual = getPaginaAtual();
+    if (pagAtual === 'index.html' && window.MutationObserver) {
+      var gradeEl = byId('grade-unidades');
+      if (gradeEl) {
+        var obsProg = new MutationObserver(function () {
+          aplicarProgressoNosCards();
+        });
+        obsProg.observe(gradeEl, { childList: true });
+      }
+    }
     if (window.CFIS_ESTRUTURA) injetarRevisaoDinamica(window.CFIS_ESTRUTURA, pagAtual);
     renderizarMath(document.body);
     document.addEventListener('cfis:acesso-atualizado', aplicarProgressoNosCards);

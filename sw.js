@@ -5,7 +5,7 @@
    - Vendor / fontes / imagens / ícones: Cache-First.
    - HTML / CSS / JS / dados: Network-First com fallback para cache offline.
    ========================================================================= */
-const CACHE_NAME = 'cfis-offline-v2026-12-26';
+const CACHE_NAME = 'cfis-offline-v2026-12-26b';
 
 const PRECACHE_URLS = [
   './',
@@ -79,9 +79,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-First para páginas, estilos, scripts e dados (mantém tudo sempre atualizado)
+  // Network-First (sempre revalida com o servidor quando online; fallback offline para cache)
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.ok) {
           const clone = res.clone();

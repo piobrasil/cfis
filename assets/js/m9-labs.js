@@ -191,6 +191,13 @@
       ctx.beginPath(); ctx.arc(cx, cy, rA * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
       const ax = cx + rA * sc * Math.cos(theta), ay = cy - rA * sc * Math.sin(theta);
       const bx = cx + rB * sc * Math.cos(theta), by = cy - rB * sc * Math.sin(theta);
+      // Arco de fase φ(t)
+      const phi = ((theta % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      ctx.strokeStyle = '#00526B'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, -phi, true); ctx.stroke();
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 11px monospace'; ctx.fillText(`φ=${Math.round(phi * 180 / Math.PI)}°`, cx + 28, cy + 12);
+      ctx.fillStyle = '#475569'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`ω = ${fmt(w, 2)} rad/s  •  ${Math.round(f * 60)} rpm`, cx, 382);
+      ctx.textAlign = 'left';
       ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.stroke();
       const vAlen = Math.min(72, Math.max(14, vA * 4.5)), vBlen = Math.min(100, Math.max(18, vB * 4.5));
       arrow(ctx, ax, ay, ax - Math.sin(theta) * vAlen, ay - Math.cos(theta) * vAlen, '#D97706', 3);
@@ -309,16 +316,36 @@
         const xA = 320, xB = tipo === 'engrenagem' ? xA + pxA + pxB + 8 : 650, cy = 200;
         if (tipo === 'correia') {
           const d = xB - xA, th = Math.asin(Math.max(-0.95, Math.min(0.95, (pxA - pxB) / d)));
+          const tx1 = xA + pxA * Math.sin(th), ty1 = cy - pxA * Math.cos(th);
+          const tx2 = xB + pxB * Math.sin(th), ty2 = cy - pxB * Math.cos(th);
+          const bx1 = xA + pxA * Math.sin(th), by1 = cy + pxA * Math.cos(th);
+          const bx2 = xB + pxB * Math.sin(th), by2 = cy + pxB * Math.cos(th);
           ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 4.5; ctx.beginPath();
-          ctx.moveTo(xA + pxA * Math.sin(th), cy - pxA * Math.cos(th)); ctx.lineTo(xB + pxB * Math.sin(th), cy - pxB * Math.cos(th));
-          ctx.moveTo(xA + pxA * Math.sin(th), cy + pxA * Math.cos(th)); ctx.lineTo(xB + pxB * Math.sin(th), cy + pxB * Math.cos(th));
+          ctx.moveTo(tx1, ty1); ctx.lineTo(tx2, ty2);
+          ctx.moveTo(bx1, by1); ctx.lineTo(bx2, by2);
           ctx.stroke();
+          // Marcadores animados na correia (mostram vA = vB)
+          const fase = (angA * pxA * 0.015) % 1;
+          ctx.fillStyle = '#D97706';
+          for (let k = 0; k < 5; k++) {
+            const u = ((k / 5) + fase) % 1;
+            ctx.beginPath(); ctx.arc(tx1 + (tx2 - tx1) * u, ty1 + (ty2 - ty1) * u, 3.2, 0, Math.PI * 2); ctx.fill();
+            const u2 = ((k / 5) - fase + 1) % 1;
+            ctx.beginPath(); ctx.arc(bx1 + (bx2 - bx1) * u2, by1 + (by2 - by1) * u2, 3.2, 0, Math.PI * 2); ctx.fill();
+          }
         }
         drawWheel(xA, cy, pxA, angA, '#D97706', '#FEF3C7', tipo === 'engrenagem');
         drawWheel(xB, cy, pxB, angB, '#00526B', '#E0F2FE', tipo === 'engrenagem');
         ctx.fillStyle = '#B45309'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
         ctx.fillText(`A (${rA}) • ${fA} rpm`, xA, cy + pxA + 28);
-        ctx.fillStyle = '#00526B'; ctx.fillText(`B (${rB}) • ${fmt(fB, 1)} rpm`, xB, cy + pxB + 28); ctx.textAlign = 'left';
+        ctx.fillStyle = '#00526B'; ctx.fillText(`B (${rB}) • ${fmt(fB, 1)} rpm`, xB, cy + pxB + 28);
+        // Cartão de transmissão e torque
+        const torqueGain = rB / rA;
+        ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
+        ctx.fillRect(28, 22, 290, 74); ctx.strokeRect(28, 22, 290, 74);
+        ctx.fillStyle = '#00526B'; ctx.font = 'bold 12.5px monospace';
+        ctx.fillText(`Razão: 1 : ${fmt(rB / rA, 2)}  (${fmt(fB / fA, 2)}× rpm)`, 42, 48);
+        ctx.fillStyle = '#15803D'; ctx.fillText(`Torque B/A ≈ ${fmt(torqueGain, 2)}×`, 42, 74);
       }
       wm(ctx, W, H);
       requestAnimationFrame(draw);
@@ -386,12 +413,21 @@
       for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r1 * 0.68, Math.sin(a) * r1 * 0.68); ctx.stroke(); }
       ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(r1 * 0.84, 0, 6, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
-      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5; ctx.fillRect(540, 74, 360, 200); ctx.strokeRect(540, 74, 360, 200);
-      ctx.fillStyle = '#475569'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('VELOCÍMETRO (lê ω do eixo)', 564, 106);
-      ctx.fillStyle = '#00526B'; ctx.font = 'bold 34px monospace'; ctx.fillText(`${vi} km/h`, 564, 146);
-      ctx.fillStyle = '#475569'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('VELOCIDADE REAL (v = ω · R)', 564, 186);
-      ctx.fillStyle = vms > 150 ? '#B91C1C' : '#D97706'; ctx.font = 'bold 34px monospace'; ctx.fillText(`${fmt(vr, 1)} km/h`, 564, 226);
-      ctx.fillStyle = '#1E293B'; ctx.font = 'bold 12px monospace'; ctx.fillText(`Periferia = ${fmt(vms, 1)} m/s`, 564, 254);
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5; ctx.fillRect(520, 56, 400, 240); ctx.strokeRect(520, 56, 400, 240);
+      ctx.fillStyle = '#475569'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('VELOCÍMETRO (lê ω do eixo)', 546, 88);
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 34px monospace'; ctx.fillText(`${vi} km/h`, 546, 128);
+      ctx.fillStyle = '#475569'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('VELOCIDADE REAL (v = ω · R)', 546, 166);
+      ctx.fillStyle = vms > 150 ? '#B91C1C' : '#D97706'; ctx.font = 'bold 34px monospace'; ctx.fillText(`${fmt(vr, 1)} km/h`, 546, 206);
+      // Barra de desvio percentual (erro do radar)
+      const deltaKm = vr - vi;
+      const eBarX = 546, eBarY = 226, eBarW = 340, eBarH = 16;
+      ctx.fillStyle = '#E2E8F0'; ctx.fillRect(eBarX, eBarY, eBarW, eBarH);
+      const mid = eBarX + eBarW / 2, fillW = Math.max(-eBarW / 2, Math.min(eBarW / 2, (err / 40) * (eBarW / 2)));
+      ctx.fillStyle = Math.abs(err) < 0.5 ? '#15803D' : (err > 0 ? '#DC2626' : '#0284C7');
+      ctx.fillRect(fillW >= 0 ? mid : mid + fillW, eBarY, Math.abs(fillW), eBarH);
+      ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mid, eBarY - 3); ctx.lineTo(mid, eBarY + eBarH + 3); ctx.stroke();
+      ctx.fillStyle = '#1E293B'; ctx.font = 'bold 12px monospace';
+      ctx.fillText(`Desvio: ${deltaKm >= 0 ? '+' : ''}${fmt(deltaKm, 1)} km/h (${err >= 0 ? '+' : ''}${fmt(err, 1)}%)  •  ${fmt(vms, 1)} m/s`, 546, 272);
       wm(ctx, W, H);
       requestAnimationFrame(draw);
     }

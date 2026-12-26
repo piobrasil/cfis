@@ -143,7 +143,25 @@
   function initLabBlocos() {
     const cv = el('cv-blocos'); if (!cv) return;
     const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
-    let running = false, x = 0, v = 0, last = performance.now(), pts = 0, curDes = null;
+    let running = false, x = 0, v = 0, pullSide = 'B', last = performance.now(), pts = 0, curDes = null;
+    // Botão dinâmico para inverter o lado da força F (puxar B vs puxar A)
+    const pane = document.querySelector('[data-lab-pane="blocos"]');
+    const pieceGrp = pane && pane.querySelector('.lab-piece-group');
+    let btnInv = el('bl-inv-lado');
+    if (pieceGrp && !btnInv) {
+      btnInv = document.createElement('button');
+      btnInv.type = 'button';
+      btnInv.id = 'bl-inv-lado';
+      btnInv.className = 'lab-chip amber';
+      btnInv.textContent = '⇄ Puxar lado B';
+      btnInv.title = 'Alterna entre aplicar F no bloco B ou no bloco A';
+      btnInv.addEventListener('click', () => {
+        pullSide = pullSide === 'B' ? 'A' : 'B';
+        btnInv.textContent = pullSide === 'B' ? '⇄ Puxar lado B' : '⇄ Puxar lado A';
+        x = 0; v = 0;
+      });
+      pieceGrp.appendChild(btnInv);
+    }
     document.querySelectorAll('[data-bl-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-bl-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
       const isD = btn.dataset.blMode === 'desafio'; el('bl-des-box').style.display = isD ? 'block' : 'none';
@@ -178,32 +196,87 @@
     function draw(now) {
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const mA = +el('bl-ma').value, mB = +el('bl-mb').value, F = +el('bl-f').value;
-      const a = F / (mA + mB), T = mA * a;
-      if (running) { v += a * dt * 1.4; x += v * dt * 20; if (x > 460) { x = 0; v = 0; } }
+      const a = F / (mA + mB), mArrastada = pullSide === 'B' ? mA : mB, T = mArrastada * a;
+      if (running) {
+        const dir = pullSide === 'B' ? 1 : -1;
+        v += a * dt * 1.4;
+        x += dir * v * dt * 20;
+        if (x > 260 || x < -40) { x = 0; v = 0; }
+      }
       el('bl-ma-val').textContent = `${mA} kg`; el('bl-mb-val').textContent = `${mB} kg`; el('bl-f-val').textContent = `${F} N`;
       el('bl-out-a').textContent = `${fmt(a, 2)} m/s²`; el('bl-out-t').textContent = `${fmt(T, 1)} N`;
-      el('bl-out-v').textContent = `${fmt(v, 1)} m/s`; el('bl-out-fr').textContent = `${fmt(100 * mA / (mA + mB), 1)}%`;
+      el('bl-out-v').textContent = `${fmt(v, 1)} m/s`; el('bl-out-fr').textContent = `${fmt(100 * mArrastada / (mA + mB), 1)}%`;
 
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H); grid(ctx, W, H);
-      ctx.fillStyle = '#CBD5E1'; ctx.fillRect(0, 290, W, 110);
-      ctx.strokeStyle = '#334155'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 290); ctx.lineTo(W, 290); ctx.stroke();
-      const wA = 70 + mA * 1.5, hA = 60 + mA * 0.9, wB = 70 + mB * 1.5, hB = 60 + mB * 0.9;
-      const xA = 70 + x, xB = xA + wA + 90;
-      ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xA + wA, 250); ctx.lineTo(xB, 250); ctx.stroke();
+      // Piso com hachuras de superfície lisa
+      ctx.fillStyle = '#E2E8F0'; ctx.fillRect(0, 298, 600, 102);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 298); ctx.lineTo(600, 298); ctx.stroke();
+      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.5;
+      for (let hx = 10; hx < 595; hx += 20) { ctx.beginPath(); ctx.moveTo(hx, 298); ctx.lineTo(hx - 10, 310); ctx.stroke(); }
+
+      const wA = 64 + mA * 1.35, hA = 56 + mA * 0.85, wB = 64 + mB * 1.35, hB = 56 + mB * 0.85;
+      const xA = Math.max(40, Math.min(340, 110 + x)), xB = xA + wA + 76;
+      const yFio = 258;
+      ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xA + wA, yFio); ctx.lineTo(xB, yFio); ctx.stroke();
       ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#00526B'; ctx.lineWidth = 3;
-      ctx.fillRect(xA, 290 - hA, wA, hA); ctx.strokeRect(xA, 290 - hA, wA, hA);
-      ctx.fillStyle = '#00526B'; ctx.font = 'bold 16px monospace'; ctx.textAlign = 'center'; ctx.fillText(`A • ${mA} kg`, xA + wA / 2, 290 - hA / 2 + 5);
-      ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.fillRect(xB, 290 - hB, wB, hB); ctx.strokeRect(xB, 290 - hB, wB, hB);
-      ctx.fillStyle = '#B45309'; ctx.fillText(`B • ${mB} kg`, xB + wB / 2, 290 - hB / 2 + 5);
-      const lenF = Math.min(130, 30 + F * 0.65), lenT = lenF * (T / F);
-      arrow(ctx, xA + wA, 232, xA + wA + lenT, 232, '#15803D', 3.5);
-      arrow(ctx, xB, 232, xB - lenT, 232, '#15803D', 3.5);
-      arrow(ctx, xB + wB, 250, xB + wB + lenF, 250, '#B91C1C', 4);
-      ctx.fillStyle = '#15803D'; ctx.font = 'bold 13px monospace'; ctx.fillText(`T = ${fmt(T, 1)} N`, xA + wA + 45, 218);
-      ctx.fillStyle = '#B91C1C'; ctx.fillText(`F = ${F} N`, xB + wB + lenF / 2, 236); ctx.textAlign = 'left';
-      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5; ctx.fillRect(36, 28, 320, 96); ctx.strokeRect(36, 28, 320, 96);
-      ctx.fillStyle = '#00526B'; ctx.font = 'bold 14px monospace'; ctx.fillText(`a = F / (mA + mB) = ${fmt(a, 2)} m/s²`, 54, 62);
-      ctx.fillStyle = '#15803D'; ctx.fillText(`T = mA · a = ${fmt(T, 1)} N`, 54, 92);
+      ctx.fillRect(xA, 298 - hA, wA, hA); ctx.strokeRect(xA, 298 - hA, wA, hA);
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 15px monospace'; ctx.textAlign = 'center'; ctx.fillText(`A • ${mA} kg`, xA + wA / 2, 298 - hA / 2 + 5);
+      ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.fillRect(xB, 298 - hB, wB, hB); ctx.strokeRect(xB, 298 - hB, wB, hB);
+      ctx.fillStyle = '#B45309'; ctx.fillText(`B • ${mB} kg`, xB + wB / 2, 298 - hB / 2 + 5);
+
+      const lenF = Math.min(92, 28 + F * 0.45), lenT = Math.max(18, lenF * (T / F));
+      arrow(ctx, xA + wA, 238, xA + wA + lenT, 238, '#15803D', 3.5);
+      arrow(ctx, xB, 238, xB - lenT, 238, '#15803D', 3.5);
+      if (pullSide === 'B') {
+        arrow(ctx, xB + wB, yFio, xB + wB + lenF, yFio, '#B91C1C', 4);
+        ctx.fillStyle = '#B91C1C'; ctx.font = 'bold 12px monospace'; ctx.fillText(`F=${F}N`, xB + wB + lenF / 2, yFio - 12);
+      } else {
+        arrow(ctx, xA, yFio, xA - lenF, yFio, '#B91C1C', 4);
+        ctx.fillStyle = '#B91C1C'; ctx.font = 'bold 12px monospace'; ctx.fillText(`F=${F}N`, xA - lenF / 2, yFio - 12);
+      }
+      ctx.fillStyle = '#15803D'; ctx.font = 'bold 12px monospace'; ctx.fillText(`T=${fmt(T, 1)}N`, xA + wA + 38, 224);
+
+      // Painel de Equações + DCL ao vivo à direita
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
+      ctx.fillRect(618, 22, 318, 356); ctx.strokeRect(618, 22, 318, 356);
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('DCL ao Vivo & Equações', 636, 48);
+      ctx.fillStyle = '#475569'; ctx.font = '11.5px monospace';
+      ctx.fillText(`Puxando: Bloco ${pullSide}  |  a = ${fmt(a, 2)} m/s²`, 636, 70);
+      ctx.fillStyle = '#15803D'; ctx.font = 'bold 12.5px monospace';
+      ctx.fillText(`T = m${pullSide === 'B' ? 'A' : 'B'}·a = ${mArrastada}×${fmt(a, 2)} = ${fmt(T, 1)} N`, 636, 92);
+
+      // Mini DCL Bloco A
+      const dclAY = 166, dclAX = 710;
+      ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#00526B'; ctx.lineWidth = 2; ctx.fillRect(dclAX - 22, dclAY - 20, 44, 40); ctx.strokeRect(dclAX - 22, dclAY - 20, 44, 40);
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillText('A', dclAX, dclAY + 5);
+      arrow(ctx, dclAX, dclAY - 20, dclAX, dclAY - 50, '#0284C7', 2.5);
+      arrow(ctx, dclAX, dclAY + 20, dclAX, dclAY + 50, '#64748B', 2.5);
+      arrow(ctx, dclAX + 22, dclAY, dclAX + 56, dclAY, '#15803D', 3);
+      if (pullSide === 'A') arrow(ctx, dclAX - 22, dclAY, dclAX - 64, dclAY, '#B91C1C', 3);
+      ctx.font = '10px monospace'; ctx.fillStyle = '#0284C7'; ctx.fillText(`N=${mA * 10}`, dclAX, dclAY - 54);
+      ctx.fillStyle = '#64748B'; ctx.fillText(`P=${mA * 10}`, dclAX, dclAY + 62);
+
+      // Mini DCL Bloco B
+      const dclBY = 292, dclBX = 710;
+      ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2; ctx.fillRect(dclBX - 22, dclBY - 20, 44, 40); ctx.strokeRect(dclBX - 22, dclBY - 20, 44, 40);
+      ctx.fillStyle = '#B45309'; ctx.font = 'bold 13px monospace'; ctx.fillText('B', dclBX, dclBY + 5);
+      arrow(ctx, dclBX, dclBY - 20, dclBX, dclBY - 50, '#0284C7', 2.5);
+      arrow(ctx, dclBX, dclBY + 20, dclBX, dclBY + 50, '#64748B', 2.5);
+      arrow(ctx, dclBX - 22, dclBY, dclBX - 56, dclBY, '#15803D', 3);
+      if (pullSide === 'B') arrow(ctx, dclBX + 22, dclBY, dclBX + 64, dclBY, '#B91C1C', 3);
+      ctx.font = '10px monospace'; ctx.fillStyle = '#0284C7'; ctx.fillText(`N=${mB * 10}`, dclBX, dclBY - 54);
+      ctx.fillStyle = '#64748B'; ctx.fillText(`P=${mB * 10}`, dclBX, dclBY + 62);
+
+      ctx.textAlign = 'left'; ctx.fillStyle = '#334155'; ctx.font = '11px monospace';
+      ctx.fillText(pullSide === 'B' ? `A: T = ${fmt(T, 1)} N` : `A: F - T = mA·a`, 792, dclAY + 4);
+      ctx.fillText(pullSide === 'B' ? `B: F - T = mB·a` : `B: T = ${fmt(T, 1)} N`, 792, dclBY + 4);
+
+      // Barra de resumo da caixa de equações no canto esquerdo superior
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
+      ctx.fillRect(28, 22, 310, 74); ctx.strokeRect(28, 22, 310, 74);
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 13.5px monospace'; ctx.fillText(`a = F / (mA + mB) = ${fmt(a, 2)} m/s²`, 42, 50);
+      ctx.fillStyle = '#15803D'; ctx.fillText(`Fração no fio: ${fmt(100 * mArrastada / (mA + mB), 1)}% de F`, 42, 76);
       wm(ctx, W, H); requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);
@@ -262,12 +335,21 @@
         ctx.fillStyle = '#1E293B'; ctx.font = 'bold 15px monospace'; ctx.textAlign = 'center'; ctx.fillText(`${m1} kg`, cx, cy + 5);
         arrow(ctx, cx, cy - 60, cx, cy - 60 - Math.min(90, T / 90), T > 7000 ? '#B91C1C' : '#15803D', 4);
         arrow(ctx, cx + 22, cy + 15, cx + 22, cy + 15 + Math.min(90, P / 90), '#B91C1C', 3.5); ctx.textAlign = 'left';
-        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(500, 74, 380, 210); ctx.strokeRect(500, 74, 380, 210);
-        ctx.fillStyle = '#00526B'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('SP1 • Elevador de Obra', 526, 110);
-        ctx.fillStyle = '#15803D'; ctx.font = 'bold 26px monospace'; ctx.fillText(`T = ${fmt(T, 0)} N`, 526, 156);
-        ctx.fillStyle = '#B91C1C'; ctx.font = 'bold 16px monospace'; ctx.fillText(`Peso P = ${fmt(P, 0)} N`, 526, 194);
-        ctx.fillStyle = T > 7000 ? '#B91C1C' : '#475569'; ctx.font = 'bold 14px sans-serif';
-        ctx.fillText(T > 7000 ? '⚠ Acima do limite de fadiga (7000 N)!' : '✓ Dentro do limite de fadiga (7000 N)', 526, 238);
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(500, 62, 410, 260); ctx.strokeRect(500, 62, 410, 260);
+        ctx.fillStyle = '#00526B'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('SP1 • Elevador de Obra (Fadiga do Cabo)', 526, 98);
+        ctx.fillStyle = T > 7000 ? '#B91C1C' : '#15803D'; ctx.font = 'bold 28px monospace'; ctx.fillText(`T = ${fmt(T, 0)} N`, 526, 146);
+        ctx.fillStyle = '#B91C1C'; ctx.font = 'bold 15px monospace'; ctx.fillText(`Peso real P = ${fmt(P, 0)} N  •  N/P = ${fmt(T / P, 2)}×`, 526, 178);
+        // Medidor visual de fadiga (0 -> 10 000 N, limite em 7 000 N)
+        const gxB = 526, gyB = 202, gwB = 356, ghB = 24;
+        const pctLim = Math.min(1, T / 10000);
+        ctx.fillStyle = '#E2E8F0'; ctx.fillRect(gxB, gyB, gwB, ghB);
+        ctx.fillStyle = T > 7000 ? '#DC2626' : (T > 5600 ? '#D97706' : '#15803D');
+        ctx.fillRect(gxB, gyB, gwB * pctLim, ghB);
+        const xLim = gxB + gwB * 0.7;
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xLim, gyB - 6); ctx.lineTo(xLim, gyB + ghB + 6); ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = 'bold 11px monospace'; ctx.fillText('Limite 7000 N', xLim - 38, gyB + ghB + 18);
+        ctx.fillStyle = T > 7000 ? '#B91C1C' : '#15803D'; ctx.font = 'bold 13.5px sans-serif';
+        ctx.fillText(T > 7000 ? `⚠ ${fmt(100 * T / 7000, 0)}% do limite — SOBRECARGA!` : `✓ ${fmt(100 * T / 7000, 0)}% do limite de fadiga (Seguro)`, 526, 286);
       } else {
         const m2 = Math.max(1, Math.round(Math.abs(p2) * 10 || 10));
         const a = ((m1 - m2) / (m1 + m2)) * g, T = (2 * m1 * m2 * g) / (m1 + m2);
@@ -352,11 +434,17 @@
       ctx.fillStyle = '#1E293B'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Gráfico Linear: F = k · Δx', gx + 16, gy - 18);
       ctx.fillText('Δx (m)', gx + gw - 36, gy + gh + 24); ctx.fillText('F (N)', gx - 38, gy + 4);
       const maxX = 1.0, maxF = 120;
+      const eEl = 0.5 * k * dx * dx;
+      const px = gx + Math.min(gw, (dx / maxX) * gw), py = gy + gh - Math.min(gh, (P / maxF) * gh);
+      // Área triangular = Energia Potencial Elástica (Eel = ½·k·Δx²)
+      ctx.fillStyle = 'rgba(21, 128, 61, 0.14)';
+      ctx.beginPath(); ctx.moveTo(gx, gy + gh); ctx.lineTo(px, gy + gh); ctx.lineTo(px, py); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#00526B'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(gx, gy + gh);
       const xEndG = Math.min(maxX, maxF / k);
       ctx.lineTo(gx + (xEndG / maxX) * gw, gy + gh - ((k * xEndG) / maxF) * gh); ctx.stroke();
-      const px = gx + Math.min(gw, (dx / maxX) * gw), py = gy + gh - Math.min(gh, (P / maxF) * gh);
       ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#15803D'; ctx.font = 'bold 12px monospace';
+      ctx.fillText(`Área = Eₑₗ = ½kΔx² = ${fmt(eEl, 2)} J`, gx + 16, gy + 24);
       var hkTxt = '(' + fmt(dx, 2) + ' m, ' + fmt(P, 1) + ' N)';
       ctx.font = 'bold 12px monospace';
       var hkW = ctx.measureText(hkTxt).width + 10;

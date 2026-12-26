@@ -181,21 +181,38 @@
       el('at8-out-fat').textContent = `${fmt(fat, 1)} N`; el('at8-out-lim').textContent = `${fmt(lim, 1)} N`; el('at8-out-a').textContent = `${fmt(a, 2)} m/s²`;
 
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H); grid(ctx, W, H);
-      ctx.fillStyle = '#CBD5E1'; ctx.fillRect(28, 286, 400, 30);
+      ctx.fillStyle = '#CBD5E1'; ctx.fillRect(28, 286, 400, 34);
       ctx.strokeStyle = '#334155'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(28, 286); ctx.lineTo(428, 286); ctx.stroke();
+      // Rugosidade visual proporcional a μₑ
+      const toothH = 3 + ue * 8;
+      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (let rx = 34; rx < 424; rx += 14) { ctx.moveTo(rx, 286); ctx.lineTo(rx + 6, 286 + toothH); ctx.lineTo(rx + 12, 286); }
+      ctx.stroke();
       const xB = 110 + bx;
       ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 3; ctx.fillRect(xB, 210, 96, 76); ctx.strokeRect(xB, 210, 96, 76);
       ctx.fillStyle = '#B45309'; ctx.font = 'bold 16px monospace'; ctx.textAlign = 'center'; ctx.fillText(`${m} kg`, xB + 48, 254); ctx.textAlign = 'left';
+      // Vetores verticais P e N
+      arrow(ctx, xB + 48, 210, xB + 48, 152, '#0284C7', 3);
+      arrow(ctx, xB + 48, 286, xB + 48, 344, '#64748B', 3);
+      ctx.fillStyle = '#0284C7'; ctx.font = 'bold 11px monospace'; ctx.fillText(`N=${N}N`, xB + 56, 162);
+      ctx.fillStyle = '#475569'; ctx.fillText(`P=${N}N`, xB + 56, 338);
       if (F > 0) { arrow(ctx, xB + 96, 248, xB + 96 + Math.min(100, 20 + F * 0.45), 248, '#00526B', 4); ctx.fillStyle = '#00526B'; ctx.font = 'bold 12px monospace'; ctx.fillText(`F=${F}N`, xB + 102, 236); }
       if (fat > 0) { arrow(ctx, xB, 274, xB - Math.min(80, 16 + fat * 0.45), 274, '#B91C1C', 4); ctx.fillStyle = '#B91C1C'; ctx.font = 'bold 12px monospace'; ctx.fillText(`Fₐₜ=${fmt(fat, 0)}N`, Math.max(24, xB - 76), 262); }
 
       const gx = 500, gy = 68, gw = 400, gh = 260;
       ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(gx, gy, gw, gh); ctx.strokeRect(gx, gy, gw, gh);
+      const maxX = Math.max(200, lim * 1.4), maxY = Math.max(100, lim * 1.25);
+      const pxL = gx + (lim / maxX) * gw, pyL = gy + gh - (lim / maxY) * gh, pyC = gy + gh - (fcin / maxY) * gh;
+      // Regiões sombreadas Estático vs Cinético
+      ctx.fillStyle = 'rgba(21,128,61,0.08)'; ctx.fillRect(gx, gy, pxL - gx, gh);
+      ctx.fillStyle = 'rgba(185,28,28,0.06)'; ctx.fillRect(pxL, gy, gx + gw - pxL, gh);
+      ctx.fillStyle = '#15803D'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText('ESTÁTICO', gx + 8, gy + 16);
+      ctx.fillStyle = '#B91C1C'; ctx.fillText('CINÉTICO', Math.min(gx + gw - 62, pxL + 8), gy + 16);
       arrow(ctx, gx, gy + gh, gx + gw + 12, gy + gh, '#334155', 2); arrow(ctx, gx, gy + gh, gx, gy - 12, '#334155', 2);
       ctx.fillStyle = '#1E293B'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Gráfico Fₐₜ × F', gx + 14, gy - 18);
       ctx.fillText('F (N)', gx + gw - 30, gy + gh + 24); ctx.fillText('Fₐₜ (N)', gx - 48, gy + 4);
-      const maxX = Math.max(200, lim * 1.4), maxY = Math.max(100, lim * 1.25);
-      const pxL = gx + (lim / maxX) * gw, pyL = gy + gh - (lim / maxY) * gh, pyC = gy + gh - (fcin / maxY) * gh;
+      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(gx, pyL); ctx.lineTo(pxL, pyL); ctx.moveTo(pxL, gy + gh); ctx.lineTo(pxL, pyC); ctx.stroke(); ctx.setLineDash([]);
       ctx.strokeStyle = '#00526B'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(gx, gy + gh); ctx.lineTo(pxL, pyL); ctx.lineTo(pxL, pyC); ctx.lineTo(gx + gw, pyC); ctx.stroke();
       const ptX = gx + Math.min(gw, (F / maxX) * gw), ptY = gy + gh - Math.min(gh, (fat / maxY) * gh);
       ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(ptX, ptY, 7, 0, Math.PI * 2); ctx.fill();
@@ -256,20 +273,53 @@
 
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H); grid(ctx, W, H);
       const lenPx = 420, x0 = 140, y0 = 330, xTop = x0 + lenPx * Math.cos(th), yTop = y0 - lenPx * Math.sin(th);
+      const limRad = lim * Math.PI / 180;
       ctx.fillStyle = '#E2E8F0'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xTop, y0); ctx.lineTo(xTop, yTop); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Linha tracejada do ângulo limite θ_lim = arctan(μₑ) (desenhada SOBRE a rampa!)
+      ctx.save(); ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.6; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + 275 * Math.cos(limRad), y0 - 275 * Math.sin(limRad)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(255,251,235,0.94)';
+      const limLbl = `θₗᵢₘ=${fmt(lim, 1)}°`;
+      ctx.font = 'bold 11.5px monospace';
+      const limW = ctx.measureText(limLbl).width + 10;
+      const limX = x0 + 278 * Math.cos(limRad) - 10, limY = y0 - 278 * Math.sin(limRad) - 6;
+      ctx.fillRect(limX - 4, limY - 12, limW, 17);
+      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 1; ctx.strokeRect(limX - 4, limY - 12, limW, 17);
+      ctx.fillStyle = '#B45309'; ctx.fillText(limLbl, limX, limY);
+      ctx.restore();
+      // Arco do transferidor com marcações a cada 10°
+      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(x0, y0, 74, -Math.PI / 3, 0); ctx.stroke();
+      for (let d = 10; d <= 60; d += 10) {
+        const dr = d * Math.PI / 180;
+        ctx.beginPath(); ctx.moveTo(x0 + 69 * Math.cos(dr), y0 - 69 * Math.sin(dr)); ctx.lineTo(x0 + 79 * Math.cos(dr), y0 - 79 * Math.sin(dr)); ctx.stroke();
+      }
+      ctx.strokeStyle = slides ? '#B91C1C' : '#15803D'; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.arc(x0, y0, 58, -th, 0); ctx.stroke();
+      ctx.fillStyle = slides ? '#B91C1C' : '#15803D'; ctx.font = 'bold 12px monospace';
+      ctx.fillText(`${thDeg}°`, x0 + 82 * Math.cos(th / 2), y0 - 82 * Math.sin(th / 2) + 4);
       const frac = 1 - (s / L), bx = x0 + (xTop - x0) * (0.1 + frac * 0.8), by = y0 + (yTop - y0) * (0.1 + frac * 0.8);
       ctx.save(); ctx.translate(bx, by); ctx.rotate(-th);
       ctx.fillStyle = slides ? '#FEF3C7' : '#DCFCE7'; ctx.strokeStyle = slides ? '#D97706' : '#15803D'; ctx.lineWidth = 3;
       ctx.fillRect(-26, -34, 52, 34); ctx.strokeRect(-26, -34, 52, 34);
       ctx.fillStyle = '#1E293B'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center'; ctx.fillText(slides ? 'DESLIZA' : 'PARADO', 0, -13);
+      // Vetores locais na rampa: N, Px, Fat
+      arrow(ctx, 0, -34, 0, -76, '#0284C7', 2.8);
+      arrow(ctx, -26, -17, -68, -17, '#00526B', 2.8);
+      if (ue > 0 || uc > 0) arrow(ctx, 26, -8, 60, -8, '#B91C1C', 2.8);
+      ctx.font = 'bold 10px monospace'; ctx.fillStyle = '#0284C7'; ctx.fillText('N', 12, -68);
+      ctx.fillStyle = '#00526B'; ctx.fillText('Pₓ', -62, -25);
+      if (ue > 0 || uc > 0) { ctx.fillStyle = '#B91C1C'; ctx.fillText('Fₐₜ', 52, -16); }
       ctx.restore();
-      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(590, 56, 330, 175); ctx.strokeRect(590, 56, 330, 175);
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(590, 56, 330, 195); ctx.strokeRect(590, 56, 330, 195);
       ctx.fillStyle = '#00526B'; ctx.font = 'bold 15px sans-serif'; ctx.fillText(`θ = ${thDeg}°  vs  limite = ${fmt(lim, 1)}°`, 612, 92);
       ctx.fillStyle = '#1E293B'; ctx.font = 'bold 13px monospace';
       ctx.fillText(`a = ${fmt(a, 2)} m/s²`, 612, 126); ctx.fillText(`v(12 m) = ${fmt(vBase, 2)} m/s`, 612, 154);
+      ctx.fillStyle = '#475569'; ctx.font = '11.5px monospace';
+      ctx.fillText(`tan θ = ${fmt(Math.tan(th), 2)}  |  μₑ = ${fmt(ue, 2)}`, 612, 180);
       ctx.fillStyle = vBase > 8 ? '#B91C1C' : '#15803D'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(vBase > 8 ? '⚠ Excede o limite SP1 (8 m/s)!' : '✓ Dentro do limite de segurança!', 612, 194);
+      ctx.fillText(vBase > 8 ? '⚠ Excede o limite SP1 (8 m/s)!' : '✓ Dentro do limite de segurança!', 612, 222);
       wm(ctx, W, H); requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);
@@ -337,10 +387,21 @@
       ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xTop + 26, yTop - 8); ctx.lineTo(xTop + 26, b2y); ctx.stroke();
       ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.fillRect(xTop, b2y, 52, 42); ctx.strokeRect(xTop, b2y, 52, 42);
       ctx.fillStyle = '#B45309'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.fillText(`m₂ ${m2}`, xTop + 26, b2y + 25); ctx.textAlign = 'left';
-      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(675, 80, 250, 150); ctx.strokeRect(675, 80, 250, 150);
-      ctx.fillStyle = '#00526B'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('Equilíbrio do Sistema', 696, 114);
-      ctx.fillStyle = '#1E293B'; ctx.font = 'bold 13px monospace'; ctx.fillText(`a = ${fmt(a, 2)} m/s²`, 696, 150); ctx.fillText(`T = ${fmt(T, 1)} N`, 696, 180);
-      ctx.fillStyle = '#475569'; ctx.font = '12px sans-serif'; ctx.fillText(a > 0.05 ? 'm₂ desce puxando m₁' : (a < -0.05 ? 'm₁ desce puxando m₂' : 'Sistema em equilíbrio'), 696, 208);
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(670, 54, 260, 230); ctx.strokeRect(670, 54, 260, 230);
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('Disputa de Forças', 692, 86);
+      const totF = Math.max(1, P1x + P2);
+      const barX = 692, barY = 104, barW = 216, barH = 18;
+      ctx.fillStyle = '#00526B'; ctx.fillRect(barX, barY, barW * (P1x / totF), barH);
+      ctx.fillStyle = '#D97706'; ctx.fillRect(barX + barW * (P1x / totF), barY, barW * (P2 / totF), barH);
+      ctx.font = 'bold 10.5px monospace'; ctx.fillStyle = '#00526B'; ctx.fillText(`P₁ₓ ${fmt(P1x, 0)}N`, barX, barY + 34);
+      ctx.fillStyle = '#B45309'; ctx.fillText(`P₂ ${fmt(P2, 0)}N`, barX + 148, barY + 34);
+      ctx.fillStyle = '#1E293B'; ctx.font = 'bold 13px monospace';
+      ctx.fillText(`Fₐₜ = ${fmt(fat, 1)} N`, 692, 168);
+      ctx.fillText(`a = ${fmt(a, 2)} m/s²`, 692, 196);
+      ctx.fillText(`T = ${fmt(T, 1)} N`, 692, 224);
+      ctx.fillStyle = a > 0.05 ? '#B45309' : (a < -0.05 ? '#00526B' : '#15803D');
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(a > 0.05 ? '▶ m₂ desce puxando m₁' : (a < -0.05 ? '◀ m₁ desce puxando m₂' : '⚖ Sistema em equilíbrio'), 692, 258);
       wm(ctx, W, H); requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);
