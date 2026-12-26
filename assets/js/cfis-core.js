@@ -91,28 +91,8 @@
     var icoLab = '<svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path><circle cx="7" cy="15" r="1.2" fill="currentColor"></circle><circle cx="11" cy="11" r="1.2" fill="currentColor"></circle><circle cx="14" cy="14" r="1.2" fill="currentColor"></circle><circle cx="19" cy="8" r="1.2" fill="currentColor"></circle></svg>';
     var icoForms = '<svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h5"></path><path d="M8 17h3"></path><circle cx="16.5" cy="16" r="1.6" fill="currentColor"></circle></svg>';
     var icoVotacao = '<svg class="topbar-link-ico topbar-votacao-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"></path><rect x="3" y="4" width="18" height="16" rx="2"></rect></svg>';
-    var icoClassroom = '<svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path></svg>';
 
     var topbarRight = document.querySelector('.topbar-right');
-    if (topbarRight && !topbarRight.querySelector('[data-abrir-classroom]') && document.body.getAttribute('data-pagina') !== 'votar.html') {
-      var btnGc = document.createElement('button');
-      btnGc.type = 'button';
-      btnGc.className = 'topbar-link topbar-btn-classroom';
-      btnGc.setAttribute('data-abrir-classroom', '');
-      btnGc.setAttribute('title', 'Google Classroom — Turmas, Avisos, Tarefas & Prazos');
-      btnGc.setAttribute('aria-label', 'Google Classroom');
-      btnGc.style.cursor = 'pointer';
-      btnGc.innerHTML = icoClassroom + '<span class="topbar-link-lbl">Classroom</span>';
-      btnGc.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        abrirClassroomGlobal();
-      });
-      var refProjGc = topbarRight.querySelector('#btn-projetor');
-      if (refProjGc) topbarRight.insertBefore(btnGc, refProjGc);
-      else topbarRight.appendChild(btnGc);
-    }
-
     if (topbarRight && !topbarRight.querySelector('[data-abrir-votacao-rapida]') && document.body.getAttribute('data-pagina') !== 'votar.html') {
       var btnVot = document.createElement('button');
       btnVot.type = 'button';
@@ -442,6 +422,10 @@
         '<span class="nav-item-top">Votação Rápida</span>' +
         '<span class="nav-item-sub">Enquete ao vivo por QR-Code (voto único)</span>' +
       '</button>' +
+      '<button type="button" id="btn-gaveta-classroom" class="nav-item" data-abrir-classroom>' +
+        '<span class="nav-item-top">Google Classroom</span>' +
+        '<span class="nav-item-sub">Turmas, avisos, tarefas e prazos</span>' +
+      '</button>' +
       '<a class="nav-item' + (pagina === 'aula-inaugural.html' ? ' ativo' : '') + '" href="' + base + 'aula-inaugural.html">' +
         '<span class="nav-item-top">Aula Inaugural</span>' +
       '</a>' +
@@ -508,6 +492,15 @@
         ev.stopPropagation();
         fecharGaveta();
         abrirVotacaoRapidaGlobal();
+      });
+    }
+
+    var btnGavetaGc = byId('btn-gaveta-classroom');
+    if (btnGavetaGc) {
+      btnGavetaGc.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        fecharGaveta();
+        abrirClassroomGlobal();
       });
     }
 

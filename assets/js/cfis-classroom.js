@@ -294,6 +294,10 @@
                 '<div class="field-group">' +
                   '<label for="gc-pub-titulo">Título</label>' +
                   '<input id="gc-pub-titulo" class="input-cfis" type="text" placeholder="ex.: Lista M3 — MUV & Análise Gráfica" />' +
+                  '<label id="gc-wrap-caixa-alta" class="gclass-check-linha" style="display:none;margin-top:0.2rem;">' +
+                    '<input id="gc-pub-caixa-alta" type="checkbox" />' +
+                    '<span>Enviar título em <strong>CAIXA ALTA</strong></span>' +
+                  '</label>' +
                 '</div>' +
                 '<div class="field-group" id="gc-wrap-pontos">' +
                   '<label for="gc-pub-pontos">Pontuação máx.</label>' +
@@ -817,8 +821,11 @@
   function atualizarVisibilidadeCamposPub() {
     var tipo = document.getElementById('gc-pub-tipo').value;
     var ehTarefa = tipo === 'TAREFA';
+    var ehAviso = tipo === 'AVISO';
     document.getElementById('gc-wrap-pontos').style.display = ehTarefa ? 'flex' : 'none';
     document.getElementById('gc-wrap-prazo-padrao').style.display = ehTarefa ? 'grid' : 'none';
+    var wrapCaixa = document.getElementById('gc-wrap-caixa-alta');
+    if (wrapCaixa) wrapCaixa.style.display = ehAviso ? 'inline-flex' : 'none';
     var lista = document.getElementById('gc-alvos-lista');
     if (lista) {
       lista.querySelectorAll('.gc-alvo-prazo').forEach(function (el) {
@@ -919,12 +926,17 @@
     }
 
     var tipo = document.getElementById('gc-pub-tipo').value;
+    var tituloPub = document.getElementById('gc-pub-titulo').value.trim();
+    var chkCaixaAlta = document.getElementById('gc-pub-caixa-alta');
+    if (tipo === 'AVISO' && chkCaixaAlta && chkCaixaAlta.checked && tituloPub) {
+      tituloPub = tituloPub.toLocaleUpperCase('pt-BR');
+    }
     var payload = {
       acao: 'publicar_lote',
       tipo: tipo,
       modulo: document.getElementById('gc-pub-modulo').value,
       state: document.getElementById('gc-pub-estado').value,
-      titulo: document.getElementById('gc-pub-titulo').value.trim(),
+      titulo: tituloPub,
       descricao: document.getElementById('gc-pub-desc').value.trim(),
       urlAnexo: document.getElementById('gc-pub-url').value.trim(),
       urlAnexoTitulo: document.getElementById('gc-pub-url-titulo').value.trim(),
