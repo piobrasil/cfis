@@ -682,41 +682,42 @@
   /* =======================================================================
      ABA 1: TURMAS
      ======================================================================= */
-  function renderizarTurmas() {
-    var cont = document.getElementById('gclass-lista-turmas');
-    if (!cont) return;
-    if (!estado.turmas.length) {
-      cont.innerHTML = '<div class="text-muted" style="font-size:0.84rem;text-align:center;padding:1rem;">Nenhuma turma criada ainda pela CFIS. Use o formulário acima para criar suas 4 turmas!</div>';
-      return;
-    }
+  function fmtSemestre(s) {
+    var txt = String(s === undefined || s === null ? '' : s).trim();
+    var m = /^(\d{4})-(\d{2})-01$/.exec(txt);
+    if (m) return m[1] + '/' + parseInt(m[2], 10);
+    return txt;
+  }
 
-    cont.innerHTML = '';
-    estado.turmas.forEach(function (t) {
-      var arquivada = String(t.status || '').toUpperCase() === 'ARCHIVED';
-      var card = document.createElement('div');
-      card.className = 'turma-hist-item gclass-item';
-      card.innerHTML =
-        '<div>' +
-          '<div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">' +
-            '<strong>' + escHtml(t.secao || t.nome) + '</strong>' +
-            '<span class="text-sec" style="font-size:0.82rem;">' + escHtml(t.nome) + '</span>' +
-            '<span class="badge ' + (arquivada ? 'badge-muted' : 'badge-green') + '">' + escHtml(t.status || 'ACTIVE') + '</span>' +
-          '</div>' +
-          '<div class="text-muted" style="font-size:0.75rem;margin-top:0.15rem;">' +
-            [t.semestre, t.campus, t.diaSemana, t.horario].filter(Boolean).map(escHtml).join(' • ') +
-            (t.enrollmentCode ? (' • Código: <code class="mono">' + escHtml(t.enrollmentCode) + '</code>') : '') +
-            ' • Tópicos: ' + escHtml(t.topicosCriados || 0) +
-          '</div>' +
+  function criarCardTurma(t) {
+    var arquivada = String(t.status || '').toUpperCase() === 'ARCHIVED';
+    var card = document.createElement('div');
+    card.className = 'turma-hist-item gclass-item';
+    card.innerHTML =
+      '<div>' +
+        '<div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">' +
+          '<strong>' + escHtml(t.secao || t.nome) + '</strong>' +
+          '<span class="text-sec" style="font-size:0.82rem;">' + escHtml(t.nome) + '</span>' +
+          '<span class="badge ' + (arquivada ? 'badge-muted' : 'badge-green') + '">' + escHtml(t.status || 'ACTIVE') + '</span>' +
         '</div>' +
-        '<div class="btn-row">' +
-          '<button type="button" class="btn btn-amber btn-sm" data-acao="qr">QR</button>' +
-          '<button type="button" class="btn btn-outline btn-sm" data-acao="topicos">Tópicos</button>' +
-          (t.alternateLink ? ('<a class="btn btn-outline btn-sm" href="' + escHtml(t.alternateLink) + '" target="_blank" rel="noopener noreferrer">Abrir</a>') : '') +
-          (!arquivada ? '<button type="button" class="btn btn-outline btn-sm" data-acao="arquivar" style="color:var(--red);border-color:var(--red-border);">Arquivar</button>' : '') +
-        '</div>';
+        '<div class="text-muted" style="font-size:0.75rem;margin-top:0.15rem;">' +
+          [fmtSemestre(t.semestre), t.campus, t.diaSemana, t.horario].filter(Boolean).map(escHtml).join(' • ') +
+          (t.enrollmentCode ? (' • Código: <code class="mono">' + escHtml(t.enrollmentCode) + '</code>') : '') +
+          ' • Tópicos: ' + escHtml(t.topicosCriados || 0) +
+        '</div>' +
+      '</div>' +
+      '<div class="btn-row">' +
+        (!arquivada ? '<button type="button" class="btn btn-amber btn-sm" data-acao="qr">QR</button>' : '') +
+        (!arquivada ? '<button type="button" class="btn btn-outline btn-sm" data-acao="topicos">Tópicos</button>' : '') +
+        (t.alternateLink ? ('<a class="btn btn-outline btn-sm" href="' + escHtml(t.alternateLink) + '" target="_blank" rel="noopener noreferrer">Abrir</a>') : '') +
+        (!arquivada ? '<button type="button" class="btn btn-outline btn-sm" data-acao="arquivar" style="color:var(--red);border-color:var(--red-border);">Arquivar</button>' : '') +
+      '</div>';
 
-      card.querySelector('[data-acao="qr"]').addEventListener('click', function () { abrirQrTurma(t); });
-      card.querySelector('[data-acao="topicos"]').addEventListener('click', function (ev) {
+    var btnQr = card.querySelector('[data-acao="qr"]');
+    if (btnQr) btnQr.addEventListener('click', function () { abrirQrTurma(t); });
+    var btnTop = card.querySelector('[data-acao="topicos"]');
+    if (btnTop) {
+      btnTop.addEventListener('click', function (ev) {
         var b = ev.currentTarget;
         b.disabled = true;
         b.textContent = '...';
@@ -729,24 +730,64 @@
           .catch(function (e) { avisar('Erro: ' + e.message); })
           .finally(function () { b.disabled = false; b.textContent = 'Tópicos'; });
       });
+    }
 
-      var btnArq = card.querySelector('[data-acao="arquivar"]');
-      if (btnArq) {
-        btnArq.addEventListener('click', function () {
-          if (!window.confirm('Arquivar a turma "' + (t.secao || t.nome) + '" no Google Classroom?')) return;
-          btnArq.disabled = true;
-          chamarApi({ acao: 'arquivar_turma', courseId: String(t.courseId) })
-            .then(function (r) {
-              if (!r.ok) throw new Error(r.erro || 'Erro ao arquivar.');
-              avisar('Turma arquivada.');
-              return carregarEstado();
-            })
-            .catch(function (e) { avisar('Erro: ' + e.message); btnArq.disabled = false; });
-        });
-      }
+    var btnArq = card.querySelector('[data-acao="arquivar"]');
+    if (btnArq) {
+      btnArq.addEventListener('click', function () {
+        if (!window.confirm('Arquivar a turma "' + (t.secao || t.nome) + '" no Google Classroom?')) return;
+        btnArq.disabled = true;
+        chamarApi({ acao: 'arquivar_turma', courseId: String(t.courseId) })
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.erro || 'Erro ao arquivar.');
+            avisar('Turma arquivada.');
+            return carregarEstado();
+          })
+          .catch(function (e) { avisar('Erro: ' + e.message); btnArq.disabled = false; });
+      });
+    }
+    return card;
+  }
 
-      cont.appendChild(card);
+  function renderizarTurmas() {
+    var cont = document.getElementById('gclass-lista-turmas');
+    if (!cont) return;
+    if (!estado.turmas.length) {
+      cont.innerHTML = '<div class="text-muted" style="font-size:0.84rem;text-align:center;padding:1rem;">Nenhuma turma criada ainda pela CFIS. Use o formulário acima para criar suas turmas!</div>';
+      return;
+    }
+
+    var ativas = [];
+    var arquivadas = [];
+    estado.turmas.forEach(function (t) {
+      if (String(t.status || '').toUpperCase() === 'ARCHIVED') arquivadas.push(t);
+      else ativas.push(t);
     });
+
+    cont.innerHTML = '';
+    if (!ativas.length) {
+      var vazio = document.createElement('div');
+      vazio.className = 'text-muted';
+      vazio.style.cssText = 'font-size:0.84rem;text-align:center;padding:0.75rem;';
+      vazio.textContent = 'Nenhuma turma ativa no momento.';
+      cont.appendChild(vazio);
+    } else {
+      ativas.forEach(function (t) { cont.appendChild(criarCardTurma(t)); });
+    }
+
+    if (arquivadas.length) {
+      var det = document.createElement('details');
+      det.style.cssText = 'margin-top:0.5rem;border-top:1px solid var(--border);padding-top:0.55rem;';
+      var sum = document.createElement('summary');
+      sum.style.cssText = 'cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--text-sec);padding:0.2rem 0;';
+      sum.textContent = 'Turmas arquivadas (' + arquivadas.length + ')';
+      det.appendChild(sum);
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:0.45rem;margin-top:0.45rem;opacity:0.82;';
+      arquivadas.forEach(function (t) { wrap.appendChild(criarCardTurma(t)); });
+      det.appendChild(wrap);
+      cont.appendChild(det);
+    }
   }
 
   function onCriarTurma(ev) {
