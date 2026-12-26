@@ -60,7 +60,7 @@ O back-end já suporta **autenticação dupla**: `id_token` oficial do Google (*
    - Clique em **Classroom → Turmas**, preencha `1A`, `1B`, `1C`, `1D` (com dia/horário) e mantenha marcada a criação dos **12 tópicos** (`Avisos & Cronograma`, `Avaliações (P1, P2 & AF)` e `M0` a `M9`).
    - A turma já nasce **`ACTIVE`**, e o botão **`QR`** projeta o código e o link direto de inscrição em sala.
 2. **Disparo em lote (`1 → 4`):**
-   - Abra a aba **Publicar (1→4)** — *dica: se abrir de dentro de um módulo (ex.: `M3`), o tópico e o botão **"Usar página atual"** já preenchem o módulo automaticamente!*
+   - Abra a aba **Publicar** — *dica: se abrir de dentro de um módulo (ex.: `M3`), o tópico e o botão **"Usar página atual"** já preenchem o módulo automaticamente!*
    - Escolha **Tarefa**, **Aviso** ou **Material**.
    - Marque as turmas desejadas e defina **prazo padrão** ou **prazo individual por turma** (ex.: turmas de segunda vs. quinta).
    - Recomendado começar em **`DRAFT` (Rascunho)** para conferir antes de liberar.

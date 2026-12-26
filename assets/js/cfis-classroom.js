@@ -208,7 +208,7 @@
         '<div id="gclass-area-app" style="display:none;flex-direction:column;gap:0.9rem;">' +
           '<div class="gclass-tabs" role="tablist">' +
             '<button type="button" class="gclass-tab ativa" data-gclass-tab="turmas">Turmas</button>' +
-            '<button type="button" class="gclass-tab" data-gclass-tab="publicar">Publicar (1→4)</button>' +
+            '<button type="button" class="gclass-tab" data-gclass-tab="publicar">Publicar</button>' +
             '<button type="button" class="gclass-tab" data-gclass-tab="publicacoes">Publicações &amp; Prazos</button>' +
             '<button type="button" class="gclass-tab" data-gclass-tab="config">Config</button>' +
           '</div>' +
@@ -977,7 +977,7 @@
     var cont = document.getElementById('gclass-lista-pubs');
     if (!cont) return;
     if (!estado.publicacoes.length) {
-      cont.innerHTML = '<div class="text-muted" style="font-size:0.84rem;text-align:center;padding:1rem;">Nenhuma publicação registrada ainda. Use a aba <strong>Publicar (1→4)</strong> para começar.</div>';
+      cont.innerHTML = '<div class="text-muted" style="font-size:0.84rem;text-align:center;padding:1rem;">Nenhuma publicação registrada ainda. Use a aba <strong>Publicar</strong> para começar.</div>';
       return;
     }
 
