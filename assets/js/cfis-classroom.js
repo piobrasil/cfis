@@ -9,6 +9,7 @@
   'use strict';
 
   var CHAVE_TOKEN = 'cfis_gclass_admin_token_v1';
+  var ASSINATURA_DOCENTE = 'Atenciosamente,\n\nProf. Pedro Ivo Brasil.';
   var CHAVE_ID_TOKEN = 'cfis_gclass_id_token_v1';
   var CHAVE_EMAIL = 'cfis_gclass_user_email_v1';
   var gsiCarregando = null;
@@ -308,6 +309,10 @@
               '<div class="field-group">' +
                 '<label for="gc-pub-desc">Descrição / Orientações</label>' +
                 '<textarea id="gc-pub-desc" class="input-cfis" rows="3" placeholder="Instruções para os estudantes..."></textarea>' +
+                '<label class="gclass-check-linha" style="margin-top:0.2rem;">' +
+                  '<input id="gc-pub-assinatura" type="checkbox" checked />' +
+                  '<span>Incluir assinatura ao final (<em>Atenciosamente, Prof. Pedro Ivo Brasil.</em>)</span>' +
+                '</label>' +
               '</div>' +
 
               '<div class="field-grid">' +
@@ -931,13 +936,18 @@
     if (tipo === 'AVISO' && chkCaixaAlta && chkCaixaAlta.checked && tituloPub) {
       tituloPub = tituloPub.toLocaleUpperCase('pt-BR');
     }
+    var descPub = document.getElementById('gc-pub-desc').value.trim();
+    var chkAssin = document.getElementById('gc-pub-assinatura');
+    if (chkAssin && chkAssin.checked && descPub.indexOf('Prof. Pedro Ivo Brasil.') < 0) {
+      descPub = descPub ? (descPub + '\n\n' + ASSINATURA_DOCENTE) : ASSINATURA_DOCENTE;
+    }
     var payload = {
       acao: 'publicar_lote',
       tipo: tipo,
       modulo: document.getElementById('gc-pub-modulo').value,
       state: document.getElementById('gc-pub-estado').value,
       titulo: tituloPub,
-      descricao: document.getElementById('gc-pub-desc').value.trim(),
+      descricao: descPub,
       urlAnexo: document.getElementById('gc-pub-url').value.trim(),
       urlAnexoTitulo: document.getElementById('gc-pub-url-titulo').value.trim(),
       maxPoints: tipo === 'TAREFA' ? document.getElementById('gc-pub-pontos').value : '',
