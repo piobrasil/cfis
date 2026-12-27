@@ -1,8 +1,10 @@
 /* =========================================================================
-   CFIS — Estação de Simulado Cronometrado & Diagnóstico Metacognitivo
+   CFIS — Estação de Simulado Cronometrado (Correção Ativa via Guru IA)
    • Raciocínio guiado sempre visível + Paleta de símbolos (1 clique)
-   • Comparação lado a lado + Avaliação do raciocínio pelo Guru IA
-   • Verificador numérico rápido (±2%) para gabaritos de valor único
+   • Ao clicar "Revelar & Comparar": Guru avalia raciocínio + resposta final
+     com veredicto e dicas SEM entregar a resolução oficial antes da hora
+   • Botão "Ver resolução oficial" sob demanda + loop "Corrigir e reenviar"
+   • Verificador numérico rápido (±2,5%) para gabaritos de valor único
    Compatível com CFIS (M0–M9) e CFIS2 (M0–M11) • 100% Offline
    ========================================================================= */
 (function () {
@@ -38,6 +40,28 @@
     modsAtivos: [],
     ultimoCampoId: 'simq-raciocinio-txt'
   };
+
+  function novoItemQuestao(base) {
+    return {
+      modulo: base.modulo,
+      nivel: base.nivel,
+      q: base.q,
+      gab: base.gab,
+      res: base.res,
+      avaliando: false,
+      avaliou: false,
+      revelouOficial: false,
+      pulou: false,
+      veredicto: '', // 'ok' | 'parcial' | 'err' | ''
+      tentativas: 0,
+      resultado: '', // 'ok' | 'rev' | ''
+      flag: false,
+      raciocinio: '',
+      respFinal: '',
+      avaliacaoGuru: '',
+      tempoSeg: 0
+    };
+  }
 
   function esc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -123,7 +147,6 @@
     var t = String(s || '');
     t = t.replace(/\u2212/g, '-');
     t = t.replace(/\{,\}/g, ',');
-    // Remove separador de milhar com espaço ou \, (ex: "6 000" -> "6000")
     t = t.replace(/(\d)\s+(\d{3})(?!\d)/g, '$1$2');
     t = t.replace(/(\d)\s+(\d{3})(?!\d)/g, '$1$2');
     return t;
@@ -132,16 +155,13 @@
   function extrairValorUnico(gab) {
     var raw = String(gab || '').trim();
     if (!raw) return null;
-    // Rejeita respostas múltiplas, dimensionais, algébricas ou qualitativas
     if (/[;]|\be\b|\bou\b|\\propto|\\implies|\\equiv|\\pm|±|\[[A-Z]|^[A-Za-zÀ-ú\s]+[(\[]|\binsegur|\bsegur|\bsim\b|\bnão\b|\bnao\b|\bmanter|\bmantém|\bconstante|\bmesma|\bambos|\bcorpos|\binércia|\binercia|\badimensional|\binclinação|\bforça|\benergia|\bpotência|\bwatt|\bpascal|\bjoule|\bnewton|\bvelocidade|\baceleração|\btempo|\bmassa|\bpeso|\bnulo|\bzero\b/i.test(raw)) {
       return null;
     }
-    // Rejeita equações dimensionais como $L\,T^{-1}$, $M\,L^2\,T^{-2}$, $L^3$, $T^{-1}$
     var semTextRaw = raw.replace(/\\text\{[^}]*\}/g, ' ').replace(/\\mathrm\{[^}]*\}/g, ' ');
     if (/(?:^|[\s$,;])(?:M|L|T)\s*\^/.test(semTextRaw) || /(?:^|[\s$,;])[MLT](?:\\[,;!]|~|\s)+[MLT](?:[\s$,;^]|$)/.test(semTextRaw)) {
       return null;
     }
-    // Rejeita qualquer expoente em letra que não seja unidade (ex.: x^2, t^3, v^2, R^{-1})
     var s = raw;
     s = s.replace(/\$/g, '');
     s = s.replace(/\\mathbf\{([^}]*)\}/g, '$1');
@@ -151,21 +171,15 @@
     s = s.replace(/\\[,;!]|~/g, ' ');
     s = s.replace(/\\approx/g, ' ');
     s = s.replace(/\\circ/g, '°');
-    // Se tiver letra de variável atribuída (ex.: "a = 5", "T = 6000"), exige que seja só "VAR = NUM"
     var mAssign = s.match(/^\s*[A-Za-z_][A-Za-z0-9_\\{}]*\s*=\s*(.+)$/);
     if (mAssign) s = mAssign[1];
-    // Se ainda sobrou '=', fração simbólica, constante simbólica ou função matemática, ignora
     if (/[=]|\\(?:frac|sqrt|sin|cos|tan|ln|log|pi|theta|omega|alpha|beta|gamma|mu|rho|Delta|infty|sum|int)/.test(s)) return null;
-    // Remove expoentes de unidades conhecidas para não confundir com números
     s = s.replace(/(?:m|cm|mm|km|s|h|kg|g|N|J|W|Pa|Hz|rad|°C|K|L)\s*\^\s*\{?-?\d+\}?/g, ' ');
     s = s.replace(/[²³]/g, ' ');
-    // Se ainda restar '^' que não seja potência de 10 (ex.: r^2, t^3), rejeita
     if (/(?!10\s*\^).{2}\^/.test(s) && !/\b10\s*\^/.test(s)) return null;
-    // Rejeita expoentes simbólicos como 10^{n} ou letras coladas em ^
     if (/[A-Za-z]\s*\^/.test(s)) return null;
     s = normalizarNumTexto(s).trim();
 
-    // Notação científica: 8 \times 10^4 ou 8 · 10^{-3}
     var mSci = s.match(/^([+-]?\d+(?:[.,]\d+)?)\s*(?:\\times|\\cdot|[x×*])\s*10\s*\^\s*\{?([+-]?\d+)\}?/);
     if (mSci) {
       var rest = s.slice(mSci[0].length);
@@ -176,7 +190,6 @@
       return { valor: base * Math.pow(10, exp), sci: true };
     }
 
-    // Potência pura de 10: 10^4 ou 10^{-3} m
     var mPow = s.match(/^10\s*\^\s*\{?([+-]?\d+)\}?/);
     if (mPow) {
       var restPow = s.slice(mPow[0].length);
@@ -186,10 +199,7 @@
       return { valor: Math.pow(10, expPow), sci: true };
     }
 
-    // Se ainda sobrou '^', não é um número simples
     if (/\^/.test(s)) return null;
-
-    // Número simples seguido apenas de unidade/texto sem outros dígitos
     var matches = s.match(/[+-]?\d+(?:[.,]\d+)?/g);
     if (!matches || matches.length !== 1) return null;
     var numStr = matches[0];
@@ -199,7 +209,6 @@
     if (!isFinite(val)) return null;
     var semNum = s.replace(matches[0], '').trim();
     if (semNum.length > 18) return null;
-    // Garante que não há variáveis matemáticas soltas no meio (ex.: "2t", "3x", "4v")
     if (/\b(?:[abcdfghkqrtvxyz])\b/i.test(semNum.replace(/\b(?:m|s|h|g|N|J|W|Pa|Hz|rad|cm|mm|km|kg|mg|kW|kJ|kN|kPa|MPa|cal|kcal|min|dias|anos|graus|atm|cmHg|mmHg)\b/gi, ''))) {
       return null;
     }
@@ -210,7 +219,6 @@
     var s = normalizarNumTexto(String(txt || '').trim());
     if (!s) return null;
     s = s.replace(/\u00b7/g, '·');
-    // Remove expoentes de unidades (m/s2, m/s^2, m^2, etc.)
     s = s.replace(/(?:m|cm|mm|km|s|h|kg|g|N|J|W|Pa|Hz|rad|°C|K)\s*(?:\^?\s*-?\d+|[²³])/g, ' ');
     var mSci = s.match(/([+-]?\d+(?:[.,]\d+)?)\s*(?:[x×*·]\s*10\s*\^\s*\{?([+-]?\d+)\}?|[eE]([+-]?\d+))/);
     if (mSci) {
@@ -250,9 +258,7 @@
     if (!el) return;
     var start = (typeof el.selectionStart === 'number') ? el.selectionStart : el.value.length;
     var end = (typeof el.selectionEnd === 'number') ? el.selectionEnd : el.value.length;
-    var before = el.value.slice(0, start);
-    var after = el.value.slice(end);
-    el.value = before + simbolo + after;
+    el.value = el.value.slice(0, start) + simbolo + el.value.slice(end);
     el.focus();
     var pos = start + simbolo.length;
     if (typeof el.setSelectionRange === 'function') el.setSelectionRange(pos, pos);
@@ -269,7 +275,7 @@
   }
 
   function travaAtiva(q) {
-    if (q.revelou || q.pulou) return false;
+    if (q.revelouOficial || q.pulou) return false;
     if (estado.preset === 'aquecimento') return false;
     return !temTentativa(q);
   }
@@ -282,93 +288,139 @@
     var msg = document.getElementById('simq-trava-msg');
     var travado = travaAtiva(q);
     if (bRev) {
-      bRev.disabled = travado;
-      bRev.title = travado ? 'Escreva uma frase de raciocínio ou resposta final (ou clique em Pular)' : '';
+      bRev.disabled = travado || q.avaliando;
+      bRev.title = travado ? 'Escreva uma frase de raciocínio ou resposta final (ou clique em Travado / ver resolução)' : '';
     }
-    if (bPular) bPular.style.display = travado ? 'inline-flex' : 'none';
-    if (msg) msg.style.display = travado ? 'block' : 'none';
+    if (bPular) bPular.style.display = (travado && !q.avaliou) ? 'inline-flex' : 'none';
+    if (msg) msg.style.display = (travado && !q.avaliou) ? 'block' : 'none';
   }
 
   /* =======================================================================
-     AVALIAÇÃO DO RACIOCÍNIO PELO GURU IA (inline + fallback offline)
+     CORREÇÃO IMEDIATA VIA GURU (VEREDICTO + DICAS SEM ENTREGAR GABARITO)
      ======================================================================= */
-  function montarPromptAvaliacao(q) {
+  function montarPromptAvaliacao(q, revelarNaPrompt) {
     var enun = limparHtml(q.q);
     var rac = String(q.raciocinio || '').trim() || '(não informado)';
     var resp = String(q.respFinal || '').trim() || '(não informada)';
     var gab = limparHtml(q.gab);
     var res = limparHtml(q.res);
     return [
-      'Você é um tutor rigoroso e acolhedor de Física para Engenharia. Avalie a tentativa dissertativa do estudante comparando com o gabarito oficial.',
+      'Você é o Guru, tutor socrático rigoroso e acolhedor de Física para Engenharia. Avalie a tentativa do estudante comparando secretamente com o gabarito oficial.',
       '',
       'ENUNCIADO: ' + enun,
       'RACIOCÍNIO DO ESTUDANTE: ' + rac,
       'RESPOSTA FINAL DO ESTUDANTE: ' + resp,
-      'GABARITO OFICIAL: ' + gab,
+      'GABARITO OFICIAL (use só para julgar — ' + (revelarNaPrompt ? 'pode confirmar' : 'NÃO revele o número final nem a resolução pronta se a resposta não estiver CORRETA!') + '): ' + gab,
       res ? ('RESOLUÇÃO DE REFERÊNCIA: ' + res) : '',
       '',
-      'Responda de forma objetiva em português (máximo 130 palavras) usando exatamente estes 3 itens:',
-      '**Nota sugerida:** X/10',
-      '**O que você acertou:** (reconheça o que está correto no raciocínio, fórmula ou unidade)',
-      '**O que ajustar:** (aponte o erro conceitual, algébrico, de sinal ou unidade no SI e dê o próximo passo certo)'
+      'Responda de forma objetiva em português (máximo 130 palavras).',
+      'A PRIMEIRA linha deve ser EXATAMENTE uma destas três opções:',
+      'VEREDICTO: CORRETA',
+      'VEREDICTO: PARCIAL',
+      'VEREDICTO: PRECISA CORRIGIR',
+      '',
+      'Em seguida escreva apenas:',
+      '**O que você acertou:** (reconheça partes corretas do raciocínio, lei física, sinal ou unidade)',
+      '**Dica / Próximo passo:** (se estiver incorreta ou parcial, aponte o erro conceitual/unidade/conta e dê uma dica direcionada SEM entregar a resposta final para que o estudante possa corrigir sozinho)'
     ].filter(Boolean).join('\n');
+  }
+
+  function parsearVeredicto(texto, fallbackChk) {
+    var s = String(texto || '').trim();
+    var v = '';
+    var corpo = s;
+    var m = s.match(/^\s*\*?\*?VEREDICTO\s*:\s*\*?\*?\s*(CORRETA|PARCIAL|PRECISA CORRIGIR)\s*\*?\*?\s*\n?/i);
+    if (m) {
+      var lbl = m[1].toUpperCase();
+      if (lbl === 'CORRETA') v = 'ok';
+      else if (lbl === 'PARCIAL') v = 'parcial';
+      else v = 'err';
+      corpo = s.slice(m[0].length).trim();
+    } else if (/veredicto.*corret/i.test(s.slice(0, 80)) && !/incorret|parcial|precisa/i.test(s.slice(0, 80))) {
+      v = 'ok';
+    } else if (/parcial/i.test(s.slice(0, 80))) {
+      v = 'parcial';
+    } else if (fallbackChk && fallbackChk.bateu === true) {
+      v = 'ok';
+    } else if (fallbackChk && fallbackChk.bateu === false) {
+      v = 'err';
+    }
+    return { veredicto: v, corpo: corpo };
   }
 
   function gerarAvaliacaoOffline(q) {
     var chk = checarRespostaNumerica(q);
     var rac = String(q.raciocinio || '').trim();
     var resp = String(q.respFinal || '').trim();
+    var v = 'parcial';
     var linhas = [];
-    if (!rac && !resp) {
-      linhas.push('**Modo Offline:** escreva seu raciocínio acima para gerar feedback ou copie o prompt pronto para colar no Gemini.');
-      return linhas.join('\n');
-    }
-    var nota = 5;
-    if (chk && chk.bateu === true) nota = 9;
-    else if (chk && chk.bateu === false) nota = 4;
-    else if (rac.length >= 25) nota = 6;
-    linhas.push('**Avaliação local (offline):** estimativa preliminar **' + nota + '/10**');
+
     if (chk && chk.bateu === true) {
-      linhas.push('• **Valor numérico:** bateu dentro da tolerância (±2,5%) com o gabarito.');
+      v = 'ok';
+      linhas.push('**O que você acertou:** o valor numérico em *Resposta final* bateu com o esperado dentro da tolerância (±2,5%).');
+      linhas.push('**Dica / Próximo passo:** clique em *Ver resolução oficial* para conferir se o seu desenvolvimento e a unidade no SI estão completos.');
     } else if (chk && chk.bateu === false) {
-      linhas.push('• **Valor numérico:** diferente do esperado (~' + fmtNumBr(chk.alvo) + '). Confira conversão para o SI, sinais e isolamento algébrico.');
+      v = 'err';
+      linhas.push('**O que você acertou:** você tentou chegar a um resultado numérico — ótimo ponto de partida!');
+      linhas.push('**Dica / Próximo passo:** o valor ainda não bateu com o gabarito. Revise: **(1)** conversão para o SI, **(2)** sinais e isolamento algébrico e **(3)** se a lei física escolhida se aplica ao enunciado. Você pode ajustar acima e reenviar — ou abrir a resolução oficial.');
+    } else if (rac.length >= 20) {
+      v = 'parcial';
+      linhas.push('**O que você acertou:** você registrou um raciocínio estruturado.');
+      linhas.push('**Dica / Próximo passo:** como o proxy Gemini está indisponível agora, clique em *Copiar prompt* para correção detalhada ou abra *Ver resolução oficial* para comparar.');
     } else {
-      linhas.push('• **Comparação:** compare seu texto lado a lado com a resolução oficial.');
+      v = 'parcial';
+      linhas.push('**O que você acertou:** tentativa registrada.');
+      linhas.push('**Dica / Próximo passo:** detalhe qual lei física, dados no SI e equação você usou — depois reenvie ou abra *Ver resolução oficial*.');
     }
-    if (rac.length < 15) {
-      linhas.push('• **Dica:** explique também *qual lei física* e *quais dados* usou — isso ajuda muito na correção da prova.');
-    }
+
     if (resp && !/[a-zA-Z°%]/.test(resp) && /[A-Za-zÀ-ú]/.test(String(q.gab || '').replace(/\\[a-z]+/g, ''))) {
-      linhas.push('• **Unidade:** você não informou unidade na resposta final — lembre de sempre verificar o SI!');
+      linhas.push('• *Lembrete:* você não incluiu unidade na resposta final.');
     }
-    linhas.push('*(Sem conexão com o proxy Gemini agora — use o botão abaixo para copiar o prompt completo e obter correção detalhada.)*');
-    return linhas.join('\n');
+    linhas.push('*(Avaliação local offline — sem conexão com o Guru Gemini neste momento.)*');
+    return { veredicto: v, corpo: linhas.join('\n') };
   }
 
-  function avaliarComGuru(q) {
-    var box = document.getElementById('simq-guru-eval-box');
-    if (!box) return;
+  function aplicarResultadoGuru(q, veredicto, corpo) {
+    q.avaliando = false;
+    q.avaliou = true;
+    q.veredicto = veredicto || 'parcial';
+    q.avaliacaoGuru = corpo;
+    if (q.veredicto === 'ok') q.resultado = 'ok';
+    else q.resultado = 'rev';
+    renderQuestao();
+  }
+
+  function avaliarEComparar(q) {
+    if (q.avaliando) return;
+    // No Aquecimento de Sala, se o professor clicar sem digitar nada, abre a resolução oficial direto
+    if (estado.preset === 'aquecimento' && !temTentativa(q)) {
+      q.revelouOficial = true;
+      renderQuestao();
+      return;
+    }
     if (!temTentativa(q)) {
-      if (window.CFIS) window.CFIS.mostrarAviso('Escreva seu raciocínio ou resposta final antes de pedir avaliação.');
+      if (window.CFIS) window.CFIS.mostrarAviso('Escreva seu raciocínio ou resposta final primeiro (ou clique em Travado / ver resolução).');
       return;
     }
 
-    var prompt = montarPromptAvaliacao(q);
+    q.tentativas = (q.tentativas || 0) + 1;
+    q.avaliando = true;
+    renderQuestao();
+
+    var chk = checarRespostaNumerica(q);
+    var prompt = montarPromptAvaliacao(q, false);
     var url = (window.CFIS_CONFIG && String(window.CFIS_CONFIG.guruWebAppUrl || '').trim()) || '';
 
-    box.style.display = 'block';
-    box.innerHTML = '<div class="text-sec" style="font-size:0.84rem;">✨ Avaliando seu raciocínio com base no gabarito oficial...</div>';
-
     if (!url) {
-      q.avaliacaoGuru = gerarAvaliacaoOffline(q);
-      renderQuestao();
+      var off = gerarAvaliacaoOffline(q);
+      aplicarResultadoGuru(q, off.veredicto, off.corpo);
       return;
     }
 
     var ctx = {
       codigo: q.modulo,
       titulo: 'Simulado Cronometrado — ' + q.modulo,
-      resumo: 'Correção comparativa de questão dissertativa de Física para Engenharia.',
+      resumo: 'Correção socrática de questão dissertativa sem entregar o gabarito antes da hora.',
       equacoes: [],
       topicos: []
     };
@@ -381,12 +433,12 @@
       .then(function (r) { return r.json(); })
       .then(function (resp) {
         if (!resp || !resp.ok || !resp.resposta) throw new Error((resp && resp.erro) || 'Resposta inválida');
-        q.avaliacaoGuru = String(resp.resposta).trim();
-        renderQuestao();
+        var parsed = parsearVeredicto(resp.resposta, chk);
+        aplicarResultadoGuru(q, parsed.veredicto, parsed.corpo);
       })
       .catch(function () {
-        q.avaliacaoGuru = gerarAvaliacaoOffline(q);
-        renderQuestao();
+        var off = gerarAvaliacaoOffline(q);
+        aplicarResultadoGuru(q, off.veredicto, off.corpo);
       });
   }
 
@@ -471,7 +523,7 @@
           '<td>' + esc((h.mods || []).join(', ')) + '</td>' +
           '<td><span class="badge ' + cls + '">' + h.pct + '% (' + h.acertos + '/' + h.total + ')</span></td>' +
           '<td class="mono">' + fmtTempo(h.tempo) + '</td>' +
-          '<td class="mono">' + (h.errosConfiantes || 0) + '</td>' +
+          '<td class="mono">' + (typeof h.semSolucao === 'number' ? h.semSolucao + '/' + h.total : '—') + '</td>' +
         '</tr>'
       );
     }).join('');
@@ -480,7 +532,7 @@
         '<div><span class="kicker">Evolução Local</span><h3 class="card-title" style="margin:0;">Últimos Simulados</h3></div>' +
         '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-limpar-hist">Limpar histórico</button>' +
       '</div>' +
-      '<div style="overflow-x:auto;"><table class="simq-hist-tbl"><thead><tr><th>Data</th><th>Modo</th><th>Módulos</th><th>Nota</th><th>Tempo</th><th>Pontos cegos</th></tr></thead><tbody>' + linhas + '</tbody></table></div>';
+      '<div style="overflow-x:auto;"><table class="simq-hist-tbl"><thead><tr><th>Data</th><th>Modo</th><th>Módulos</th><th>Nota</th><th>Tempo</th><th>Sem abrir solução</th></tr></thead><tbody>' + linhas + '</tbody></table></div>';
     var bL = document.getElementById('btn-simq-limpar-hist');
     if (bL) bL.addEventListener('click', function () {
       window.CFIS.confirmar('Apagar o histórico local de simulados?', { titulo: 'Limpar histórico', confirmarTexto: 'Limpar', perigoso: true }).then(function (ok) {
@@ -524,18 +576,50 @@
       return '<button type="button" class="simq-sym-btn" data-simq-sym="' + esc(sym) + '" title="Inserir ' + esc(sym) + '">' + esc(sym) + '</button>';
     }).join('');
 
-    var chk = q.revelou ? checarRespostaNumerica(q) : null;
+    var chk = (q.avaliou || q.revelouOficial) ? checarRespostaNumerica(q) : null;
     var chkBadgeHtml = '';
     if (chk && chk.bateu === true) {
       chkBadgeHtml = '<span class="simq-check-badge ok">✓ Valor numérico bateu (±2,5%)</span>';
     } else if (chk && chk.bateu === false) {
-      chkBadgeHtml = '<span class="simq-check-badge err">✗ Valor diferente do esperado (~' + fmtNumBr(chk.alvo) + ')</span>';
-    } else if (q.revelou && extrairValorUnico(q.gab)) {
-      chkBadgeHtml = '<span class="simq-check-badge neut">Dica: preencha "Resposta final" para checagem numérica automática</span>';
+      chkBadgeHtml = q.revelouOficial
+        ? '<span class="simq-check-badge err">✗ Esperado ~' + fmtNumBr(chk.alvo) + '</span>'
+        : '<span class="simq-check-badge err">✗ Valor numérico ainda não bateu</span>';
     }
 
-    var compHtml = '';
-    if (q.revelou) {
+    // Bloco da avaliação do Guru (aparece logo após clicar em Revelar & Comparar)
+    var guruHtml = '';
+    if (q.avaliando) {
+      guruHtml =
+        '<div class="simq-guru-eval-box">' +
+          '<div class="simq-guru-eval-titulo">✨ Guru analisando sua tentativa...</div>' +
+          '<div class="text-sec" style="font-size:0.85rem;">Conferindo seu raciocínio' + (q.respFinal ? ' e sua resposta final' : '') + ' com o gabarito oficial (sem entregar a solução pronta).</div>' +
+        '</div>';
+    } else if (q.avaliou) {
+      var vMap = {
+        ok: { cls: 'ok', txt: '✓ Raciocínio correto' },
+        parcial: { cls: 'parcial', txt: '◑ Parcialmente correto' },
+        err: { cls: 'err', txt: '✗ Precisa corrigir' }
+      };
+      var vInfo = vMap[q.veredicto] || vMap.parcial;
+      guruHtml =
+        '<div class="simq-guru-eval-box ' + vInfo.cls + '">' +
+          '<div class="simq-guru-eval-header">' +
+            '<span class="simq-veredicto-pill ' + vInfo.cls + '">' + vInfo.txt + '</span>' +
+            '<span class="text-sec" style="font-size:0.74rem;font-weight:700;">Tentativa ' + (q.tentativas || 1) + '</span>' +
+            chkBadgeHtml +
+          '</div>' +
+          '<div class="simq-guru-eval-body">' + formatarGuruHtml(q.avaliacaoGuru) + '</div>' +
+          '<div class="btn-row" style="margin-top:0.7rem;flex-wrap:wrap;">' +
+            (q.veredicto !== 'ok' ? '<button type="button" class="btn btn-primary btn-sm" id="btn-simq-tentar-novamente">↻ Ajustar raciocínio e reenviar</button>' : '') +
+            (!q.revelouOficial ? '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-ver-oficial">Ver resolução oficial</button>' : '') +
+            '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-copiar-prompt" title="Copiar enunciado + sua tentativa + gabarito">Copiar prompt</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // Bloco da resolução oficial (só aparece se clicar "Ver resolução oficial" ou "Travado / ver mesmo assim")
+    var oficialHtml = '';
+    if (q.revelouOficial) {
       var tentativaTxt = q.raciocinio
         ? '<div class="simq-comp-txt">' + esc(q.raciocinio).replace(/\n/g, '<br>') + '</div>'
         : '<div class="text-sec" style="font-size:0.84rem;font-style:italic;">(Nenhum raciocínio escrito)</div>';
@@ -543,7 +627,7 @@
         ? '<div class="simq-comp-resp"><strong>Resposta final:</strong> <span class="mono">' + esc(q.respFinal) + '</span></div>'
         : '';
 
-      compHtml =
+      oficialHtml =
         '<div class="simq-comp-grid">' +
           '<div class="simq-comp-col minha">' +
             '<div class="simq-comp-titulo"><span>Sua tentativa</span>' + chkBadgeHtml + '</div>' +
@@ -551,19 +635,16 @@
             respLinha +
           '</div>' +
           '<div class="simq-comp-col oficial">' +
-            '<div class="simq-comp-titulo"><span>Gabarito oficial</span></div>' +
+            '<div class="simq-comp-titulo"><span>Resolução oficial</span></div>' +
             '<div class="simq-comp-gab">' + fmtMD(q.gab || '') + '</div>' +
             (q.res ? '<div class="simq-comp-res">' + fmtMD(q.res) + '</div>' : '') +
           '</div>' +
-        '</div>' +
-        '<div class="simq-guru-eval-bar">' +
-          '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-avaliar-guru">✨ Avaliar meu raciocínio (Guru)</button>' +
-          '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-copiar-prompt" title="Copiar enunciado + sua tentativa + gabarito para colar em qualquer IA">Copiar prompt</button>' +
-        '</div>' +
-        '<div id="simq-guru-eval-box" class="simq-guru-eval-box" style="display:' + (q.avaliacaoGuru ? 'block' : 'none') + ';">' +
-          (q.avaliacaoGuru ? ('<div class="simq-guru-eval-titulo">✨ Correção do Guru</div><div>' + formatarGuruHtml(q.avaliacaoGuru) + '</div>') : '') +
         '</div>';
     }
+
+    var rotuloBtnPrincipal = q.avaliando
+      ? 'Avaliando...'
+      : (q.avaliou ? '↻ Reavaliar com o Guru' : 'Revelar &amp; Comparar');
 
     box.innerHTML =
       '<div class="simq-header-bar">' +
@@ -598,31 +679,24 @@
             '<div class="simq-resp-final-row">' +
               '<label for="simq-resp-txt"><strong>Resposta final:</strong></label>' +
               '<input id="simq-resp-txt" type="text" placeholder="Ex.: 20 N, 0,5 m/s², 6000 N (opcional)" value="' + esc(q.respFinal || '') + '" />' +
-              (extrairValorUnico(q.gab) ? '<span class="badge badge-primary" title="Esta questão permite checagem numérica automática ao revelar">Auto-checagem ±2,5%</span>' : '') +
-            '</div>' +
-          '</div>' +
-
-          '<div class="simq-conf-box">' +
-            '<span class="simq-conf-lbl">Antes de ver o gabarito, como você se sente?</span>' +
-            '<div class="btn-row">' +
-              '<button type="button" class="simq-conf-btn' + (q.confianca === 'baixa' ? ' ativo baixa' : '') + '" data-conf="baixa">Chutei / Travei</button>' +
-              '<button type="button" class="simq-conf-btn' + (q.confianca === 'media' ? ' ativo media' : '') + '" data-conf="media">Dúvida / Parcial</button>' +
-              '<button type="button" class="simq-conf-btn' + (q.confianca === 'alta' ? ' ativo alta' : '') + '" data-conf="alta">Confiante</button>' +
+              (extrairValorUnico(q.gab) ? '<span class="badge badge-primary" title="Esta questão permite checagem numérica automática">Auto-checagem ±2,5%</span>' : '') +
             '</div>' +
           '</div>' +
 
           '<div class="btn-row" style="margin-top:0.85rem;align-items:center;">' +
-            '<button type="button" class="btn btn-primary" id="btn-simq-revelar"' + (travado ? ' disabled' : '') + '>' + (q.revelou ? 'Ocultar Gabarito' : 'Revelar &amp; Comparar') + '</button>' +
-            '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-pular" style="display:' + (travado ? 'inline-flex' : 'none') + ';">Travado / ver mesmo assim</button>' +
+            '<button type="button" class="btn btn-primary" id="btn-simq-revelar"' + ((travado || q.avaliando) ? ' disabled' : '') + '>' + rotuloBtnPrincipal + '</button>' +
+            ((travado && !q.avaliou) ? '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-pular">Travado / ver resolução</button>' : '') +
+            (!q.avaliou && !q.revelouOficial && temTentativa(q) && !q.avaliando ? '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-ver-oficial-direto">Ir direto p/ resolução oficial</button>' : '') +
             '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-flag">' + (q.flag ? '⚑ Marcada p/ revisar' : '⚐ Marcar p/ revisar (R)') + '</button>' +
-            (podeGuruDica && !q.revelou ? '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-guru">✨ Pedir dica (sem resposta)</button>' : '') +
+            (podeGuruDica && !q.avaliou && !q.revelouOficial ? '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-guru">✨ Dica rápida</button>' : '') +
           '</div>' +
-          '<div id="simq-trava-msg" class="text-sec" style="font-size:0.78rem;margin-top:0.35rem;display:' + (travado ? 'block' : 'none') + ';">Escreva pelo menos 1 linha de raciocínio ou sua resposta final para destravar o gabarito (prática ativa).</div>' +
+          '<div id="simq-trava-msg" class="text-sec" style="font-size:0.78rem;margin-top:0.35rem;display:' + ((travado && !q.avaliou) ? 'block' : 'none') + ';">Escreva pelo menos 1 linha de raciocínio ou sua resposta final para receber a correção do Guru.</div>' +
 
-          compHtml +
+          guruHtml +
+          oficialHtml +
 
-          '<div id="simq-nota-row" class="btn-row" style="display:' + (q.revelou ? 'flex' : 'none') + ';margin-top:0.9rem;align-items:center;">' +
-            '<span class="text-sec" style="font-size:0.82rem;font-weight:700;">Seu resultado final:</span>' +
+          '<div id="simq-nota-row" class="btn-row" style="display:' + ((q.avaliou || q.revelouOficial) ? 'flex' : 'none') + ';margin-top:0.9rem;align-items:center;">' +
+            '<span class="text-sec" style="font-size:0.82rem;font-weight:700;">Seu registro final:</span>' +
             '<button type="button" class="btn ' + (q.resultado === 'ok' ? 'btn-primary' : 'btn-outline') + ' btn-sm" id="btn-simq-ok">✓ Acertei</button>' +
             '<button type="button" class="btn ' + (q.resultado === 'rev' ? 'btn-amber' : 'btn-outline') + ' btn-sm" id="btn-simq-rev">↺ Preciso revisar</button>' +
           '</div>'
@@ -672,9 +746,9 @@
       inpResp.addEventListener('focus', function () { estado.ultimoCampoId = 'simq-resp-txt'; });
       inpResp.addEventListener('input', function () { q.respFinal = inpResp.value; atualizarEstadoTravaUI(); });
       inpResp.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' && !q.revelou && !travaAtiva(q)) {
+        if (ev.key === 'Enter' && !q.avaliando && !travaAtiva(q)) {
           ev.preventDefault();
-          revelarQuestao(q);
+          avaliarEComparar(q);
         }
       });
     }
@@ -683,26 +757,41 @@
       sb.addEventListener('click', function () { inserirSimbolo(sb.getAttribute('data-simq-sym')); });
     });
 
-    box.querySelectorAll('[data-conf]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        q.confianca = btn.getAttribute('data-conf');
-        renderQuestao();
-      });
-    });
-
     var bFlag = document.getElementById('btn-simq-flag');
     if (bFlag) bFlag.addEventListener('click', function () { q.flag = !q.flag; renderQuestao(); });
 
     var bRev = document.getElementById('btn-simq-revelar');
-    if (bRev) bRev.addEventListener('click', function () {
-      if (q.revelou) { q.revelou = false; renderQuestao(); }
-      else revelarQuestao(q);
-    });
+    if (bRev) bRev.addEventListener('click', function () { avaliarEComparar(q); });
 
     var bPular = document.getElementById('btn-simq-pular');
     if (bPular) bPular.addEventListener('click', function () {
       q.pulou = true;
-      revelarQuestao(q);
+      q.revelouOficial = true;
+      if (!q.resultado) q.resultado = 'rev';
+      renderQuestao();
+    });
+
+    var bDir = document.getElementById('btn-simq-ver-oficial-direto');
+    if (bDir) bDir.addEventListener('click', function () {
+      q.revelouOficial = true;
+      var chkD = checarRespostaNumerica(q);
+      if (chkD && !q.resultado) q.resultado = chkD.bateu === true ? 'ok' : (chkD.bateu === false ? 'rev' : '');
+      renderQuestao();
+    });
+
+    var bVerOf = document.getElementById('btn-simq-ver-oficial');
+    if (bVerOf) bVerOf.addEventListener('click', function () {
+      q.revelouOficial = true;
+      renderQuestao();
+    });
+
+    var bTentar = document.getElementById('btn-simq-tentar-novamente');
+    if (bTentar) bTentar.addEventListener('click', function () {
+      var campo = document.getElementById('simq-raciocinio-txt');
+      if (campo) {
+        campo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { campo.focus(); }, 180);
+      }
     });
 
     var bGuru = document.getElementById('btn-simq-guru');
@@ -713,13 +802,10 @@
       }
     });
 
-    var bAvGuru = document.getElementById('btn-simq-avaliar-guru');
-    if (bAvGuru) bAvGuru.addEventListener('click', function () { avaliarComGuru(q); });
-
     var bCopPrompt = document.getElementById('btn-simq-copiar-prompt');
     if (bCopPrompt) bCopPrompt.addEventListener('click', function () {
       if (window.CFIS && window.CFIS.copiarTexto) {
-        window.CFIS.copiarTexto(montarPromptAvaliacao(q), 'Prompt de correção copiado!');
+        window.CFIS.copiarTexto(montarPromptAvaliacao(q, true), 'Prompt de correção copiado!');
       }
     });
 
@@ -740,16 +826,6 @@
     atualizarTimerUI();
   }
 
-  function revelarQuestao(q) {
-    q.revelou = true;
-    var chk = checarRespostaNumerica(q);
-    if (chk && !q.resultado) {
-      if (chk.bateu === true) q.resultado = 'ok';
-      else if (chk.bateu === false) q.resultado = 'rev';
-    }
-    renderQuestao();
-  }
-
   /* =======================================================================
      DIAGNÓSTICO FINAL & CADERNO DE REVISÃO IMPRIMÍVEL
      ======================================================================= */
@@ -764,9 +840,8 @@
     var acertos = estado.questoes.filter(function (q) { return q.resultado === 'ok'; }).length;
     var pct = total ? Math.round((acertos / total) * 100) : 0;
     var tMed = total ? Math.round(estado.segDecorridos / total) : 0;
-
-    var errosConfiantes = estado.questoes.filter(function (q) { return q.confianca === 'alta' && q.resultado === 'rev'; }).length;
-    var chutesFelizes = estado.questoes.filter(function (q) { return q.confianca === 'baixa' && q.resultado === 'ok'; }).length;
+    var semSolucao = estado.questoes.filter(function (q) { return q.resultado === 'ok' && !q.revelouOficial; }).length;
+    var abriuOficial = estado.questoes.filter(function (q) { return q.revelouOficial; }).length;
 
     var porMod = {};
     var porNivel = {
@@ -795,7 +870,7 @@
       total: total,
       pct: pct,
       tempo: estado.segDecorridos,
-      errosConfiantes: errosConfiantes
+      semSolucao: semSolucao
     });
 
     var cardsMod = Object.keys(porMod).sort().map(function (m) {
@@ -835,7 +910,6 @@
               '</div>'
             : '';
           return '<div class="lst-item"><div class="lst-item-topo"><strong>' + (i + 1) + '.</strong> <span class="badge badge-primary">' + esc(q.modulo) + '</span>' +
-            (q.confianca === 'alta' && q.resultado === 'rev' ? ' <span class="badge badge-red">Ponto cego</span>' : '') +
             '</div><div class="lst-item-enun">' + fmtMD(q.q) + '</div>' +
             blocoTent +
             '<div class="lst-gab-box"><strong>Gabarito:</strong> ' + fmtMD(q.gab || '') + (q.res ? '<br>' + fmtMD(q.res) : '') + '</div>' +
@@ -851,15 +925,9 @@
         '<div class="simq-kpis">' +
           '<div class="simq-kpi"><span class="simq-kpi-val">' + fmtTempo(estado.segDecorridos) + '</span><span>Tempo total</span></div>' +
           '<div class="simq-kpi"><span class="simq-kpi-val">' + fmtTempo(tMed) + '</span><span>Média / questão</span></div>' +
-          '<div class="simq-kpi"><span class="simq-kpi-val" style="color:' + (errosConfiantes ? '#DC2626' : 'var(--green-hover)') + ';">' + errosConfiantes + '</span><span>Erros confiantes</span></div>' +
-          '<div class="simq-kpi"><span class="simq-kpi-val" style="color:#D97706;">' + chutesFelizes + '</span><span>Acertos no chute</span></div>' +
+          '<div class="simq-kpi"><span class="simq-kpi-val" style="color:var(--green-hover);">' + semSolucao + '</span><span>Resolvidas sem ver solução</span></div>' +
+          '<div class="simq-kpi"><span class="simq-kpi-val">' + abriuOficial + '</span><span>Resoluções abertas</span></div>' +
         '</div>' +
-        ((errosConfiantes > 0 || chutesFelizes > 0) ? (
-          '<div class="simq-meta-alerta">' +
-            (errosConfiantes > 0 ? '<div><strong>⚠ ' + errosConfiantes + ' ponto(s) cego(s):</strong> questões marcadas como <em>Confiante</em> em que houve erro — priorize revisá-las primeiro!</div>' : '') +
-            (chutesFelizes > 0 ? '<div><strong>💡 ' + chutesFelizes + ' acerto(s) frágil(eis):</strong> acertou no chute/travado — vale refazer para consolidar.</div>' : '') +
-          '</div>'
-        ) : '') +
         '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.85rem 0;">' + niveisHtml + '</div>' +
         '<div class="simq-res-grid">' + cardsMod + '</div>' +
         '<div class="btn-row" style="margin-top:1.1rem;flex-wrap:wrap;">' +
@@ -875,13 +943,7 @@
 
     var bRef = document.getElementById('btn-simq-refazer');
     if (bRef) bRef.addEventListener('click', function () {
-      estado.questoes = erradas.map(function (q) {
-        return {
-          modulo: q.modulo, nivel: q.nivel, q: q.q, gab: q.gab, res: q.res,
-          revelou: false, pulou: false, resultado: '', confianca: '', flag: false,
-          raciocinio: '', respFinal: '', avaliacaoGuru: '', tempoSeg: 0
-        };
-      });
+      estado.questoes = erradas.map(novoItemQuestao);
       estado.idx = 0;
       estado.nomeSessao = 'Revisão Focada';
       estado.segDecorridos = 0;
@@ -940,23 +1002,17 @@
         if (!D) return;
         var cod = mods[i].toUpperCase();
         (D.banco || []).forEach(function (b) {
-          var item = {
-            modulo: cod, nivel: b.nivel, q: b.q, gab: b.gab, res: b.res,
-            revelou: false, pulou: false, resultado: '', confianca: '', flag: false,
-            raciocinio: '', respFinal: '', avaliacaoGuru: '', tempoSeg: 0
-          };
+          var item = novoItemQuestao({ modulo: cod, nivel: b.nivel, q: b.q, gab: b.gab, res: b.res });
           if (b.nivel === 'basico') pBas.push(item);
           else if (b.nivel === 'intermediario') pInt.push(item);
           else pDes.push(item);
         });
         if (incSp && Array.isArray(D.situacoesProblema)) {
           D.situacoesProblema.forEach(function (sp) {
-            pSp.push({
+            pSp.push(novoItemQuestao({
               modulo: cod, nivel: 'sp', q: '<strong>' + esc(sp.titulo) + ':</strong> ' + sp.texto,
-              gab: sp.tag || 'Parecer técnico', res: sp.parecer || '',
-              revelou: false, pulou: false, resultado: '', confianca: '', flag: false,
-              raciocinio: '', respFinal: '', avaliacaoGuru: '', tempoSeg: 0
-            });
+              gab: sp.tag || 'Parecer técnico', res: sp.parecer || ''
+            }));
           });
         }
       });
@@ -1039,7 +1095,6 @@
       document.getElementById('btn-simq-fechar-form').addEventListener('click', fecharModalFormulas);
     }
 
-    // Atalhos de teclado durante execução
     document.addEventListener('keydown', function (ev) {
       var run = document.getElementById('simq-run');
       if (!run || run.style.display === 'none') return;
@@ -1055,8 +1110,7 @@
       else if (ev.key === 'r' || ev.key === 'R') { q.flag = !q.flag; renderQuestao(); }
       else if (ev.key === ' ') {
         ev.preventDefault();
-        if (q.revelou) { q.revelou = false; renderQuestao(); }
-        else if (!travaAtiva(q)) revelarQuestao(q);
+        if (!q.avaliando && !travaAtiva(q)) avaliarEComparar(q);
       }
     });
   });

@@ -545,14 +545,64 @@
 }
 
 .simq-guru-eval-box {
-  margin-top: 0.6rem;
-  padding: 0.78rem 0.95rem;
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
   border-radius: 10px;
-  border: 1px solid var(--amber-border);
+  border: 1.5px solid var(--amber-border);
   background: var(--amber-soft);
   color: var(--text-main);
-  font-size: 0.86rem;
-  line-height: 1.5;
+  font-size: 0.88rem;
+  line-height: 1.52;
+}
+
+.simq-guru-eval-box.ok {
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+
+.simq-guru-eval-box.err {
+  border-color: var(--red-border);
+  background: var(--red-soft);
+}
+
+.simq-guru-eval-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.simq-veredicto-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.simq-veredicto-pill.ok {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  color: var(--green-hover);
+}
+
+.simq-veredicto-pill.parcial {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-hover);
+}
+
+.simq-veredicto-pill.err {
+  background: var(--red-soft);
+  border: 1px solid var(--red-border);
+  color: #DC2626;
+}
+
+.simq-guru-eval-body {
+  color: var(--text-main);
 }
 
 .simq-guru-eval-titulo {
