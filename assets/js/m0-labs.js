@@ -1111,6 +1111,9 @@
   function bindPaqDrag() {
     var c = byId('canvas-m0-paq');
     if (!c) return;
+    c.classList.add('lab-drag-x');
+    var touchStartX = null;
+    var touchDragged = false;
     function getLogicalX(ev) {
       var rect = c.getBoundingClientRect();
       var clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
@@ -1118,12 +1121,16 @@
     }
     function start(ev) {
       if (state.paq.mode === 'desafio') return;
+      if (ev.isPrimary === false) { end(); return; }
+      var isTouch = ev.pointerType === 'touch';
       var lx = getLogicalX(ev);
+      touchStartX = isTouch ? ev.clientX : null;
+      touchDragged = !isTouch;
       if (state.paq.instrument === 'micrometro') {
         var drumX = 365 + state.paq.medida * 7.2;
         state.paq.dragging = true;
         state.paq.dragOffsetPx = (lx >= drumX && lx <= drumX + 160) ? (lx - drumX) : 0;
-        if (state.paq.dragOffsetPx === 0) {
+        if (state.paq.dragOffsetPx === 0 && !isTouch) {
           state.paq.medida = snapMm((lx - 365) / 7.2);
           drawInstrument();
         }
@@ -1138,13 +1145,20 @@
       } else {
         state.paq.dragging = true;
         state.paq.dragOffsetPx = 0;
-        state.paq.medida = snapMm((lx - PAQ_GEO.x0) / PAQ_GEO.scaleX);
+        if (!isTouch) {
+          state.paq.medida = snapMm((lx - PAQ_GEO.x0) / PAQ_GEO.scaleX);
+          drawInstrument();
+        }
         c.classList.add('dragging');
-        drawInstrument();
       }
     }
     function move(ev) {
       if (!state.paq.dragging) return;
+      if (ev.isPrimary === false) { end(); return; }
+      if (ev.pointerType === 'touch' && touchStartX !== null && !touchDragged) {
+        if (Math.abs(ev.clientX - touchStartX) < 6) return;
+        touchDragged = true;
+      }
       if (ev.cancelable) ev.preventDefault();
       var lx = getLogicalX(ev) - state.paq.dragOffsetPx;
       if (state.paq.instrument === 'micrometro') {
@@ -1157,6 +1171,8 @@
     function end() {
       if (!state.paq.dragging) return;
       state.paq.dragging = false;
+      touchStartX = null;
+      touchDragged = false;
       c.classList.remove('dragging');
     }
     c.addEventListener('pointerdown', start);
@@ -1445,6 +1461,7 @@
   function bindOgDrag() {
     var canvas = byId('canvas-m0-og');
     if (!canvas) return;
+    canvas.classList.add('lab-drag-x');
     function getPos(ev) {
       var r = canvas.getBoundingClientRect();
       var pt = ev.touches ? ev.touches[0] : ev;
@@ -1457,18 +1474,44 @@
       state.og.ctx = 'Valor personalizado';
       drawOg();
     }
+    var touchStart = null;
+    var touchDragged = false;
     canvas.addEventListener('pointerdown', function (ev) {
       if (state.og.mode === 'desafio' && !state.og.resolvido) return;
+      if (ev.isPrimary === false) { state.og.dragging = false; touchStart = null; return; }
       state.og.dragging = true;
+      touchDragged = false;
+      if (ev.pointerType === 'touch') {
+        touchStart = getPos(ev);
+        return;
+      }
+      touchStart = null;
       canvas.setPointerCapture && canvas.setPointerCapture(ev.pointerId);
       applyAt(getPos(ev));
     });
     canvas.addEventListener('pointermove', function (ev) {
       if (!state.og.dragging) return;
-      applyAt(getPos(ev));
+      if (ev.isPrimary === false) { state.og.dragging = false; touchStart = null; return; }
+      var p = getPos(ev);
+      if (ev.pointerType === 'touch' && touchStart && !touchDragged) {
+        if (Math.abs(p.x - touchStart.x) < 6) return;
+        touchDragged = true;
+      }
+      applyAt(p);
     });
-    canvas.addEventListener('pointerup', function () { state.og.dragging = false; });
-    canvas.addEventListener('pointercancel', function () { state.og.dragging = false; });
+    canvas.addEventListener('pointerup', function (ev) {
+      if (state.og.dragging && ev.pointerType === 'touch' && touchStart && !touchDragged) {
+        applyAt(touchStart);
+      }
+      state.og.dragging = false;
+      touchStart = null;
+      touchDragged = false;
+    });
+    canvas.addEventListener('pointercancel', function () {
+      state.og.dragging = false;
+      touchStart = null;
+      touchDragged = false;
+    });
   }
 
   function setOgMode(mode) {

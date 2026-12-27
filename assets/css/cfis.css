@@ -2934,9 +2934,14 @@ body.em-projetor-bancada .bancada-slide-corpo .btn-row button {
   display: block;
   width: 100%;
   height: auto;
-  touch-action: none;
+  touch-action: pan-x pan-y pinch-zoom;
+  cursor: default;
+}
+.lab-canvas-interactive canvas.lab-drag-x {
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
+.lab-canvas-interactive canvas.lab-drag-x.dragging,
 .lab-canvas-interactive canvas.dragging {
   cursor: grabbing;
 }
@@ -3809,7 +3814,7 @@ body.modo-projetor .passos-deducao-corpo {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
+  gap: 0.18rem;
 }
 .bw-vote-btn {
   width: 24px;
@@ -3846,6 +3851,7 @@ body.modo-projetor .passos-deducao-corpo {
   min-width: 32px;
   text-align: right;
   font-weight: 600;
+  margin-right: 0.25rem;
 }
 .bw-feedback,
 .bdk-feedback {
@@ -4104,7 +4110,9 @@ body.em-projetor-bancada .bancada-slide.slide-atual .bw-rev-btn-lg {
   font-size: 0.9rem;
   font-weight: 700;
   text-align: center;
-  padding: 0 0.2rem;
+  padding: 0;
+  line-height: 1;
+  appearance: textfield;
   -moz-appearance: textfield;
 }
 .bw-vote-input::-webkit-outer-spin-button,

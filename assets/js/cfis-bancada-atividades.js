@@ -172,9 +172,9 @@
               '<span class="bw-opt-letra">' + LETRAS[i] + '</span>' +
               '<span class="bw-opt-texto">' + opt + '</span>' +
               '<span class="bw-opt-votos">' +
+                '<span class="bw-vote-pct">' + (st.total > 0 ? pct + '%' : '') + '</span>' +
                 '<button type="button" class="bw-vote-btn" data-bw-dec="' + i + '" title="Remover 1 voto">−</button>' +
                 '<input type="number" min="0" step="1" inputmode="numeric" class="bw-vote-input" data-bw-input="' + i + '" value="' + v + '" aria-label="Votos na alternativa ' + LETRAS[i] + '" />' +
-                '<span class="bw-vote-pct">' + (st.total > 0 ? pct + '%' : '') + '</span>' +
                 '<button type="button" class="bw-vote-btn plus" data-bw-inc="' + i + '" title="Somar 1 voto (+mão levantada)">+</button>' +
               '</span>' +
             '</div>' +
@@ -557,9 +557,9 @@
                 '<span class="bdk-opt-letra">' + LETRAS[i] + '</span>' +
                 '<span class="bdk-opt-texto">' + opt + '</span>' +
                 '<span class="bdk-opt-votos">' +
+                  '<span class="bw-vote-pct">' + (st.total > 0 ? pct + '%' : '') + '</span>' +
                   '<button type="button" class="bw-vote-btn lg" data-pl-dec="' + i + '" title="Remover 1 voto">−</button>' +
                   '<input type="number" min="0" step="1" inputmode="numeric" class="bw-vote-input lg" data-pl-input="' + i + '" value="' + v + '" aria-label="Votos na alternativa ' + LETRAS[i] + '" />' +
-                  '<span class="bw-vote-pct">' + (st.total > 0 ? pct + '%' : '') + '</span>' +
                   '<button type="button" class="bw-vote-btn lg plus" data-pl-inc="' + i + '" title="Somar 1 voto (+mão levantada)">+</button>' +
                 '</span>' +
               '</div>' +

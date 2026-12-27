@@ -1028,9 +1028,9 @@
                 '<span class="bw-opt-letra">' + LETRAS_Q[i] + '</span>' +
                 '<span class="bw-opt-texto">' + opt + '</span>' +
                 '<span class="bw-opt-votos">' +
+                  '<span class="bw-vote-pct">' + (st.total ? pct + '%' : '') + '</span>' +
                   '<button type="button" class="bw-vote-btn" data-aq-dec="' + i + '">−</button>' +
                   '<input type="number" min="0" step="1" inputmode="numeric" class="bw-vote-input" data-aq-inp="' + i + '" value="' + (v[i] || 0) + '" aria-label="Votos em ' + LETRAS_Q[i] + '" />' +
-                  '<span class="bw-vote-pct">' + (st.total ? pct + '%' : '') + '</span>' +
                   '<button type="button" class="bw-vote-btn plus" data-aq-inc="' + i + '">+</button>' +
                 '</span>' +
               '</div>' +
