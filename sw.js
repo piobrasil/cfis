@@ -4,7 +4,7 @@
    - Assets estáticos (KaTeX / fontes / imagens / ícones): Cache-First.
    - Páginas / JS / CSS / dados: Network-First (cache: 'no-cache') com fallback offline.
    ========================================================================= */
-const CACHE_NAME = 'cfis-offline-v2026-12-26c';
+const CACHE_NAME = 'cfis-offline-v2026-12-26d';
 
 const PRECACHE_URLS = [
   "./",

@@ -445,8 +445,8 @@
         '<span class="nav-item-sub">PDF do Aluno + Gabarito do Professor</span>' +
       '</a>' +
       '<button type="button" id="btn-gaveta-progresso" class="nav-item">' +
-        '<span class="nav-item-top">Meu Progresso &amp; Offline</span>' +
-        '<span class="nav-item-sub">Resumo, backup JSON e baixar tudo</span>' +
+        '<span class="nav-item-top">Meu Progresso</span>' +
+        '<span class="nav-item-sub">Resumo por módulo e backup JSON</span>' +
       '</button>' +
       '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
         '<span class="nav-item-top">Forms</span>' +

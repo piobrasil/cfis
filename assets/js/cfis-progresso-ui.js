@@ -1,5 +1,5 @@
 /* =========================================================================
-   CFIS — Painel "Meu Progresso" & Download Offline Completo (PWA)
+   CFIS — Painel "Meu Progresso"
    Carregado sob demanda por cfis-core.js • Compatível com CFIS e CFIS2
    ========================================================================= */
 (function () {
@@ -32,47 +32,36 @@
     };
   }
 
-  function baixarTudoOffline(btn, statusEl) {
-    if (!('caches' in window)) {
-      if (statusEl) statusEl.textContent = 'Este navegador não suporta Cache Storage offline.';
+  function atualizarStatusOffline() {
+    var linha = document.getElementById('prog-offline-linha');
+    if (!linha) return;
+    if ((window.location.protocol !== 'https:' && window.location.protocol !== 'http:') || !('caches' in window)) {
+      linha.style.display = 'none';
       return;
     }
-    var base = (window.CFIS && window.CFIS.getBase) ? window.CFIS.getBase() : './';
-    var ns = getPrefixoNs();
-    var cacheName = ns + '-offline-manual-v1';
-    if (btn) btn.disabled = true;
-    if (statusEl) statusEl.textContent = 'Obtendo lista de arquivos...';
-
-    fetch(base + 'dados/offline-assets.json', { cache: 'no-cache' })
-      .then(function (r) { return r.json(); })
-      .then(function (urls) {
-        if (!Array.isArray(urls) || !urls.length) throw new Error('Lista vazia');
-        return caches.open(cacheName).then(function (cache) {
-          var feitos = 0;
-          var total = urls.length;
-          function next(i) {
-            if (i >= total) {
-              if (statusEl) statusEl.textContent = '✓ ' + feitos + ' / ' + total + ' arquivos salvos para estudo 100% offline!';
-              if (btn) { btn.disabled = false; btn.textContent = 'Atualizar Cache Offline'; }
-              return;
-            }
-            var u = base + urls[i].replace(/^\.\//, '');
-            return fetch(u, { cache: 'no-cache' })
-              .then(function (res) {
-                if (res && res.ok) { feitos++; return cache.put(u, res); }
-              })
-              .catch(function () {})
-              .then(function () {
-                if (statusEl) statusEl.textContent = 'Baixando... ' + Math.round(((i + 1) / total) * 100) + '% (' + (i + 1) + '/' + total + ')';
-                return next(i + 1);
-              });
-          }
-          return next(0);
-        });
+    var prefixo = getPrefixoNs() + '-offline-';
+    caches.keys()
+      .then(function (keys) {
+        var atual = keys.filter(function (k) { return k.indexOf(prefixo) === 0; }).sort().pop();
+        if (!atual) {
+          linha.className = 'prog-offline-linha';
+          linha.innerHTML = '<span class="prog-dot" aria-hidden="true"></span><span>Salvando arquivos para acesso offline…</span>';
+          return null;
+        }
+        return caches.open(atual).then(function (cache) { return cache.keys(); });
+      })
+      .then(function (itens) {
+        if (!itens) return;
+        if (itens.length > 0) {
+          linha.className = 'prog-offline-linha pronto';
+          linha.innerHTML = '<span class="prog-dot" aria-hidden="true"></span><span>Offline pronto (' + itens.length + ' arquivos em cache automático)</span>';
+        } else {
+          linha.className = 'prog-offline-linha';
+          linha.innerHTML = '<span class="prog-dot" aria-hidden="true"></span><span>Salvando arquivos para acesso offline…</span>';
+        }
       })
       .catch(function () {
-        if (statusEl) statusEl.textContent = 'Não foi possível baixar agora (verifique sua conexão HTTP/HTTPS).';
-        if (btn) btn.disabled = false;
+        linha.style.display = 'none';
       });
   }
 
@@ -132,12 +121,8 @@
         '<div class="btn-row">' + ultimoHtml + '</div>' +
       '</div>' +
       '<div class="prog-lista">' + blocos + '</div>' +
-      '<div class="prog-offline-box">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
-          '<strong>Estudo 100% Offline (PWA)</strong>' +
-          '<button type="button" class="btn btn-outline btn-sm" id="btn-prog-offline">Baixar tudo offline</button>' +
-        '</div>' +
-        '<div id="prog-offline-status" class="text-sec" style="font-size:0.78rem;margin-top:0.25rem;">Salva todos os módulos, simuladores, bancos e guias Saiba Mais neste dispositivo.</div>' +
+      '<div id="prog-offline-linha" class="prog-offline-linha">' +
+        '<span class="prog-dot" aria-hidden="true"></span><span>Verificando cache offline…</span>' +
       '</div>' +
       '<div class="prog-acoes-rodape">' +
         '<div class="btn-row">' +
@@ -147,10 +132,7 @@
         '<button type="button" class="btn btn-outline btn-sm" id="btn-prog-reset" style="color:var(--red);border-color:var(--red-border);">Zerar progresso</button>' +
       '</div>';
 
-    var bOff = document.getElementById('btn-prog-offline');
-    if (bOff) bOff.addEventListener('click', function () {
-      baixarTudoOffline(bOff, document.getElementById('prog-offline-status'));
-    });
+    atualizarStatusOffline();
 
     var bExp = document.getElementById('btn-prog-export');
     if (bExp) bExp.addEventListener('click', function () {
@@ -213,7 +195,7 @@
       f.innerHTML =
         '<div id="modal-progresso-caixa" class="modal-caixa modal-prog-caixa" role="dialog" aria-modal="true" aria-label="Meu Progresso">' +
           '<div class="modal-topo">' +
-            '<div><span class="kicker">Estudo Autônomo</span><h3 class="card-title">Meu Progresso &amp; Offline</h3></div>' +
+            '<div><span class="kicker">Estudo Autônomo</span><h3 class="card-title">Meu Progresso</h3></div>' +
             '<button id="btn-fechar-prog" type="button" class="btn-fechar" aria-label="Fechar">✕</button>' +
           '</div>' +
           '<div id="modal-prog-corpo"></div>' +
