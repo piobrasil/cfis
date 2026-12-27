@@ -441,8 +441,8 @@
         '<span class="nav-item-sub">Resumo imprimível A4 (pré-prova)</span>' +
       '</a>' +
       '<a class="nav-item' + (pagina === 'listas.html' ? ' ativo' : '') + '" href="' + base + 'listas.html">' +
-        '<span class="nav-item-top">Gerador de Listas / Provas</span>' +
-        '<span class="nav-item-sub">PDF do Aluno + Gabarito do Professor</span>' +
+        '<span class="nav-item-top">Gerador de Listas</span>' +
+        '<span class="nav-item-sub">PDF do Aluno + Gabarito</span>' +
       '</a>' +
       '<button type="button" id="btn-gaveta-progresso" class="nav-item">' +
         '<span class="nav-item-top">Meu Progresso</span>' +
@@ -987,7 +987,7 @@
       { tipo: 'Página', titulo: 'Aula Inaugural', desc: 'Apresentação interativa em Atos (Capa + Atos 1–8)', href: base + 'aula-inaugural.html', tags: 'aula inaugural mars orbiter notacao ordem grandeza' },
       { tipo: 'Ferramenta', titulo: 'Laboratório de Dados (MMQ)', desc: 'Linearização, regressão linear, incertezas e gráfico HiDPI', href: base + 'lab-dados.html', tags: 'lab dados mmq regressao linear incerteza grafico png' },
       { tipo: 'Ferramenta', titulo: 'Folha de Fórmulas (PDF)', desc: 'Formulário consolidado imprimível em 1–2 páginas A4', href: base + 'formulas.html', tags: 'folha formulas cola revisao prova pdf imprimir' },
-      { tipo: 'Ferramenta', titulo: 'Gerador de Listas & Provas (PDF)', desc: 'Gera Lista do Aluno e Gabarito do Professor dos bancos 11/6/4', href: base + 'listas.html', tags: 'gerador lista prova pdf exercicios gabarito' },
+      { tipo: 'Ferramenta', titulo: 'Gerador de Listas (PDF)', desc: 'Gera Lista do Aluno e Gabarito dos bancos 11/6/4', href: base + 'listas.html', tags: 'gerador lista pdf exercicios gabarito' },
       { tipo: 'Guia', titulo: 'Como Usar a CFIS', desc: 'Tutorial de abas, projetor, Guru, Forms e bancada', href: base + 'como-usar.html', tags: 'como usar ajuda tutorial guia projetor guru' },
       { tipo: 'Ferramenta', titulo: 'Votação Rápida (QR-Code)', desc: 'Enquetes e eleições ao vivo em sala', href: base + 'votar.html', tags: 'votacao rapida eleicao qr code enquete' }
     ];

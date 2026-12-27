@@ -19,7 +19,7 @@ CFIS/
 ├── lab-dados.html                # Laboratório de Dados (linearização, MMQ e PNG 2×)
 ├── saiba-mais.html               # Guia Expandido (M0–M9) com deduções, SVGs, exemplos e Guru
 ├── formulas.html                 # Folha de Fórmulas imprimível (1–2 págs. A4)
-├── listas.html                   # Gerador de Listas & Provas em PDF (Aluno + Gabarito)
+├── listas.html                   # Gerador de Listas em PDF (Aluno + Gabarito)
 ├── votar.html                    # Página mobile de Votação Rápida / Eleição
 ├── como-usar.html                # Tutorial de uso da plataforma
 ├── manifest.json                 # Manifesto PWA (+ ícones PNG 192/512/180 em assets/img/)

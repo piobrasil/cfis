@@ -1,5 +1,5 @@
 /* =========================================================================
-   CFIS — Gerador de Listas e Provas (PDF) • Aluno + Gabarito do Professor
+   CFIS — Gerador de Listas (PDF) • Aluno + Gabarito
    Compatível com CFIS (M0–M9) e CFIS2 (M0–M11)
    ========================================================================= */
 (function () {
@@ -67,7 +67,7 @@
     var cabHtml =
       '<div class="lst-sheet-header">' +
         '<div>' +
-          '<div class="lst-sheet-sigla">' + esc(cfg.titulo || 'CFIS — Central de Física') + (isGab ? ' • <span class="badge badge-amber">GABARITO DO PROFESSOR</span>' : '') + '</div>' +
+          '<div class="lst-sheet-sigla">' + esc(cfg.titulo || 'CFIS — Central de Física') + (isGab ? ' • <span class="badge badge-amber">GABARITO</span>' : '') + '</div>' +
           '<h2>' + esc(titulo) + '</h2>' +
           '<div class="lst-sheet-meta">' + [turma, data, (cfg.professor && cfg.professor.nome)].filter(Boolean).map(esc).join(' • ') + '</div>' +
         '</div>' +
