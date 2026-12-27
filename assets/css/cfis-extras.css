@@ -186,6 +186,10 @@
 /* =========================================================================
    GAVETA "PROFESSOR" (COM CADEADO/SENHA) NA BARRA LATERAL
    ========================================================================= */
+.gaveta-professor {
+  margin-bottom: 0.35rem;
+}
+
 .gaveta-professor > summary {
   background: var(--amber-soft);
   border-color: var(--amber-border);
@@ -194,16 +198,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-.gaveta-prof-badge {
-  font-size: 0.66rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  padding: 0.1rem 0.42rem;
-  border-radius: 999px;
-  background: rgba(217, 119, 6, 0.16);
 }
 
 /* =========================================================================

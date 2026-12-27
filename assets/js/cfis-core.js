@@ -485,6 +485,32 @@
     var profAberto = (profAuth && profPagAtiva) ? ' open' : '';
 
     html +=
+      '<details id="gaveta-professor" class="gaveta-grupo gaveta-professor"' + profAberto + '>' +
+        '<summary id="gaveta-professor-summary">' +
+          '<span style="display:inline-flex;align-items:center;gap:0.4rem;">' +
+            (profAuth ? svgUnlockProf : svgLockProf) +
+            '<span>Professor</span>' +
+          '</span>' +
+        '</summary>' +
+        '<div class="gaveta-grupo-corpo">' +
+          '<button type="button" id="btn-gaveta-classroom" class="nav-item" data-abrir-classroom>' +
+            '<span class="nav-item-top">Google Classroom</span>' +
+            '<span class="nav-item-sub">Turmas, avisos, tarefas e prazos</span>' +
+          '</button>' +
+          '<a class="nav-item' + (pagina === 'listas.html' ? ' ativo' : '') + '" href="' + base + 'listas.html">' +
+            '<span class="nav-item-top">Gerador de Listas</span>' +
+            '<span class="nav-item-sub">PDF do Aluno + Gabarito</span>' +
+          '</a>' +
+          '<a class="nav-item' + (pagina === 'pitch.html' ? ' ativo' : '') + '" href="' + base + 'pitch.html">' +
+            '<span class="nav-item-top">Apresentação / Pitch</span>' +
+            '<span class="nav-item-sub">Visão geral &amp; instalar como app</span>' +
+          '</a>' +
+          '<a class="nav-item' + (pagina === 'simulado.html' ? ' ativo' : '') + '" href="' + base + 'simulado.html">' +
+            '<span class="nav-item-top">Simulado Cronometrado</span>' +
+            '<span class="nav-item-sub">Aquecimento, treino e diagnóstico</span>' +
+          '</a>' +
+        '</div>' +
+      '</details>' +
       '<a class="nav-item' + (pagina === 'como-usar.html' ? ' ativo' : '') + '" href="' + base + 'como-usar.html">' +
         '<span class="nav-item-top">Como Usar a CFIS</span>' +
       '</a>' +
@@ -511,33 +537,6 @@
       '<a class="nav-item' + (pagina === 'aula-inaugural.html' ? ' ativo' : '') + '" href="' + base + 'aula-inaugural.html">' +
         '<span class="nav-item-top">Aula Inaugural</span>' +
       '</a>' +
-      '<details id="gaveta-professor" class="gaveta-grupo gaveta-professor"' + profAberto + '>' +
-        '<summary id="gaveta-professor-summary">' +
-          '<span style="display:inline-flex;align-items:center;gap:0.4rem;">' +
-            (profAuth ? svgUnlockProf : svgLockProf) +
-            '<span>Professor</span>' +
-          '</span>' +
-          '<span class="gaveta-prof-badge">' + (profAuth ? 'Liberado' : 'Senha') + '</span>' +
-        '</summary>' +
-        '<div class="gaveta-grupo-corpo">' +
-          '<button type="button" id="btn-gaveta-classroom" class="nav-item" data-abrir-classroom>' +
-            '<span class="nav-item-top">Google Classroom</span>' +
-            '<span class="nav-item-sub">Turmas, avisos, tarefas e prazos</span>' +
-          '</button>' +
-          '<a class="nav-item' + (pagina === 'listas.html' ? ' ativo' : '') + '" href="' + base + 'listas.html">' +
-            '<span class="nav-item-top">Gerador de Listas</span>' +
-            '<span class="nav-item-sub">PDF do Aluno + Gabarito</span>' +
-          '</a>' +
-          '<a class="nav-item' + (pagina === 'pitch.html' ? ' ativo' : '') + '" href="' + base + 'pitch.html">' +
-            '<span class="nav-item-top">Apresentação / Pitch</span>' +
-            '<span class="nav-item-sub">Visão geral &amp; instalar como app</span>' +
-          '</a>' +
-          '<a class="nav-item' + (pagina === 'simulado.html' ? ' ativo' : '') + '" href="' + base + 'simulado.html">' +
-            '<span class="nav-item-top">Simulado Cronometrado</span>' +
-            '<span class="nav-item-sub">Aquecimento, treino e diagnóstico</span>' +
-          '</a>' +
-        '</div>' +
-      '</details>' +
       '<div class="gaveta-separador"></div>' +
       '<div class="gaveta-secao">Unidades &amp; Módulos</div>';
 
@@ -631,8 +630,6 @@
           ev.stopPropagation();
           autenticarProfessor(function () {
             profDet.open = true;
-            var badge = profSum.querySelector('.gaveta-prof-badge');
-            if (badge) badge.textContent = 'Liberado';
             var ico = profSum.querySelector('.gaveta-prof-ico');
             if (ico) ico.outerHTML = svgUnlockProf;
           }, 'Área do Professor');
