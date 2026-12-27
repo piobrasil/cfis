@@ -132,7 +132,6 @@
 
   function injetarIconesTopbar() {
     var icoLab = '<svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path><circle cx="7" cy="15" r="1.2" fill="currentColor"></circle><circle cx="11" cy="11" r="1.2" fill="currentColor"></circle><circle cx="14" cy="14" r="1.2" fill="currentColor"></circle><circle cx="19" cy="8" r="1.2" fill="currentColor"></circle></svg>';
-    var icoForms = '<svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h5"></path><path d="M8 17h3"></path><circle cx="16.5" cy="16" r="1.6" fill="currentColor"></circle></svg>';
     var icoVotacao = '<svg class="topbar-link-ico topbar-votacao-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"></path><rect x="3" y="4" width="18" height="16" rx="2"></rect></svg>';
 
     injetarCssExtras();
@@ -165,25 +164,6 @@
       aplicarTema(document.documentElement.getAttribute('data-theme') || 'light');
     }
 
-    if (topbarRight && !topbarRight.querySelector('[data-abrir-votacao-rapida]') && document.body.getAttribute('data-pagina') !== 'votar.html') {
-      var btnVot = document.createElement('button');
-      btnVot.type = 'button';
-      btnVot.className = 'topbar-link topbar-btn-votacao';
-      btnVot.setAttribute('data-abrir-votacao-rapida', '');
-      btnVot.setAttribute('title', 'Votação Rápida (QR-Code)');
-      btnVot.setAttribute('aria-label', 'Votação Rápida');
-      btnVot.style.cursor = 'pointer';
-      btnVot.innerHTML = icoVotacao + '<span class="topbar-link-lbl">Votação</span>';
-      btnVot.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        abrirVotacaoRapidaGlobal();
-      });
-      var proj = topbarRight.querySelector('#btn-projetor');
-      if (proj) topbarRight.insertBefore(btnVot, proj);
-      else topbarRight.appendChild(btnVot);
-    }
-
     document.querySelectorAll('.topbar-right .topbar-link').forEach(function (el) {
       if (el.querySelector('.topbar-link-ico')) return;
       var href = el.getAttribute('href') || '';
@@ -194,8 +174,9 @@
         if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Laboratório de Dados');
         if (!el.getAttribute('title')) el.setAttribute('title', 'Laboratório de Dados (MMQ)');
       } else if (isForms) {
-        el.insertAdjacentHTML('afterbegin', icoForms);
-        if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Forms & QR-Codes');
+        el.insertAdjacentHTML('afterbegin', icoVotacao);
+        el.setAttribute('aria-label', 'Forms & Votação Rápida');
+        el.setAttribute('title', 'Forms & Votação Rápida (QR-Code)');
       }
     });
   }
@@ -530,12 +511,8 @@
         '<span class="nav-item-sub">Resumo por módulo e backup JSON</span>' +
       '</button>' +
       '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
-        '<span class="nav-item-top">Forms</span>' +
-        '<span class="nav-item-sub">Links, QR-Codes e resultados em tempo real</span>' +
-      '</button>' +
-      '<button type="button" id="btn-gaveta-votacao" class="nav-item" data-abrir-votacao-rapida>' +
-        '<span class="nav-item-top">Votação Rápida</span>' +
-        '<span class="nav-item-sub">Enquete ao vivo por QR-Code (voto único)</span>' +
+        '<span class="nav-item-top">Forms &amp; Votação Rápida</span>' +
+        '<span class="nav-item-sub">Links, QR-Codes, enquetes e resultados ao vivo</span>' +
       '</button>' +
       '<div class="gaveta-separador"></div>' +
       '<div class="gaveta-secao">Unidades &amp; Módulos</div>';
@@ -593,15 +570,6 @@
       '</button>';
 
     container.innerHTML = html;
-
-    var btnGavetaVot = byId('btn-gaveta-votacao');
-    if (btnGavetaVot) {
-      btnGavetaVot.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        fecharGaveta();
-        abrirVotacaoRapidaGlobal();
-      });
-    }
 
     var btnGavetaGc = byId('btn-gaveta-classroom');
     if (btnGavetaGc) {
