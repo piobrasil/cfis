@@ -12,6 +12,9 @@
 
   var NS = (window.CFIS_CONFIG && String(window.CFIS_CONFIG.sigla || '').toLowerCase().indexOf('ii') >= 0) ? 'cfis2' : 'cfis';
   var CHAVE_HIST = NS + '_simulado_hist_v1';
+  var CHAVE_SESSAO = NS + '_simulado_sessao_v1';
+  var CHAVE_ERROS = NS + '_simulado_erros_v1';
+  var saveDebounceId = null;
 
   var PRESETS = {
     aquecimento: { nome: 'Aquecimento de Sala', bas: 3, int: 2, des: 0, min: 8, regra: 'livre', prog: true, sp: false },
@@ -43,6 +46,7 @@
 
   function novoItemQuestao(base) {
     return {
+      id: base.id || (base.modulo + ':' + String(base.q || '').slice(0, 48)),
       modulo: base.modulo,
       nivel: base.nivel,
       q: base.q,
@@ -130,6 +134,167 @@
       if (h.length > 12) h = h.slice(0, 12);
       window.localStorage.setItem(CHAVE_HIST, JSON.stringify(h));
     } catch (e) {}
+  }
+
+  function salvarSessaoAgora() {
+    if (!estado.questoes.length) return;
+    try {
+      var payload = {
+        preset: estado.preset,
+        nomeSessao: estado.nomeSessao,
+        regra: estado.regra,
+        questoes: estado.questoes.map(function (q) {
+          var c = Object.assign({}, q);
+          c.avaliando = false;
+          c.carregandoRes = false;
+          return c;
+        }),
+        idx: estado.idx,
+        segRestantes: estado.segRestantes,
+        segTotalLimite: estado.segTotalLimite,
+        segDecorridos: estado.segDecorridos,
+        modsAtivos: estado.modsAtivos,
+        atualizadoEm: new Date().toISOString()
+      };
+      window.localStorage.setItem(CHAVE_SESSAO, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function agendarSalvarSessao() {
+    if (saveDebounceId) clearTimeout(saveDebounceId);
+    saveDebounceId = setTimeout(salvarSessaoAgora, 350);
+  }
+
+  function lerSessaoSalva() {
+    try {
+      var raw = window.localStorage.getItem(CHAVE_SESSAO);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      return (obj && Array.isArray(obj.questoes) && obj.questoes.length) ? obj : null;
+    } catch (e) { return null; }
+  }
+
+  function limparSessaoSalva() {
+    try { window.localStorage.removeItem(CHAVE_SESSAO); } catch (e) {}
+  }
+
+  function lerErrosAcumulados() {
+    try {
+      var arr = JSON.parse(window.localStorage.getItem(CHAVE_ERROS) || '[]') || [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function registrarResultadoErroAcumulado(q) {
+    if (!q || !q.id) return;
+    try {
+      var lista = lerErrosAcumulados();
+      var idx = lista.findIndex(function (it) { return it.id === q.id; });
+      if (q.resultado === 'rev') {
+        var entry = {
+          id: q.id,
+          modulo: q.modulo,
+          nivel: q.nivel,
+          q: q.q,
+          gab: q.gab,
+          res: q.res,
+          vezes: (idx >= 0 ? (lista[idx].vezes || 1) + 1 : 1),
+          ultima: new Date().toLocaleDateString('pt-BR')
+        };
+        if (idx >= 0) lista[idx] = entry;
+        else lista.unshift(entry);
+        if (lista.length > 60) lista = lista.slice(0, 60);
+      } else if (q.resultado === 'ok' && idx >= 0) {
+        lista.splice(idx, 1);
+      } else {
+        return;
+      }
+      window.localStorage.setItem(CHAVE_ERROS, JSON.stringify(lista));
+    } catch (e) {}
+  }
+
+  function renderBannersSetup() {
+    var setup = document.getElementById('simq-setup');
+    if (!setup) return;
+    var ant = document.getElementById('simq-banners-wrap');
+    if (!ant) {
+      ant = document.createElement('div');
+      ant.id = 'simq-banners-wrap';
+      setup.insertBefore(ant, setup.firstChild);
+    }
+    var html = '';
+    var salva = lerSessaoSalva();
+    if (salva) {
+      var respCount = salva.questoes.filter(function (q) { return q.resultado === 'ok' || q.resultado === 'rev'; }).length;
+      html +=
+        '<div class="card simq-banner-retomar">' +
+          '<div>' +
+            '<strong>Simulado em andamento salvo automaticamente</strong>' +
+            '<div class="text-sec" style="font-size:0.84rem;">' + esc(salva.nomeSessao || 'Simulado') + ' • ' + respCount + '/' + salva.questoes.length + ' avaliadas • ' + fmtTempo(salva.segDecorridos || 0) + ' decorridos</div>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btn-simq-continuar">▶ Continuar simulado</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-descartar">Descartar</button>' +
+          '</div>' +
+        '</div>';
+    }
+    var erros = lerErrosAcumulados();
+    if (erros.length) {
+      html +=
+        '<div class="card simq-banner-erros">' +
+          '<div>' +
+            '<strong>Reforço pessoal: ' + erros.length + ' questão(ões) marcada(s) para revisar</strong>' +
+            '<div class="text-sec" style="font-size:0.84rem;">Ao acertar uma delas, ela sai automaticamente da sua fila de reforço.</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-amber btn-sm" id="btn-simq-reforcar-erros">↻ Reforçar erros (' + erros.length + ')</button>' +
+        '</div>';
+    }
+    ant.innerHTML = html;
+
+    var bCont = document.getElementById('btn-simq-continuar');
+    if (bCont && salva) bCont.addEventListener('click', function () {
+      estado.preset = salva.preset || 'custom';
+      estado.nomeSessao = salva.nomeSessao || 'Simulado';
+      estado.regra = salva.regra || 'livre';
+      estado.questoes = salva.questoes;
+      estado.idx = salva.idx || 0;
+      estado.segRestantes = salva.segRestantes || 0;
+      estado.segTotalLimite = salva.segTotalLimite || 0;
+      estado.segDecorridos = salva.segDecorridos || 0;
+      estado.modsAtivos = salva.modsAtivos || [];
+      estado.pausado = false;
+      document.getElementById('simq-setup').style.display = 'none';
+      document.getElementById('simq-resumo').style.display = 'none';
+      document.getElementById('simq-run').style.display = 'block';
+      renderQuestao();
+      iniciarTimer();
+    });
+    var bDesc = document.getElementById('btn-simq-descartar');
+    if (bDesc) bDesc.addEventListener('click', function () {
+      limparSessaoSalva();
+      renderBannersSetup();
+    });
+    var bRef = document.getElementById('btn-simq-reforcar-erros');
+    if (bRef) bRef.addEventListener('click', function () {
+      var lista = lerErrosAcumulados().slice(0, 12);
+      if (!lista.length) return;
+      estado.questoes = lista.map(novoItemQuestao);
+      estado.idx = 0;
+      estado.preset = 'custom';
+      estado.regra = 'formulas';
+      estado.modsAtivos = Array.from(new Set(lista.map(function (it) { return String(it.modulo || '').toLowerCase(); }).filter(Boolean)));
+      estado.nomeSessao = 'Reforço de Erros Acumulados';
+      estado.pausado = false;
+      estado.segDecorridos = 0;
+      estado.segTotalLimite = lista.length * 150;
+      estado.segRestantes = estado.segTotalLimite;
+      document.getElementById('simq-setup').style.display = 'none';
+      document.getElementById('simq-resumo').style.display = 'none';
+      document.getElementById('simq-run').style.display = 'block';
+      salvarSessaoAgora();
+      renderQuestao();
+      iniciarTimer();
+    });
   }
 
   function carregarBanco(cod) {
@@ -391,6 +556,8 @@
     q.avaliacaoGuru = corpo;
     if (q.veredicto === 'ok') q.resultado = 'ok';
     else q.resultado = 'rev';
+    registrarResultadoErroAcumulado(q);
+    salvarSessaoAgora();
     renderQuestao();
   }
 
@@ -651,7 +818,13 @@
       if (it.resultado === 'ok') cls += ' ok';
       else if (it.resultado === 'rev') cls += ' rev';
       if (it.flag) cls += ' flag';
-      return '<button type="button" class="' + cls + '" data-simq-goto="' + i + '" title="Ir para questão ' + (i + 1) + '">' + (i + 1) + (it.flag ? '•' : '') + '</button>';
+      if (it.revelouOficial) cls += ' res-aberta';
+      var selo = it.avaliou ? '✦' : (it.flag ? '•' : '');
+      var tip = 'Ir para questão ' + (i + 1) +
+        (it.avaliou ? ' • Corrigida pelo Guru' : '') +
+        (it.revelouOficial ? ' • Resolução oficial aberta' : '') +
+        (it.flag ? ' • Marcada p/ revisar' : '');
+      return '<button type="button" class="' + cls + '" data-simq-goto="' + i + '" title="' + esc(tip) + '">' + (i + 1) + (selo ? '<span class="simq-dot-selo">' + selo + '</span>' : '') + '</button>';
     }).join('');
 
     var podeForm = (estado.regra === 'livre' || estado.regra === 'formulas');
@@ -839,12 +1012,12 @@
     var txtR = document.getElementById('simq-raciocinio-txt');
     if (txtR) {
       txtR.addEventListener('focus', function () { estado.ultimoCampoId = 'simq-raciocinio-txt'; });
-      txtR.addEventListener('input', function () { q.raciocinio = txtR.value; atualizarEstadoTravaUI(); });
+      txtR.addEventListener('input', function () { q.raciocinio = txtR.value; atualizarEstadoTravaUI(); agendarSalvarSessao(); });
     }
     var inpResp = document.getElementById('simq-resp-txt');
     if (inpResp) {
       inpResp.addEventListener('focus', function () { estado.ultimoCampoId = 'simq-resp-txt'; });
-      inpResp.addEventListener('input', function () { q.respFinal = inpResp.value; atualizarEstadoTravaUI(); });
+      inpResp.addEventListener('input', function () { q.respFinal = inpResp.value; atualizarEstadoTravaUI(); agendarSalvarSessao(); });
       inpResp.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter' && !q.avaliando && !travaAtiva(q)) {
           ev.preventDefault();
@@ -921,6 +1094,8 @@
     var bOk = document.getElementById('btn-simq-ok');
     if (bOk) bOk.addEventListener('click', function () {
       q.resultado = 'ok';
+      registrarResultadoErroAcumulado(q);
+      salvarSessaoAgora();
       if (estado.idx < estado.questoes.length - 1) { estado.idx++; renderQuestao(); }
       else renderQuestao();
     });
@@ -928,6 +1103,8 @@
     var bErr = document.getElementById('btn-simq-rev');
     if (bErr) bErr.addEventListener('click', function () {
       q.resultado = 'rev';
+      registrarResultadoErroAcumulado(q);
+      salvarSessaoAgora();
       if (estado.idx < estado.questoes.length - 1) { estado.idx++; renderQuestao(); }
       else renderQuestao();
     });
@@ -981,6 +1158,8 @@
       tempo: estado.segDecorridos,
       semSolucao: semSolucao
     });
+    estado.questoes.forEach(registrarResultadoErroAcumulado);
+    limparSessaoSalva();
 
     var cardsMod = Object.keys(porMod).sort().map(function (m) {
       var st = porMod[m];
@@ -1063,6 +1242,7 @@
       estado.pausado = false;
       res.style.display = 'none';
       document.getElementById('simq-run').style.display = 'block';
+      salvarSessaoAgora();
       renderQuestao();
       iniciarTimer();
     });
@@ -1073,6 +1253,7 @@
     document.getElementById('btn-simq-novo').addEventListener('click', function () {
       res.style.display = 'none';
       document.getElementById('simq-setup').style.display = 'block';
+      renderBannersSetup();
       renderHistorico();
     });
   }
@@ -1113,7 +1294,7 @@
         if (!D) return;
         var cod = mods[i].toUpperCase();
         (D.banco || []).forEach(function (b) {
-          var item = novoItemQuestao({ modulo: cod, nivel: b.nivel, q: b.q, gab: b.gab, res: b.res });
+          var item = novoItemQuestao({ id: cod + ':' + (b.id || String(b.q || '').slice(0, 36)), modulo: cod, nivel: b.nivel, q: b.q, gab: b.gab, res: b.res });
           if (b.nivel === 'basico') pBas.push(item);
           else if (b.nivel === 'intermediario') pInt.push(item);
           else pDes.push(item);
@@ -1121,6 +1302,7 @@
         if (incSp && Array.isArray(D.situacoesProblema)) {
           D.situacoesProblema.forEach(function (sp) {
             pSp.push(novoItemQuestao({
+              id: cod + ':' + (sp.id || sp.titulo),
               modulo: cod, nivel: 'sp', q: '<strong>' + esc(sp.titulo) + ':</strong> ' + sp.texto,
               gab: sp.tag || 'Parecer técnico', res: sp.parecer || ''
             }));
@@ -1153,6 +1335,7 @@
       document.getElementById('simq-setup').style.display = 'none';
       document.getElementById('simq-resumo').style.display = 'none';
       document.getElementById('simq-run').style.display = 'block';
+      salvarSessaoAgora();
       renderQuestao();
       iniciarTimer();
     });
@@ -1182,6 +1365,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     montarModulos();
     aplicarPreset('aquecimento');
+    renderBannersSetup();
 
     document.querySelectorAll('[data-simq-preset]').forEach(function (btn) {
       btn.addEventListener('click', function () { aplicarPreset(btn.getAttribute('data-simq-preset')); });

@@ -251,24 +251,6 @@
     document.body.appendChild(s);
   }
 
-  function abrirVotacaoRapidaGlobal() {
-    if (window.CFIS_TURMAS && typeof window.CFIS_TURMAS.fecharModais === 'function') {
-      window.CFIS_TURMAS.fecharModais();
-    }
-    if (window.CFIS_ELEICAO && typeof window.CFIS_ELEICAO.abrirRapida === 'function') {
-      autenticarProfessor(function () { window.CFIS_ELEICAO.abrirRapida(); }, 'Votação Rápida');
-      return;
-    }
-    var s = document.createElement('script');
-    s.src = getBase() + 'assets/js/cfis-eleicao.js?v=' + encodeURIComponent(getAssetVersion());
-    s.onload = function () {
-      if (window.CFIS_ELEICAO && typeof window.CFIS_ELEICAO.abrirRapida === 'function') {
-        autenticarProfessor(function () { window.CFIS_ELEICAO.abrirRapida(); }, 'Votação Rápida');
-      }
-    };
-    document.body.appendChild(s);
-  }
-
   /* =======================================================================
      FORMATADORES E UTILITÁRIOS
      ======================================================================= */
@@ -985,8 +967,16 @@
       var totalBanco = 21;
       try {
         var chaves = (k === 'm2')
-          ? ['cfis_m2_banco_feitos_v2', 'cfis_m2_banco_v1']
+          ? ['cfis_m2_banco_v1', 'cfis_m2_banco_feitos_v2']
           : ['cfis_' + k + '_banco_v1', 'cfis_' + k + '_banco_feitos_v1'];
+        if (k === 'm2') {
+          try {
+            var legM2 = window.localStorage.getItem('cfis_m2_banco_feitos_v2');
+            if (legM2 && !window.localStorage.getItem('cfis_m2_banco_v1')) {
+              window.localStorage.setItem('cfis_m2_banco_v1', legM2);
+            }
+          } catch (eMig) {}
+        }
         for (var ci = 0; ci < chaves.length; ci++) {
           var rawB = window.localStorage.getItem(chaves[ci]);
           if (rawB) {
@@ -1766,8 +1756,11 @@
           prev.textContent = '← Anterior';
         }
         if (next) {
-          next.disabled = false;
-          next.textContent = (slideState.idx >= slideState.total - 1) ? 'Laboratório →' : 'Próximo →';
+          var semProxAba = (slideState.tabOrder.length <= 1);
+          next.disabled = semProxAba && slideState.idx >= slideState.total - 1;
+          next.textContent = (slideState.idx >= slideState.total - 1)
+            ? (semProxAba ? 'Fim' : 'Laboratório →')
+            : 'Próximo →';
         }
       } else if (modoBancada && bancadaSlideState.total > 0) {
         renderizarDotsBarra(bancadaSlideState.total, bancadaSlideState.idx, 'bancada');
@@ -1870,6 +1863,8 @@
     var tabBtns = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
     if (tabBtns.length) {
       slideState.tabOrder = tabBtns.map(function (b) { return b.getAttribute('data-tab'); });
+    } else {
+      slideState.tabOrder = ['conceito'];
     }
 
     slideState.slides = slides;
@@ -2577,6 +2572,42 @@
     f.classList.add('aberto');
   }
 
+  function temaCanvas() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var cs = window.getComputedStyle(document.documentElement);
+    function tok(nome, fb) {
+      var v = cs.getPropertyValue(nome);
+      return (v && v.trim()) ? v.trim() : fb;
+    }
+    return dark ? {
+      dark: true,
+      bg: '#131E33',
+      gridMinor: 'rgba(148,163,184,0.10)',
+      gridMajor: 'rgba(148,163,184,0.22)',
+      axis: '#CBD5E1',
+      text: '#F1F5F9',
+      textSec: '#94A3B8',
+      primary: tok('--primary', '#38BDF8'),
+      accent: '#FBBF24',
+      ok: '#4ADE80',
+      danger: '#F87171',
+      border: '#3B4F70'
+    } : {
+      dark: false,
+      bg: '#FFFFFF',
+      gridMinor: 'rgba(148,163,184,0.18)',
+      gridMajor: 'rgba(100,116,139,0.28)',
+      axis: '#334155',
+      text: '#0F172A',
+      textSec: '#475569',
+      primary: tok('--primary', '#00526B'),
+      accent: '#D97706',
+      ok: '#15803D',
+      danger: '#DC2626',
+      border: '#CBD5E1'
+    };
+  }
+
   /* =======================================================================
      API PÚBLICA E BOOT
      ======================================================================= */
@@ -2621,6 +2652,7 @@
     abrirPainelProgresso: abrirPainelProgresso,
     canvasVisivel: canvasVisivel,
     prepararCanvasHiDPI: prepararCanvasHiDPI,
+    temaCanvas: temaCanvas,
     alternarTema: alternarTema,
     exportarCanvasPNG: exportarCanvasSimuladorPNG
   };

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Apresentação e Pitch da CFIS — Central de Física: recursos interativos, IA socrática, offline e instalação como aplicativo (PWA)." />
+  <meta name="description" content="Apresentação e Pitch da CFIS — Central de Física: recursos interativos, IA socrática, modo escuro, simulado, offline e instalação como aplicativo (PWA)." />
   <meta name="theme-color" content="#00526B" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -23,7 +23,7 @@
         <a href="index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
         <span class="trilha-sep" aria-hidden="true">|</span>
         <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
-          <span>CFIS</span><span>›</span><strong>Apresentação / Pitch</strong>
+          <span>Professor</span><span>›</span><strong>Apresentação / Pitch</strong>
         </nav>
       </div>
     </div>
@@ -32,7 +32,7 @@
         <svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
         <span class="topbar-link-lbl">Imprimir / PDF</span>
       </button>
-      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor / Apresentação em slides (tela cheia)" aria-label="Modo Projetor">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
       </button>
     </div>
@@ -52,88 +52,136 @@
 
   <main>
     <div class="container">
-      <section class="pitch-hero papel-milimetrado">
-        <span class="kicker">Física Teórica e Experimental • Engenharia</span>
-        <h1>CFIS — Central de Física</h1>
-        <p class="text-sec" style="font-size:1.05rem;max-width:70ch;line-height:1.55;">
-          Uma plataforma educacional aberta, leve e interativa criada pelo <strong>Prof. Dr. Pedro Ivo Brasil</strong> para unir teoria rigorosa, simulações ao vivo, experimentação de bancada, IA socrática e gestão de turma — tudo em um único endereço, <strong>sem cadastro e instalável como aplicativo</strong>.
-        </p>
-        <div class="btn-row" style="margin-top:1.1rem;">
-          <a class="btn btn-primary" href="index.html">Explorar Módulos →</a>
-          <a class="btn btn-outline" href="simulado.html">Testar Simulado</a>
-          <a class="btn btn-outline" href="#instalar-app">Instalar como App (PWA)</a>
-        </div>
-      </section>
+      <!-- Usa a mesma lógica de slides da seção Conceito & Síntese ao entrar em Modo Projetor -->
+      <section class="tab-panel ativo pitch-deck" data-panel="conceito" aria-label="Slides de Apresentação da CFIS">
 
-      <div class="pitch-num-strip">
-        <div class="pitch-num-item"><div class="pitch-num-val">10</div><div class="pitch-num-lbl">Módulos completos (M0–M9)</div></div>
-        <div class="pitch-num-item"><div class="pitch-num-val">44</div><div class="pitch-num-lbl">Tópicos Saiba Mais c/ SVG</div></div>
-        <div class="pitch-num-item"><div class="pitch-num-val">360+</div><div class="pitch-num-lbl">Questões e desafios</div></div>
-        <div class="pitch-num-item"><div class="pitch-num-val">100%</div><div class="pitch-num-lbl">Offline p/ estudo (PWA)</div></div>
-      </div>
-
-      <section class="pitch-grid">
-        <article class="pitch-card">
-          <span class="badge badge-primary">Teoria + Visualização</span>
-          <h3>Simuladores HiDPI &amp; PNG 2×</h3>
-          <p>Laboratórios virtuais com Diagrama de Corpo Livre ao vivo, presets de aula, desafios interativos e exportação em alta resolução (2×) com marca d'água para relatórios.</p>
-        </article>
-        <article class="pitch-card">
-          <span class="badge badge-green">Estudo Profundo</span>
-          <h3>Saiba Mais &amp; Exemplos</h3>
-          <p>Deduções passo a passo em LaTeX (com botão copiar), ponte matemática, aplicações na Engenharia, exemplos numéricos resolvidos e retorno exato ao slide de origem.</p>
-        </article>
-        <article class="pitch-card">
-          <span class="badge badge-amber">Tutor IA</span>
-          <h3>Guru Socrático (Gemini)</h3>
-          <p>Gaveta lateral contextual que orienta o estudante com dicas passo a passo sem entregar a resposta pronta — e com fallback offline quando sem conexão.</p>
-        </article>
-        <article class="pitch-card">
-          <span class="badge badge-primary">Experimentação</span>
-          <h3>Lab de Dados (MMQ)</h3>
-          <p>Tratamento de medidas repetidas, incerteza da média, linearização, regressão linear por mínimos quadrados e gráfico milimetrado exportável em PNG 2×.</p>
-        </article>
-        <article class="pitch-card">
-          <span class="badge badge-green">Avaliação &amp; Treino</span>
-          <h3>Listas PDF, Fórmulas &amp; Quiz</h3>
-          <p>Folha de Fórmulas imprimível em A4 com QR-Codes, Gerador de Listas em 1 clique (Versão Aluno + Gabarito) e Simulado cronometrado com revisão automática.</p>
-        </article>
-        <article class="pitch-card">
-          <span class="badge badge-amber">Gestão em Sala</span>
-          <h3>Classroom, Forms &amp; Votação</h3>
-          <p>Disparo de avisos e atividades 1→4 no Google Classroom, criação automática de Forms com QR-Code, Votação Rápida ao vivo e Modo Projetor em tela cheia.</p>
-        </article>
-      </section>
-
-      <section class="card" id="instalar-app">
-        <span class="kicker">App Nativo sem Loja (PWA)</span>
-        <h2 class="card-title" style="font-size:1.35rem;">Baixe e instale a CFIS no celular ou computador</h2>
-        <p class="text-sec" style="font-size:0.92rem;margin-top:0.25rem;">
-          A CFIS é um <strong>Progressive Web App (PWA)</strong> completo: não ocupa espaço na App Store nem na Play Store, não pede conta e funciona offline após a primeira visita em <code>HTTPS</code>. Quando você publica novidades no GitHub Pages, o app instalado <strong>atualiza sozinho</strong>!
-        </p>
-
-        <div class="pitch-pwa-grid">
-          <div class="pitch-pwa-step">
-            <strong>Android (Chrome)</strong>
-            Abra o link da CFIS → toque em <strong>⋮ (menu)</strong> → <strong>Instalar aplicativo</strong> (ou <em>Adicionar à tela inicial</em>).
+        <!-- SLIDE 1: CAPA & VISÃO GERAL -->
+        <article class="conceito-slide pitch-hero papel-milimetrado">
+          <div class="conceito-slide-topo">
+            <span class="kicker">Física Teórica e Experimental • Engenharia • Slide 1</span>
+            <button type="button" class="btn btn-outline btn-sm form-no-print" onclick="window.CFIS && window.CFIS.alternarModoProjetor(true)">Apresentar em slides →</button>
           </div>
-          <div class="pitch-pwa-step">
-            <strong>iPhone / iPad (Safari)</strong>
-            Abra no <strong>Safari</strong> → toque em <strong>Compartilhar (↑)</strong> → <strong>Adicionar à Tela de Início</strong> → <strong>Adicionar</strong>.
+          <h1 class="card-title" style="font-size:clamp(1.7rem,3.4vw,2.45rem);margin-top:0.25rem;">CFIS — Central de Física</h1>
+          <p class="text-sec" style="font-size:1.04rem;max-width:70ch;line-height:1.58;">
+            Uma plataforma educacional aberta, leve e interativa criada pelo <strong>Prof. Dr. Pedro Ivo Brasil</strong> para unir teoria rigorosa, simulações ao vivo, experimentação de bancada, IA socrática e gestão de turma — tudo em um único endereço, <strong>sem cadastro, com Modo Escuro e instalável como aplicativo</strong>.
+          </p>
+          <div class="pitch-num-strip" style="margin-top:1.1rem;">
+            <div class="pitch-num-item"><div class="pitch-num-val">10</div><div class="pitch-num-lbl">Módulos completos (M0–M9)</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">44</div><div class="pitch-num-lbl">Tópicos Saiba Mais c/ SVG</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">360+</div><div class="pitch-num-lbl">Questões e desafios</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">100%</div><div class="pitch-num-lbl">Offline p/ estudo (PWA)</div></div>
           </div>
-          <div class="pitch-pwa-step">
-            <strong>Windows / Linux / Mac (Chrome ou Edge)</strong>
-            Clique no ícone <strong>Instalar</strong> na barra de endereço (ou <strong>Menu → Salvar e compartilhar → Instalar CFIS</strong>).
+          <div class="btn-row form-no-print" style="margin-top:1.15rem;">
+            <a class="btn btn-primary" href="index.html">Explorar Módulos →</a>
+            <a class="btn btn-outline" href="simulado.html">Testar Simulado</a>
+            <a class="btn btn-outline" href="#instalar-app">Instalar como App (PWA)</a>
           </div>
-          <div class="pitch-pwa-step">
-            <strong>Mac (Safari)</strong>
-            No menu superior, clique em <strong>Arquivo → Adicionar ao Dock…</strong> para ter o ícone próprio da CFIS no Dock.
-          </div>
-        </div>
+        </article>
 
-        <p class="text-sec" style="font-size:0.82rem;margin-top:0.85rem;">
-          <strong>Dica de offline:</strong> todos os módulos, simuladores, bancos, <em>Saiba Mais</em>, <em>Folha de Fórmulas</em>, <em>Gerador de Listas</em> e <em>Simulado</em> funcionam offline. Apenas integrações em nuvem (Guru IA, Forms, Votação e Classroom) exigem conexão.
-        </p>
+        <!-- SLIDE 2: TEORIA, VISUALIZAÇÃO & SAIBA MAIS -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="kicker">Teoria &amp; Visualização • Slide 2</span>
+          <h2 class="card-title">Conceitos vivos, vetores padronizados e profundidade sob demanda</h2>
+          <div class="pitch-grid" style="margin-top:0.9rem;">
+            <div class="pitch-card">
+              <span class="badge badge-primary">Simuladores HiDPI</span>
+              <h3>Laboratórios Interativos &amp; PNG 2×</h3>
+              <p>Diagrama de Corpo Livre ao vivo, vetores com setas padronizadas (<code>CFIS.desenharSeta</code>), presets de aula, desafios práticos e exportação em alta resolução com marca d'água.</p>
+            </div>
+            <div class="pitch-card">
+              <span class="badge badge-green">Estudo Profundo</span>
+              <h3>Saiba Mais &amp; Exemplos Resolvidos</h3>
+              <p>44 tópicos com deduções passo a passo em LaTeX (com botão copiar), ponte matemática, aplicações na Engenharia, exemplos numéricos resolvidos e retorno exato ao slide de origem.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: IA SOCRÁTICA & SIMULADO CRONOMETRADO -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="kicker">Inteligência Pedagógica • Slide 3</span>
+          <h2 class="card-title">Guru Socrático &amp; Simulado Cronometrado com Correção Ativa</h2>
+          <div class="pitch-grid" style="margin-top:0.9rem;">
+            <div class="pitch-card">
+              <span class="badge badge-amber">Tutor IA</span>
+              <h3>Guru Socrático (Gemini)</h3>
+              <p>Gaveta lateral contextual integrada ao módulo atual que orienta o estudante passo a passo sem entregar a resposta pronta — e cai em dicas locais offline quando sem conexão.</p>
+            </div>
+            <div class="pitch-card">
+              <span class="badge badge-primary">Treino Dissertativo Real</span>
+              <h3>Simulado com Veredicto &amp; 5 Etapas</h3>
+              <p>Raciocínio guiado + paleta de 23 símbolos, auto-checagem numérica (±2,5%), veredicto/dicas imediatas pelo Guru, <strong>resolução oficial comentada em 5 etapas</strong>, auto-salvamento e reforço de erros acumulados.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: EXPERIMENTAÇÃO, IMPRESSÃO & CONFORTO VISUAL -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="kicker">Laboratório &amp; Conforto • Slide 4</span>
+          <h2 class="card-title">Do experimento real ao PDF pronto — no claro ou no escuro</h2>
+          <div class="pitch-grid" style="margin-top:0.9rem;">
+            <div class="pitch-card">
+              <span class="badge badge-primary">Bancada</span>
+              <h3>Lab de Dados (MMQ)</h3>
+              <p>Medidas repetidas, incerteza da média, linearização, regressão linear por mínimos quadrados e gráfico milimetrado exportável em PNG 2× para relatórios.</p>
+            </div>
+            <div class="pitch-card">
+              <span class="badge badge-green">Estudo &amp; Impressão</span>
+              <h3>Folha de Fórmulas, Busca &amp; Modo Escuro</h3>
+              <p>Resumo imprimível A4 com QR-Codes, busca global (<code>Ctrl+K</code>), <em>Meu Progresso</em> salvo localmente e <strong>Modo Escuro completo</strong> (alto contraste WCAG, KaTeX nítido e impressão sempre clara).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 5: ÁREA DO PROFESSOR & SALA DE AULA -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="kicker">Gestão em Sala • Slide 5</span>
+          <h2 class="card-title">Gaveta Professor: tudo reunido para conduzir a aula sem atrito</h2>
+          <div class="pitch-grid" style="margin-top:0.9rem;">
+            <div class="pitch-card">
+              <span class="badge badge-amber">Comunicação &amp; Coleta</span>
+              <h3>Classroom, Forms &amp; Votação Rápida</h3>
+              <p>Disparo de avisos e atividades 1→4 no Google Classroom, geração automática de Forms com QR-Code e Votação Rápida ao vivo (voto único) no mesmo painel.</p>
+            </div>
+            <div class="pitch-card">
+              <span class="badge badge-primary">Avaliação &amp; Projeção</span>
+              <h3>Gerador de Listas, Aula Inaugural &amp; Projetor</h3>
+              <p>PDF do Aluno + Gabarito em 1 clique a partir dos bancos de questões, apresentação em Atos e <strong>Modo Projetor</strong> em tela cheia para slides, bancadas e esta apresentação.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 6: INSTALAÇÃO PWA & OFFLINE -->
+        <article class="conceito-slide card pitch-slide-card" id="instalar-app">
+          <span class="kicker">App Nativo sem Loja (PWA) • Slide 6</span>
+          <h2 class="card-title" style="font-size:1.35rem;">Baixe e instale a CFIS no celular ou computador</h2>
+          <p class="text-sec" style="font-size:0.94rem;margin-top:0.25rem;">
+            A CFIS é um <strong>Progressive Web App (PWA)</strong> completo: não ocupa loja de aplicativos, não pede conta e funciona offline após a primeira visita em <code>HTTPS</code>. Ao publicar novidades no GitHub Pages, o app instalado <strong>atualiza sozinho</strong>!
+          </p>
+
+          <div class="pitch-pwa-grid">
+            <div class="pitch-pwa-step">
+              <strong>Android (Chrome)</strong>
+              Abra o link da CFIS → toque em <strong>⋮ (menu)</strong> → <strong>Instalar aplicativo</strong> (ou <em>Adicionar à tela inicial</em>).
+            </div>
+            <div class="pitch-pwa-step">
+              <strong>iPhone / iPad (Safari)</strong>
+              Abra no <strong>Safari</strong> → toque em <strong>Compartilhar (↑)</strong> → <strong>Adicionar à Tela de Início</strong> → <strong>Adicionar</strong>.
+            </div>
+            <div class="pitch-pwa-step">
+              <strong>Windows / Linux / Mac (Chrome ou Edge)</strong>
+              Clique no ícone <strong>Instalar</strong> na barra de endereço (ou <strong>Menu → Salvar e compartilhar → Instalar CFIS</strong>).
+            </div>
+            <div class="pitch-pwa-step">
+              <strong>Mac (Safari)</strong>
+              No menu superior, clique em <strong>Arquivo → Adicionar ao Dock…</strong> para ter o ícone próprio da CFIS no Dock.
+            </div>
+          </div>
+
+          <p class="text-sec" style="font-size:0.84rem;margin-top:0.85rem;">
+            <strong>Dica de offline:</strong> todos os módulos, simuladores, bancos, <em>Saiba Mais</em>, <em>Folha de Fórmulas</em>, <em>Gerador de Listas</em>, <em>Simulado</em> e tela de votação abrem offline. Apenas integrações em nuvem (Guru IA, Forms, Votação ao vivo e Classroom) exigem conexão.
+          </p>
+        </article>
+
       </section>
     </div>
   </main>

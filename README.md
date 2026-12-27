@@ -6,8 +6,10 @@ Portal digital interativo para a disciplina de **Física Teórica e Experimental
 - **100% puro e offline (com PWA):** HTML5, CSS3 e JavaScript (ES6+) sem frameworks nem CDNs obrigatórias (KaTeX embutido em `assets/vendor/katex/`). Com `manifest.json` e `sw.js`, funciona offline no navegador após a primeira visita em HTTP/HTTPS.
 - **Pronto para GitHub Pages:** Basta publicar a raiz do repositório.
 - **Busca Global (`Ctrl+K` / `⌘K`):** Localiza instantaneamente módulos, fórmulas, sínteses, ferramentas e guias *Saiba Mais*.
-- **Progresso Local do Estudante:** Salvo em `localStorage` por módulo (slides visitados, tópicos *Saiba Mais* revisados e exercícios marcados no banco).
-- **Renderização nativa e Export PNG 2×:** Simulações, gráficos científicos, ícones e QR Codes gerados em `<canvas>`, SVG embutido e JS puro. Todos os simuladores de `M0`–`M9` possuem botão **Salvar PNG 2×** com marca d'água global (`CFIS.desenharMarcaDagua`).
+- **Modo Escuro completo (WCAG AA+):** Tokens de alto contraste em `assets/css/cfis-extras.css`, fórmulas KaTeX nítidas, SVGs didáticos/canvas legíveis, helper `CFIS.temaCanvas()` e `@media print` sempre claro.
+- **Progresso Local & Simulado Ativo:** Salvo em `localStorage` por módulo (slides visitados, tópicos *Saiba Mais* revisados e exercícios marcados no banco). No `simulado.html`, inclui raciocínio guiado + paleta de 23 símbolos, auto-checagem numérica (±2,5%), correção imediata pelo Guru, resolução oficial comentada em 5 etapas, **auto-salvamento de sessão** e **reforço de erros acumulados**.
+- **Gaveta Professor:** Agrupa *Google Classroom*, *Gerador de Listas*, *Apresentação / Pitch* (modo slides compatível com *Conceito & Síntese*), *Forms & Votação Rápida* e *Aula Inaugural* no topo do `☰ Índice`.
+- **Renderização nativa e Export PNG 2×:** Simulações, gráficos científicos, vetores padronizados (`CFIS.desenharSeta`), ícones e QR Codes gerados em `<canvas>`, SVG embutido e JS puro. Todos os simuladores de `M0`–`M9` possuem botão **Salvar PNG 2×** com marca d'água global (`CFIS.desenharMarcaDagua`).
 - **Diálogos estilizados:** `CFIS.confirmar(...)` substitui `window.confirm` nativo em todo o portal, inclusive em modo projetor/tela cheia.
 - **Saiba Mais integrado:** Guia expandido em todos os módulos (`M0`–`M9`), com retorno exato ao slide de origem (`?slide=N#conceito`), botão de **Copiar LaTeX**, marcação de tópico revisado e **Guru** contextual.
 
@@ -18,12 +20,14 @@ CFIS/
 ├── aula-inaugural.html           # Apresentação interativa em Atos (Capa + Atos 1–8)
 ├── lab-dados.html                # Laboratório de Dados (linearização, MMQ e PNG 2×)
 ├── saiba-mais.html               # Guia Expandido (M0–M9) com deduções, SVGs, exemplos e Guru
-├── formulas.html                 # Folha de Fórmulas imprimível (1–2 págs. A4)
+├── formulas.html                 # Folha de Fórmulas imprimível (1–2 págs. A4 c/ QR-Codes)
 ├── listas.html                   # Gerador de Listas em PDF (Aluno + Gabarito)
+├── simulado.html                 # Simulado Cronometrado (Guru, 5 etapas, auto-save e erros)
+├── pitch.html                    # Apresentação / Pitch (slides no Modo Projetor + PWA)
 ├── votar.html                    # Página mobile de Votação Rápida / Eleição
 ├── como-usar.html                # Tutorial de uso da plataforma
 ├── manifest.json                 # Manifesto PWA (+ ícones PNG 192/512/180 em assets/img/)
-├── sw.js                         # Service Worker offline completo (77 assets precacheados)
+├── sw.js                         # Service Worker offline completo (inclui votar.html)
 ├── favicon.svg                   # Logotipo CFIS com arco parabólico afunilado
 ├── .github/workflows/check-cfis.yml # CI GitHub Actions rodando o validador automático
 ├── modulos/                      # 10 módulos completos (M0–M9, 4 abas cada)

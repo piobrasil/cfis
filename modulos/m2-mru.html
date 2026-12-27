@@ -895,7 +895,11 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (window.CFIS_PRATICA) {
-        window.CFIS_PRATICA.iniciar({ dados: window.M2_QUESTOES, storageKey: 'cfis_m2_banco_feitos_v2' });
+        try {
+          var legM2 = window.localStorage.getItem('cfis_m2_banco_feitos_v2');
+          if (legM2 && !window.localStorage.getItem('cfis_m2_banco_v1')) window.localStorage.setItem('cfis_m2_banco_v1', legM2);
+        } catch (eMig) {}
+        window.CFIS_PRATICA.iniciar({ dados: window.M2_QUESTOES, storageKey: 'cfis_m2_banco_v1' });
       }
       var btnVoltar = document.getElementById('btn-bancada-voltar');
       if (btnVoltar) {

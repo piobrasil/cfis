@@ -801,6 +801,83 @@
   color: var(--text-main);
 }
 
+.simq-banner-retomar,
+.simq-banner-erros {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+  padding: 0.85rem 1.1rem;
+}
+
+.simq-banner-retomar {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.simq-banner-erros {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+}
+
+.simq-dot.res-aberta {
+  box-shadow: inset 0 -2px 0 #3B76F6;
+}
+
+.simq-dot-selo {
+  margin-left: 0.14rem;
+  font-size: 0.65rem;
+  vertical-align: super;
+  opacity: 0.9;
+}
+
+/* Pitch em modo slides (mesma lógica de Conceito & Síntese no Modo Projetor) */
+.pitch-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.pitch-slide-card {
+  margin: 0;
+}
+
+body.modo-projetor[data-pagina="pitch.html"] .pitch-deck.slides-ativos {
+  display: block;
+}
+
+body.modo-projetor[data-pagina="pitch.html"] .pitch-deck.slides-ativos .conceito-slide.slide-atual {
+  min-height: calc(100vh - var(--header-h) - 7.5rem);
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.6rem);
+  box-shadow: var(--shadow-md);
+}
+
+body.modo-projetor[data-pagina="pitch.html"] .pitch-deck.slides-ativos .pitch-card h3 {
+  font-size: clamp(1.18rem, 1.8vw, 1.48rem);
+}
+
+body.modo-projetor[data-pagina="pitch.html"] .pitch-deck.slides-ativos .pitch-card p {
+  font-size: clamp(0.98rem, 1.3vw, 1.16rem);
+  line-height: 1.55;
+}
+
+@media print {
+  .pitch-deck {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .pitch-deck .conceito-slide {
+    display: block !important;
+    break-inside: avoid;
+  }
+}
+
 /* Destaque azul cobalto (mesmo tom de "Abrir no Laboratório de Dados") */
 #btn-simq-ver-oficial,
 #btn-simq-ver-oficial-direto,

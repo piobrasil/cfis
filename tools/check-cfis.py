@@ -173,6 +173,15 @@ def check_parity(root, other_root, deep=False):
         k2 = extract_cfis_api_keys(os.path.join(other_root, 'assets/js/cfis-core.js'))
         if k1 != k2:
             api_diffs.append(f'only in base: {sorted(k1 - k2)} | only in other: {sorted(k2 - k1)}')
+        # Verifica paridade de cfis-extras.css ignorando apenas tokens de cor da marca
+        e1 = os.path.join(root, 'assets/css/cfis-extras.css')
+        e2 = os.path.join(other_root, 'assets/css/cfis-extras.css')
+        if os.path.exists(e1) and os.path.exists(e2):
+            def norm_extras(p):
+                txt = open(p, encoding='utf-8').read()
+                return re.sub(r'(--primary(?:-(?:hover|solid|solid-hover|soft|border))?\s*:\s*)[^;]+;', r'\1<BRAND>;', txt)
+            if norm_extras(e1) != norm_extras(e2):
+                diffs.append('assets/css/cfis-extras.css (conteúdo difere além dos tokens de marca)')
     return missing, diffs, api_diffs
 
 
