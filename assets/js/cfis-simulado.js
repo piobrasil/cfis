@@ -90,6 +90,7 @@
     s = esc(s);
     s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
     s = s.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*\*/g, '');
     s = s.replace(/(^|[^\*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
     s = s.replace(/(^|\n)[ \t]*[-•][ \t]+/g, '$1• ');
     s = s.replace(/\n/g, '<br>');
@@ -678,7 +679,7 @@
             '<textarea id="simq-raciocinio-txt" rows="3" placeholder="Ex.: Como não há atrito, aplico F_R = m·a ao conjunto para achar a aceleração e depois isolo o bloco menor...">' + esc(q.raciocinio || '') + '</textarea>' +
             '<div class="simq-resp-final-row">' +
               '<label for="simq-resp-txt"><strong>Resposta final:</strong></label>' +
-              '<input id="simq-resp-txt" type="text" placeholder="Ex.: 20 N, 0,5 m/s², 6000 N (opcional)" value="' + esc(q.respFinal || '') + '" />' +
+              '<input id="simq-resp-txt" type="text" placeholder="Ex.: 20 N, 0,5 m/s² (opcional)" value="' + esc(q.respFinal || '') + '" />' +
               (extrairValorUnico(q.gab) ? '<span class="badge badge-primary" title="Esta questão permite checagem numérica automática">Auto-checagem ±2,5%</span>' : '') +
             '</div>' +
           '</div>' +

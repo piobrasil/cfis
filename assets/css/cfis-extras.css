@@ -38,29 +38,46 @@
 
 /* =========================================================================
    MODO ESCURO (DARK MODE) — ativado por [data-theme="dark"] em <html>
+   Revisão completa de contraste (WCAG AA+) para fórmulas, cards e modais
    ========================================================================= */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-page: #0B1220;
-  --bg-subtle: #111A2C;
-  --bg-card: #131E33;
-  --text-main: #E2E8F0;
-  --text-sec: #94A3B8;
-  --text-muted: #64748B;
-  --border: #24324B;
-  --border-strong: #334565;
+  --primary: #38BDF8;
+  --primary-hover: #7DD3FC;
+  --primary-solid: #0369A1;
+  --primary-solid-hover: #0284C7;
   --primary-soft: rgba(56, 189, 248, 0.14);
-  --primary-border: rgba(56, 189, 248, 0.35);
-  --green-soft: rgba(34, 197, 94, 0.15);
-  --green-border: rgba(34, 197, 94, 0.38);
-  --green-hover: #4ADE80;
+  --primary-border: rgba(56, 189, 248, 0.36);
+
+  --bg-page: #0B1220;
+  --bg-subtle: #10192B;
+  --bg-card: #152036;
+  --bg-elevated: #1B2A47;
+
+  --text-main: #F1F5F9;
+  --text-sec: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --border: #26354F;
+  --border-strong: #3B4F70;
+
+  --green: #4ADE80;
+  --green-hover: #86EFAC;
+  --green-soft: rgba(34, 197, 94, 0.16);
+  --green-border: rgba(74, 222, 128, 0.38);
+
+  --amber: #FBBF24;
+  --amber-hover: #FCD34D;
   --amber-soft: rgba(245, 158, 11, 0.16);
-  --amber-border: rgba(245, 158, 11, 0.42);
-  --amber-hover: #FBBF24;
+  --amber-border: rgba(251, 191, 36, 0.42);
+
+  --red: #F87171;
+  --red-hover: #FCA5A5;
   --red-soft: rgba(239, 68, 68, 0.16);
-  --red-border: rgba(239, 68, 68, 0.42);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --red-border: rgba(248, 113, 113, 0.42);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.52);
 }
 
 :root[data-theme="dark"] body {
@@ -69,7 +86,7 @@
 }
 
 :root[data-theme="dark"] .topbar {
-  background: rgba(11, 18, 32, 0.92);
+  background: rgba(11, 18, 32, 0.94);
   border-bottom-color: var(--border);
 }
 
@@ -82,9 +99,46 @@
     linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
 }
 
+:root[data-theme="dark"] .brand-logo-svg text,
+:root[data-theme="dark"] .brand-logo-svg path {
+  fill: var(--primary);
+}
+
+/* Fórmulas e KaTeX sempre nítidos sobre fundos escuros */
+:root[data-theme="dark"] .katex,
+:root[data-theme="dark"] .katex * {
+  color: inherit;
+}
+
+:root[data-theme="dark"] .latex-block,
+:root[data-theme="dark"] .eq-box,
+:root[data-theme="dark"] .eq-inline,
+:root[data-theme="dark"] .ilustra-latex-badge,
+:root[data-theme="dark"] .sm-passo-eq,
+:root[data-theme="dark"] .sm-simbolo-card {
+  background: var(--bg-elevated) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme="dark"] .eq-box,
+:root[data-theme="dark"] .latex-block {
+  border-left-color: var(--primary) !important;
+  color: var(--primary-hover) !important;
+}
+
+:root[data-theme="dark"] .eq-inline,
+:root[data-theme="dark"] .ilustra-latex-badge {
+  background: var(--primary-soft) !important;
+  border-color: var(--primary-border) !important;
+  color: var(--primary-hover) !important;
+}
+
+/* Superfícies gerais de cards, gaveta, modais e tabelas */
 :root[data-theme="dark"] .card,
 :root[data-theme="dark"] .unidade-card,
 :root[data-theme="dark"] .mod-link,
+:root[data-theme="dark"] .mod-link.pronto,
 :root[data-theme="dark"] .modal-caixa,
 :root[data-theme="dark"] .gaveta,
 :root[data-theme="dark"] .lst-sheet,
@@ -92,52 +146,272 @@
 :root[data-theme="dark"] .sm-hero,
 :root[data-theme="dark"] .sm-topico,
 :root[data-theme="dark"] .sm-refs,
-:root[data-theme="dark"] .pitch-card {
+:root[data-theme="dark"] .pitch-card,
+:root[data-theme="dark"] .sobre-tabela,
+:root[data-theme="dark"] .tipo-dica,
+:root[data-theme="dark"] .exdes-cycle,
+:root[data-theme="dark"] .exemplo-revelavel.aberto,
+:root[data-theme="dark"] .passos-deducao[open],
+:root[data-theme="dark"] .lab-guia-item,
+:root[data-theme="dark"] .lab-kpi,
+:root[data-theme="dark"] .lab-chip,
+:root[data-theme="dark"] .lab-nudge-btn,
+:root[data-theme="dark"] .btn-ilustra,
+:root[data-theme="dark"] .bw-opt,
+:root[data-theme="dark"] .bdk-opt,
+:root[data-theme="dark"] .gclass-alvos-wrap,
+:root[data-theme="dark"] .qr-link-box,
+:root[data-theme="dark"] .btn-copiar-latex {
   background: var(--bg-card);
   border-color: var(--border);
   color: var(--text-main);
 }
 
-:root[data-theme="dark"] .brand-logo-svg text,
-:root[data-theme="dark"] .brand-logo-svg path {
-  fill: #7DD3FC;
+:root[data-theme="dark"] .unidade-card.bloqueada,
+:root[data-theme="dark"] .conceito-ilustra,
+:root[data-theme="dark"] .ex-diagrama,
+:root[data-theme="dark"] .sm-figura,
+:root[data-theme="dark"] .sm-app-card,
+:root[data-theme="dark"] .sm-refs-item,
+:root[data-theme="dark"] .lab-slider-bar,
+:root[data-theme="dark"] .exdes-box,
+:root[data-theme="dark"] .exdes-box[data-stage="fechado"],
+:root[data-theme="dark"] .passos-deducao,
+:root[data-theme="dark"] .bw-vote-btn,
+:root[data-theme="dark"] .gclass-tab,
+:root[data-theme="dark"] .gclass-card-form,
+:root[data-theme="dark"] .gc-alvo-row,
+:root[data-theme="dark"] .busca-rodape,
+:root[data-theme="dark"] .busca-rodape kbd,
+:root[data-theme="dark"] .guru-chips,
+:root[data-theme="dark"] .guru-form,
+:root[data-theme="dark"] .guru-msg.bot,
+:root[data-theme="dark"] #modal-eleicao-fundo {
+  background: var(--bg-subtle);
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .badge-muted,
+:root[data-theme="dark"] .bw-progress {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-sec);
+}
+
+:root[data-theme="dark"] .exdes-box[data-stage="desafio"],
+:root[data-theme="dark"] .lab-challenge-box,
+:root[data-theme="dark"] .lab-guia-dica,
+:root[data-theme="dark"] .sobre-cor-pill.ambar,
+:root[data-theme="dark"] .sm-exemplo-box,
+:root[data-theme="dark"] .sm-historia,
+:root[data-theme="dark"] .callout-amber,
+:root[data-theme="dark"] .status-banner.re,
+:root[data-theme="dark"] .bdk-desafio,
+:root[data-theme="dark"] .guru-ctx-banner {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .exdes-box[data-stage="desafio"] .exdes-tag,
+:root[data-theme="dark"] .sobre-cor-pill.ambar,
+:root[data-theme="dark"] .lab-guia-dica strong,
+:root[data-theme="dark"] .sm-historia strong,
+:root[data-theme="dark"] .callout-amber strong,
+:root[data-theme="dark"] .guru-ctx-banner strong {
+  color: var(--amber-hover);
+}
+
+:root[data-theme="dark"] .exdes-box[data-stage="resposta"],
+:root[data-theme="dark"] .lab-feedback.ok,
+:root[data-theme="dark"] .lab-btn-sobre,
+:root[data-theme="dark"] .sobre-cor-pill.verde,
+:root[data-theme="dark"] .callout-green,
+:root[data-theme="dark"] .status-banner.aprovado,
+:root[data-theme="dark"] .sm-resumo,
+:root[data-theme="dark"] .bw-feedback,
+:root[data-theme="dark"] .bdk-feedback,
+:root[data-theme="dark"] .bdk-dica,
+:root[data-theme="dark"] .bw-stats-inline,
+:root[data-theme="dark"] .lst-gab-box {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .exdes-box[data-stage="resposta"] .exdes-tag,
+:root[data-theme="dark"] .sobre-cor-pill.verde,
+:root[data-theme="dark"] .lab-feedback.ok,
+:root[data-theme="dark"] .lab-btn-sobre,
+:root[data-theme="dark"] .sm-resumo strong,
+:root[data-theme="dark"] .callout-green strong {
+  color: var(--green-hover);
+}
+
+:root[data-theme="dark"] .lab-feedback.erro,
+:root[data-theme="dark"] .sobre-cor-pill.vermelho,
+:root[data-theme="dark"] .callout-red,
+:root[data-theme="dark"] .status-banner.reprovado,
+:root[data-theme="dark"] .sm-erros {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .sobre-cor-pill.vermelho,
+:root[data-theme="dark"] .lab-feedback.erro,
+:root[data-theme="dark"] .sm-erros strong,
+:root[data-theme="dark"] .callout-red strong {
+  color: var(--red-hover);
+}
+
+:root[data-theme="dark"] .lab-feedback.info,
+:root[data-theme="dark"] .sm-voltar-slide:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary-hover);
+}
+
+:root[data-theme="dark"] .lst-espaco-resp {
+  border-color: var(--border-strong);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+/* Botões sólidos: fundo profundo com texto branco (contraste >= 4.5:1) */
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .topbar-link.ativo,
+:root[data-theme="dark"] #sm-link-voltar-topo,
+:root[data-theme="dark"] .sm-passo-num,
+:root[data-theme="dark"] .btn-ilustra.ativo,
+:root[data-theme="dark"] .lab-sel-btn.ativo,
+:root[data-theme="dark"] .btn-guru-topo.ativo {
+  background-color: var(--primary-solid);
+  border-color: var(--primary-solid);
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .btn-primary:hover:not(:disabled),
+:root[data-theme="dark"] #sm-link-voltar-topo:hover {
+  background-color: var(--primary-solid-hover);
+  border-color: var(--primary-solid-hover);
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .btn-amber,
+:root[data-theme="dark"] .btn-projetor.ativo {
+  background-color: #B45309;
+  border-color: #B45309;
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .btn-amber:hover:not(:disabled) {
+  background-color: #D97706;
+  border-color: #D97706;
+}
+
+:root[data-theme="dark"] .btn-green,
+:root[data-theme="dark"] .lab-btn-sobre:hover {
+  background-color: #15803D;
+  border-color: #15803D;
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .btn-green:hover:not(:disabled) {
+  background-color: #16A34A;
+  border-color: #16A34A;
+}
+
+:root[data-theme="dark"] .btn-red,
+:root[data-theme="dark"] .btn-danger {
+  background-color: #B91C1C;
+  border-color: #B91C1C;
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .btn-red:hover:not(:disabled),
+:root[data-theme="dark"] .btn-danger:hover:not(:disabled) {
+  background-color: #DC2626;
+  border-color: #DC2626;
+}
+
+:root[data-theme="dark"] .btn-outline,
+:root[data-theme="dark"] .topbar-link {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="dark"] .btn-outline:hover:not(:disabled),
+:root[data-theme="dark"] .topbar-link:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary-hover);
 }
 
 :root[data-theme="dark"] input,
 :root[data-theme="dark"] select,
-:root[data-theme="dark"] textarea {
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .lst-field input,
+:root[data-theme="dark"] .lab-challenge-input,
+:root[data-theme="dark"] .bw-select,
+:root[data-theme="dark"] .bw-vote-input {
   background-color: #0F172A;
   color: var(--text-main);
   border-color: var(--border-strong);
 }
 
-:root[data-theme="dark"] .btn-outline {
-  background: var(--bg-card);
-  color: var(--text-main);
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Mantém gráficos canvas, SVGs didáticos de traço escuro e QR-Codes 100% legíveis */
+:root[data-theme="dark"] .canvas-wrap,
+:root[data-theme="dark"] .lab-canvas-interactive,
+:root[data-theme="dark"] .qr-canvas-box {
+  background: #FFFFFF;
   border-color: var(--border-strong);
 }
 
-:root[data-theme="dark"] .topbar-link {
-  background: var(--bg-card);
-  color: var(--text-main);
-  border-color: var(--border);
+:root[data-theme="dark"] .conceito-ilustra > svg,
+:root[data-theme="dark"] .ex-diagrama > svg,
+:root[data-theme="dark"] .sm-figura > svg {
+  background: #F8FAFC;
+  border-radius: 10px;
+  padding: 0.35rem;
 }
 
-:root[data-theme="dark"] .btn-copiar-latex {
-  background: #0F172A;
-  color: var(--text-sec);
-  border-color: var(--border-strong);
+:root[data-theme="dark"] .katex svg {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
 }
 
-:root[data-theme="dark"] .busca-rodape,
-:root[data-theme="dark"] .busca-rodape kbd {
+:root[data-theme="dark"] .aviso-flutuante {
   background: #0F172A;
-  border-color: var(--border);
-  color: var(--text-sec);
+  color: #F1F5F9;
+  border: 1px solid var(--primary-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
 
 :root[data-theme="dark"] canvas {
   border-radius: 8px;
+}
+
+/* Impressão sempre em fundo claro, mesmo com Modo Escuro ativo */
+@media print {
+  :root[data-theme="dark"],
+  :root[data-theme="dark"] body,
+  :root[data-theme="dark"] .lst-sheet,
+  :root[data-theme="dark"] .formula-card,
+  :root[data-theme="dark"] .sm-topico,
+  :root[data-theme="dark"] .sm-hero,
+  :root[data-theme="dark"] .card {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: #CBD5E1 !important;
+  }
 }
 
 /* =========================================================================
