@@ -471,7 +471,11 @@
       titulo: 'Sistemas de Blocos (F = m·a)',
       subtitulo: 'Aceleração comum e tração interna no fio',
       conceitos: ['Primeiro encontre $a = F/(m_A + m_B)$ tratando o sistema como um único corpo.', 'Depois isole o bloco puxado apenas pelo fio: $T = m_A \\cdot a$.'],
-      passos: ['Ajuste $m_A$, $m_B$ e $F$.', 'Compare o comprimento dos vetores $T$ e $F$.', 'Teste o modo <strong>Desafio</strong> para calcular $T$.'],
+      passos: [
+        { titulo: 'Ajuste o sistema acoplado', subitens: ['Modifique $m_A$, $m_B$ e a força externa $F$ pelos controles.'] },
+        { titulo: 'Inspecione o DCL em tempo real', subitens: ['Compare o comprimento dos vetores tração $T$ e força $F$ em cada bloco.'] },
+        { titulo: 'Calcule $T$ no modo <strong>Desafio</strong>', subitens: ['Ache primeiro $a = F/(m_A+m_B)$, isole o bloco tracionado e valide $T$.'] }
+      ],
       interacoes: [{ nome: 'Presets', desc: 'A10/B20/60 N, SP1 Tanques e Fio Máx 20 N.' }, { nome: 'Iniciar/Reset', desc: 'Anima a aceleração contínua dos blocos.' }],
       dica: 'A tração $T$ é sempre uma fração de $F$: $T = F \\cdot m_A/(m_A+m_B)$.'
     },
@@ -479,7 +483,10 @@
       titulo: 'Atwood & Elevador de Obra',
       subtitulo: 'Tração no cabo, balança e limite estrutural (7000 N)',
       conceitos: ['<strong>Elevador:</strong> $T = m(g + a)$ com $a > 0$ para cima e $a < 0$ para baixo.', '<strong>Atwood:</strong> $a = \\frac{m_1 - m_2}{m_1 + m_2}g$.'],
-      passos: ['Alterne entre <strong>Elevador</strong> e <strong>Atwood</strong>.', 'Observe quando o cabo entra em alerta acima de $7\\,000\\,\\text{N}$.'],
+      passos: [
+        { titulo: 'Alterne entre os dois cenários', subitens: ['Troque entre <strong>Elevador</strong> e <strong>Atwood</strong> na barra superior para comparar as equações.'] },
+        { titulo: 'Monitore o limite estrutural', subitens: ['Acompanhe a tração no cabo e observe quando entra em alerta acima de $7\\,000\\,\\text{N}$.'] }
+      ],
       interacoes: [{ nome: 'Presets', desc: 'Atwood 30/10 kg, Sobe +2 m/s² e Desce −2 m/s².' }, { nome: 'Modo Desafio', desc: 'Valida o cálculo de $T$ e $|a|$.' }],
       dica: 'Frear na descida gera a <strong>mesma</strong> alta tração que acelerar na subida!'
     },
@@ -487,7 +494,10 @@
       titulo: 'Lei de Hooke (F = k·Δx)',
       subtitulo: 'Relação linear entre força e elongação elástica',
       conceitos: ['No equilíbrio estático: $k\\Delta x = mg \\implies \\Delta x = mg/k$.', 'A inclinação da reta $F \\times \\Delta x$ é a constante elástica $k$ (N/m).'],
-      passos: ['Altere $k$, $m$ e $g$ (ex.: teste a Lua $g = 1{,}6$).', 'Clique em <strong>Soltar c/ Oscilação</strong> para ver o MHS amortecido.'],
+      passos: [
+        { titulo: 'Explore a deformação estática', subitens: ['Varie constante elástica $k$, massa $m$ e gravidade $g$ (ex.: teste a Lua, $g = 1{,}6\\,\\text{m/s}^2$).'] },
+        { titulo: 'Observe a dinâmica harmônica', subitens: ['Clique em <strong>Soltar c/ Oscilação</strong> para acompanhar o MHS amortecido em torno do equilíbrio.'] }
+      ],
       interacoes: [{ nome: 'Presets', desc: 'Mola Macia, Padrão e Rígida.' }, { nome: 'Gráfico ao vivo', desc: 'Plota o ponto $(\\Delta x, F)$ sobre a reta $F = k\\Delta x$.' }],
       dica: 'Molas rígidas têm $k$ alto e inclinação acentuada no gráfico $F \\times \\Delta x$.'
     }

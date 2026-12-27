@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Guia em Slides do Laboratório de Dados — CFIS: como inserir dados, linearizar, interpretar MMQ e dois exemplos completos (MRUV e Pêndulo Simples)." />
+  <meta name="theme-color" content="#00526B" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <title>Laboratório de Dados em Slides • CFIS</title>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body data-base="./" data-pagina="pitch-lab-dados.html">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <a href="lab-dados.html" style="color:inherit;text-decoration:none;">Lab de Dados</a><span>›</span><strong>Apresentação (Slides)</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="lab-dados.html" class="topbar-link"><span class="topbar-link-lbl">Abrir Lab</span></a>
+      <button type="button" class="topbar-link" onclick="window.print()" style="cursor:pointer;" title="Imprimir / Salvar PDF">
+        <svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        <span class="topbar-link-lbl">Imprimir / PDF</span>
+      </button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor / Apresentação em slides (tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tab-panel ativo pitch-deck" data-panel="conceito" aria-label="Apresentação Interativa do Laboratório de Dados — CFIS">
+
+        <!-- SLIDE 1: CAPA -->
+        <article class="conceito-slide pitch-hero papel-milimetrado">
+          <div class="pitch-hero-topo-acoes form-no-print">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.CFIS && window.CFIS.alternarModoProjetor(true)">Apresentar em slides →</button>
+          </div>
+          <div class="pitch-hero-logo" data-cfis-logo data-logo-h="76"></div>
+          <span class="kicker" style="margin-bottom:0.2rem;">Guia Prático Interativo • Física I (CFIS)</span>
+          <h1>Como dominar o Laboratório de Dados</h1>
+          <p class="text-sec" style="font-size:1.02rem;max-width:68ch;line-height:1.58;">
+            Do dado bruto da bancada ao gráfico em papel milimetrado pronto para o relatório: aprenda a importar medidas, linearizar curvas, interpretar o <strong>MMQ</strong> e validar <strong>2 experimentos clássicos completos</strong> ao vivo (<em>MRUV no Plano Inclinado</em> e <em>Pêndulo Simples</em>).
+          </p>
+          <div class="pitch-num-strip">
+            <div class="pitch-num-item"><div class="pitch-num-val">3</div><div class="pitch-num-lbl">Formas de entrada</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">5</div><div class="pitch-num-lbl">Linearizações</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">2</div><div class="pitch-num-lbl">Exemplos reais LIVE</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">PNG 2×</div><div class="pitch-num-lbl">Pronto p/ relatório</div></div>
+          </div>
+          <div class="btn-row form-no-print">
+            <a class="btn btn-primary" href="lab-dados.html">Abrir Lab de Dados →</a>
+            <button type="button" class="btn btn-outline" data-pitch-goto="5">Ver Exemplo 1 (MRUV)</button>
+            <button type="button" class="btn btn-outline" data-pitch-goto="6">Ver Exemplo 2 (Pêndulo)</button>
+          </div>
+          <div class="pitch-toc form-no-print" aria-label="Atalhos rápidos">
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="1">Mapa da tela</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="2">Entradas</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="3">Linearização</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="4">R² e resíduos</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="5">MRUV</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="6">Pêndulo</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="7">Exportação</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="8">Checklist</button>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: MAPA DA TELA -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <span class="kicker">Visão Geral da Interface • 2 / 10</span>
+          <h2 class="card-title">Onde fica cada coisa (no computador e no celular)</h2>
+          <p class="text-sec" style="font-size:0.92rem;margin-top:0.18rem;">A ferramenta segue um fluxo natural da esquerda para a direita: <strong>inserir dados → escolher modelo → conferir gráfico → exportar</strong>.</p>
+          <div class="plab-wire">
+            <div class="plab-wire-col">
+              <div class="plab-wire-box">
+                <strong>1. Título, Variáveis e Unidades (SI)</strong>
+                Defina nome e unidade de <code>X</code> e <code>Y</code> (ex.: <code>t</code> em <code>s</code>, <code>Δs</code> em <code>m</code>). Tudo atualiza o gráfico automaticamente.
+              </div>
+              <div class="plab-wire-box">
+                <strong>2. Caixa de Dados (3 sub-abas)</strong>
+                <em>Tabela</em> (edição manual ou colagem direta), <em>Colar em Lote</em> (Phyphox/Excel/Sheets) e <em>Medidas Repetidas</em> (<code>x̄ ± s/√n</code>).
+              </div>
+              <div class="plab-wire-box amber">
+                <strong>3. Linearização &amp; Opções</strong>
+                Transformações (<code>x²</code>, <code>√x</code>, <code>1/x</code>, <code>ln</code>), botão <em>Forçar reta na origem</em>, exibir barras <code>± Δy</code> e alertas vermelhos de domínio.
+              </div>
+            </div>
+            <div class="plab-wire-col">
+              <div class="plab-wire-box green" style="flex:1;">
+                <strong>4. Gráfico em Papel Milimetrado (HiDPI)</strong>
+                Grade principal + subgrade 5×5, caixa da equação + <code>R²</code>, barras de erro verticais (com propagação automática em Y), tooltip interativo com <code>ŷ</code> e <strong>resíduo</strong>, além de botões <em>Baixar Gráfico (PNG 2x)</em> e <em>Copiar Resumo Técnico</em>.
+              </div>
+              <div class="plab-wire-box green">
+                <strong>5. Equação &amp; 4 Cartões de Métricas</strong>
+                Coeficiente angular (<code>a ± σa</code>), coeficiente linear (<code>b ± σb</code>), determinação (<code>R²</code> com cor semântica) e desvio residual (<code>σy</code>).
+              </div>
+            </div>
+          </div>
+          <div class="pitch-grid" style="margin-top:0.8rem;">
+            <div class="pitch-card"><span class="badge badge-primary">No celular</span><h3>3 abas compactas</h3><p>Em telas pequenas a página se organiza em <strong>1. Dados</strong>, <strong>2. Gráfico</strong> e <strong>3. Resultados</strong> para facilitar a conferência na bancada.</p></div>
+            <div class="pitch-card"><span class="badge badge-green">Automático</span><h3>Salva sozinho no navegador</h3><p>Seus dados ficam em <code>localStorage</code> mesmo ao recarregar. Ao chegar de um módulo, aparece o botão <em>← Voltar para o Módulo</em>.</p></div>
+            <div class="pitch-card"><span class="badge badge-amber">Presets rápidos</span><h3>Exemplos de treino no topo</h3><p>Botões <strong>MRU</strong>, <strong>MRUV</strong>, <strong>Hooke</strong> e <strong>Queda</strong> (além de <code>?preset=pendulo</code>) para testar antes de lançar os dados do grupo.</p></div>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: 3 FORMAS DE ENTRADA (INTERATIVO) -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <span class="kicker">Entrada de Dados • LIVE • 3 / 10</span>
+          <h2 class="card-title">As 3 formas de inserir suas medidas — teste agora</h2>
+          <p class="text-sec" style="font-size:0.9rem;margin-top:0.15rem;">Escolha uma sub-aba abaixo. Os parsers e fórmulas estatísticas rodando aqui são os mesmos do <strong>Laboratório de Dados</strong> real:</p>
+
+          <div class="pitch-demo-tabs" role="tablist" aria-label="Formas de entrada de dados">
+            <button type="button" class="pitch-demo-tab ativo" data-plab-in-tab="tabela" role="tab">1. Tabela Direta</button>
+            <button type="button" class="pitch-demo-tab" data-plab-in-tab="lote" role="tab">2. Colar em Lote ★</button>
+            <button type="button" class="pitch-demo-tab" data-plab-in-tab="rep" role="tab">3. Medidas Repetidas ★</button>
+          </div>
+
+          <div class="pitch-demo-panel ativo" data-plab-in-panel="tabela">
+            <div class="plab-split-eq" style="margin-top:0;">
+              <div class="plab-wire-box" style="margin:0;">
+                <strong>Ideal para poucos pontos ou ajustes rápidos</strong>
+                <ol class="plab-steps">
+                  <li>Aceita <strong>vírgula</strong> (<code>0,92</code>) ou <strong>ponto</strong> (<code>0.92</code>) — inclusive padrão milhar/decimal BR.</li>
+                  <li>A 3ª coluna <strong>± Δy</strong> é opcional (mas essencial para barras de erro).</li>
+                  <li><strong>Atalho secreto:</strong> copie células no Excel/Google Sheets e dê <code>Ctrl+V</code> dentro de qualquer célula da tabela — tudo é preenchido de uma vez!</li>
+                </ol>
+              </div>
+              <div class="plab-mini-table-wrap">
+                <table class="plab-mini-table">
+                  <thead><tr><th>#</th><th>t (s)</th><th>Δs (m)</th><th>± Δy (m)</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>0,40</td><td>0,10</td><td>0,01</td></tr>
+                    <tr><td>2</td><td>0,58</td><td>0,20</td><td>0,01</td></tr>
+                    <tr><td>3</td><td>0,71</td><td>0,30</td><td>0,01</td></tr>
+                    <tr><td>4</td><td>0,92</td><td>0,50</td><td>0,02</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="pitch-demo-panel" data-plab-in-panel="lote">
+            <p class="text-sec" style="font-size:0.84rem;margin:0 0 0.45rem;">Cole exportações do <strong>Phyphox</strong>, Excel ou Sheets (separadas por <code>;</code>, <code>Tab</code> ou espaços). Repare que a 1ª linha de texto é <strong>ignorada automaticamente</strong> e a 3ª coluna vira <code>± Δy</code>:</p>
+            <textarea id="plab-demo-lote-txt" class="textarea-cfis mono" style="min-height:110px;">L (m); T (s); dT (s)
+0,20; 0,90; 0,02
+0,35; 1,19; 0,02
+0,50; 1,43; 0,02
+0,80; 1,79; 0,02
+1,20; 2,21; 0,02</textarea>
+            <div class="btn-row" style="margin-top:0.5rem;">
+              <button type="button" id="plab-demo-lote-btn" class="btn btn-primary btn-sm">Simular Importação</button>
+            </div>
+            <div id="plab-demo-lote-out"></div>
+          </div>
+
+          <div class="pitch-demo-panel" data-plab-in-panel="rep">
+            <p class="text-sec" style="font-size:0.84rem;margin:0 0 0.45rem;">Exemplo: 5 cronometragens de <code>t</code> (s) para <code>Δs = 0,50 m</code> no plano inclinado. Edite os números e clique em calcular — no Lab real basta clicar em <em>Enviar para Tabela Principal</em>:</p>
+            <textarea id="plab-demo-rep-txt" class="textarea-cfis mono" style="min-height:66px;">0,90  0,93  0,91  0,94  0,92</textarea>
+            <div class="btn-row" style="margin-top:0.5rem;">
+              <button type="button" id="plab-demo-rep-btn" class="btn btn-primary btn-sm">Calcular Estatística</button>
+            </div>
+            <div id="plab-demo-rep-out"></div>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: LINEARIZAÇÃO & PROPAGAÇÃO -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <span class="kicker">Linearização &amp; Domínio • LIVE • 4 / 10</span>
+          <h2 class="card-title">As 5 transformações — e o que o motor valida sozinho</h2>
+          <p class="text-sec" style="font-size:0.9rem;margin-top:0.15rem;">Muitas leis físicas são curvas. Clique em cada opção para ver a fórmula, a <strong>propagação automática da incerteza em Y</strong> e a regra de domínio:</p>
+
+          <div class="plab-trans-grid" role="group" aria-label="Selecionar transformação">
+            <button type="button" class="plab-trans-btn ativo" data-plab-trans="orig"><strong>x / y</strong><small>Original</small></button>
+            <button type="button" class="plab-trans-btn" data-plab-trans="x2"><strong>x² / y²</strong><small>Quadrado</small></button>
+            <button type="button" class="plab-trans-btn" data-plab-trans="sqrt"><strong>√x / √y</strong><small>Raiz</small></button>
+            <button type="button" class="plab-trans-btn" data-plab-trans="inv"><strong>1/x / 1/y</strong><small>Inverso</small></button>
+            <button type="button" class="plab-trans-btn" data-plab-trans="ln"><strong>ln(x)</strong><small>Logaritmo</small></button>
+          </div>
+          <div id="plab-trans-detalhe" style="margin-top:0.75rem;"></div>
+
+          <div class="plab-split-eq" style="margin-top:0.85rem;">
+            <div class="callout callout-primary" style="margin:0;font-size:0.83rem;">
+              <strong>Quando marcar “Forçar reta na origem (y = a·x)”?</strong>
+              Apenas quando a <strong>teoria física garantir</strong> que <code>y = 0</code> quando <code>x = 0</code> (ex.: <code>Δs = ½at²</code> partindo do repouso em <code>s₀ = 0</code>, ou <code>T = (2π/√g)√L</code>). Se houver erro sistemático ou termo constante (ex.: <code>s₀ ≠ 0</code>), <strong>deixe desmarcado!</strong>
+            </div>
+            <div class="callout callout-amber" style="margin:0;font-size:0.83rem;">
+              <strong>Por que as barras de erro mudam ao transformar Y?</strong>
+              O Laboratório aplica automaticamente derivada de 1ª ordem (<code>Δu ≈ |du/dy|·Δy</code>) para que as barras <code>± Δy</code> continuem fisicamente corretas no novo eixo!
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 5: GRÁFICO, R² E RESÍDUOS -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <span class="kicker">Leitura Crítica • LIVE • 5 / 10</span>
+          <h2 class="card-title">A armadilha clássica: por que R² alto sozinho engana</h2>
+          <p class="text-sec" style="font-size:0.9rem;margin-top:0.15rem;">Alterne entre os dois modos abaixo e <strong>passe o mouse sobre os pontos</strong> para ver o resíduo (<code>r = y − ŷ</code>) calculado pelo próprio <code>LAB_PLOT</code>:</p>
+          <div class="plab-split">
+            <div>
+              <div class="plab-controls-bar">
+                <button type="button" id="plab-r2-bruto" class="plab-toggle-chip alerta ativo">1. Eixo bruto (t)</button>
+                <button type="button" id="plab-r2-lin" class="plab-toggle-chip">2. Linearizado (t²)</button>
+              </div>
+              <div id="plab-r2-stats" class="plab-stats-4"></div>
+              <div id="plab-r2-msg" class="plab-phys-box warn"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.65rem;">
+                <span class="sobre-cor-pill verde"><strong>Verde:</strong> R² ≥ 0,98</span>
+                <span class="sobre-cor-pill ambar"><strong>Âmbar:</strong> 0,90–0,98</span>
+                <span class="sobre-cor-pill vermelho"><strong>Vermelho:</strong> R² &lt; 0,90</span>
+              </div>
+            </div>
+            <div class="plab-canvas-shell">
+              <canvas id="plab-r2-canvas" width="600" height="370" role="img" aria-label="Comparação entre ajuste bruto enganoso e ajuste linearizado no papel milimetrado"></canvas>
+              <div id="plab-r2-tip" class="plot-tooltip"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 6: EXEMPLO COMPLETO 1 — MRUV -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <div class="conceito-slide-topo">
+            <span class="kicker">Exemplo Completo 1 / 2 • LIVE • 6 / 10</span>
+            <a class="btn btn-outline btn-sm form-no-print" href="lab-dados.html?preset=mruv">Abrir MRUV no Lab →</a>
+          </div>
+          <h2 class="card-title">MRUV no Plano Inclinado (θ = 10°, esfera maciça)</h2>
+          <p class="text-sec" style="font-size:0.89rem;margin-top:0.12rem;">Modelo: $\Delta s = \tfrac{1}{2} a\,t^2$ (partindo do repouso). Linearizando <code>X = t²</code>, a inclinação vale $a/2$. Alterne os botões para testar!</p>
+          <div class="plab-split">
+            <div>
+              <div class="plab-controls-bar">
+                <button type="button" id="plab-ex1-trans" class="plab-toggle-chip ativo">Eixo: t² (linearizado)</button>
+                <button type="button" id="plab-ex1-origem" class="plab-toggle-chip ativo">Reta na origem: SIM</button>
+                <button type="button" id="plab-ex1-barras" class="plab-toggle-chip ativo">Barras ± Δy: ON</button>
+                <button type="button" id="plab-ex1-png" class="plab-toggle-chip">PNG 2×</button>
+              </div>
+              <div id="plab-ex1-eq" class="plab-eq-pill"></div>
+              <div id="plab-ex1-stats" class="plab-stats-4"></div>
+              <div id="plab-ex1-phys" class="plab-phys-box"></div>
+              <div class="plab-mini-table-wrap" style="margin-top:0.55rem;max-height:150px;">
+                <table class="plab-mini-table">
+                  <thead><tr><th>#</th><th>t (s)</th><th>Δs (m)</th><th>± Δy (m)</th></tr></thead>
+                  <tbody id="plab-ex1-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="plab-canvas-shell">
+              <canvas id="plab-ex1-canvas" width="600" height="370" role="img" aria-label="Gráfico interativo do Exemplo 1: MRUV no Plano Inclinado"></canvas>
+              <div id="plab-ex1-tip" class="plot-tooltip"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 7: EXEMPLO COMPLETO 2 — PÊNDULO SIMPLES -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <div class="conceito-slide-topo">
+            <span class="kicker">Exemplo Completo 2 / 2 • LIVE • 7 / 10</span>
+            <a class="btn btn-outline btn-sm form-no-print" href="lab-dados.html?preset=pendulo">Abrir Pêndulo no Lab →</a>
+          </div>
+          <h2 class="card-title">Pêndulo Simples — Medindo a gravidade local (10T/10)</h2>
+          <p class="text-sec" style="font-size:0.89rem;margin-top:0.12rem;">Modelo: $T = \frac{2\pi}{\sqrt{g}}\sqrt{L}$. Medem-se <strong>10 oscilações</strong> e divide-se por 10 para reduzir o erro de reação. Linearizando em <code>√L</code>, isolamos $g = 4\pi^2 / a^2$.</p>
+          <div class="plab-split">
+            <div>
+              <div class="plab-controls-bar">
+                <button type="button" id="plab-ex2-trans" class="plab-toggle-chip ativo">Eixo: √L (linearizado)</button>
+                <button type="button" id="plab-ex2-origem" class="plab-toggle-chip ativo">Reta na origem: SIM</button>
+                <button type="button" id="plab-ex2-barras" class="plab-toggle-chip ativo">Barras ± Δy: ON</button>
+                <button type="button" id="plab-ex2-png" class="plab-toggle-chip">PNG 2×</button>
+              </div>
+              <div id="plab-ex2-eq" class="plab-eq-pill"></div>
+              <div id="plab-ex2-stats" class="plab-stats-4"></div>
+              <div id="plab-ex2-phys" class="plab-phys-box"></div>
+              <div class="plab-mini-table-wrap" style="margin-top:0.55rem;max-height:150px;">
+                <table class="plab-mini-table">
+                  <thead><tr><th>#</th><th>L (m)</th><th>T (s)</th><th>± ΔT (s)</th></tr></thead>
+                  <tbody id="plab-ex2-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="plab-canvas-shell">
+              <canvas id="plab-ex2-canvas" width="600" height="370" role="img" aria-label="Gráfico interativo do Exemplo 2: Pêndulo Simples"></canvas>
+              <div id="plab-ex2-tip" class="plot-tooltip"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 8: EXPORTAÇÃO & RESUMO TÉCNICO -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <span class="kicker">Pronto para o Relatório • LIVE • 8 / 10</span>
+          <h2 class="card-title">Exporte em 1 clique: PNG 2× e Resumo Técnico</h2>
+          <p class="text-sec" style="font-size:0.9rem;margin-top:0.15rem;">O texto abaixo é gerado em tempo real com os ajustes dos Slides 6 e 7 — exatamente no formato que o botão <strong>Copiar Resumo Técnico</strong> entrega:</p>
+          <div class="pitch-demo-tabs" role="tablist" aria-label="Escolher experimento para resumo">
+            <button type="button" class="pitch-demo-tab ativo" data-plab-resumo-slot="1" role="tab">Exemplo 1: MRUV</button>
+            <button type="button" class="pitch-demo-tab" data-plab-resumo-slot="2" role="tab">Exemplo 2: Pêndulo</button>
+          </div>
+          <pre id="plab-resumo-pre" class="plab-resumo-pre"></pre>
+          <div class="btn-row" style="margin-top:0.75rem;">
+            <button type="button" id="plab-btn-copiar-resumo" class="btn btn-primary btn-sm">Copiar Resumo Técnico</button>
+            <button type="button" id="plab-btn-baixar-resumo-png" class="btn btn-outline btn-sm">Baixar Gráfico (PNG 2×)</button>
+          </div>
+          <div class="callout callout-green" style="margin-top:0.75rem;font-size:0.83rem;">
+            <strong>Qualidade editorial:</strong> o PNG exportado sai em <strong>1920 × 1160 px</strong> (fundo branco puro, papel milimetrado nítido e marca d'água CFIS) — pronto para Word, Google Docs, Overleaf ou slides de seminário!
+          </div>
+        </article>
+
+        <!-- SLIDE 9: CHECKLIST PRÉ-ENTREGA -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <div class="conceito-slide-topo">
+            <span class="kicker">Erros Clássicos &amp; Auditoria • 9 / 10</span>
+            <span id="plab-check-prog" class="plab-badge-ok">0 / 6 itens verificados</span>
+          </div>
+          <h2 class="card-title">Checklist de 30 segundos antes de colar no relatório</h2>
+          <p class="text-sec" style="font-size:0.9rem;margin-top:0.15rem;">Marque cada item ao conferir seus próprios gráficos — isso evita 90% dos descontos de nota em Física Experimental:</p>
+          <div class="plab-checklist">
+            <label class="plab-check-item" data-plab-check><input type="checkbox" /><span><strong>Unidades no SI e eixos nomeados</strong>Conferiu se <code>cm → m</code> e se o título do gráfico identifica claramente o experimento?</span></label>
+            <label class="plab-check-item" data-plab-check><input type="checkbox" /><span><strong>Resíduos sem formato de curva</strong>Passou o mouse nos pontos e verificou se eles se espalham acima e abaixo da reta (não em “U”)?</span></label>
+            <label class="plab-check-item" data-plab-check><input type="checkbox" /><span><strong>Origem marcada apenas com justificativa</strong>Forçou <code>y = a·x</code> somente quando a física garante <code>(0,0)</code>? (Se havia <code>s₀</code> ou erro zero, deixou livre!)</span></label>
+            <label class="plab-check-item" data-plab-check><input type="checkbox" /><span><strong>Incertezas coerentes (± σa e ± Δy)</strong>Usou <code>s/√n</code> nas medidas repetidas e exibiu as barras de erro no gráfico?</span></label>
+            <label class="plab-check-item" data-plab-check><input type="checkbox" /><span><strong>Algarismos significativos consistentes</strong>Não copiou 7 casas decimais falsas — arredondou o resultado conforme a incerteza!</span></label>
+            <label class="plab-check-item" data-plab-check><input type="checkbox" /><span><strong>Comparação com valor de referência</strong>Calculou o erro percentual e discutiu causas físicas reais (atrito, arrasto, tempo de reação)?</span></label>
+          </div>
+        </article>
+
+        <!-- SLIDE 10: ENCERRAMENTO & ACESSO RÁPIDO -->
+        <article class="conceito-slide card pitch-slide-card pitch-hero papel-milimetrado">
+          <span class="kicker">Prática Imediata • 10 / 10</span>
+          <h2 class="card-title" style="font-size:1.55rem;">Agora é a vez da sua bancada!</h2>
+          <p class="text-sec" style="max-width:64ch;font-size:0.96rem;line-height:1.58;">
+            Abra o <strong>Laboratório de Dados</strong> já carregado em qualquer um dos experimentos desta apresentação — ou limpe a tabela e lance as medidas do seu grupo. Todo o cálculo e a exportação funcionam <strong>100% offline</strong>!
+          </p>
+          <div class="btn-row form-no-print" style="margin-top:0.95rem;">
+            <a class="btn btn-primary" href="lab-dados.html">Abrir Laboratório de Dados →</a>
+            <a class="btn btn-outline" href="lab-dados.html?preset=mruv">Preset: MRUV</a>
+            <a class="btn btn-outline" href="lab-dados.html?preset=pendulo">Preset: Pêndulo</a>
+            <a class="btn btn-outline" href="pitch.html">Voltar ao Pitch Geral</a>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Salvar Guia em PDF</button>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
+  <script src="dados/config-cfis.js"></script>
+  <script src="dados/estrutura-fisica.js"></script>
+  <script src="assets/js/cfis-core.js"></script>
+  <script src="assets/js/cfis-guru.js"></script>
+  <script src="assets/js/lab-dados-math.js"></script>
+  <script src="assets/js/lab-dados-plot.js"></script>
+  <script src="assets/js/cfis-pitch-lab.js"></script>
+</body>
+</html>

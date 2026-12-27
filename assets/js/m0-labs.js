@@ -2364,10 +2364,10 @@
         '<strong>Incerteza instrumental:</strong> toda leitura deve vir acompanhada de sua resolução, como $L = (23{,}45 \\pm 0{,}05)\\,\\text{mm}$, e pode ser expressa no SI em metros ($2{,}345 \\times 10^{-2}\\,\\text{m}$).'
       ],
       passos: [
-        'Escolha entre <strong>Paquímetro</strong> ou <strong>Micrômetro</strong> na barra superior.',
-        'No modo <strong>Explorar</strong>, arraste o bico móvel (ou o tambor) diretamente no desenho ou use o controle deslizante e os botões de ajuste fino.',
-        'Observe na <strong>Lupa 3×</strong> qual traço está exatamente alinhado e confira a soma no painel de leituras logo abaixo.',
-        'Alterne para o modo <strong>Desafio de Leitura</strong> para testar suas habilidades com peças sorteadas e conferir seu placar de acertos.'
+        { titulo: 'Selecione o instrumento de medida', subitens: ['Alterne entre <strong>Paquímetro</strong> ($0{,}05\\,\\text{mm}$) e <strong>Micrômetro</strong> ($0{,}01\\,\\text{mm}$) na barra superior.'] },
+        { titulo: 'Posicione a peça no modo <strong>Explorar</strong>', subitens: ['Arraste o bico móvel (ou o tambor) diretamente no desenho ou use o controle deslizante.', 'Use os botões de ajuste fino para alinhar com precisão os traços da escala.'] },
+        { titulo: 'Faça a leitura ampliada e confira o SI', subitens: ['Observe na <strong>Lupa 3×</strong> qual traço coincide exatamente com a escala principal.', 'Compare a soma (parte principal + fração) com o painel de leituras logo abaixo, incluindo incerteza instrumental.'] },
+        { titulo: 'Pratique no modo <strong>Desafio de Leitura</strong>', subitens: ['Leia as peças sorteadas sem consultar o valor pronto, envie sua medida e acompanhe o placar de acertos.', 'Use <strong>Salvar PNG 2×</strong> quando quiser registrar uma leitura comentada.'] }
       ],
       interacoes: [
         { nome: 'Seletor de Instrumento', desc: 'Alterna instantaneamente entre Paquímetro (0,05 mm) e Micrômetro (0,01 mm).' },
@@ -2388,10 +2388,10 @@
         '<strong>Regra prática:</strong> se $|a| < 3{,}16$, a ordem de grandeza é $10^n$; se $|a| \\ge 3{,}16$, sobe uma potência para $10^{n+1}$.'
       ],
       passos: [
-        'Clique em um dos botões de <strong>Escalas Reais</strong> (Átomo, Hemácia, Estádio, Raio Terra, Terra–Sol, Ano-luz) para carregar grandezas físicas.',
-        'Arraste o marcador diretamente em <strong>qualquer uma das duas réguas</strong> (linear acima, logarítmica abaixo) para enxergar o deslocamento entre o meio aritmético ($5{,}5$) e o geométrico ($3{,}16$).',
-        'Use os controles deslizantes de mantissa ($a$) e expoente ($n$) para explorar casos-limite perto de $3{,}16$.',
-        'No modo <strong>Desafio de OG</strong>, determine o expoente $k$ de $10^k$ para cada grandeza sorteada.'
+        { titulo: 'Carregue grandezas nos botões de <strong>Escalas Reais</strong>', subitens: ['Teste <em>Átomo</em>, <em>Hemácia</em>, <em>Estádio</em>, <em>Raio Terra</em>, <em>Terra–Sol</em> e <em>Ano-luz</em> para percorrer dezenas de ordens de grandeza.'] },
+        { titulo: 'Compare as réguas linear e logarítmica', subitens: ['Arraste o marcador diretamente em <strong>qualquer uma das duas réguas</strong> (linear acima, logarítmica abaixo).', 'Observe o deslocamento entre o meio aritmético ($5{,}5$) e o ponto crítico geométrico ($\\sqrt{10} \\approx 3{,}16$).'] },
+        { titulo: 'Investigue casos-limite pelos sliders', subitens: ['Ajuste mantissa ($a$) e expoente ($n$) perto de $3{,}16$ para conferir quando o expoente arredonda para $n$ ou $n+1$.'] },
+        { titulo: 'Teste no modo <strong>Desafio de OG</strong>', subitens: ['Determine o expoente $k$ de $10^k$ para cada grandeza sorteada e confira seu acerto.'] }
       ],
       interacoes: [
         { nome: 'Escalas Reais', desc: 'Presets prontos que vão do raio atômico ($10^{-11}\\,\\text{m}$) até o ano-luz ($10^{15}\\,\\text{m}$).' },
@@ -2411,10 +2411,10 @@
         '<strong>Capacidade em litros:</strong> $1\\,\\text{L} = 1\\,\\text{dm}^3 = 10^3\\,\\text{cm}^3 = 10^3\\,\\text{mL}$, portanto $1\\,\\text{m}^3 = 1.000\\,\\text{L}$.'
       ],
       passos: [
-        'Escolha entre <strong>Volume 3D</strong> (cubo isométrico) ou <strong>Área 2D</strong> (malha $10 \\times 10$).',
-        'Varie a <strong>aresta $L$</strong> com os presets ($1\\,\\text{dm}$, $1{,}0\\,\\text{m}$, $1{,}5\\,\\text{m}$, $2{,}0\\,\\text{m}$) ou pelo controle deslizante.',
-        'No modo 3D, ajuste o <strong>nível de líquido</strong> (0% a 100%) e compare a tabela lateral em $\\text{m}^3$, $\\text{L}$ e $\\text{cm}^3$.',
-        'Entre no modo <strong>Desafio</strong> para praticar conversões diretas sem olhar a tabela.'
+        { titulo: 'Escolha a visualização geométrica', subitens: ['Alterne entre <strong>Volume 3D</strong> (cubo isométrico) e <strong>Área 2D</strong> (malha $10 \\times 10$).'] },
+        { titulo: 'Varie a aresta $L$ e compare unidades', subitens: ['Clique nos presets ($1\\,\\text{dm}$, $1{,}0\\,\\text{m}$, $1{,}5\\,\\text{m}$, $2{,}0\\,\\text{m}$) ou use o controle deslizante.', 'Veja o efeito cúbico ($L^3$) no volume e quadrático ($L^2$) na área.'] },
+        { titulo: 'Explore o enchimento no modo 3D', subitens: ['Ajuste o <strong>nível de líquido</strong> de $0\\%$ a $100\\%$ e compare os valores simultâneos em $\\text{m}^3$, $\\text{L}$ e $\\text{cm}^3$ na tabela lateral.'] },
+        { titulo: 'Pratique conversões no modo <strong>Desafio</strong>', subitens: ['Resolva as conversões diretas sem olhar a tabela e confira em seguida.'] }
       ],
       interacoes: [
         { nome: 'Alternador 3D / 2D', desc: 'Troca entre o cubo volumétrico isométrico e a placa quadrada dividida em 100 células.' },
@@ -2434,10 +2434,10 @@
         '<strong>Incerteza da média:</strong> $\\sigma_{\\bar{x}} = s/\\sqrt{n}$ diminui à medida que aumentamos o número de medições $n$ (reduz o efeito aleatório, mas <strong>não</strong> corrige viés!).'
       ],
       passos: [
-        'No modo <strong>Explorar</strong>, teste os 4 perfis clássicos (<em>Ideal</em>, <em>Sistemático</em>, <em>Aleatório</em> e <em>Ambos</em>) e clique em <strong>Novo Lote</strong> para ver a flutuação estatística.',
-        'Observe a cruz da média $\\bar{x}$, o círculo tracejado de raio $s$ e o <strong>histograma horizontal</strong> ao lado direito.',
-        'Alterne para <strong>Clique no Alvo</strong> e registre seus próprios disparos com o mouse ou toque para ver $\\bar{x}$, $s$ e $s/\\sqrt{n}$ atualizarem ao vivo.',
-        'Use o modo <strong>Desafio</strong> para diagnosticar padrões desconhecidos combinando alvo e histograma.'
+        { titulo: 'Compare perfis estatísticos no modo <strong>Explorar</strong>', subitens: ['Teste <em>Ideal</em>, <em>Sistemático</em>, <em>Aleatório</em> e <em>Ambos</em> para separar erro de média (viés) e dispersão.', 'Clique em <strong>Novo Lote</strong> para observar a flutuação amostral a cada nova coleta.'] },
+        { titulo: 'Interprete alvo e histograma', subitens: ['Localize a cruz da média $\\bar{x}$ e o círculo tracejado de raio $s$ sobre o alvo.', 'Relacione a largura da nuvem de pontos ao formato do <strong>histograma horizontal</strong> à direita.'] },
+        { titulo: 'Produza seus próprios dados', subitens: ['Alterne para <strong>Clique no Alvo</strong> e dispare com mouse ou toque acompanhando $\\bar{x}$, $s$ e $s/\\sqrt{n}$ ao vivo.'] },
+        { titulo: 'Diagnostique padrões no modo <strong>Desafio</strong>', subitens: ['Analise alvo e histograma juntos para classificar corretamente o tipo de erro do lote sorteado.'] }
       ],
       interacoes: [
         { nome: '4 Perfis Clássicos', desc: 'Alterna entre alta/baixa precisão e alta/baixa exatidão para comparação direta.' },

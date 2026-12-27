@@ -279,6 +279,27 @@
         { x: '0,45', y: '1,00', dy: '0,03' },
         { x: '0,50', y: '1,20', dy: '0,03' }
       ]
+    },
+    pendulo: {
+      id: 'pendulo',
+      titulo: 'Pêndulo Simples — Período × Comprimento',
+      nomeX: 'L',
+      unidadeX: 'm',
+      nomeY: 'T',
+      unidadeY: 's',
+      transX: 'sqrt',
+      transY: 'orig',
+      forcarOrigem: true,
+      nota: 'Como T = (2π/√g)·√L, linearizando X em √L a inclinação (a) vale 2π/√g → g = 4π²/a². Meça 10 oscilações e divida por 10 para reduzir o erro de reação.',
+      linhas: [
+        { x: '0,20', y: '0,90', dy: '0,02' },
+        { x: '0,35', y: '1,19', dy: '0,02' },
+        { x: '0,50', y: '1,43', dy: '0,02' },
+        { x: '0,65', y: '1,62', dy: '0,02' },
+        { x: '0,80', y: '1,79', dy: '0,02' },
+        { x: '1,00', y: '2,02', dy: '0,02' },
+        { x: '1,20', y: '2,21', dy: '0,02' }
+      ]
     }
   };
 

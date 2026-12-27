@@ -371,7 +371,11 @@
       titulo: 'Secante → Tangente (Limite Δt → 0)',
       subtitulo: '$v(t_0) = \\lim_{\\Delta t\\to 0}\\frac{s(t_0+\\Delta t)-s(t_0)}{\\Delta t}$',
       conceitos: ['<strong>Velocidade média (secante):</strong> razão $\\Delta s/\\Delta t$ entre dois instantes distintos.', '<strong>Velocidade instantânea (tangente):</strong> limite quando $\\Delta t \\to 0$.'],
-      passos: ['Escolha um preset de $\\Delta t$ ($2{,}0$, $0{,}5$ ou $0{,}05\\,\\text{s}$).', 'Observe a secante tracejada aproximar a tangente verde.', 'No modo <strong>Desafio</strong>, derive $s(t)=k t^2$ e calcule $v(t_0)$.'],
+      passos: [
+        { titulo: 'Aproxime $\\Delta t$ de zero pelos presets', subitens: ['Alterne entre $\\Delta t = 2{,}0$, $0{,}5$ e $0{,}05\\,\\text{s}$ para observar o limite.'] },
+        { titulo: 'Compare secante e tangente', subitens: ['Veja no gráfico a reta secante tracejada girar até sobrepor a reta tangente verde no ponto $t_0$.'] },
+        { titulo: 'Derive no modo <strong>Desafio</strong>', subitens: ['Para $s(t) = kt^2$, calcule $v(t_0) = 2kt_0$ e valide sua resposta.'] }
+      ],
       interacoes: [
         { nome: 'Presets de Δt', desc: 'Reduz o intervalo em saltos até o limite.' },
         { nome: 'Sliders t₀ e Δt', desc: 'Move o ponto de tangência e aproxima Q de P.' },
@@ -383,7 +387,11 @@
       titulo: 'Polinômio Cinemático (s, v e a)',
       subtitulo: 'Relações $v = s\'(t)$, $a = s\'\'(t)$ e pontos críticos ($v = 0$)',
       conceitos: ['<strong>Regra da potência:</strong> $\\frac{d}{dt}(c\\,t^n) = c\\,n\\,t^{n-1}$.', '<strong>Pontos críticos:</strong> valores $t^*$ onde $v(t^*) = 0$ (máximos/mínimos de $s$).'],
-      passos: ['Teste os perfis prontos ou altere $c_1, c_2, c_3$.', 'Observe os pontos vermelhos nos máximos/mínimos de $s$ e raízes de $v$.', 'No modo <strong>Desafio</strong>, encontre $t^*$ tal que $v(t^*) = 0$.'],
+      passos: [
+        { titulo: 'Explore perfis de curva', subitens: ['Teste os perfis prontos ou ajuste $c_1$, $c_2$ e $c_3$ nos controles.'] },
+        { titulo: 'Correlacione pontos críticos', subitens: ['Observe os pontos vermelhos nos máximos/mínimos de $s(t)$ alinhados exatamente às raízes $v(t)=0$.'] },
+        { titulo: 'Ache o instante crítico no <strong>Desafio</strong>', subitens: ['Derive $s(t)$, resolva $v(t^*) = 0$ e confira no gráfico.'] }
+      ],
       interacoes: [
         { nome: 'Perfis prontos', desc: 'Cúbico, Parábola e Inversão Dupla.' },
         { nome: '3 gráficos com eixos', desc: '$s(t)$, $v(t)$ e $a(t)$ atualizados instantaneamente.' },
@@ -395,7 +403,11 @@
       titulo: 'Otimizador Energético',
       subtitulo: 'Minimização de $C(v) = \\alpha/v + \\beta v^2$',
       conceitos: ['<strong>Velocidade ótima:</strong> $C\'(v^*) = 0 \\implies v^* = \\sqrt[3]{\\alpha/(2\\beta)}$.', '<strong>Significado físico:</strong> equilíbrio entre perdas fixas e arrasto aerodinâmico ($\\propto v^2$).'],
-      passos: ['Escolha um perfil de veículo.', 'Arraste $v$ até a tangente ficar horizontal ($C\'(v) = 0$).', 'No modo <strong>Desafio</strong>, calcule $v^*$ analiticamente.'],
+      passos: [
+        { titulo: 'Selecione um perfil de veículo', subitens: ['Carregue um dos veículos disponíveis para alterar os parâmetros $\\alpha$ e $\\beta$ da curva.'] },
+        { titulo: 'Encontre o mínimo graficamente', subitens: ['Arraste $v$ até a reta tangente ficar perfeitamente horizontal ($C\'(v) = 0$).'] },
+        { titulo: 'Otimize analiticamente no <strong>Desafio</strong>', subitens: ['Derive $C(v) = \\alpha/v + \\beta v^2$, iguale a zero e calcule a velocidade ótima $v^*$.'] }
+      ],
       interacoes: [
         { nome: 'Perfis de veículos', desc: 'Compacto EV, SUV Pesado e Aerodinâmico.' },
         { nome: 'Tangente móvel', desc: 'Mostra visualmente o sinal de $C\'(v)$.' },

@@ -1027,9 +1027,9 @@
         '<strong>Tempo de queda:</strong> $t_q = \\sqrt{2h/g}$ é idêntico nos dois referenciais!'
       ],
       passos: [
-        'Alterne entre <strong>No Trem</strong> e <strong>Na Estação</strong> e observe a paralaxe e os vetores $\\vec{v}_x$ e $\\vec{v}_y$.',
-        'Ajuste $v_{\\text{trem}}$ e $h$, depois clique em <strong>Soltar Objeto</strong>.',
-        'Use o modo <strong>Desafio</strong> para calcular o alcance horizontal $x = v_{\\text{trem}}\\,t_q$ visto da estação.'
+        { titulo: 'Compare os dois referenciais', subitens: ['Alterne entre <strong>No Trem</strong> e <strong>Na Estação</strong> para enxergar a diferença entre trajetória retilínea e parabólica.', 'Observe os vetores $\\vec{v}_x$ e $\\vec{v}_y$ em cada observador.'] },
+        { titulo: 'Configure e execute o lançamento', subitens: ['Ajuste $v_{\\text{trem}}$ e a altura $h$, depois clique em <strong>Soltar Objeto</strong>.'] },
+        { titulo: 'Resolva o modo <strong>Desafio</strong>', subitens: ['Calcule o tempo de queda e o alcance horizontal $x = v_{\\text{trem}}\\,t_q$ visto da estação e valide.'] }
       ],
       interacoes: [
         { nome: 'No Trem / Na Estação', desc: 'Alterna o referencial com paralaxe de fundo.' },
@@ -1048,9 +1048,9 @@
         '<strong>Média harmônica:</strong> quando $d_1 = d_2$, vale $\\frac{2v_1v_2}{v_1+v_2} < \\frac{v_1+v_2}{2}$.'
       ],
       passos: [
-        'Compare as barras de <strong>Tempo gasto em cada trecho</strong> e o gráfico <em>Real vs. Aritmética</em>.',
-        'Marque <strong>Retorno</strong> para ver $\\Delta s$ e $d$ se separarem.',
-        'No modo <strong>Desafio</strong>, calcule a rapidez média $d/\\Delta t$ do percurso sorteado.'
+        { titulo: 'Analise a ponderação pelo tempo', subitens: ['Compare as barras de <strong>Tempo gasto em cada trecho</strong> com o gráfico <em>Real vs. Aritmética</em>.', 'Note por que o trecho mais lento pesa mais na média real.'] },
+        { titulo: 'Separe deslocamento e distância', subitens: ['Marque a opção <strong>Retorno</strong> para observar $\\Delta s$ e $d$ assumirem valores distintos.'] },
+        { titulo: 'Pratique no modo <strong>Desafio</strong>', subitens: ['Calcule a rapidez média $d/\\Delta t$ do percurso sorteado e confira o resultado.'] }
       ],
       interacoes: [
         { nome: 'Presets rápidos', desc: 'Trechos Iguais, Ida & Volta e Com Retorno.' },
@@ -1068,8 +1068,8 @@
         '<strong>Tempo total:</strong> $\\Delta t = \\frac{L_{\\text{trem}} + L_{\\text{túnel}}}{v}$.'
       ],
       passos: [
-        'Use os presets ou os sliders e clique em <strong>Atravessar</strong> acompanhando os marcadores de dianteira e cauda.',
-        'No modo <strong>Desafio</strong>, calcule $\\Delta t$ em segundos e confirme com a animação.'
+        { titulo: 'Prepare e anime a travessia', subitens: ['Escolha um preset ou ajuste comprimento do trem, do túnel e velocidade.', 'Clique em <strong>Atravessar</strong> acompanhando os marcadores luminosos da dianteira e da cauda.'] },
+        { titulo: 'Confirme o modelo no modo <strong>Desafio</strong>', subitens: ['Some $\\Delta s_{\\text{total}} = L_{\\text{trem}} + L_{\\text{túnel}}$, calcule $\\Delta t$ em segundos e confirme com a animação.'] }
       ],
       interacoes: [
         { nome: 'Presets de composição', desc: 'Trem Urbano, Cargueiro e Ponte Curta.' },
@@ -1087,8 +1087,8 @@
         '<strong>Aceleração nula:</strong> $a(t) = 0$ sempre no MRU.'
       ],
       passos: [
-        'Use os presets de regime (<em>Progressivo</em>, <em>Repouso</em>, <em>Retrógrado</em>) ou os sliders.',
-        'No modo <strong>Desafio</strong>, os sliders e o gráfico $v\\times t$ ficam ocultos: extraia $v$ pela inclinação de $s\\times t$!'
+        { titulo: 'Compare regimes de movimento', subitens: ['Use os presets (<em>Progressivo</em>, <em>Repouso</em>, <em>Retrógrado</em>) ou os sliders para alterar sinal e módulo da velocidade.'] },
+        { titulo: 'Extraia $v$ pela inclinação no <strong>Desafio</strong>', subitens: ['No modo <strong>Desafio</strong>, sliders e gráfico $v\\times t$ ficam ocultos: leia $\\Delta s/\\Delta t$ direto na reta de $s\\times t$ e valide.'] }
       ],
       interacoes: [
         { nome: 'Presets de regime', desc: 'Alterna entre $v>0$, $v=0$ e $v<0$.' },
@@ -1105,8 +1105,8 @@
         '<strong>Retas paralelas ($v_A = v_B$):</strong> nunca se encontram se $s_{0A} \\ne s_{0B}$.'
       ],
       passos: [
-        'Escolha um cenário (<em>Ultrapassagem</em>, <em>Opostos</em> ou <em>Paralelos</em>) e pressione <strong>Iniciar</strong>.',
-        'No modo <strong>Desafio</strong>, o ponto de encontro fica oculto até você calcular $t_e$ corretamente.'
+        { titulo: 'Selecione um cenário cinemático', subitens: ['Escolha <em>Ultrapassagem</em>, <em>Opostos</em> ou <em>Paralelos</em> e pressione <strong>Iniciar</strong>.', 'Acompanhe simultaneamente a pista, a interseção em $s(t)$ e as áreas sob $v(t)$.'] },
+        { titulo: 'Preveja o encontro no modo <strong>Desafio</strong>', subitens: ['Iguale $s_A(t_e) = s_B(t_e)$ no papel e informe $t_e$ para revelar o ponto de encontro no gráfico.'] }
       ],
       interacoes: [
         { nome: 'Cenários prontos', desc: 'Ultrapassagem, Sentidos Opostos e Paralelos.' },

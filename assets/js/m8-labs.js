@@ -421,7 +421,10 @@
       titulo: 'Atrito Estático vs. Cinético',
       subtitulo: 'Transição entre repouso, iminência e movimento',
       conceitos: ['Enquanto $F \\le \\mu_e N$, o bloco fica parado e $F_{at} = F$.', 'Quando $F > \\mu_e N$, o bloco desliza e $F_{at} = \\mu_c N$ (constante).'],
-      passos: ['Aumente $F$ lentamente e acompanhe o ponto no gráfico $F_{at} \\times F$.', 'Teste os presets de Repouso, Iminência e Deslizando.'],
+      passos: [
+        { titulo: 'Varra a força aplicada $F$', subitens: ['Aumente $F$ lentamente e acompanhe o ponto percorrendo o gráfico $F_{at} \\times F$ (rampa de $45^\\circ$ até o pico estático e patamar cinético).'] },
+        { titulo: 'Salte entre os três regimes', subitens: ['Use os presets de <em>Repouso</em>, <em>Iminência</em> e <em>Deslizando</em> para comparar as equações válidas em cada faixa.'] }
+      ],
       interacoes: [{ nome: 'Presets', desc: 'Salta direto para os 3 regimes clássicos da Aula 10.' }, { nome: 'Modo Desafio', desc: 'Valida o cálculo de $F_{at}$ e da aceleração $a$.' }],
       dica: 'Nunca use $\\mu_e N$ para calcular a aceleração quando o corpo já estiver deslizando!'
     },
@@ -429,7 +432,10 @@
       titulo: 'Rampa & Ângulo Limite',
       subtitulo: 'Decomposição do peso e validação da SP1 (8 m/s)',
       conceitos: ['A condição de iminência é $\\mu_e = \\tan\\theta_{\\lim}$, independente da massa.', 'Em movimento: $a = g(\\sin\\theta - \\mu_c\\cos\\theta)$.'],
-      passos: ['Teste o preset <strong>SP1 (37°)</strong> e solte o bloco.', 'Reduza $\\theta$ ou aumente $\\mu_c$ até $v_{\\text{base}} \\le 8\\,\\text{m/s}$.'],
+      passos: [
+        { titulo: 'Reproduza a condição inicial', subitens: ['Clique no preset <strong>SP1 (37°)</strong> e solte o bloco para observar a velocidade atingida na base.'] },
+        { titulo: 'Redimensione para o limite seguro', subitens: ['Reduza $\\theta$ ou aumente $\\mu_c$ até garantir $v_{\\text{base}} \\le 8\\,\\text{m/s}$.'] }
+      ],
       interacoes: [{ nome: 'Presets', desc: 'SP1 (37°), Ângulo Limite e NBR 9050 (5°).' }, { nome: 'Alerta de impacto', desc: 'Sinaliza se a velocidade final excede $8\\,\\text{m/s}$.' }],
       dica: 'No plano inclinado, a Normal $N = mg\\cos\\theta$ é sempre menor que o peso.'
     },
@@ -437,7 +443,10 @@
       titulo: 'Bloco + Polia com Atrito',
       subtitulo: 'Competição entre $P_2$ e $P_{1x}$ na polia ideal',
       conceitos: ['O sentido do movimento depende de quem vence: $P_2$ ou $P_{1x} = m_1 g\\sin\\theta$.', 'O atrito sempre se opõe à tendência ou ao sentido efetivo de escorregamento.'],
-      passos: ['Varie $m_1$, $m_2$, $\\theta$ e $\\mu_c$.', 'No modo <strong>Desafio</strong>, encontre a aceleração do conjunto.'],
+      passos: [
+        { titulo: 'Ajuste o par de blocos e a rampa', subitens: ['Varie $m_1$, $m_2$, ângulo $\\theta$ e atrito cinético $\\mu_c$ comparando $P_2$ e $P_{1x}$.'] },
+        { titulo: 'Calcule a aceleração no <strong>Desafio</strong>', subitens: ['Verifique primeiro o sentido do movimento, aplique a 2ª Lei ao conjunto e valide $a$.'] }
+      ],
       interacoes: [{ nome: 'Presets', desc: 'A10EA1 (3/2 kg), A10EP2 (50/30) e Com Atrito (0,2).' }, { nome: 'Telemetria ao vivo', desc: 'Exibe $P_{1x}$, $P_2$, $a$ e a tração $T$.' }],
       dica: 'Quando $P_{1x} = P_2$, o sistema fica em equilíbrio mesmo sem atrito!'
     }

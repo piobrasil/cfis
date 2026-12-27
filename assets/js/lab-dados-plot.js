@@ -7,6 +7,7 @@
   'use strict';
 
   var ultimaGeometria = null;
+  var geometriasPorCanvas = typeof WeakMap === 'function' ? new WeakMap() : null;
 
   function niceStep(range, targetTicks) {
     if (!isFinite(range) || range <= 0) return 1;
@@ -291,16 +292,18 @@
     var ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ultimaGeometria = desenharGrafico(ctx, w, h, estado, pontoDestacado);
+    if (geometriasPorCanvas) geometriasPorCanvas.set(canvas, ultimaGeometria);
   }
 
   function detectarPonto(canvas, clientX, clientY) {
-    if (!ultimaGeometria || !canvas) return null;
+    var geom = (geometriasPorCanvas && canvas && geometriasPorCanvas.get(canvas)) || ultimaGeometria;
+    if (!geom || !canvas) return null;
     var rect = canvas.getBoundingClientRect();
     var mx = clientX - rect.left;
     var my = clientY - rect.top;
     var melhor = null;
     var menorDist = 18;
-    ultimaGeometria.telaPts.forEach(function (item) {
+    geom.telaPts.forEach(function (item) {
       var d = Math.hypot(mx - item.px, my - item.py);
       if (d < menorDist) {
         menorDist = d;

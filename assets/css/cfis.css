@@ -3351,6 +3351,23 @@ body.modo-projetor .exemplo-revelavel-corpo {
   flex-direction: column;
   gap: 0.38rem;
 }
+.lab-guia-passos > li {
+  margin-top: 0.1rem;
+}
+.lab-guia-subpassos {
+  margin: 0.28rem 0 0.2rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  font-size: 0.86rem;
+  color: var(--text-sec);
+  line-height: 1.5;
+}
+.lab-guia-subpassos strong {
+  color: var(--text-main);
+}
 .lab-guia-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

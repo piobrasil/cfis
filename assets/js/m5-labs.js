@@ -349,7 +349,11 @@
       titulo: 'Queda Livre & Lançamento Vertical',
       subtitulo: '$y(t) = h_0 + v_0 t - \\tfrac{1}{2}gt^2$',
       conceitos: ['<strong>Queda livre:</strong> $v_0 = 0$, $h = \\tfrac{1}{2}gt^2$.', '<strong>Vertical:</strong> $v_y = 0$ no ápice, mas $a = -g$.'],
-      passos: ['Escolha um preset ou ajuste $h_0, v_0, g$.', 'Clique em <strong>Soltar / Lançar</strong>.', 'Use o modo <strong>Desafio</strong> para calcular $t_{\\text{solo}}$.'],
+      passos: [
+        { titulo: 'Defina condições iniciais', subitens: ['Escolha um preset ou ajuste $h_0$, $v_0$ e gravidade $g$.'] },
+        { titulo: 'Execute o movimento', subitens: ['Clique em <strong>Soltar / Lançar</strong> acompanhando posição, velocidade e tempo de voo.'] },
+        { titulo: 'Preveja o impacto no <strong>Desafio</strong>', subitens: ['Resolva a equação quadrática para $t_{\\text{solo}}$ e valide.'] }
+      ],
       interacoes: [{ nome: 'Presets', desc: 'Queda 20 m, Vertical e Lua.' }, { nome: 'Gráfico y × t', desc: 'Mostra simetria e instante de impacto.' }, { nome: 'Modo Desafio', desc: 'Oculta a curva até validar seu cálculo.' }],
       dica: 'No ápice de um lançamento vertical, $v = 0$ mas a gravidade continua atuando!'
     },
@@ -357,7 +361,11 @@
       titulo: 'Lançamento Horizontal (2D)',
       subtitulo: '$x = v_0 t$ e $y = \\tfrac{1}{2}gt^2$',
       conceitos: ['<strong>Independência de movimentos:</strong> o tempo de voo depende só de $h$.', '<strong>Alcance:</strong> $A = v_0\\sqrt{2h/g}$.'],
-      passos: ['Ajuste altura $h$ e velocidade $v_0$.', 'Clique em <strong>Lançar</strong> e observe $\\vec{v}_x$ constante e $\\vec{v}_y$ crescente.', 'No modo <strong>Desafio</strong>, calcule o alcance $A$.'],
+      passos: [
+        { titulo: 'Ajuste altura e velocidade inicial', subitens: ['Defina a altura $h$ e o módulo de $v_0$ pelos sliders.'] },
+        { titulo: 'Observe a independência dos eixos', subitens: ['Clique em <strong>Lançar</strong> e note $\\vec{v}_x$ constante enquanto $\\vec{v}_y$ cresce linearmente.'] },
+        { titulo: 'Calcule o alcance no <strong>Desafio</strong>', subitens: ['Use $t_q = \\sqrt{2h/g}$ e $A = v_0 t_q$ para responder antes de conferir.'] }
+      ],
       interacoes: [{ nome: 'Cenários', desc: 'Lançadeira 80 m, Balão e Esteira.' }, { nome: 'Vetores vₓ e vᵧ', desc: 'Decomposição vetorial em tempo real.' }, { nome: 'Modo Desafio', desc: 'Valida o alcance horizontal.' }],
       dica: 'Sempre converta $\\text{km/h} \\to \\text{m/s}$ antes de multiplicar pelo tempo de queda!'
     },
@@ -365,7 +373,10 @@
       titulo: 'Teste da Régua (Tempo de Reação)',
       subtitulo: '$t_r = \\sqrt{2d/g}$',
       conceitos: ['<strong>Medida indireta:</strong> a queda livre da régua converte seu reflexo em distância $d$.', '<strong>Fórmula:</strong> $t_r = \\sqrt{2d/g}$ (com $d$ em metros).'],
-      passos: ['No modo <strong>Explorar</strong>, clique em <em>Iniciar Queda</em>, espere a régua cair e pressione <em>SEGURAR!</em> (ou Barra de Espaço).', 'No modo <strong>Desafio</strong>, calcule $t_r$ para a distância sorteada.'],
+      passos: [
+        { titulo: 'Meça seu tempo de reação no modo <strong>Explorar</strong>', subitens: ['Clique em <em>Iniciar Queda</em>, aguarde o disparo inesperado da régua e pressione <em>SEGURAR!</em> (ou Barra de Espaço).', 'Veja a conversão automática da distância percorrida $d$ em tempo $t_r$.'] },
+        { titulo: 'Calcule no modo <strong>Desafio</strong>', subitens: ['Aplique $t_r = \\sqrt{2d/g}$ para a distância sorteada e confira.'] }
+      ],
       interacoes: [{ nome: 'Teste real com teclado', desc: 'Suporta clique ou Barra de Espaço para reação rápida.' }, { nome: 'Desafio de cálculo', desc: 'Converte $\\text{cm} \\to \\text{m}$ e valida $t_r$.' }],
       dica: 'A média humana costuma ficar entre $0{,}18\\,\\text{s}$ e $0{,}25\\,\\text{s}$!'
     }

@@ -510,7 +510,11 @@
         '<strong>Equações do MUV:</strong> $v(t) = v_0 + at$ e $s(t) = s_0 + v_0t + \\tfrac{1}{2}at^2$.',
         '<strong>Regime:</strong> $v\\cdot a > 0$ (acelerado) e $v\\cdot a < 0$ (retardado).'
       ],
-      passos: ['Escolha um perfil ou ajuste $s_0, v_0, a$.', 'Clique em <strong>Iniciar</strong> para acompanhar os 3 gráficos.', 'No modo <strong>Desafio</strong>, $a$ fica oculto: leia a inclinação de $v\\times t$!'],
+      passos: [
+        { titulo: 'Configure o movimento inicial', subitens: ['Escolha um perfil pronto ou ajuste $s_0$, $v_0$ e $a$ pelos sliders.'] },
+        { titulo: 'Execute e leia os 3 gráficos sincronizados', subitens: ['Clique em <strong>Iniciar</strong> para acompanhar juntos $s(t)$ (parábola), $v(t)$ (reta) e $a(t)$ (patamar).'] },
+        { titulo: 'Descubra $a$ no modo <strong>Desafio</strong>', subitens: ['Com o valor de $a$ oculto, meça a inclinação $\\Delta v/\\Delta t$ do gráfico $v\\times t$ e valide.'] }
+      ],
       interacoes: [
         { nome: 'Perfis prontos', desc: 'Acelerado, Frenagem e Retrógrado Acelerado.' },
         { nome: '3 gráficos sincronizados', desc: '$s\\times t$, $v\\times t$ e $a\\times t$ com eixos e unidades.' },
@@ -525,7 +529,11 @@
         '<strong>Inversão:</strong> ocorre no exato instante em que $v(t)$ cruza o eixo zero ($v = 0$).',
         '<strong>Antes vs. depois:</strong> de retardado passa a acelerado no sentido oposto.'
       ],
-      passos: ['Ajuste $v_0$ e $a$ com sinais opostos.', 'Pressione <strong>Simular</strong> e observe o vetor $\\vec{v}$ inverter.', 'No modo <strong>Desafio</strong>, calcule $t_{\\text{inv}}$.'],
+      passos: [
+        { titulo: 'Configure aceleração opositora', subitens: ['Ajuste $v_0$ e $a$ com sinais opostos para garantir a parada momentânea.'] },
+        { titulo: 'Observe a inversão em tempo real', subitens: ['Pressione <strong>Simular</strong> e acompanhe o vetor $\\vec{v}$ encolher até zero e inverter o sentido.'] },
+        { titulo: 'Calcule o instante crítico no <strong>Desafio</strong>', subitens: ['Resolva $t_{\\text{inv}} = -v_0/a$ e confirme se coincide com o ponto de retorno.'] }
+      ],
       interacoes: [
         { nome: 'Presets', desc: 'Subida, Recuo e Inversão Rápida.' },
         { nome: 'Vetores v e a', desc: 'Mostram visualmente quando os sinais coincidem ou se opõem.' },
@@ -540,7 +548,11 @@
         '<strong>Distância de parada:</strong> $d_{\\text{parada}} = \\frac{v_0^2}{2|a|}$.',
         '<strong>Efeito quadrático:</strong> dobrar $v_0$ quadruplica $d_{\\text{parada}}$.'
       ],
-      passos: ['Varie $v_0$, $|a|$ e a posição do radar $d$.', 'Clique em <strong>Executar Frenagem</strong>.', 'No modo <strong>Desafio</strong>, calcule $d_{\\text{parada}}$.'],
+      passos: [
+        { titulo: 'Monte o cenário viário', subitens: ['Varie $v_0$, $|a|$ e a posição do radar $d$ na pista.'] },
+        { titulo: 'Execute o teste de parada', subitens: ['Clique em <strong>Executar Frenagem</strong> para ver se o veículo para antes ou ultrapassa o radar.'] },
+        { titulo: 'Aplique Torricelli no modo <strong>Desafio</strong>', subitens: ['Calcule $d_{\\text{parada}} = v_0^2/(2|a|)$ em metros (com $v_0$ no SI) e verifique.'] }
+      ],
       interacoes: [
         { nome: 'Presets', desc: 'Urbano, Rodovia e ABS Seco.' },
         { nome: 'Radar posicionável', desc: 'Mostra a velocidade instantânea ao cruzar o ponto $d$.' },
@@ -555,7 +567,10 @@
         '<strong>Rebocador A:</strong> acelera de $0$ a $10\\,\\text{m/s}$ em $5\\,\\text{s}$ e mantém constante (trapézio).',
         '<strong>Rebocador H:</strong> sobe linearmente de $0$ a $12\\,\\text{m/s}$ em $30\\,\\text{s}$ (triângulo).'
       ],
-      passos: ['Clique em <strong>Reproduzir</strong> e acompanhe as áreas hachuradas.', 'No modo <strong>Desafio</strong>, calcule a área exata para o instante sorteado.'],
+      passos: [
+        { titulo: 'Acompanhe a acumulação de área', subitens: ['Clique em <strong>Reproduzir</strong> e compare o preenchimento das áreas hachuradas em $v\\times t$.'] },
+        { titulo: 'Resolva o modo <strong>Desafio</strong>', subitens: ['Calcule geometricamente a área exata até o instante sorteado (retângulo + triângulo) e confira.'] }
+      ],
       interacoes: [
         { nome: 'Animação de área', desc: 'Preenche simultaneamente trapézio (A) e triângulo (H).' },
         { nome: 'Modo Desafio', desc: 'Testa leitura geométrica direta em $v\\times t$.' }

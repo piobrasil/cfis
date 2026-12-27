@@ -100,7 +100,13 @@
     }
 
     renderizarBanco('todos');
-    if (window.CFIS) window.CFIS.renderizarMath(document.querySelector('[data-panel="pratica"]'));
+    var painelPratica = document.querySelector('[data-panel="pratica"]');
+    if (window.CFIS) {
+      window.CFIS.renderizarMath(painelPratica);
+      if (typeof window.CFIS.iniciarAmpliarFiguras === 'function') {
+        window.CFIS.iniciarAmpliarFiguras(painelPratica);
+      }
+    }
 
     document.querySelectorAll('.ex-subtab[data-ex-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {

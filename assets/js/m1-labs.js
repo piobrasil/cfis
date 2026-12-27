@@ -638,9 +638,9 @@
         '<strong>Expoente zero:</strong> quando um expoente é $0$, aquela dimensão não participa da grandeza (ex.: velocidade tem $M^0$).'
       ],
       passos: [
-        'Use os <strong>Presets</strong> superiores para carregar rapidamente grandezas clássicas da Engenharia.',
-        'Ajuste os sliders <strong>$[M]^a$</strong>, <strong>$[L]^b$</strong> e <strong>$[T]^c$</strong> para observar a atualização dos blocos, da equação dimensional e da unidade no SI.',
-        'No modo <strong>Desafio LEGO</strong>, zere sua intuição e tente montar os expoentes corretos para cada grandeza sorteada.'
+        { titulo: 'Carregue grandezas nos <strong>Presets</strong>', subitens: ['Use os botões superiores para carregar Força, Energia, Potência, Pressão, Densidade e Velocidade com um clique.'] },
+        { titulo: 'Monte a fórmula dimensional pelos blocos ou sliders', subitens: ['Ajuste os expoentes <strong>$[M]^a$</strong>, <strong>$[L]^b$</strong> e <strong>$[T]^c$</strong> pelos sliders ou clicando direto nas metades superior ($+1$) e inferior ($-1$) dos blocos no canvas.', 'Acompanhe a atualização imediata da equação dimensional e da unidade composta no SI.'] },
+        { titulo: 'Teste sua intuição no <strong>Desafio LEGO</strong>', subitens: ['Para cada grandeza sorteada, defina os expoentes $a, b, c$ corretos e verifique o placar.'] }
       ],
       interacoes: [
         { nome: 'Clique direto nos blocos', desc: 'Clique na metade superior (+1) ou inferior (−1) dos blocos [M], [L] e [T] no canvas.' },
@@ -659,9 +659,9 @@
         '<strong>Limitação importante:</strong> ser homogênea é obrigatório, mas não garante que o coeficiente numérico esteja certo.'
       ],
       passos: [
-        'Escolha uma das <strong>8 equações</strong> no menu suspenso (há fórmulas clássicas e armadilhas!).',
-        'No modo <strong>Explorar</strong>, observe se a balança fica nivelada (homogênea) ou inclinada (inconsistente) e leia o diagnóstico inferior.',
-        'No modo <strong>Desafio de Diagnóstico</strong>, os pratos ficam neutros até você clicar em <em>Homogênea</em> ou <em>Inconsistente</em>.'
+        { titulo: 'Escolha uma equação no menu suspenso', subitens: ['Navegue pelas <strong>8 equações</strong> disponíveis — há fórmulas clássicas da Física e armadilhas propositais.'] },
+        { titulo: 'Analise no modo <strong>Explorar</strong>', subitens: ['Verifique se a balança permanece nivelada (homogênea) ou inclinada (inconsistente).', 'Leia o diagnóstico inferior comparando os expoentes de $[M]$, $[L]$ e $[T]$ nos dois membros.'] },
+        { titulo: 'Avalie no <strong>Desafio de Diagnóstico</strong>', subitens: ['Os pratos ficam neutros até você classificar a equação como <em>Homogênea</em> ou <em>Inconsistente</em>.'] }
       ],
       interacoes: [
         { nome: 'Catálogo de 8 equações', desc: 'Inclui MRU, MUV, Newton, Energia, Potência, Torricelli, Pêndulo e armadilhas.' },
@@ -679,9 +679,9 @@
         '<strong>Frequência:</strong> $f = 1/T$ (em $\\text{Hz} = \\text{s}^{-1}$).'
       ],
       passos: [
-        'Altere a <strong>massa $m$</strong> e observe que o período $T$ permanece rigorosamente constante.',
-        'Mude o <strong>comprimento $L$</strong> (por exemplo, de $0{,}5\\,\\text{m}$ para $2{,}0\\,\\text{m}$: $4\\times$ maior) e confira que $T$ dobra!',
-        'Teste os presets de <strong>gravidade</strong> (Lua, Marte, Terra e Júpiter) e compare a velocidade da oscilação.'
+        { titulo: 'Verifique a independência da massa', subitens: ['Altere a <strong>massa $m$</strong> e observe que o período $T$ permanece rigorosamente constante.'] },
+        { titulo: 'Investigue a lei $T \\propto \\sqrt{L}$', subitens: ['Mude o <strong>comprimento $L$</strong> (por exemplo, de $0{,}5\\,\\text{m}$ para $2{,}0\\,\\text{m}$ — $4\\times$ maior) e confirme que $T$ dobra.'] },
+        { titulo: 'Compare diferentes gravidades', subitens: ['Use os presets de <strong>Lua, Marte, Terra e Júpiter</strong> e observe a mudança na velocidade de oscilação.'] }
       ],
       interacoes: [
         { nome: 'Presets planetários', desc: 'Alterna a gravidade entre Lua ($1{,}6$), Marte ($3{,}7$), Terra ($9{,}8$) e Júpiter ($24{,}8\\,\\text{m/s}^2$).' },

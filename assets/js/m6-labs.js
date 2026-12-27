@@ -316,7 +316,10 @@
       titulo: 'Decomposição Vetorial',
       subtitulo: '$v_{0x} = v_0\\cos\\theta$ e $v_{0y} = v_0\\sin\\theta$',
       conceitos: ['<strong>Projeções ortogonais:</strong> separam o movimento em MRU ($x$) e MUV ($y$).', '<strong>Módulo:</strong> $v_0 = \\sqrt{v_{0x}^2 + v_{0y}^2}$.'],
-      passos: ['Clique nos ângulos notáveis ($30^\\circ$, $37^\\circ$, $45^\\circ$, $60^\\circ$).', 'Use o modo <strong>Desafio</strong> para calcular $v_{0x}$.'],
+      passos: [
+        { titulo: 'Teste ângulos notáveis', subitens: ['Clique em $30^\\circ$, $37^\\circ$, $45^\\circ$ e $60^\\circ$ comparando o tamanho das componentes $v_{0x}$ e $v_{0y}$.', 'Note a simetria entre ângulos complementares (ex.: $30^\\circ$ e $60^\\circ$).'] },
+        { titulo: 'Pratique projeções no <strong>Desafio</strong>', subitens: ['Calcule $v_{0x} = v_0\\cos\\theta$ e valide sua resposta.'] }
+      ],
       interacoes: [{ nome: 'Presets trigonométricos', desc: 'Inclui triângulo 3-4-5 ($37^\\circ$).'}, { nome: 'Modo Desafio', desc: 'Oculta $v_{0x}$ e $v_{0y}$ para treino direto.' }],
       dica: 'Use sempre $\\cos\\theta$ no cateto adjacente ao ângulo $\\theta$!'
     },
@@ -324,7 +327,10 @@
       titulo: 'Alvo Balístico',
       subtitulo: '$A = \\frac{v_0^2\\sin(2\\theta)}{g}$ e $H_{\\max} = \\frac{v_{0y}^2}{2g}$',
       conceitos: ['<strong>Alcance máximo:</strong> em $\\theta = 45^\\circ$.', '<strong>Complementares:</strong> $30^\\circ$ e $60^\\circ$ atingem o mesmo alcance.'],
-      passos: ['Ajuste $v_0$ e $\\theta$ e clique em <strong>Disparar</strong>.', 'No modo <strong>Desafio</strong>, calcule $A$ antes do disparo.'],
+      passos: [
+        { titulo: 'Configure o disparo', subitens: ['Ajuste velocidade inicial $v_0$ e ângulo $\\theta$, depois clique em <strong>Disparar</strong>.'] },
+        { titulo: 'Estime o alcance no <strong>Desafio</strong>', subitens: ['Calcule $A = v_0^2\\sin(2\\theta)/g$ antes do disparo e confira o pouso real.'] }
+      ],
       interacoes: [{ nome: 'Ângulos rápidos', desc: '$30^\\circ$, $45^\\circ$ e $60^\\circ$.' }, { nome: 'Animação real', desc: 'Mostra $v_{\\text{ápice}} = v_{0x} \\ne 0$.' }, { nome: 'Modo Desafio', desc: 'Valida o cálculo de alcance.' }],
       dica: 'Dica rápida: em $\\theta = 45^\\circ$, $\\sin(90^\\circ)=1$ e $A_{\\max} = 4H_{\\max}$!'
     },
@@ -332,7 +338,10 @@
       titulo: 'Folga sobre Viga (SP1)',
       subtitulo: '$y(x) = x\\tan\\theta - \\frac{gx^2}{2v_0^2\\cos^2\\theta}$',
       conceitos: ['<strong>Escolha de ângulo:</strong> $30^\\circ$ e $60^\\circ$ alcançam a mesma bacia ($34{,}6\\,\\text{m}$), mas só $60^\\circ$ supera a viga de $6\\,\\text{m}$ em $x = 15\\,\\text{m}$.'],
-      passos: ['Alterne entre $30^\\circ$ e $60^\\circ$ e varie a altura da viga.', 'No modo <strong>Desafio</strong>, calcule $y(15\\,\\text{m})$.'],
+      passos: [
+        { titulo: 'Compare trajetórias sobre o obstáculo', subitens: ['Alterne entre $30^\\circ$ e $60^\\circ$ e varie a altura da viga para testar se o projétil passa por cima ou colide.'] },
+        { titulo: 'Avalie a equação da trajetória no <strong>Desafio</strong>', subitens: ['Substitua $x = 15\\,\\text{m}$ em $y(x) = x\\tan\\theta - \\frac{gx^2}{2v_0^2\\cos^2\\theta}$ e valide.'] }
+      ],
       interacoes: [{ nome: 'Botões 30° / 60°', desc: 'Comparação direta de colisão vs. folga.' }, { nome: 'Modo Desafio', desc: 'Testa o uso da equação cartesiana $y(x)$.' }],
       dica: 'Antes de aprovar o ângulo de uma correia lançadora, sempre confira os obstáculos ao longo de $y(x)$!'
     }

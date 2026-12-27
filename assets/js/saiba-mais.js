@@ -330,9 +330,12 @@
         '</div>' +
       '</div>';
 
-    // Render KaTeX offline
+    // Render KaTeX offline + botão Ampliar em todas as figuras
     if (window.CFIS && typeof window.CFIS.renderizarMath === 'function') {
       window.CFIS.renderizarMath(app);
+    }
+    if (window.CFIS && typeof window.CFIS.iniciarAmpliarFiguras === 'function') {
+      window.CFIS.iniciarAmpliarFiguras(app);
     }
 
     // Botão PDF no hero

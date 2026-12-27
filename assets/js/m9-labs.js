@@ -450,7 +450,11 @@
       titulo: 'Disco Girante ($v$ e $a_{cp}$)',
       subtitulo: 'Relações $v = \\omega R$ e $a_{cp} = \\omega^2 R$ no mesmo eixo',
       conceitos: ['Todos os pontos do disco têm a <strong>mesma</strong> frequência $f$, período $T$ e velocidade angular $\\omega$.', 'A velocidade linear $v = \\omega R$ cresce <strong>linearmente</strong> com o raio.'],
-      passos: ['Ajuste $f$, $R_A$ e $R_B$.', 'Observe os vetores tangenciais ($v$) e o vetor radial ($a_{cp}$).', 'No modo <strong>Desafio</strong>, resolva a conta e confira.'],
+      passos: [
+        { titulo: 'Configure frequência e raios', subitens: ['Ajuste $f$, $R_A$ e $R_B$ para comparar pontos no mesmo corpo rígido (mesma $\\omega$).'] },
+        { titulo: 'Analise os vetores de velocidade e aceleração', subitens: ['Observe os vetores tangenciais ($\\vec{v}$) e o vetor radial centrípeto ($\\vec{a}_{cp}$) apontando para o centro.'] },
+        { titulo: 'Pratique no modo <strong>Desafio</strong>', subitens: ['Calcule $v = \\omega R$ ou $a_{cp} = \\omega^2 R$ e confirme sua resposta.'] }
+      ],
       interacoes: [{ nome: 'Presets', desc: 'Engrenagem 10 Hz, Disco 45 rpm e Saia Baiana.' }, { nome: 'Gráfico v × R', desc: 'Mostra os pontos A e B sobre a reta de inclinação $\\omega$.' }],
       dica: 'Aceleração centrípeta depende do <strong>quadrado</strong> de $v$ (e de $\\omega$)!'
     },
@@ -458,7 +462,10 @@
       titulo: 'Polias, Engrenagens & Coaxial',
       subtitulo: 'Transmissão de rotação sem escorregamento',
       conceitos: ['<strong>Correia / Engrenagens:</strong> $v_A = v_B \\implies f_A R_A = f_B R_B$ (e $f_A Z_A = f_B Z_B$).', '<strong>Coaxial:</strong> $f_A = f_B$ e $\\omega_A = \\omega_B$.'],
-      passos: ['Escolha o tipo de acoplamento.', 'Varie $R_A$, $R_B$ e $f_A$.', 'Observe o sentido de giro e a razão $f_B/f_A$.'],
+      passos: [
+        { titulo: 'Escolha o tipo de acoplamento', subitens: ['Alterne entre correia aberta, cruzada e engrenagens/contato externo.'] },
+        { titulo: 'Ajuste raios e frequência de entrada', subitens: ['Varie $R_A$, $R_B$ e $f_A$ acompanhando o sentido de giro e a razão $f_B/f_A = R_A/R_B$.'] }
+      ],
       interacoes: [{ nome: 'Seletor de acoplamento', desc: 'Alterna entre correia, engrenagens e coaxial.' }, { nome: 'Modo Desafio', desc: 'Testa o cálculo de $f_B$ nos três casos.' }],
       dica: 'Engrenagens externas em contato sempre invertem o sentido de rotação.'
     },
@@ -466,7 +473,10 @@
       titulo: 'Velocímetro & Troca de Aro',
       subtitulo: 'Efeito do raio real na velocidade linear e no limite do pneu',
       conceitos: ['O velocímetro mede $\\omega$ do eixo calibrado para o diâmetro original $D_0$.', 'Com aro maior ($D_1 > D_0$), a velocidade real supera a indicada por $D_1/D_0$.'],
-      passos: ['Compare o aro original (tracejado) com o instalado.', 'Teste o preset <strong>McLaren F1 LM</strong> e cheque o limite de $150\\,\\text{m/s}$.'],
+      passos: [
+        { titulo: 'Compare aro original e instalado', subitens: ['Observe o contorno tracejado (aro original) versus o pneu atual para visualizar a mudança no raio efetivo $R$.'] },
+        { titulo: 'Teste o caso extremo', subitens: ['Carregue o preset <strong>McLaren F1 LM</strong> e verifique o limite tangencial de $150\\,\\text{m/s}$.'] }
+      ],
       interacoes: [{ nome: 'Presets', desc: 'Original 20", Troca 22" e McLaren F1 LM.' }, { nome: 'Alerta de segurança', desc: 'Sinaliza risco se $v > 150\\,\\text{m/s}$.' }],
       dica: 'Trocar o pneu por um $10\\%$ maior faz o carro andar $10\\%$ mais rápido do que o painel mostra.'
     }
