@@ -51,6 +51,9 @@
       avaliando: false,
       avaliou: false,
       revelouOficial: false,
+      carregandoRes: false,
+      resolucaoCompleta: '',
+      resOffline: false,
       pulou: false,
       veredicto: '', // 'ok' | 'parcial' | 'err' | ''
       tentativas: 0,
@@ -395,8 +398,7 @@
     if (q.avaliando) return;
     // No Aquecimento de Sala, se o professor clicar sem digitar nada, abre a resolução oficial direto
     if (estado.preset === 'aquecimento' && !temTentativa(q)) {
-      q.revelouOficial = true;
-      renderQuestao();
+      abrirResolucaoOficial(q, false);
       return;
     }
     if (!temTentativa(q)) {
@@ -440,6 +442,89 @@
       .catch(function () {
         var off = gerarAvaliacaoOffline(q);
         aplicarResultadoGuru(q, off.veredicto, off.corpo);
+      });
+  }
+
+  function montarPromptResolucaoCompleta(q) {
+    var enun = limparHtml(q.q);
+    var gab = limparHtml(q.gab);
+    var res = limparHtml(q.res);
+    return [
+      'Você é um professor de Física para Engenharia (CFIS). Redija uma RESOLUÇÃO COMPLETA, DIDÁTICA E COMENTADA para o exercício abaixo, com o mesmo rigor exigido em prova e na correção dos estudantes.',
+      '',
+      'ENUNCIADO: ' + enun,
+      'GABARITO OFICIAL VERIFICADO (sua resposta final DEVE concordar exatamente com ele): ' + gab,
+      res ? ('ESBOÇO DO BANCO (use como base matemática fiel): ' + res) : '',
+      '',
+      'Escreva em português do Brasil usando LaTeX ($...$ ou $$...$$) e exatamente estes 5 tópicos curtos:',
+      '**1. Dados e SI:** liste as grandezas fornecidas e conversões explícitas para o SI (ou indique se é questão conceitual/simbólica).',
+      '**2. Princípio / Lei física:** nomeie a lei ou modelo e explique em 1 frase por que se aplica aqui.',
+      '**3. Desenvolvimento passo a passo:** mostre a equação literal, o isolamento algébrico e a substituição numérica intermediária (se aplicável).',
+      '**4. Resposta final:** destaque o resultado exato com unidade no SI.',
+      '**5. Comentário & armadilha comum:** aponte em 1–2 frases o erro típico que os alunos cometem neste tipo de problema ou sua interpretação física.',
+      'Seja rigoroso, claro e conciso (máximo ~220 palavras).'
+    ].filter(Boolean).join('\n');
+  }
+
+  function gerarResolucaoOffline(q) {
+    var partes = [];
+    if (q.res) {
+      partes.push('**Desenvolvimento resumido (banco):** ' + limparHtml(q.res));
+    }
+    partes.push('**Checklist de rigor de prova:** confira **(1)** dados convertidos ao SI, **(2)** lei física justificada, **(3)** equação literal antes dos números, **(4)** unidade final correta e **(5)** sentido físico do resultado.');
+    partes.push('*(Modo offline / sem resposta do Guru Gemini — clique em **Copiar prompt** para gerar a versão expandida em qualquer IA ou **↻ Gerar novamente** quando houver conexão.)*');
+    return partes.join('\n\n');
+  }
+
+  function abrirResolucaoOficial(q, forcarRecarregar) {
+    q.revelouOficial = true;
+    if (!forcarRecarregar && q.resolucaoCompleta && !q.resOffline) {
+      renderQuestao();
+      return;
+    }
+    if (q.carregandoRes) {
+      renderQuestao();
+      return;
+    }
+    var url = (window.CFIS_CONFIG && String(window.CFIS_CONFIG.guruWebAppUrl || '').trim()) || '';
+    if (!url) {
+      q.carregandoRes = false;
+      q.resOffline = true;
+      q.resolucaoCompleta = gerarResolucaoOffline(q);
+      renderQuestao();
+      return;
+    }
+
+    q.carregandoRes = true;
+    q.resOffline = false;
+    renderQuestao();
+
+    var ctx = {
+      codigo: q.modulo,
+      titulo: 'Resolução Oficial Comentada — ' + q.modulo,
+      resumo: 'Gabarito completo e comentado em 5 etapas (rigor de prova de Engenharia).',
+      equacoes: [],
+      topicos: []
+    };
+
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ contexto: ctx, pergunta: montarPromptResolucaoCompleta(q) })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (resp) {
+        if (!resp || !resp.ok || !resp.resposta) throw new Error((resp && resp.erro) || 'Resposta inválida');
+        q.carregandoRes = false;
+        q.resOffline = false;
+        q.resolucaoCompleta = String(resp.resposta).trim();
+        renderQuestao();
+      })
+      .catch(function () {
+        q.carregandoRes = false;
+        q.resOffline = true;
+        q.resolucaoCompleta = gerarResolucaoOffline(q);
+        renderQuestao();
       });
   }
 
@@ -628,6 +713,20 @@
         ? '<div class="simq-comp-resp"><strong>Resposta final:</strong> <span class="mono">' + esc(q.respFinal) + '</span></div>'
         : '';
 
+      var corpoResHtml = '';
+      if (q.carregandoRes) {
+        corpoResHtml = '<div class="simq-res-loading">✨ Elaborando resolução completa e comentada (5 etapas) com base no gabarito oficial...</div>';
+      } else if (q.resolucaoCompleta) {
+        corpoResHtml =
+          '<div class="simq-res-completa">' + formatarGuruHtml(q.resolucaoCompleta) + '</div>' +
+          '<div class="btn-row" style="margin-top:0.6rem;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-regen-res">↻ ' + (q.resOffline ? 'Tentar gerar novamente' : 'Reescrever mais detalhada') + '</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="btn-simq-copiar-res-prompt">Copiar prompt da resolução</button>' +
+          '</div>';
+      } else if (q.res) {
+        corpoResHtml = '<div class="simq-comp-res">' + fmtMD(q.res) + '</div>';
+      }
+
       oficialHtml =
         '<div class="simq-comp-grid">' +
           '<div class="simq-comp-col minha">' +
@@ -636,9 +735,9 @@
             respLinha +
           '</div>' +
           '<div class="simq-comp-col oficial">' +
-            '<div class="simq-comp-titulo"><span>Resolução oficial</span></div>' +
+            '<div class="simq-comp-titulo"><span>Resolução oficial completa</span><span class="badge badge-green">Gabarito verificado</span></div>' +
             '<div class="simq-comp-gab">' + fmtMD(q.gab || '') + '</div>' +
-            (q.res ? '<div class="simq-comp-res">' + fmtMD(q.res) + '</div>' : '') +
+            corpoResHtml +
           '</div>' +
         '</div>';
     }
@@ -767,23 +866,32 @@
     var bPular = document.getElementById('btn-simq-pular');
     if (bPular) bPular.addEventListener('click', function () {
       q.pulou = true;
-      q.revelouOficial = true;
       if (!q.resultado) q.resultado = 'rev';
-      renderQuestao();
+      abrirResolucaoOficial(q, false);
     });
 
     var bDir = document.getElementById('btn-simq-ver-oficial-direto');
     if (bDir) bDir.addEventListener('click', function () {
-      q.revelouOficial = true;
       var chkD = checarRespostaNumerica(q);
       if (chkD && !q.resultado) q.resultado = chkD.bateu === true ? 'ok' : (chkD.bateu === false ? 'rev' : '');
-      renderQuestao();
+      abrirResolucaoOficial(q, false);
     });
 
     var bVerOf = document.getElementById('btn-simq-ver-oficial');
     if (bVerOf) bVerOf.addEventListener('click', function () {
-      q.revelouOficial = true;
-      renderQuestao();
+      abrirResolucaoOficial(q, false);
+    });
+
+    var bRegen = document.getElementById('btn-simq-regen-res');
+    if (bRegen) bRegen.addEventListener('click', function () {
+      abrirResolucaoOficial(q, true);
+    });
+
+    var bCopRes = document.getElementById('btn-simq-copiar-res-prompt');
+    if (bCopRes) bCopRes.addEventListener('click', function () {
+      if (window.CFIS && window.CFIS.copiarTexto) {
+        window.CFIS.copiarTexto(montarPromptResolucaoCompleta(q), 'Prompt da resolução copiado!');
+      }
     });
 
     var bTentar = document.getElementById('btn-simq-tentar-novamente');
@@ -913,7 +1021,9 @@
           return '<div class="lst-item"><div class="lst-item-topo"><strong>' + (i + 1) + '.</strong> <span class="badge badge-primary">' + esc(q.modulo) + '</span>' +
             '</div><div class="lst-item-enun">' + fmtMD(q.q) + '</div>' +
             blocoTent +
-            '<div class="lst-gab-box"><strong>Gabarito:</strong> ' + fmtMD(q.gab || '') + (q.res ? '<br>' + fmtMD(q.res) : '') + '</div>' +
+            '<div class="lst-gab-box"><strong>Gabarito:</strong> ' + fmtMD(q.gab || '') +
+              (q.resolucaoCompleta ? '<br>' + formatarGuruHtml(q.resolucaoCompleta) : (q.res ? '<br>' + fmtMD(q.res) : '')) +
+            '</div>' +
             blocoGuru + '</div>';
         }).join('') +
       '</div>'

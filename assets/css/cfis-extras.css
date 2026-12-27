@@ -782,6 +782,25 @@
   color: var(--text-main);
 }
 
+.simq-res-loading {
+  margin-top: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px dashed var(--green-border);
+  background: var(--bg-card);
+  color: var(--text-sec);
+  font-size: 0.84rem;
+}
+
+.simq-res-completa {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--green-border);
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--text-main);
+}
+
 .simq-check-badge {
   display: inline-flex;
   align-items: center;
