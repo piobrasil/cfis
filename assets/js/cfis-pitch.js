@@ -97,10 +97,46 @@
     syncCapaClass();
   }
 
+  var cornerCtrl = null;
+  var cornerInd = null;
+  var cornerPrev = null;
+  var cornerNext = null;
+
+  function construirCornerCtrl() {
+    if (cornerCtrl) return;
+    cornerCtrl = document.createElement('div');
+    cornerCtrl.id = 'pitch-corner-ctrl';
+    cornerCtrl.className = 'pitch-corner-ctrl';
+    cornerCtrl.setAttribute('aria-label', 'Navegação discreta de slides');
+    cornerCtrl.innerHTML =
+      '<button type="button" id="pitch-corner-prev" title="Anterior (←)" aria-label="Slide anterior">‹</button>' +
+      '<span class="pitch-corner-ind" id="pitch-corner-ind">1/10</span>' +
+      '<button type="button" id="pitch-corner-next" title="Próximo (→)" aria-label="Próximo slide">›</button>' +
+      '<button type="button" id="pitch-corner-exit" title="Sair da tela cheia (Esc)" aria-label="Sair da tela cheia">×</button>';
+    document.body.appendChild(cornerCtrl);
+    cornerInd = byId('pitch-corner-ind');
+    cornerPrev = byId('pitch-corner-prev');
+    cornerNext = byId('pitch-corner-next');
+
+    cornerPrev.addEventListener('click', function () {
+      if (!interceptarAvancoProjetor(-1)) irParaSlide(getSlideIndexAtual() - 1);
+    });
+    cornerNext.addEventListener('click', function () {
+      if (!interceptarAvancoProjetor(1)) irParaSlide(getSlideIndexAtual() + 1);
+    });
+    byId('pitch-corner-exit').addEventListener('click', function () {
+      if (window.CFIS && window.CFIS.alternarModoProjetor) window.CFIS.alternarModoProjetor(false);
+    });
+  }
+
   function syncCapaClass() {
     var emProj = document.body.classList.contains('modo-projetor');
-    var naCapa = emProj && getSlideIndexAtual() === 0;
-    document.body.classList.toggle('pitch-na-capa', naCapa);
+    var idx = getSlideIndexAtual();
+    var total = getSlides().length || 1;
+    document.body.classList.toggle('pitch-na-capa', emProj && idx === 0);
+    if (cornerInd) cornerInd.textContent = (idx + 1) + '/' + total;
+    if (cornerPrev) cornerPrev.disabled = (idx <= 0);
+    if (cornerNext) cornerNext.disabled = (idx >= total - 1 && spotlightAberto());
   }
 
   /* -----------------------------------------------------------------------
@@ -341,9 +377,6 @@
       cards.forEach(function (card, cIdx) {
         if (sIdx === 2) return; // Slide 3 já abre o carrossel ao clicar no card
         card.addEventListener('click', function () {
-          aplicarSequenciaSlide(sIdx, cIdx);
-        });
-        card.addEventListener('focusin', function () {
           aplicarSequenciaSlide(sIdx, cIdx);
         });
       });
@@ -1304,6 +1337,7 @@
      12) BOOT & OBSERVADOR DE TEMA
      ----------------------------------------------------------------------- */
   function init() {
+    construirCornerCtrl();
     iniciarAtalhos();
     iniciarInterceptacaoLinks();
     iniciarCarrosseisESequencias();

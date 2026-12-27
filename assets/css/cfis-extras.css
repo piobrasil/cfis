@@ -2092,12 +2092,88 @@ body.modo-projetor[data-pagina="pitch.html"] .pitch-hero .btn-row {
   display: none !important;
 }
 
+body.modo-projetor[data-pagina="pitch.html"] #cfis-slide-bar,
 body.modo-projetor[data-pagina="pitch.html"].pitch-na-capa #cfis-slide-bar {
   display: none !important;
 }
 
+body.modo-projetor[data-pagina="pitch.html"] main,
 body.modo-projetor[data-pagina="pitch.html"].pitch-na-capa main {
-  padding-bottom: 1.2rem;
+  padding-bottom: 1.35rem !important;
+}
+
+body.modo-projetor[data-pagina="pitch.html"] .pitch-deck.slides-ativos .conceito-slide.slide-atual {
+  min-height: calc(100vh - var(--header-h) - 3.6rem);
+}
+
+/* Controle extremamente discreto no canto inferior direito (somente tela cheia) */
+.pitch-corner-ctrl {
+  display: none;
+  position: fixed;
+  right: 0.8rem;
+  bottom: 0.65rem;
+  z-index: 860;
+  align-items: center;
+  gap: 0.12rem;
+  padding: 0.18rem 0.28rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  opacity: 0.26;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+.pitch-corner-ctrl:hover,
+.pitch-corner-ctrl:focus-within {
+  opacity: 0.94;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+}
+
+body.modo-projetor[data-pagina="pitch.html"] .pitch-corner-ctrl {
+  display: inline-flex;
+}
+
+.pitch-corner-ctrl button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-sec);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pitch-corner-ctrl button:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.pitch-corner-ctrl button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pitch-corner-ind {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-sec);
+  padding: 0 0.22rem;
+  user-select: none;
+}
+
+@media print {
+  .pitch-corner-ctrl {
+    display: none !important;
+  }
 }
 
 /* Boxes em sequência (Slides 3, 6 e 7): cinza claro → colorido em foco */
@@ -2108,15 +2184,15 @@ body.modo-projetor[data-pagina="pitch.html"].pitch-na-capa main {
 }
 
 .pitch-seq-muted {
-  opacity: 0.42;
-  filter: grayscale(0.92);
+  opacity: 0.38;
+  filter: grayscale(1);
   border-color: var(--border) !important;
   box-shadow: none !important;
 }
 
 .pitch-seq-muted:hover {
-  opacity: 0.72;
-  filter: grayscale(0.35);
+  opacity: 0.52;
+  filter: grayscale(1);
 }
 
 .pitch-seq-ativo {
@@ -2305,6 +2381,20 @@ body.modo-projetor[data-pagina="pitch.html"].pitch-na-capa main {
 }
 
 /* Slide 9 focado 100% no aluno */
+.pitch-demo-tab.ativo[data-rotina-btn],
+:root[data-theme="dark"] .pitch-demo-tab.ativo[data-rotina-btn] {
+  background: #3B76F6;
+  border-color: #3B76F6;
+  color: #FFFFFF;
+}
+
+.pitch-demo-tab.ativo[data-rotina-btn]:hover,
+:root[data-theme="dark"] .pitch-demo-tab.ativo[data-rotina-btn]:hover {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+
 .pitch-rotina-destaque {
   margin-top: 0.8rem;
   display: grid;
