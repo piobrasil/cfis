@@ -481,7 +481,7 @@
     var svgLockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
     var svgUnlockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>';
     var profAuth = professorAutenticado();
-    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'simulado.html');
+    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'simulado.html' || pagina === 'aula-inaugural.html');
     var profAberto = (profAuth && profPagAtiva) ? ' open' : '';
 
     html +=
@@ -509,6 +509,9 @@
             '<span class="nav-item-top">Simulado Cronometrado</span>' +
             '<span class="nav-item-sub">Aquecimento, treino e diagnóstico</span>' +
           '</a>' +
+          '<a class="nav-item' + (pagina === 'aula-inaugural.html' ? ' ativo' : '') + '" href="' + base + 'aula-inaugural.html">' +
+            '<span class="nav-item-top">Aula Inaugural</span>' +
+          '</a>' +
         '</div>' +
       '</details>' +
       '<a class="nav-item' + (pagina === 'como-usar.html' ? ' ativo' : '') + '" href="' + base + 'como-usar.html">' +
@@ -534,9 +537,6 @@
         '<span class="nav-item-top">Votação Rápida</span>' +
         '<span class="nav-item-sub">Enquete ao vivo por QR-Code (voto único)</span>' +
       '</button>' +
-      '<a class="nav-item' + (pagina === 'aula-inaugural.html' ? ' ativo' : '') + '" href="' + base + 'aula-inaugural.html">' +
-        '<span class="nav-item-top">Aula Inaugural</span>' +
-      '</a>' +
       '<div class="gaveta-separador"></div>' +
       '<div class="gaveta-secao">Unidades &amp; Módulos</div>';
 
