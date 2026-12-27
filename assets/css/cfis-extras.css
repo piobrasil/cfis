@@ -373,6 +373,13 @@
   }
 }
 
+@media (max-width: 680px) {
+  .topbar-right [data-abrir-nova-turma],
+  .topbar-right [data-abrir-votacao-rapida] {
+    display: none !important;
+  }
+}
+
 @media print {
   .topbar-btn-tema {
     display: none !important;

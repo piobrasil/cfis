@@ -35,7 +35,7 @@
     // A autenticação real do painel Google Classroom é validada no servidor via id_token.
     senhaProfessorB64: 'Y2Zpcw==',
     // Versão de assets para cache-busting determinístico (altere ao publicar novidades)
-    assetVersion: '2026-12-26e',
+    assetVersion: '2026-12-26f',
     // Versão do armazenamento local
     storageVersion: 'v1'
   };
