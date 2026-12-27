@@ -2000,7 +2000,10 @@ body.modo-projetor[data-pagina="pitch.html"] .pitch-rotina-steps {
   .pitch-check-row,
   #pitch-btn-instalar-pwa,
   #pitch-lab-animar,
-  #pitch-mmq-reset {
+  #pitch-mmq-reset,
+  .pitch-spotlight-backdrop,
+  .pitch-page-overlay,
+  .pitch-slide-logo {
     display: none !important;
   }
   .pitch-demo-panel,
@@ -2008,6 +2011,333 @@ body.modo-projetor[data-pagina="pitch.html"] .pitch-rotina-steps {
     display: block !important;
     margin-bottom: 0.6rem;
     break-inside: avoid;
+  }
+  .pitch-seq-muted {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
+/* --- Capa centralizada, logotipo em todos os slides, carrossel e overlay --- */
+.pitch-hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pitch-hero-topo-acoes {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.35rem;
+}
+
+.pitch-hero-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.25rem 0 0.85rem;
+}
+
+.pitch-hero .pitch-num-strip {
+  width: 100%;
+  max-width: 780px;
+}
+
+.pitch-hero .btn-row,
+.pitch-hero .pitch-toc {
+  justify-content: center;
+}
+
+/* Logotipo discreto no canto superior direito de todos os slides (2–10) */
+.pitch-slide-card {
+  position: relative;
+}
+
+.pitch-slide-logo {
+  position: absolute;
+  top: 0.95rem;
+  right: 1.15rem;
+  opacity: 0.72;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.pitch-slide-card > .conceito-slide-topo {
+  padding-right: 4.5rem;
+}
+
+.pitch-slide-card > .kicker {
+  padding-right: 4.5rem;
+}
+
+/* Tela cheia (Modo Projetor) — Capa totalmente limpa e centralizada */
+body.modo-projetor[data-pagina="pitch.html"] .pitch-deck.slides-ativos .pitch-hero.slide-atual {
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+  min-height: calc(100vh - var(--header-h) - 2.6rem);
+  padding: clamp(1.8rem, 4vw, 3.2rem) clamp(1.5rem, 3.5vw, 3rem);
+}
+
+body.modo-projetor[data-pagina="pitch.html"] .pitch-hero-topo-acoes,
+body.modo-projetor[data-pagina="pitch.html"] .pitch-hero .pitch-toc {
+  display: none !important;
+}
+
+body.modo-projetor[data-pagina="pitch.html"] .pitch-hero .btn-row {
+  display: none !important;
+}
+
+body.modo-projetor[data-pagina="pitch.html"].pitch-na-capa #cfis-slide-bar {
+  display: none !important;
+}
+
+body.modo-projetor[data-pagina="pitch.html"].pitch-na-capa main {
+  padding-bottom: 1.2rem;
+}
+
+/* Boxes em sequência (Slides 3, 6 e 7): cinza claro → colorido em foco */
+[data-pitch-seq-card],
+[data-pitch-carousel-card] {
+  cursor: pointer;
+  transition: opacity 0.24s ease, filter 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, transform 0.2s ease;
+}
+
+.pitch-seq-muted {
+  opacity: 0.42;
+  filter: grayscale(0.92);
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+.pitch-seq-muted:hover {
+  opacity: 0.72;
+  filter: grayscale(0.35);
+}
+
+.pitch-seq-ativo {
+  opacity: 1 !important;
+  filter: none !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14) !important;
+  transform: translateY(-2px);
+}
+
+:root[data-theme="dark"] .pitch-seq-ativo {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Carrossel centralizado em destaque (Slides 2, 3 e 10) */
+.pitch-card-origem-ativa {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  opacity: 0.32;
+}
+
+.pitch-spotlight-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.pitch-spotlight-backdrop.aberto {
+  display: flex;
+  animation: pitchFadeIn 0.18s ease;
+}
+
+@keyframes pitchFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pitch-spotlight-dialog {
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: pitchPopIn 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+}
+
+@keyframes pitchPopIn {
+  from { opacity: 0; transform: scale(0.93) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.pitch-spotlight-card {
+  background: var(--bg-card);
+  border: 2px solid var(--primary-border);
+  border-radius: 18px;
+  padding: clamp(1.45rem, 3vw, 2.2rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.pitch-spotlight-card .pitch-pain-dor {
+  font-size: clamp(0.98rem, 1.4vw, 1.14rem);
+  padding: 0.6rem 0.85rem;
+  margin-bottom: 0.7rem;
+}
+
+.pitch-spotlight-card .pitch-pain-sol {
+  font-size: clamp(1.02rem, 1.45vw, 1.2rem);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.pitch-spotlight-card h3 {
+  font-size: clamp(1.28rem, 2vw, 1.6rem);
+  color: var(--primary);
+  margin: 0.45rem 0 0.5rem;
+}
+
+.pitch-spotlight-card p {
+  font-size: clamp(1.02rem, 1.45vw, 1.18rem);
+  color: var(--text-sec);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.pitch-spotlight-card strong {
+  font-size: inherit;
+}
+
+.pitch-spotlight-card.is-pwa {
+  color: var(--text-sec);
+}
+
+.pitch-spotlight-card.is-pwa strong {
+  display: block;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.pitch-spotlight-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.45rem 0.65rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.pitch-spotlight-ind {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* Janela sobreposta (iframe) para links internos sem sair da tela cheia */
+.pitch-page-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem;
+}
+
+.pitch-page-overlay.aberto {
+  display: flex;
+}
+
+.pitch-page-overlay-box {
+  width: min(1280px, 100%);
+  height: min(92vh, 920px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.45);
+}
+
+.pitch-page-overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.95rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.pitch-page-overlay-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pitch-page-overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.pitch-page-overlay-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--bg-page);
+}
+
+/* Slide 9 focado 100% no aluno */
+.pitch-rotina-destaque {
+  margin-top: 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.pitch-rotina-benef {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 11px;
+  padding: 0.68rem 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.44;
+  color: var(--text-main);
+}
+
+.pitch-rotina-benef strong {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 0.16rem;
+}
+
+@media (max-width: 680px) {
+  .pitch-slide-logo {
+    top: 0.65rem;
+    right: 0.75rem;
+  }
+  .pitch-page-overlay {
+    padding: 0.35rem;
+  }
+  .pitch-page-overlay-box {
+    height: 94vh;
   }
 }
 

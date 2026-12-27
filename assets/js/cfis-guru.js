@@ -40,7 +40,7 @@
   function construirPromptExterno(pergunta) {
     var ctx = getContexto();
     return [
-      'Atue como o Guru, um tutor socrático de Física para Engenharia (1º semestre).',
+      'Atue como o Guru, um tutor de Física para Engenharia (1º semestre) que orienta o raciocínio passo a passo.',
       'Contexto da aula atual: ' + formatarTituloCtx(ctx),
       'Resumo: ' + (ctx.resumo || ''),
       'Equações-chave: ' + (ctx.equacoes || []).join(' ; '),
@@ -149,14 +149,14 @@
     if (ctx.ehInicio) {
       adicionarMensagem(
         'bot',
-        'Olá! Sou o <strong>Guru</strong>, seu tutor socrático na <strong>CFIS — Central de Física</strong>.<br>' +
+        'Olá! Sou o <strong>Guru</strong>, seu tutor na <strong>CFIS — Central de Física</strong>.<br>' +
         'Você está na página inicial: que tal escolher um módulo que esteja estudando ou me contar em qual assunto você tem dúvidas? Também posso tirar curiosidades sobre o portal e seus conteúdos.'
       );
       return;
     }
     adicionarMensagem(
       'bot',
-      'Olá! Sou o <strong>Guru</strong>, seu tutor socrático em <strong>' + escaparHtml(formatarTituloCtx(ctx)) + '</strong>.<br>' +
+      'Olá! Sou o <strong>Guru</strong>, seu tutor em <strong>' + escaparHtml(formatarTituloCtx(ctx)) + '</strong>.<br>' +
       'Posso ajudar com conceitos, análise gráfica, conversão para o SI ou destravar qualquer exercício das listas. Qual é a sua dúvida?'
     );
   }

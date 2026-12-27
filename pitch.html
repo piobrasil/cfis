@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Guia Interativo e Apresentação da CFIS — Central de Física: conheça módulos, abas, simuladores ao vivo, Guru IA, Lab de Dados (MMQ), Simulado e instalação como app (PWA)." />
+  <meta name="description" content="Guia Interativo e Apresentação da CFIS — Central de Física: conheça módulos, abas, simuladores ao vivo, Guru, Lab de Dados, Simulado e instalação como aplicativo." />
   <meta name="theme-color" content="#00526B" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -55,80 +55,82 @@
       <!-- Usa a mesma lógica de slides de Conceito & Síntese ao entrar em Modo Projetor -->
       <section class="tab-panel ativo pitch-deck" data-panel="conceito" aria-label="Guia Interativo e Apresentação da CFIS">
 
-        <!-- SLIDE 1: CAPA & PROPOSTA -->
+        <!-- SLIDE 1: CAPA CENTRALIZADA -->
         <article class="conceito-slide pitch-hero papel-milimetrado">
-          <div class="conceito-slide-topo">
-            <span class="kicker">Guia do Calouro • Engenharia • 1 / 10</span>
-            <button type="button" class="btn btn-outline btn-sm form-no-print" onclick="window.CFIS && window.CFIS.alternarModoProjetor(true)">Apresentar em slides →</button>
+          <div class="pitch-hero-topo-acoes form-no-print">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.CFIS && window.CFIS.alternarModoProjetor(true)">Apresentar em slides →</button>
           </div>
-          <h1>Bem-vindo à CFIS: Física sem travar no 1º ano</h1>
-          <p class="text-sec" style="font-size:1.03rem;max-width:72ch;line-height:1.58;">
-            Criada pelo <strong>Prof. Dr. Pedro Ivo Brasil</strong> para quem trabalha o dia todo, quer recuperar a base sem vergonha, prefere <em>enxergar</em> o fenômeno antes de decorar fórmula e precisa de tudo num lugar só — <strong>sem login, com Modo Escuro e offline no celular</strong>. Role para testar <strong>exemplos ao vivo</strong> aqui mesmo!
+          <div class="pitch-hero-logo" data-cfis-logo data-logo-h="82"></div>
+          <h1>Bem-vindo à CFIS: a Central de Física</h1>
+          <p class="text-sec" style="font-size:1.05rem;max-width:68ch;line-height:1.6;">
+            Criada pelo <strong>Prof. Dr. Pedro Ivo Brasil</strong> para quem trabalha o dia todo, quer recuperar a base sem vergonha, prefere <em>enxergar</em> o fenômeno antes de decorar fórmula e precisa de tudo num lugar só — <strong>sem login, com Modo Escuro e offline no celular</strong>.
           </p>
           <div class="pitch-num-strip">
             <div class="pitch-num-item"><div class="pitch-num-val">10</div><div class="pitch-num-lbl">Módulos (M0–M9)</div></div>
-            <div class="pitch-num-item"><div class="pitch-num-val">44</div><div class="pitch-num-lbl">Guias Saiba Mais c/ SVG</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">44</div><div class="pitch-num-lbl">Guias Saiba Mais</div></div>
             <div class="pitch-num-item"><div class="pitch-num-val">360+</div><div class="pitch-num-lbl">Questões e desafios</div></div>
-            <div class="pitch-num-item"><div class="pitch-num-val">100%</div><div class="pitch-num-lbl">Offline p/ estudo (PWA)</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">100%</div><div class="pitch-num-lbl">Offline p/ estudo</div></div>
           </div>
           <div class="btn-row form-no-print">
             <a class="btn btn-primary" href="index.html">Abrir Módulos →</a>
             <button type="button" class="btn btn-outline" data-pitch-goto="4">Testar Simulador LIVE</button>
-            <button type="button" class="btn btn-outline" data-pitch-goto="9">Instalar como App (PWA)</button>
+            <button type="button" class="btn btn-outline" data-pitch-goto="9">Instalar como App</button>
           </div>
           <div class="pitch-toc form-no-print" aria-label="Atalhos rápidos do guia">
-            <button type="button" class="pitch-toc-btn" data-pitch-goto="1">Dores do 1º ano</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="1">Dores clássicas</button>
             <button type="button" class="pitch-toc-btn" data-pitch-goto="2">Tour da tela</button>
             <button type="button" class="pitch-toc-btn" data-pitch-goto="3">Mapa M0–M9</button>
             <button type="button" class="pitch-toc-btn" data-pitch-goto="4">4 abas LIVE</button>
             <button type="button" class="pitch-toc-btn" data-pitch-goto="5">Saiba Mais &amp; Guru</button>
             <button type="button" class="pitch-toc-btn" data-pitch-goto="6">Simulado &amp; Fórmulas</button>
-            <button type="button" class="pitch-toc-btn" data-pitch-goto="7">Lab MMQ LIVE</button>
-            <button type="button" class="pitch-toc-btn" data-pitch-goto="8">Rotinas &amp; Professor</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="7">Lab de Dados LIVE</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="8">Como usar</button>
           </div>
         </article>
 
-        <!-- SLIDE 2: AS 6 DORES DO 1º ANO → SOLUÇÃO -->
+        <!-- SLIDE 2: AS 6 TRAVAS CLÁSSICAS (CARROSSEL) -->
         <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
           <span class="kicker">Por que a CFIS existe? • 2 / 10</span>
-          <h2 class="card-title">As 6 travas clássicas do 1º ano — e o antídoto aqui dentro</h2>
-          <p class="text-sec" style="font-size:0.93rem;margin-top:0.2rem;">Se alguma dessas frases já passou pela sua cabeça, você é exatamente o aluno para quem esta plataforma foi construída.</p>
+          <h2 class="card-title">As 6 travas clássicas — e o antídoto aqui dentro</h2>
+          <p class="text-sec" style="font-size:0.93rem;margin-top:0.2rem;">Clique em qualquer card (ou avance com a seta →) para destacá-lo no centro da tela:</p>
           <div class="pitch-pain-grid">
-            <div class="pitch-pain-card">
+            <div class="pitch-pain-card" data-pitch-carousel-card>
               <div class="pitch-pain-dor">“Faz anos que não vejo trigonometria ou notação científica… tenho vergonha de perguntar.”</div>
-              <div class="pitch-pain-sol"><strong>Resgate Matemático + Guru IA 24h:</strong> todo módulo relembra o básico na hora, e o Guru responde com calma passo a passo — sem julgamento e sem entregar a resposta pronta.</div>
+              <div class="pitch-pain-sol"><strong>Resgate Matemático + Guru 24h:</strong> todo módulo relembra o básico na hora, e o Guru responde com calma passo a passo — sem julgamento e sem entregar a resposta pronta.</div>
               <a class="pitch-pain-link" href="saiba-mais.html?mod=m0">Ver exemplo em M0 →</a>
             </div>
-            <div class="pitch-pain-card">
+            <div class="pitch-pain-card" data-pitch-carousel-card>
               <div class="pitch-pain-dor">“Decoro a fórmula na véspera, mas não faço ideia do que está acontecendo de verdade.”</div>
-              <div class="pitch-pain-sol"><strong>Simuladores HiDPI ao vivo:</strong> mexa nos sliders, veja vetores com setas padronizadas se transformando na tela e teste sua previsão no modo <em>Desafio</em>.</div>
+              <div class="pitch-pain-sol"><strong>Simuladores interativos ao vivo:</strong> mexa nos controles, veja vetores com setas claras se transformando na tela e teste sua previsão no modo <em>Desafio</em>.</div>
               <a class="pitch-pain-link" href="modulos/m6-obliquo.html">Testar Lançamento Oblíquo →</a>
             </div>
-            <div class="pitch-pain-card">
+            <div class="pitch-pain-card" data-pitch-carousel-card>
               <div class="pitch-pain-dor">“Trabalho o dia inteiro, chego cansado e nem sempre tenho Wi-Fi no trajeto.”</div>
-              <div class="pitch-pain-sol"><strong>App Offline (PWA) + Modo Escuro:</strong> instale direto do navegador (sem loja) e estude no ônibus em alto contraste confortável para os olhos.</div>
+              <div class="pitch-pain-sol"><strong>Aplicativo offline + Modo Escuro:</strong> instale direto do navegador (sem loja) e estude no ônibus em alto contraste confortável para os olhos.</div>
               <button type="button" class="pitch-pain-link" style="background:none;border:none;padding:0;cursor:pointer;" data-pitch-goto="9">Ver como instalar →</button>
             </div>
-            <div class="pitch-pain-card">
+            <div class="pitch-pain-card" data-pitch-carousel-card>
               <div class="pitch-pain-dor">“Acompanho na lousa, mas na hora da prova dissertativa dá branco total.”</div>
-              <div class="pitch-pain-sol"><strong>Simulado Cronometrado Ativo:</strong> treine sob tempo com raciocínio guiado, auto-checagem numérica (±2,5%), veredicto do Guru e <strong>resolução oficial em 5 etapas</strong>.</div>
+              <div class="pitch-pain-sol"><strong>Simulado Cronometrado Ativo:</strong> treine sob tempo com raciocínio guiado, checagem numérica automática (±2,5%), dicas do Guru e <strong>resolução oficial em 5 etapas</strong>.</div>
               <a class="pitch-pain-link" href="simulado.html">Treinar no Simulado →</a>
             </div>
-            <div class="pitch-pain-card">
+            <div class="pitch-pain-card" data-pitch-carousel-card>
               <div class="pitch-pain-dor">“Perco a noite inteira no relatório calculando incerteza e sofrendo com gráfico.”</div>
-              <div class="pitch-pain-sol"><strong>Lab de Dados (MMQ):</strong> digite suas medidas repetidas e receba média, incerteza, regressão linear e <strong>gráfico milimetrado em PNG 2×</strong> pronto para colar no relatório.</div>
+              <div class="pitch-pain-sol"><strong>Lab de Dados:</strong> digite suas medidas repetidas e receba média, incerteza, ajuste de reta e <strong>gráfico milimetrado em alta qualidade</strong> pronto para colar no relatório.</div>
               <a class="pitch-pain-link" href="lab-dados.html">Abrir Lab de Dados →</a>
             </div>
-            <div class="pitch-pain-card">
+            <div class="pitch-pain-card" data-pitch-carousel-card>
               <div class="pitch-pain-dor">“Tenho 12 PDFs, fotos da lousa e fórmulas perdidas na véspera da P1.”</div>
-              <div class="pitch-pain-sol"><strong>Busca Global (Ctrl+K) + Folha A4:</strong> encontre qualquer equação em 1 segundo e imprima uma <em>Folha de Fórmulas</em> limpa com QR-Codes que voltam direto ao módulo.</div>
+              <div class="pitch-pain-sol"><strong>Busca rápida (Ctrl+K) + Folha A4:</strong> encontre qualquer equação em 1 segundo e imprima uma <em>Folha de Fórmulas</em> limpa com QR-Codes que voltam direto ao módulo.</div>
               <a class="pitch-pain-link" href="formulas.html">Abrir Folha de Fórmulas →</a>
             </div>
           </div>
         </article>
 
-        <!-- SLIDE 3: TOUR PELA INTERFACE (BARRA SUPERIOR INTERATIVA) -->
+        <!-- SLIDE 3: TOUR PELA INTERFACE (3 BOXES CINZA → CARROSSEL) -->
         <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
           <span class="kicker">Navegação sem se perder • 3 / 10</span>
           <h2 class="card-title">Tour rápido: clique nos botões desta barra para testar</h2>
           <p class="text-sec" style="font-size:0.93rem;margin-top:0.2rem;">Em qualquer página da CFIS você encontra exatamente a mesma barra fixa no topo. Clique abaixo para descobrir (e experimentar!) o que cada botão faz:</p>
@@ -149,42 +151,44 @@
           <div id="pitch-mock-tip" class="pitch-mock-tip" role="status" aria-live="polite"></div>
 
           <div class="pitch-grid" style="margin-top:0.95rem;">
-            <div class="pitch-card">
+            <div class="pitch-card pitch-seq-muted" data-pitch-seq-card data-pitch-carousel-card>
               <span class="badge badge-primary">☰ Gaveta Lateral</span>
               <h3>Seu menu central de estudos</h3>
-              <p>Reúne <strong>Início (Unidades e Módulos)</strong>, <strong>Como Usar</strong>, <strong>Folha de Fórmulas</strong>, <strong>Simulado</strong>, <strong>Meu Progresso</strong> (salvo no seu aparelho, sem conta!) e a seção <strong>Professor</strong>.</p>
+              <p>Reúne <strong>Início (Unidades e Módulos)</strong>, <strong>Como Usar</strong>, <strong>Folha de Fórmulas</strong>, <strong>Simulado</strong> e <strong>Meu Progresso</strong> (salvo no seu aparelho, sem conta!).</p>
             </div>
-            <div class="pitch-card">
+            <div class="pitch-card pitch-seq-muted" data-pitch-seq-card data-pitch-carousel-card>
               <span class="badge badge-green">Botão Flutuante</span>
-              <h3>Guru Socrático sempre à mão</h3>
+              <h3>Guru sempre à mão</h3>
               <p>Em qualquer módulo ou página de estudo, o botão <strong>Guru</strong> abre a gaveta lateral já sabendo <em>em qual tema você está</em> para responder com contexto real.</p>
             </div>
-            <div class="pitch-card">
+            <div class="pitch-card pitch-seq-muted" data-pitch-seq-card data-pitch-carousel-card>
               <span class="badge badge-amber">Sem Cadastro</span>
               <h3>Seu progresso fica com você</h3>
-              <p>Slides lidos, tópicos <em>Saiba Mais</em> revisados e exercícios marcados ficam salvos localmente em <code>Meu Progresso</code> — com opção de exportar backup em JSON.</p>
+              <p>Slides lidos, tópicos <em>Saiba Mais</em> revisados e exercícios marcados ficam salvos localmente em <code>Meu Progresso</code> — com opção de exportar backup.</p>
             </div>
           </div>
         </article>
 
-        <!-- SLIDE 4: MAPA COMPLETO DOS MÓDULOS (DINÂMICO) -->
+        <!-- SLIDE 4: MAPA COMPLETO DOS MÓDULOS (LINKS ABREM SOBREPOSTOS) -->
         <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
           <div class="conceito-slide-topo">
             <span class="kicker">Trilha Completa • 4 / 10</span>
-            <a class="btn btn-outline btn-sm form-no-print" href="index.html">Ver tela inicial →</a>
+            <a class="btn btn-outline btn-sm form-no-print" href="index.html" data-overlay-titulo="Início — Unidades e Módulos">Ver tela inicial →</a>
           </div>
           <h2 class="card-title">Todos os módulos da CFIS em um só olhar</h2>
-          <p class="text-sec" style="font-size:0.92rem;margin-top:0.2rem;">Clique em qualquer módulo abaixo para entrar direto nele. Se você já visitou algum, seu <strong>% de progresso local</strong> aparece ao lado automaticamente!</p>
+          <p class="text-sec" style="font-size:0.92rem;margin-top:0.2rem;">Clique em qualquer módulo abaixo para abri-lo aqui mesmo (em tela cheia, ele abre sobreposto sem sair da apresentação). Se você já visitou algum, seu <strong>% de progresso local</strong> aparece ao lado!</p>
           <div id="pitch-mapa-modulos" class="pitch-units-grid"></div>
         </article>
 
         <!-- SLIDE 5: POR DENTRO DE UM MÓDULO — 4 ABAS COM EXEMPLO LIVE! -->
         <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
           <div class="conceito-slide-topo">
             <span class="kicker">Anatomia de um Módulo • Exemplo LIVE • 5 / 10</span>
-            <a class="btn btn-outline btn-sm form-no-print" href="modulos/m6-obliquo.html">Abrir M6 completo →</a>
+            <a class="btn btn-outline btn-sm form-no-print" href="modulos/m6-obliquo.html" data-overlay-titulo="M6 — Vetores & Lançamento Oblíquo">Abrir M6 completo →</a>
           </div>
-          <h2 class="card-title">Todo módulo tem as mesmas 4 abas — teste cada uma agora</h2>
+          <h2 class="card-title">Todo módulo tem 4 abas — teste cada uma agora</h2>
           <p class="text-sec" style="font-size:0.92rem;margin-top:0.2rem;">Aprendeu a usar um módulo, sabe usar os 10! Clique nas abas abaixo e mexa nos controles ao vivo:</p>
 
           <div class="pitch-demo-tabs" role="tablist" aria-label="Prévia interativa das 4 abas de um módulo">
@@ -194,14 +198,13 @@
             <button type="button" class="pitch-demo-tab" data-demo-tab="quiz" role="tab">4. Exercícios &amp; Prática</button>
           </div>
 
-          <!-- Aba 1: Conceito -->
           <div class="pitch-demo-panel" data-demo-panel="conceito">
             <div class="grid-2" style="align-items:center;gap:0.9rem;">
               <div>
                 <span class="badge badge-primary">Slides diretos + Saiba Mais</span>
                 <h3 style="margin:0.4rem 0 0.25rem;color:var(--primary);">Teoria sem enrolação (e fundo se você quiser)</h3>
                 <p class="text-sec" style="font-size:0.89rem;line-height:1.5;margin:0;">
-                  Cada slide traz a equação limpa, um esquema SVG passo a passo e um quadro recolhível de <em>condições aplicadas</em>. Travou na conta? Clique em <strong>Saiba Mais</strong> para abrir a dedução inteira e depois voltar ao slide exato!
+                  Cada slide traz a equação limpa, um esquema passo a passo e um quadro recolhível de <em>condições aplicadas</em>. Travou na conta? Clique em <strong>Saiba Mais</strong> para abrir a dedução inteira e depois voltar ao slide exato!
                 </p>
               </div>
               <div class="latex-block" style="margin:0;">
@@ -211,7 +214,6 @@
             </div>
           </div>
 
-          <!-- Aba 2: MINI-LAB LIVE -->
           <div class="pitch-demo-panel ativo" data-demo-panel="lab">
             <div class="pitch-lab-layout">
               <div class="pitch-canvas-box">
@@ -233,14 +235,13 @@
                 </div>
                 <div class="btn-row">
                   <button type="button" class="btn btn-primary btn-sm" id="pitch-lab-animar">Lançar projétil</button>
-                  <a class="btn btn-outline btn-sm" href="modulos/m6-obliquo.html">Módulo completo →</a>
+                  <a class="btn btn-outline btn-sm" href="modulos/m6-obliquo.html" data-overlay-titulo="M6 — Vetores & Lançamento Oblíquo">Módulo completo →</a>
                 </div>
                 <p class="text-muted" style="font-size:0.75rem;margin:0;">Nos módulos reais há ainda <em>Presets de aula</em>, <em>Modo Desafio</em> e botão <strong>Salvar PNG 2×</strong> com marca d'água.</p>
               </div>
             </div>
           </div>
 
-          <!-- Aba 3: Bancada -->
           <div class="pitch-demo-panel" data-demo-panel="bancada">
             <div class="pitch-grid" style="margin:0;">
               <div class="pitch-card">
@@ -251,12 +252,11 @@
               <div class="pitch-card">
                 <span class="badge badge-primary">2. Depois da coleta</span>
                 <h3>Um clique pro Lab de Dados</h3>
-                <p>O botão azul envia o contexto do experimento direto para o <strong>Lab de Dados (MMQ)</strong>, e no final há uma <em>Situação-Problema</em> estilo relatório.</p>
+                <p>O botão azul envia o contexto do experimento direto para o <strong>Lab de Dados</strong>, e no final há uma <em>Situação-Problema</em> estilo relatório.</p>
               </div>
             </div>
           </div>
 
-          <!-- Aba 4: MINI-QUIZ LIVE -->
           <div class="pitch-demo-panel" data-demo-panel="quiz">
             <span class="badge badge-amber">Questão rápida ao vivo • Teste agora!</span>
             <p style="margin:0.45rem 0 0.25rem;font-weight:700;font-size:0.95rem;">No lançamento oblíquo sem arrasto (mesmo nível), se você lançar com a mesma velocidade $v_0$ a $30^\circ$ e depois a $60^\circ$, o que acontece com o <strong>alcance horizontal</strong>?</p>
@@ -272,24 +272,25 @@
           </div>
         </article>
 
-        <!-- SLIDE 6: SAIBA MAIS & GURU SOCRÁTICO (LIVE) -->
+        <!-- SLIDE 6: SAIBA MAIS & GURU (2 BOXES EM DESTAQUE SEQUENCIAL) -->
         <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
           <span class="kicker">Apoio sem julgamento • 6 / 10</span>
-          <h2 class="card-title">Saiba Mais &amp; Guru Socrático: pergunte o básico sem medo</h2>
+          <h2 class="card-title">Saiba Mais &amp; Guru: pergunte o básico sem medo</h2>
           <div class="pitch-grid" style="margin-top:0.85rem;">
-            <div class="pitch-card">
+            <div class="pitch-card pitch-seq-muted" data-pitch-seq-card>
               <span class="badge badge-green">44 Tópicos Expandidos</span>
               <h3>Saiba Mais: a ponte entre a aula e o livro</h3>
-              <p>Deduções passo a passo em LaTeX (com botão <strong>Copiar LaTeX</strong>), <em>ponte matemática</em> explicando cada passagem algébrica, aplicações reais na Engenharia, exemplos numéricos resolvidos, SVGs autorais e botão de <strong>retorno exato ao slide de origem</strong>.</p>
+              <p>Deduções passo a passo com botão para copiar a equação, <em>ponte matemática</em> explicando cada passagem algébrica, aplicações reais na Engenharia, exemplos numéricos resolvidos, ilustrações autorais e botão de <strong>retorno exato ao slide de origem</strong>.</p>
               <div class="btn-row" style="margin-top:0.75rem;">
-                <a class="btn btn-outline btn-sm" href="saiba-mais.html?mod=m6">Abrir um Saiba Mais →</a>
+                <a class="btn btn-outline btn-sm" href="saiba-mais.html?mod=m6" data-overlay-titulo="Saiba Mais — M6">Abrir um Saiba Mais →</a>
               </div>
             </div>
 
-            <div class="pitch-card">
-              <span class="badge badge-amber">IA Socrática • Demonstração LIVE</span>
+            <div class="pitch-card pitch-seq-muted" data-pitch-seq-card>
+              <span class="badge badge-amber">Demonstração LIVE</span>
               <h3>Compare uma IA comum com o Guru da CFIS</h3>
-              <p style="margin-bottom:0.2rem;">Clique em uma dúvida típica do 1º ano e veja a diferença:</p>
+              <p style="margin-bottom:0.2rem;">Clique em uma dúvida típica e veja a diferença:</p>
               <div class="pitch-guru-chips">
                 <button type="button" class="pitch-guru-chip ativo" data-guru-demo="d1">Por que 45°?</button>
                 <button type="button" class="pitch-guru-chip" data-guru-demo="d2">sin ou cos?</button>
@@ -303,12 +304,13 @@
           </div>
         </article>
 
-        <!-- SLIDE 7: SIMULADO CRONOMETRADO & FOLHA DE FÓRMULAS -->
+        <!-- SLIDE 7: SIMULADO & FOLHA DE FÓRMULAS (2 BOXES EM DESTAQUE SEQUENCIAL) -->
         <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
           <span class="kicker">Preparação para P1 &amp; P2 • 7 / 10</span>
           <h2 class="card-title">Do “deu branco na prova” ao treino com correção em 5 etapas</h2>
           <div class="pitch-grid" style="margin-top:0.85rem;">
-            <div class="pitch-card">
+            <div class="pitch-card pitch-seq-muted" data-pitch-seq-card>
               <span class="badge badge-primary">Simulado Cronometrado</span>
               <h3>Teste a auto-checagem numérica (±2,5%) agora!</h3>
               <p>No simulado você monta o raciocínio com 23 símbolos, confere seu resultado na hora, recebe dicas do Guru, vê a <strong>resolução oficial em 5 etapas</strong>, salva a sessão automaticamente e reforça só os erros.</p>
@@ -319,17 +321,17 @@
               </div>
               <div id="pitch-check-res" class="pitch-check-result" role="status" aria-live="polite"></div>
               <div class="btn-row" style="margin-top:0.65rem;">
-                <a class="btn btn-outline btn-sm" href="simulado.html">Ir para o Simulado →</a>
+                <a class="btn btn-outline btn-sm" href="simulado.html" data-overlay-titulo="Simulado Cronometrado">Ir para o Simulado →</a>
               </div>
             </div>
 
-            <div class="pitch-card">
+            <div class="pitch-card pitch-seq-muted" data-pitch-seq-card>
               <span class="badge badge-green">Revisão Rápida &amp; Impressão</span>
               <h3>Folha de Fórmulas A4 + Busca Global</h3>
               <p>Tudo o que você precisa para revisar antes da prova cabe em <strong>1 ou 2 páginas A4 limpas</strong>, com QR-Codes que levam direto do papel impresso para cada módulo e para as simulações.</p>
               <p style="margin-top:0.55rem;">E quando esquecer <em>onde</em> está uma equação no site, aperte <code>Ctrl+K</code> (ou <code>⌘K</code> no Mac) — funciona até sem internet!</p>
               <div class="btn-row" style="margin-top:0.75rem;">
-                <a class="btn btn-outline btn-sm" href="formulas.html">Abrir Folha A4 →</a>
+                <a class="btn btn-outline btn-sm" href="formulas.html" data-overlay-titulo="Folha de Fórmulas A4">Abrir Folha A4 →</a>
                 <button type="button" class="btn btn-primary btn-sm" onclick="window.CFIS && window.CFIS.abrirBuscaGlobal()">Testar Ctrl+K</button>
               </div>
             </div>
@@ -338,22 +340,23 @@
 
         <!-- SLIDE 8: LAB DE DADOS (MMQ) AO VIVO -->
         <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
           <div class="conceito-slide-topo">
             <span class="kicker">Bancada &amp; Relatórios • LIVE • 8 / 10</span>
-            <a class="btn btn-outline btn-sm form-no-print" href="lab-dados.html">Abrir Lab completo →</a>
+            <a class="btn btn-outline btn-sm form-no-print" href="lab-dados.html" data-overlay-titulo="Lab de Dados">Abrir Lab completo →</a>
           </div>
-          <h2 class="card-title">Edite um número e veja o ajuste linear (MMQ) reagir na hora</h2>
-          <p class="text-sec" style="font-size:0.9rem;margin-top:0.15rem;">Exemplo prático (Lei de Hooke: $F = k\,\Delta x$). Troque qualquer medida na tabela e observe a reta e a constante elástica $k$ se recalculando em tempo real:</p>
+          <h2 class="card-title">Edite um número e veja o ajuste de reta reagir na hora</h2>
+          <p class="text-sec" style="font-size:0.9rem;margin-top:0.15rem;">Exemplo prático (Lei de Hooke: $F = k\,\Delta x$). Troque qualquer medida na tabela e observe os pontos <strong>P1–P4</strong>, a reta e a constante elástica $k$ se recalculando em tempo real:</p>
 
           <div class="pitch-mmq-grid">
             <div>
-              <table class="pitch-mmq-table" aria-label="Tabela editável de exemplo do Método dos Mínimos Quadrados">
-                <thead><tr><th>$\Delta x$ (m)</th><th>$F$ (N)</th></tr></thead>
+              <table class="pitch-mmq-table" aria-label="Tabela editável de exemplo do ajuste linear">
+                <thead><tr><th>Ponto</th><th>$\Delta x$ (m)</th><th>$F$ (N)</th></tr></thead>
                 <tbody>
-                  <tr><td><input id="pitch-mmq-x0" type="text" inputmode="decimal" value="0,02" aria-label="Ponto 1 x" /></td><td><input id="pitch-mmq-y0" type="text" inputmode="decimal" value="1,0" aria-label="Ponto 1 y" /></td></tr>
-                  <tr><td><input id="pitch-mmq-x1" type="text" inputmode="decimal" value="0,04" aria-label="Ponto 2 x" /></td><td><input id="pitch-mmq-y1" type="text" inputmode="decimal" value="2,1" aria-label="Ponto 2 y" /></td></tr>
-                  <tr><td><input id="pitch-mmq-x2" type="text" inputmode="decimal" value="0,06" aria-label="Ponto 3 x" /></td><td><input id="pitch-mmq-y2" type="text" inputmode="decimal" value="2,9" aria-label="Ponto 3 y" /></td></tr>
-                  <tr><td><input id="pitch-mmq-x3" type="text" inputmode="decimal" value="0,08" aria-label="Ponto 4 x" /></td><td><input id="pitch-mmq-y3" type="text" inputmode="decimal" value="4,1" aria-label="Ponto 4 y" /></td></tr>
+                  <tr><td><strong>P1</strong></td><td><input id="pitch-mmq-x0" type="text" inputmode="decimal" value="0,02" aria-label="Ponto 1 x" /></td><td><input id="pitch-mmq-y0" type="text" inputmode="decimal" value="1,0" aria-label="Ponto 1 y" /></td></tr>
+                  <tr><td><strong>P2</strong></td><td><input id="pitch-mmq-x1" type="text" inputmode="decimal" value="0,04" aria-label="Ponto 2 x" /></td><td><input id="pitch-mmq-y1" type="text" inputmode="decimal" value="2,1" aria-label="Ponto 2 y" /></td></tr>
+                  <tr><td><strong>P3</strong></td><td><input id="pitch-mmq-x2" type="text" inputmode="decimal" value="0,06" aria-label="Ponto 3 x" /></td><td><input id="pitch-mmq-y2" type="text" inputmode="decimal" value="2,9" aria-label="Ponto 3 y" /></td></tr>
+                  <tr><td><strong>P4</strong></td><td><input id="pitch-mmq-x3" type="text" inputmode="decimal" value="0,08" aria-label="Ponto 4 x" /></td><td><input id="pitch-mmq-y3" type="text" inputmode="decimal" value="4,1" aria-label="Ponto 4 y" /></td></tr>
                 </tbody>
               </table>
               <div class="pitch-mmq-stats">
@@ -363,104 +366,106 @@
               </div>
               <div class="btn-row" style="margin-top:0.65rem;">
                 <button type="button" class="btn btn-outline btn-sm" id="pitch-mmq-reset">Resetar pontos</button>
-                <a class="btn btn-primary btn-sm" href="lab-dados.html">Exportar PNG 2× no Lab →</a>
+                <a class="btn btn-primary btn-sm" href="lab-dados.html" data-overlay-titulo="Lab de Dados">Exportar gráfico no Lab →</a>
               </div>
             </div>
             <div class="pitch-canvas-box">
-              <canvas id="pitch-mmq-canvas" width="480" height="230" role="img" aria-label="Gráfico interativo de regressão linear pelo Método dos Mínimos Quadrados"></canvas>
+              <canvas id="pitch-mmq-canvas" width="480" height="250" role="img" aria-label="Gráfico interativo de ajuste linear com rótulos P1 a P4"></canvas>
             </div>
           </div>
         </article>
 
-        <!-- SLIDE 9: FORMAS DE USO (3 ROTINAS) + GAVETA PROFESSOR -->
+        <!-- SLIDE 9: 3 FORMAS DE USO — 100% FOCADO NO ALUNO -->
         <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
           <span class="kicker">Como encaixar na sua vida • 9 / 10</span>
           <h2 class="card-title">3 formas reais de usar a CFIS (mesmo com a semana corrida)</h2>
+          <p class="text-sec" style="font-size:0.92rem;margin-top:0.15rem;">Escolha o seu momento do dia e veja exatamente o que a plataforma entrega para você:</p>
           <div class="pitch-demo-tabs" role="tablist" aria-label="Rotinas de estudo">
             <button type="button" class="pitch-demo-tab ativo" data-rotina-btn="onibus" role="tab">15 min no ônibus</button>
             <button type="button" class="pitch-demo-tab" data-rotina-btn="aula" role="tab">Noite de aula &amp; lab</button>
             <button type="button" class="pitch-demo-tab" data-rotina-btn="prova" role="tab">Véspera de P1 / P2</button>
           </div>
           <div class="pitch-rotina-panel ativo" data-rotina-panel="onibus">
-            <strong>Estudo rápido sem gastar dados nem forçar a vista:</strong>
+            <strong>Estudo leve sem gastar pacote de dados nem forçar a vista:</strong>
             <ol class="pitch-rotina-steps">
-              <li>Ative o <strong>Modo Escuro</strong> (ícone da lua no topo) com o app instalado offline.</li>
-              <li>Abra o módulo da semana e passe por <strong>1 ou 2 slides</strong> da aba <em>Conceito &amp; Síntese</em>.</li>
-              <li>Travou numa passagem? Abra o <strong>Saiba Mais</strong>, marque como revisado e pare — 15 min constantes vencem 5h de desespero na véspera!</li>
+              <li>Abra o app já salvo <strong>offline</strong> e ative o <strong>Modo Escuro</strong> (ícone da lua no topo).</li>
+              <li>Leia apenas <strong>1 ou 2 slides</strong> do módulo da semana na aba <em>Conceito &amp; Síntese</em>.</li>
+              <li>Travou numa passagem? Toque em <strong>Saiba Mais</strong>, marque o tópico como revisado e feche — 15 min constantes vencem 5 horas de desespero na véspera!</li>
             </ol>
+            <div class="pitch-rotina-destaque">
+              <div class="pitch-rotina-benef"><strong>O que você ganha</strong>Mantém a matéria fresca todo dia sem depender de sinal de internet nem de caderno aberto.</div>
+              <div class="pitch-rotina-benef"><strong>Melhor ferramenta aqui</strong>Modo Escuro + Saiba Mais + Meu Progresso salvo no celular.</div>
+            </div>
           </div>
           <div class="pitch-rotina-panel" data-rotina-panel="aula">
-            <strong>Aproveite melhor a teoria e saia com o gráfico pronto:</strong>
+            <strong>Aproveite melhor a explicação e já saia com o gráfico pronto:</strong>
             <ol class="pitch-rotina-steps">
-              <li>Chegue sabendo quais grandezas vai medir lendo só a tabela da aba <strong>Bancada Experimental</strong>.</li>
-              <li>Na bancada, faça $n = 3$ ou $5$ repetições no SI e abra o <strong>Lab de Dados (MMQ)</strong> direto pelo botão azul.</li>
-              <li>Exporte o gráfico em <strong>PNG 2×</strong> ainda em sala — metade do seu relatório já vai pronta para casa!</li>
+              <li>Antes da prática, dê uma olhada rápida na tabela-modelo da aba <strong>Bancada Experimental</strong>.</li>
+              <li>Durante a coleta, registre $n = 3$ ou $5$ repetições no SI e clique no botão azul para abrir o <strong>Lab de Dados</strong>.</li>
+              <li>Confira o ajuste de reta, verifique as incertezas e baixe o <strong>gráfico em alta qualidade</strong> ainda em sala!</li>
             </ol>
+            <div class="pitch-rotina-destaque">
+              <div class="pitch-rotina-benef"><strong>O que você ganha</strong>Menos erro de unidade, menos tempo perdido no Excel e metade do relatório pronto na própria aula.</div>
+              <div class="pitch-rotina-benef"><strong>Melhor ferramenta aqui</strong>Aba Bancada Experimental + Lab de Dados (com exportação do gráfico).</div>
+            </div>
           </div>
           <div class="pitch-rotina-panel" data-rotina-panel="prova">
-            <strong>Troque ansiedade por ritmo real de prova:</strong>
+            <strong>Troque ansiedade por ritmo real de prova dissertativa:</strong>
             <ol class="pitch-rotina-steps">
-              <li>Imprima ou revise a <strong>Folha de Fórmulas A4</strong> e marque onde ainda hesita com <code>Ctrl+K</code>.</li>
-              <li>Rode um <strong>Simulado Cronometrado</strong> tentando escrever o passo a passo antes de olhar as 5 etapas oficiais.</li>
+              <li>Revise a <strong>Folha de Fórmulas A4</strong> e use <code>Ctrl+K</code> para ir direto ao ponto em que ainda hesita.</li>
+              <li>Rode um <strong>Simulado Cronometrado</strong> escrevendo seu raciocínio antes de conferir as 5 etapas oficiais.</li>
               <li>Use o modo de <strong>reforço de erros acumulados</strong> e pergunte ao <strong>Guru</strong> o porquê de cada passo perdido.</li>
             </ol>
-          </div>
-
-          <div class="pitch-grid" style="margin-top:0.95rem;">
-            <div class="pitch-card">
-              <span class="badge badge-amber">Gaveta Professor • Comunicação</span>
-              <h3>Classroom, Forms &amp; Votação Rápida</h3>
-              <p>Disparo de avisos e atividades 1→4 no Google Classroom, geração automática de Forms com QR-Code e Votação Rápida ao vivo (voto único) no mesmo painel.</p>
-            </div>
-            <div class="pitch-card">
-              <span class="badge badge-primary">Gaveta Professor • Sala</span>
-              <h3>Gerador de Listas, Aula Inaugural &amp; Projetor</h3>
-              <p>PDF do Aluno + Gabarito em 1 clique (<a href="listas.html">abrir</a>), apresentação em Atos (<a href="aula-inaugural.html">abrir</a>) e <strong>Modo Projetor</strong> em tela cheia para toda a disciplina.</p>
+            <div class="pitch-rotina-destaque">
+              <div class="pitch-rotina-benef"><strong>O que você ganha</strong>Segurança para começar qualquer questão do zero, sem cair na armadilha da “folha em branco”.</div>
+              <div class="pitch-rotina-benef"><strong>Melhor ferramenta aqui</strong>Folha A4 + Simulado Cronometrado + Guru.</div>
             </div>
           </div>
         </article>
 
-        <!-- SLIDE 10: INSTALAÇÃO PWA, OFFLINE & CHAMADA FINAL -->
+        <!-- SLIDE 10: INSTALAÇÃO PWA (4 BOXES EM CARROSSEL APÓS 1 CLIQUE ADICIONAL) -->
         <article class="conceito-slide card pitch-slide-card" id="instalar-app">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
           <div class="conceito-slide-topo">
-            <span class="kicker">App Nativo sem Loja (PWA) • 10 / 10</span>
+            <span class="kicker">App Nativo sem Loja • 10 / 10</span>
             <span id="pitch-pwa-status" class="pitch-net-pill online">● Verificando rede…</span>
           </div>
           <h2 class="card-title" style="font-size:1.38rem;">Leve a CFIS no bolso — mesmo sem sinal de internet</h2>
           <p class="text-sec" style="font-size:0.93rem;margin-top:0.2rem;">
-            A CFIS é um <strong>Progressive Web App (PWA)</strong>: não ocupa espaço de loja de aplicativos, não pede conta e atualiza sozinha quando há novidades no site.
+            A CFIS funciona como um <strong>aplicativo leve</strong> direto do navegador: não ocupa espaço de loja de apps, não pede conta e atualiza sozinha quando há novidades no site. Clique em qualquer aparelho (ou avance com →) para ver o passo a passo:
           </p>
           <div class="btn-row form-no-print" style="margin-top:0.65rem;">
             <button type="button" id="pitch-btn-instalar-pwa" class="btn btn-primary" style="display:none;">Instalar CFIS neste aparelho</button>
           </div>
 
           <div class="pitch-pwa-grid">
-            <div class="pitch-pwa-step">
+            <div class="pitch-pwa-step" data-pitch-carousel-card>
               <strong>Android (Chrome)</strong>
               Abra o link da CFIS → toque em <strong>⋮ (menu)</strong> → <strong>Instalar aplicativo</strong> (ou <em>Adicionar à tela inicial</em>).
             </div>
-            <div class="pitch-pwa-step">
+            <div class="pitch-pwa-step" data-pitch-carousel-card>
               <strong>iPhone / iPad (Safari)</strong>
               Abra no <strong>Safari</strong> → toque em <strong>Compartilhar (↑)</strong> → <strong>Adicionar à Tela de Início</strong> → <strong>Adicionar</strong>.
             </div>
-            <div class="pitch-pwa-step">
+            <div class="pitch-pwa-step" data-pitch-carousel-card>
               <strong>Windows / Linux / Mac (Chrome ou Edge)</strong>
               Clique no ícone <strong>Instalar</strong> na barra de endereço (ou <strong>Menu → Salvar e compartilhar → Instalar CFIS</strong>).
             </div>
-            <div class="pitch-pwa-step">
+            <div class="pitch-pwa-step" data-pitch-carousel-card>
               <strong>Mac (Safari)</strong>
               No menu superior, clique em <strong>Arquivo → Adicionar ao Dock…</strong> para ter o ícone próprio da CFIS no Dock.
             </div>
           </div>
 
           <p class="text-sec" style="font-size:0.84rem;margin-top:0.85rem;">
-            <strong>O que funciona offline:</strong> todos os módulos, simuladores, bancos, <em>Saiba Mais</em>, <em>Folha de Fórmulas</em>, <em>Gerador de Listas</em>, <em>Simulado</em> e votação. Apenas integrações em nuvem (Guru IA, Forms, Votação ao vivo e Classroom) exigem conexão.
+            <strong>O que funciona offline:</strong> todos os módulos, simuladores, bancos, <em>Saiba Mais</em>, <em>Folha de Fórmulas</em>, <em>Gerador de Listas</em>, <em>Simulado</em> e votação. Apenas integrações em nuvem (Guru, Forms, Votação ao vivo e Classroom) exigem conexão.
           </p>
 
           <div class="btn-row form-no-print" style="margin-top:1rem;">
-            <a class="btn btn-primary" href="index.html">Começar pelos Módulos →</a>
-            <a class="btn btn-outline" href="simulado.html">Fazer 1º Simulado</a>
-            <a class="btn btn-outline" href="como-usar.html">Manual Completo</a>
+            <a class="btn btn-primary" href="index.html" data-overlay-titulo="Início — Unidades e Módulos">Começar pelos Módulos →</a>
+            <a class="btn btn-outline" href="simulado.html" data-overlay-titulo="Simulado Cronometrado">Fazer 1º Simulado</a>
+            <a class="btn btn-outline" href="como-usar.html" data-overlay-titulo="Manual Completo">Manual Completo</a>
             <button type="button" class="btn btn-outline" onclick="window.print()">Salvar Guia em PDF</button>
           </div>
         </article>

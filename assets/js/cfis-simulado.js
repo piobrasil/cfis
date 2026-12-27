@@ -1,5 +1,5 @@
 /* =========================================================================
-   CFIS — Estação de Simulado Cronometrado (Correção Ativa via Guru IA)
+   CFIS — Estação de Simulado Cronometrado (Correção Ativa via Guru)
    • Raciocínio guiado sempre visível + Paleta de símbolos (1 clique)
    • Ao clicar "Revelar & Comparar": Guru avalia raciocínio + resposta final
      com veredicto e dicas SEM entregar a resolução oficial antes da hora
@@ -475,7 +475,7 @@
     var gab = limparHtml(q.gab);
     var res = limparHtml(q.res);
     return [
-      'Você é o Guru, tutor socrático rigoroso e acolhedor de Física para Engenharia. Avalie a tentativa do estudante comparando secretamente com o gabarito oficial.',
+      'Você é o Guru, tutor rigoroso e acolhedor de Física para Engenharia. Avalie a tentativa do estudante comparando secretamente com o gabarito oficial.',
       '',
       'ENUNCIADO: ' + enun,
       'RACIOCÍNIO DO ESTUDANTE: ' + rac,
@@ -591,7 +591,7 @@
     var ctx = {
       codigo: q.modulo,
       titulo: 'Simulado Cronometrado — ' + q.modulo,
-      resumo: 'Correção socrática de questão dissertativa sem entregar o gabarito antes da hora.',
+      resumo: 'Correção guiada de questão dissertativa sem entregar o gabarito antes da hora.',
       equacoes: [],
       topicos: []
     };

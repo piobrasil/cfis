@@ -22,7 +22,7 @@
     // Se vazia (''), o fluxo "+ Nova Turma" entra automaticamente em Modo Demonstração Local.
     formsWebAppUrl: 'https://script.google.com/macros/s/AKfycbzsV6N6LXid2S6T-UootXIjDKk77AtKv8IsPMZiAYC9H0oRjK0kiPl1gce5sWDbr6Nqtg/exec',
     // URL do Google Apps Script Web App implantado a partir de scripts/cfis-guru-gas.gs (Proxy Gemini)
-    // Se vazia (''), o Guru atua em Modo Offline/Demo com dicas socráticas locais e cópia de prompt.
+    // Se vazia (''), o Guru atua em Modo Offline/Demo com dicas locais e cópia de prompt.
     guruWebAppUrl: 'https://script.google.com/macros/s/AKfycbyLh-8-83qNqMN_vXTlqo0nN7-umrOZPuSyMqrw0oT47dUKGodCqJly98DzSwnLnxdsQQ/exec',
     // URL do Google Apps Script Web App implantado a partir de scripts/cfis-classroom-gas.gs
     // O acesso é protegido por "Entrar com Google" (id_token validado no servidor) ou CLASSROOM_ADMIN_TOKEN.
@@ -35,7 +35,7 @@
     // A autenticação real do painel Google Classroom é validada no servidor via id_token.
     senhaProfessorB64: 'Y2Zpcw==',
     // Versão de assets para cache-busting determinístico (altere ao publicar novidades)
-    assetVersion: '2026-12-27b',
+    assetVersion: '2026-12-27c',
     // Versão do armazenamento local
     storageVersion: 'v1'
   };

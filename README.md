@@ -51,7 +51,7 @@ CFIS/
 │       ├── cfis-bancada-atividades.js
 │       ├── cfis-classroom.js     # Hub Google Classroom (login Google + disparo 1→4)
 │       ├── cfis-eleicao.js       # Votação Rápida / Eleição com QR Code
-│       ├── cfis-guru.js          # Tutor socrático Gemini (proxy GAS + fallback offline)
+│       ├── cfis-guru.js          # Tutor Gemini (proxy GAS + fallback offline)
 │       ├── cfis-qrcode.js        # Gerador de QR Code nativo (ISO/IEC 18004)
 │       ├── cfis-turmas.js        # Google Forms & resultados ao vivo
 │       ├── saiba-mais.js         # Motor do guia expandido + copiar LaTeX + revisados
