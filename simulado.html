@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Simulado interativo cronometrado com questões dos bancos da CFIS e revisão automática no Saiba Mais." />
+  <meta name="description" content="Simulado cronometrado, aquecimento de sala e diagnóstico metacognitivo de Física para Engenharia." />
   <meta name="theme-color" content="#00526B" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -23,7 +23,7 @@
         <a href="index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
         <span class="trilha-sep" aria-hidden="true">|</span>
         <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
-          <span>CFIS</span><span>›</span><strong>Simulado Cronometrado</strong>
+          <span>Professor</span><span>›</span><strong>Simulado Cronometrado</strong>
         </nav>
       </div>
     </div>
@@ -48,49 +48,95 @@
 
   <main>
     <div class="container">
-      <section class="card" id="simq-setup">
-        <span class="kicker">Treino Ativo • Bancos 11/6/4</span>
-        <h1 class="tela-titulo" style="font-size:1.6rem;">Simulado / Quiz Cronometrado</h1>
-        <p class="text-sec" style="font-size:0.9rem;margin-top:0.2rem;">Escolha os módulos, a quantidade de questões e o tempo. Ao final, veja seu desempenho por módulo e revise direto no <strong>Saiba Mais</strong>.</p>
+      <!-- ==================== TELA 1: CONFIGURAÇÃO ==================== -->
+      <section id="simq-setup">
+        <div class="card simq-hero-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
+            <div>
+              <span class="kicker">Estação de Avaliação &amp; Diagnóstico</span>
+              <h1 class="tela-titulo" style="font-size:1.65rem;">Simulado Cronometrado</h1>
+              <p class="text-sec" style="font-size:0.9rem;margin-top:0.2rem;max-width:68ch;">
+                Projete desafios cronometrados em sala ou monte um simulado com <strong>progressão de dificuldade</strong>, <strong>rascunho por questão</strong>, <strong>consulta controlada de fórmulas</strong> e <strong>diagnóstico metacognitivo</strong> (identifica erros confiantes e chutes).
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-simq-ver-hist">Histórico</button>
+          </div>
 
-        <div class="lst-grid-cfg" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
-          <label class="lst-field"><span>Quantidade</span>
-            <select id="simq-qtd">
-              <option value="5">5 questões</option>
-              <option value="10" selected>10 questões</option>
-              <option value="15">15 questões</option>
-              <option value="20">20 questões</option>
-            </select>
-          </label>
-          <label class="lst-field"><span>Dificuldade</span>
-            <select id="simq-nivel">
-              <option value="misto" selected>Misto (todos)</option>
-              <option value="basico">Só Básico</option>
-              <option value="intermediario">Só Intermediário</option>
-              <option value="desafiador">Só Desafiador</option>
-            </select>
-          </label>
-          <label class="lst-field"><span>Tempo limite</span>
-            <select id="simq-tempo">
-              <option value="0">Sem limite</option>
-              <option value="600" selected>10 minutos</option>
-              <option value="1200">20 minutos</option>
-              <option value="1800">30 minutos</option>
-            </select>
-          </label>
+          <div class="simq-modos-grid" role="radiogroup" aria-label="Modo do simulado">
+            <button type="button" class="simq-modo-card ativo" data-simq-preset="aquecimento">
+              <div class="simq-modo-top"><span class="badge badge-amber">Sala / Projetor</span><span class="simq-modo-meta">5 q. • 8 min</span></div>
+              <strong>⚡ Aquecimento de Sala</strong>
+              <span>Básicas e intermediárias para abrir ou fechar a aula com a turma ao vivo.</span>
+            </button>
+            <button type="button" class="simq-modo-card" data-simq-preset="treino">
+              <div class="simq-modo-top"><span class="badge badge-green">Progressivo</span><span class="simq-modo-meta">8 q. • 15 min</span></div>
+              <strong>🎯 Treino Dirigido</strong>
+              <span>Curva pedagógica: começa fácil, sobe para intermediário e termina desafiador.</span>
+            </button>
+            <button type="button" class="simq-modo-card" data-simq-preset="prova">
+              <div class="simq-modo-top"><span class="badge badge-primary">Realista</span><span class="simq-modo-meta">12 q. • 35 min</span></div>
+              <strong>📝 Simulado de Prova</strong>
+              <span>Emula prova das Engenharias (sem Guru, com consulta opcional de fórmulas).</span>
+            </button>
+            <button type="button" class="simq-modo-card" data-simq-preset="custom">
+              <div class="simq-modo-top"><span class="badge badge-muted">Livre</span><span class="simq-modo-meta">Sob medida</span></div>
+              <strong>⚙ Personalizado</strong>
+              <span>Configure livremente quantidade, dificuldades, tempo e regras de consulta.</span>
+            </button>
+          </div>
+
+          <div class="simq-cfg-painel">
+            <div class="lst-grid-cfg" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin-top:0;">
+              <label class="lst-field"><span>Básicas</span><input type="number" id="simq-n-bas" min="0" max="20" value="3" /></label>
+              <label class="lst-field"><span>Intermediárias</span><input type="number" id="simq-n-int" min="0" max="20" value="2" /></label>
+              <label class="lst-field"><span>Desafiadoras</span><input type="number" id="simq-n-des" min="0" max="20" value="0" /></label>
+              <label class="lst-field"><span>Tempo (min)</span><input type="number" id="simq-min" min="0" max="120" value="8" /></label>
+              <label class="lst-field"><span>Consulta</span>
+                <select id="simq-regra">
+                  <option value="livre" selected>Fórmulas + Dica do Guru</option>
+                  <option value="formulas">Só Folha de Fórmulas</option>
+                  <option value="fechada">Sem consulta (Prova)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="simq-opcoes-row">
+              <label class="form-check-chip"><input type="checkbox" id="simq-progressivo" checked /> Ordem progressiva (Fácil → Difícil)</label>
+              <label class="form-check-chip"><input type="checkbox" id="simq-incluir-sp" /> Incluir Situações-Problema</label>
+              <label class="form-check-chip"><input type="checkbox" id="simq-so-liberados" checked /> Apenas unidades liberadas</label>
+            </div>
+
+            <div id="simq-mods-wrap" class="lst-mods-wrap"></div>
+
+            <div class="btn-row" style="margin-top:1.1rem;align-items:center;">
+              <button type="button" class="btn btn-primary" id="btn-simq-iniciar">Iniciar Simulado →</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-simq-todos">Alternar todos</button>
+              <span class="text-sec" style="font-size:0.78rem;margin-left:auto;">Atalhos: <kbd>←</kbd>/<kbd>→</kbd> navegar • <kbd>R</kbd> marcar • <kbd>P</kbd> pausar • <kbd>Espaço</kbd> revelar</span>
+            </div>
+          </div>
         </div>
 
-        <div id="simq-mods-wrap" class="lst-mods-wrap"></div>
-        <div class="btn-row" style="margin-top:1rem;">
-          <button type="button" class="btn btn-primary" id="btn-simq-iniciar">Iniciar Simulado →</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-simq-todos">Marcar todos</button>
-        </div>
+        <div class="card" id="simq-hist-card" style="display:none;margin-top:1rem;"></div>
       </section>
 
+      <!-- ==================== TELA 2: EXECUÇÃO ==================== -->
       <section class="card" id="simq-run" style="display:none;"></section>
+
+      <!-- ==================== TELA 3: DIAGNÓSTICO ==================== -->
       <section class="card" id="simq-resumo" style="display:none;"></section>
     </div>
   </main>
+
+  <!-- Modal Rápido: Folha de Fórmulas durante o Simulado -->
+  <div id="simq-modal-form" class="modal-fundo">
+    <div class="modal-caixa" style="max-width:740px;width:95vw;max-height:85vh;overflow-y:auto;" role="dialog" aria-modal="true" aria-label="Folha de Fórmulas Rápida">
+      <div class="modal-topo">
+        <div><span class="kicker">Consulta Rápida</span><h3 class="card-title">Fórmulas dos Módulos Selecionados</h3></div>
+        <button type="button" class="btn-fechar" id="btn-simq-fechar-form" aria-label="Fechar">✕</button>
+      </div>
+      <div id="simq-modal-form-corpo"></div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
   <footer>CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>

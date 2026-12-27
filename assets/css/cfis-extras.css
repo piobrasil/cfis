@@ -183,6 +183,308 @@
 /* =========================================================================
    SIMULADO / QUIZ INTERATIVO CRONOMETRADO (simulado.html)
    ========================================================================= */
+/* =========================================================================
+   GAVETA "PROFESSOR" (COM CADEADO/SENHA) NA BARRA LATERAL
+   ========================================================================= */
+.gaveta-professor > summary {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber-hover);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gaveta-prof-badge {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.16);
+}
+
+/* =========================================================================
+   SIMULADO / QUIZ INTERATIVO CRONOMETRADO (simulado.html — REDESIGN)
+   ========================================================================= */
+.simq-modos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+
+.simq-modo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: left;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.simq-modo-card:hover {
+  border-color: var(--primary-border);
+}
+
+.simq-modo-card.ativo {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.simq-modo-card strong {
+  font-size: 0.95rem;
+  color: var(--primary);
+}
+
+.simq-modo-card > span:last-child {
+  font-size: 0.79rem;
+  color: var(--text-sec);
+  line-height: 1.4;
+}
+
+.simq-modo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.simq-modo-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-sec);
+}
+
+.simq-cfg-painel {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.simq-opcoes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.simq-mapa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.simq-dot {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 0.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-sec);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.simq-dot.atual {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 1px;
+  color: var(--primary);
+}
+
+.simq-dot.ok {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green-hover);
+}
+
+.simq-dot.rev {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: #DC2626;
+}
+
+.simq-dot.flag {
+  border-style: dashed;
+  border-width: 2px;
+  border-color: #D97706;
+}
+
+.simq-timer.aviso {
+  color: #D97706;
+}
+
+.simq-pausa-overlay {
+  padding: 2.2rem 1rem;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.simq-rascunho {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  padding: 0.45rem 0.75rem;
+}
+
+.simq-rascunho summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-sec);
+}
+
+.simq-rascunho textarea {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.simq-conf-box {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.simq-conf-lbl {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-sec);
+}
+
+.simq-conf-btn {
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-sec);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.simq-conf-btn.ativo.baixa { background: var(--red-soft); border-color: var(--red-border); color: #DC2626; }
+.simq-conf-btn.ativo.media { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-hover); }
+.simq-conf-btn.ativo.alta { background: var(--green-soft); border-color: var(--green-border); color: var(--green-hover); }
+
+.simq-nav-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.simq-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.65rem;
+  margin: 0.85rem 0;
+}
+
+.simq-kpi {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.simq-kpi-val {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.simq-kpi > span:last-child {
+  font-size: 0.74rem;
+  color: var(--text-sec);
+}
+
+.simq-meta-alerta {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--amber-border);
+  background: var(--amber-soft);
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.simq-nivel-pill {
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 0.78rem;
+}
+
+.simq-form-mini {
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.85rem;
+}
+
+.simq-form-mini ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.simq-hist-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.simq-hist-tbl th,
+.simq-hist-tbl td {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.simq-print-rev {
+  display: none;
+}
+
+@media print {
+  .simq-print-rev {
+    display: block !important;
+  }
+}
+
 .simq-header-bar {
   display: flex;
   align-items: center;

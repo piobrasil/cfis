@@ -478,6 +478,12 @@
       }
     }
 
+    var svgLockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
+    var svgUnlockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>';
+    var profAuth = professorAutenticado();
+    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'simulado.html');
+    var profAberto = (profAuth && profPagAtiva) ? ' open' : '';
+
     html +=
       '<a class="nav-item' + (pagina === 'como-usar.html' ? ' ativo' : '') + '" href="' + base + 'como-usar.html">' +
         '<span class="nav-item-top">Como Usar a CFIS</span>' +
@@ -489,18 +495,6 @@
       '<a class="nav-item' + (pagina === 'formulas.html' ? ' ativo' : '') + '" href="' + base + 'formulas.html">' +
         '<span class="nav-item-top">Folha de Fórmulas</span>' +
         '<span class="nav-item-sub">Resumo imprimível A4 (pré-prova)</span>' +
-      '</a>' +
-      '<a class="nav-item' + (pagina === 'listas.html' ? ' ativo' : '') + '" href="' + base + 'listas.html">' +
-        '<span class="nav-item-top">Gerador de Listas</span>' +
-        '<span class="nav-item-sub">PDF do Aluno + Gabarito</span>' +
-      '</a>' +
-      '<a class="nav-item' + (pagina === 'simulado.html' ? ' ativo' : '') + '" href="' + base + 'simulado.html">' +
-        '<span class="nav-item-top">Simulado Cronometrado</span>' +
-        '<span class="nav-item-sub">Quiz interativo dos bancos 11/6/4</span>' +
-      '</a>' +
-      '<a class="nav-item' + (pagina === 'pitch.html' ? ' ativo' : '') + '" href="' + base + 'pitch.html">' +
-        '<span class="nav-item-top">Apresentação / Pitch</span>' +
-        '<span class="nav-item-sub">Visão geral &amp; instalar como app</span>' +
       '</a>' +
       '<button type="button" id="btn-gaveta-progresso" class="nav-item">' +
         '<span class="nav-item-top">Meu Progresso</span>' +
@@ -514,13 +508,36 @@
         '<span class="nav-item-top">Votação Rápida</span>' +
         '<span class="nav-item-sub">Enquete ao vivo por QR-Code (voto único)</span>' +
       '</button>' +
-      '<button type="button" id="btn-gaveta-classroom" class="nav-item" data-abrir-classroom>' +
-        '<span class="nav-item-top">Google Classroom</span>' +
-        '<span class="nav-item-sub">Turmas, avisos, tarefas e prazos</span>' +
-      '</button>' +
       '<a class="nav-item' + (pagina === 'aula-inaugural.html' ? ' ativo' : '') + '" href="' + base + 'aula-inaugural.html">' +
         '<span class="nav-item-top">Aula Inaugural</span>' +
       '</a>' +
+      '<details id="gaveta-professor" class="gaveta-grupo gaveta-professor"' + profAberto + '>' +
+        '<summary id="gaveta-professor-summary">' +
+          '<span style="display:inline-flex;align-items:center;gap:0.4rem;">' +
+            (profAuth ? svgUnlockProf : svgLockProf) +
+            '<span>Professor</span>' +
+          '</span>' +
+          '<span class="gaveta-prof-badge">' + (profAuth ? 'Liberado' : 'Senha') + '</span>' +
+        '</summary>' +
+        '<div class="gaveta-grupo-corpo">' +
+          '<button type="button" id="btn-gaveta-classroom" class="nav-item" data-abrir-classroom>' +
+            '<span class="nav-item-top">Google Classroom</span>' +
+            '<span class="nav-item-sub">Turmas, avisos, tarefas e prazos</span>' +
+          '</button>' +
+          '<a class="nav-item' + (pagina === 'listas.html' ? ' ativo' : '') + '" href="' + base + 'listas.html">' +
+            '<span class="nav-item-top">Gerador de Listas</span>' +
+            '<span class="nav-item-sub">PDF do Aluno + Gabarito</span>' +
+          '</a>' +
+          '<a class="nav-item' + (pagina === 'pitch.html' ? ' ativo' : '') + '" href="' + base + 'pitch.html">' +
+            '<span class="nav-item-top">Apresentação / Pitch</span>' +
+            '<span class="nav-item-sub">Visão geral &amp; instalar como app</span>' +
+          '</a>' +
+          '<a class="nav-item' + (pagina === 'simulado.html' ? ' ativo' : '') + '" href="' + base + 'simulado.html">' +
+            '<span class="nav-item-top">Simulado Cronometrado</span>' +
+            '<span class="nav-item-sub">Aquecimento, treino e diagnóstico</span>' +
+          '</a>' +
+        '</div>' +
+      '</details>' +
       '<div class="gaveta-separador"></div>' +
       '<div class="gaveta-secao">Unidades &amp; Módulos</div>';
 
@@ -602,6 +619,24 @@
         ev.stopPropagation();
         fecharGaveta();
         abrirPainelProgresso();
+      });
+    }
+
+    var profDet = byId('gaveta-professor');
+    var profSum = byId('gaveta-professor-summary');
+    if (profDet && profSum) {
+      profSum.addEventListener('click', function (ev) {
+        if (!profDet.open && !professorAutenticado()) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          autenticarProfessor(function () {
+            profDet.open = true;
+            var badge = profSum.querySelector('.gaveta-prof-badge');
+            if (badge) badge.textContent = 'Liberado';
+            var ico = profSum.querySelector('.gaveta-prof-ico');
+            if (ico) ico.outerHTML = svgUnlockProf;
+          }, 'Área do Professor');
+        }
       });
     }
 
