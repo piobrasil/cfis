@@ -848,12 +848,21 @@ body.modo-projetor[data-pagina="pitch.html"] .pitch-deck.slides-ativos {
   display: block;
 }
 
+body.em-projetor-nav .aviso-flutuante {
+  bottom: 5.2rem !important;
+}
+
+body.modo-projetor[data-pagina="pitch.html"] main {
+  padding-bottom: 6.8rem;
+}
+
 body.modo-projetor[data-pagina="pitch.html"] .pitch-deck.slides-ativos .conceito-slide.slide-atual {
-  min-height: calc(100vh - var(--header-h) - 7.5rem);
+  min-height: calc(100vh - var(--header-h) - 10rem);
   display: flex !important;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(1.5rem, 3vw, 2.6rem);
+  padding: clamp(1.35rem, 2.8vw, 2.4rem);
+  margin-bottom: 1rem;
   box-shadow: var(--shadow-md);
 }
 

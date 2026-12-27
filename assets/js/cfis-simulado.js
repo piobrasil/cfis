@@ -266,6 +266,7 @@
       document.getElementById('simq-setup').style.display = 'none';
       document.getElementById('simq-resumo').style.display = 'none';
       document.getElementById('simq-run').style.display = 'block';
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
       renderQuestao();
       iniciarTimer();
     });
@@ -1336,6 +1337,7 @@
       document.getElementById('simq-resumo').style.display = 'none';
       document.getElementById('simq-run').style.display = 'block';
       salvarSessaoAgora();
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
       renderQuestao();
       iniciarTimer();
     });
