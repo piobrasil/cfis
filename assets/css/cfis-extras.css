@@ -188,16 +188,30 @@
    ========================================================================= */
 .gaveta-professor {
   margin-bottom: 0.35rem;
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
 }
 
 .gaveta-professor > summary {
   background: var(--amber-soft);
-  border-color: var(--amber-border);
   color: var(--amber-hover);
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.gaveta-professor > summary::after {
+  color: var(--amber-hover);
+}
+
+.gaveta-professor .gaveta-grupo-corpo {
+  background: var(--amber-soft);
+  border-top-color: var(--amber-border);
+}
+
+.gaveta-professor .nav-item:hover:not(.indisponivel) {
+  background-color: rgba(217, 119, 6, 0.14);
 }
 
 /* =========================================================================
