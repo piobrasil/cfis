@@ -462,7 +462,7 @@
     var svgLockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
     var svgUnlockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>';
     var profAuth = professorAutenticado();
-    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'simulado.html' || pagina === 'aula-inaugural.html');
+    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'aula-inaugural.html');
     var profAberto = (profAuth && profPagAtiva) ? ' open' : '';
 
     html +=
@@ -486,10 +486,10 @@
             '<span class="nav-item-top">Apresentação / Pitch</span>' +
             '<span class="nav-item-sub">Visão geral &amp; instalar como app</span>' +
           '</a>' +
-          '<a class="nav-item' + (pagina === 'simulado.html' ? ' ativo' : '') + '" href="' + base + 'simulado.html">' +
-            '<span class="nav-item-top">Simulado Cronometrado</span>' +
-            '<span class="nav-item-sub">Aquecimento, treino e diagnóstico</span>' +
-          '</a>' +
+          '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
+            '<span class="nav-item-top">Forms &amp; Votação Rápida</span>' +
+            '<span class="nav-item-sub">Links, QR-Codes, enquetes e resultados ao vivo</span>' +
+          '</button>' +
           '<a class="nav-item' + (pagina === 'aula-inaugural.html' ? ' ativo' : '') + '" href="' + base + 'aula-inaugural.html">' +
             '<span class="nav-item-top">Aula Inaugural</span>' +
           '</a>' +
@@ -506,13 +506,13 @@
         '<span class="nav-item-top">Folha de Fórmulas</span>' +
         '<span class="nav-item-sub">Resumo imprimível A4 (pré-prova)</span>' +
       '</a>' +
+      '<a class="nav-item' + (pagina === 'simulado.html' ? ' ativo' : '') + '" href="' + base + 'simulado.html">' +
+        '<span class="nav-item-top">Simulado Cronometrado</span>' +
+        '<span class="nav-item-sub">Aquecimento, treino e diagnóstico</span>' +
+      '</a>' +
       '<button type="button" id="btn-gaveta-progresso" class="nav-item">' +
         '<span class="nav-item-top">Meu Progresso</span>' +
         '<span class="nav-item-sub">Resumo por módulo e backup JSON</span>' +
-      '</button>' +
-      '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
-        '<span class="nav-item-top">Forms &amp; Votação Rápida</span>' +
-        '<span class="nav-item-sub">Links, QR-Codes, enquetes e resultados ao vivo</span>' +
       '</button>' +
       '<div class="gaveta-separador"></div>' +
       '<div class="gaveta-secao">Unidades &amp; Módulos</div>';
