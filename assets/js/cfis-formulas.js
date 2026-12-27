@@ -27,6 +27,7 @@
     var selecionadas = {};
     var apenasLiberadas = false;
     var incluirResgate = true;
+    var incluirQr = true;
 
     unidades.forEach(function (u) { selecionadas[u.id] = true; });
 
@@ -39,6 +40,7 @@
           chips +
           '<label class="form-check-chip amber"><input type="checkbox" id="chk-form-lib"' + (apenasLiberadas ? ' checked' : '') + ' /> Só unidades liberadas</label>' +
           '<label class="form-check-chip"><input type="checkbox" id="chk-form-resg"' + (incluirResgate ? ' checked' : '') + ' /> Incluir revisão matemática</label>' +
+          '<label class="form-check-chip"><input type="checkbox" id="chk-form-qr"' + (incluirQr ? ' checked' : '') + ' /> QR-Codes</label>' +
         '</div>';
 
       filt.querySelectorAll('[data-form-u]').forEach(function (inp) {
@@ -51,6 +53,8 @@
       if (cLib) cLib.addEventListener('change', function () { apenasLiberadas = cLib.checked; montarFolha(); });
       var cResg = document.getElementById('chk-form-resg');
       if (cResg) cResg.addEventListener('change', function () { incluirResgate = cResg.checked; montarFolha(); });
+      var cQr = document.getElementById('chk-form-qr');
+      if (cQr) cQr.addEventListener('change', function () { incluirQr = cQr.checked; montarFolha(); });
     }
 
     function montarFolha() {
@@ -75,6 +79,9 @@
               rev.resgate.map(function (ln) { return '<li>' + ln + '</li>'; }).join('') +
               '</ul></div>'
             : '';
+          var qrHtml = (incluirQr && window.CFIS_QR && m.arquivo)
+            ? '<div class="formula-qr-wrap"><canvas class="formula-qr-canvas" data-qr-url="' + esc(m.arquivo) + '" width="56" height="56" aria-label="QR Code para ' + esc(m.codigo) + '"></canvas><span>Escaneie para abrir <strong>' + esc(m.codigo) + '</strong> com simuladores e <em>Saiba Mais</em></span></div>'
+            : '';
 
           html +=
             '<article class="formula-card">' +
@@ -85,6 +92,7 @@
               '</div>' +
               '<ul class="formula-lista">' + sint + '</ul>' +
               resg +
+              qrHtml +
             '</article>';
         });
       });
@@ -92,6 +100,15 @@
       grid.innerHTML = count
         ? html
         : '<div class="card text-sec" style="grid-column:1/-1;text-align:center;">Nenhum módulo selecionado com os filtros atuais.</div>';
+
+      if (incluirQr && window.CFIS_QR && typeof window.CFIS_QR.renderCanvas === 'function') {
+        grid.querySelectorAll('canvas[data-qr-url]').forEach(function (cv) {
+          try {
+            var fullUrl = new URL(cv.getAttribute('data-qr-url'), window.location.href).href;
+            window.CFIS_QR.renderCanvas(cv, fullUrl, 56);
+          } catch (e) {}
+        });
+      }
 
       if (window.CFIS && window.CFIS.renderizarMath) window.CFIS.renderizarMath(grid);
     }

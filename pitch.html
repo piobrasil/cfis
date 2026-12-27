@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apresentação e Pitch da CFIS — Central de Física: recursos interativos, IA socrática, offline e instalação como aplicativo (PWA)." />
+  <meta name="theme-color" content="#00526B" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <title>Apresentação / Pitch • CFIS</title>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body data-base="./" data-pagina="pitch.html">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>CFIS</span><span>›</span><strong>Apresentação / Pitch</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="topbar-link" onclick="window.print()" style="cursor:pointer;" title="Imprimir / Salvar PDF">
+        <svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        <span class="topbar-link-lbl">Imprimir / PDF</span>
+      </button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="pitch-hero papel-milimetrado">
+        <span class="kicker">Física Teórica e Experimental • Engenharia</span>
+        <h1>CFIS — Central de Física</h1>
+        <p class="text-sec" style="font-size:1.05rem;max-width:70ch;line-height:1.55;">
+          Uma plataforma educacional aberta, leve e interativa criada pelo <strong>Prof. Dr. Pedro Ivo Brasil</strong> para unir teoria rigorosa, simulações ao vivo, experimentação de bancada, IA socrática e gestão de turma — tudo em um único endereço, <strong>sem cadastro e instalável como aplicativo</strong>.
+        </p>
+        <div class="btn-row" style="margin-top:1.1rem;">
+          <a class="btn btn-primary" href="index.html">Explorar Módulos →</a>
+          <a class="btn btn-outline" href="simulado.html">Testar Simulado</a>
+          <a class="btn btn-outline" href="#instalar-app">Instalar como App (PWA)</a>
+        </div>
+      </section>
+
+      <div class="pitch-num-strip">
+        <div class="pitch-num-item"><div class="pitch-num-val">10</div><div class="pitch-num-lbl">Módulos completos (M0–M9)</div></div>
+        <div class="pitch-num-item"><div class="pitch-num-val">44</div><div class="pitch-num-lbl">Tópicos Saiba Mais c/ SVG</div></div>
+        <div class="pitch-num-item"><div class="pitch-num-val">360+</div><div class="pitch-num-lbl">Questões e desafios</div></div>
+        <div class="pitch-num-item"><div class="pitch-num-val">100%</div><div class="pitch-num-lbl">Offline p/ estudo (PWA)</div></div>
+      </div>
+
+      <section class="pitch-grid">
+        <article class="pitch-card">
+          <span class="badge badge-primary">Teoria + Visualização</span>
+          <h3>Simuladores HiDPI &amp; PNG 2×</h3>
+          <p>Laboratórios virtuais com Diagrama de Corpo Livre ao vivo, presets de aula, desafios interativos e exportação em alta resolução (2×) com marca d'água para relatórios.</p>
+        </article>
+        <article class="pitch-card">
+          <span class="badge badge-green">Estudo Profundo</span>
+          <h3>Saiba Mais &amp; Exemplos</h3>
+          <p>Deduções passo a passo em LaTeX (com botão copiar), ponte matemática, aplicações na Engenharia, exemplos numéricos resolvidos e retorno exato ao slide de origem.</p>
+        </article>
+        <article class="pitch-card">
+          <span class="badge badge-amber">Tutor IA</span>
+          <h3>Guru Socrático (Gemini)</h3>
+          <p>Gaveta lateral contextual que orienta o estudante com dicas passo a passo sem entregar a resposta pronta — e com fallback offline quando sem conexão.</p>
+        </article>
+        <article class="pitch-card">
+          <span class="badge badge-primary">Experimentação</span>
+          <h3>Lab de Dados (MMQ)</h3>
+          <p>Tratamento de medidas repetidas, incerteza da média, linearização, regressão linear por mínimos quadrados e gráfico milimetrado exportável em PNG 2×.</p>
+        </article>
+        <article class="pitch-card">
+          <span class="badge badge-green">Avaliação &amp; Treino</span>
+          <h3>Listas PDF, Fórmulas &amp; Quiz</h3>
+          <p>Folha de Fórmulas imprimível em A4 com QR-Codes, Gerador de Listas em 1 clique (Versão Aluno + Gabarito) e Simulado cronometrado com revisão automática.</p>
+        </article>
+        <article class="pitch-card">
+          <span class="badge badge-amber">Gestão em Sala</span>
+          <h3>Classroom, Forms &amp; Votação</h3>
+          <p>Disparo de avisos e atividades 1→4 no Google Classroom, criação automática de Forms com QR-Code, Votação Rápida ao vivo e Modo Projetor em tela cheia.</p>
+        </article>
+      </section>
+
+      <section class="card" id="instalar-app">
+        <span class="kicker">App Nativo sem Loja (PWA)</span>
+        <h2 class="card-title" style="font-size:1.35rem;">Baixe e instale a CFIS no celular ou computador</h2>
+        <p class="text-sec" style="font-size:0.92rem;margin-top:0.25rem;">
+          A CFIS é um <strong>Progressive Web App (PWA)</strong> completo: não ocupa espaço na App Store nem na Play Store, não pede conta e funciona offline após a primeira visita em <code>HTTPS</code>. Quando você publica novidades no GitHub Pages, o app instalado <strong>atualiza sozinho</strong>!
+        </p>
+
+        <div class="pitch-pwa-grid">
+          <div class="pitch-pwa-step">
+            <strong>Android (Chrome)</strong>
+            Abra o link da CFIS → toque em <strong>⋮ (menu)</strong> → <strong>Instalar aplicativo</strong> (ou <em>Adicionar à tela inicial</em>).
+          </div>
+          <div class="pitch-pwa-step">
+            <strong>iPhone / iPad (Safari)</strong>
+            Abra no <strong>Safari</strong> → toque em <strong>Compartilhar (↑)</strong> → <strong>Adicionar à Tela de Início</strong> → <strong>Adicionar</strong>.
+          </div>
+          <div class="pitch-pwa-step">
+            <strong>Windows / Linux / Mac (Chrome ou Edge)</strong>
+            Clique no ícone <strong>Instalar</strong> na barra de endereço (ou <strong>Menu → Salvar e compartilhar → Instalar CFIS</strong>).
+          </div>
+          <div class="pitch-pwa-step">
+            <strong>Mac (Safari)</strong>
+            No menu superior, clique em <strong>Arquivo → Adicionar ao Dock…</strong> para ter o ícone próprio da CFIS no Dock.
+          </div>
+        </div>
+
+        <p class="text-sec" style="font-size:0.82rem;margin-top:0.85rem;">
+          <strong>Dica de offline:</strong> todos os módulos, simuladores, bancos, <em>Saiba Mais</em>, <em>Folha de Fórmulas</em>, <em>Gerador de Listas</em> e <em>Simulado</em> funcionam offline. Apenas integrações em nuvem (Guru IA, Forms, Votação e Classroom) exigem conexão.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
+  <script src="dados/config-cfis.js"></script>
+  <script src="dados/estrutura-fisica.js"></script>
+  <script src="assets/js/cfis-core.js"></script>
+  <script src="assets/js/cfis-guru.js"></script>
+</body>
+</html>

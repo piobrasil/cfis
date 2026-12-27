@@ -66,10 +66,13 @@
 
     var cabHtml =
       '<div class="lst-sheet-header">' +
-        '<div>' +
-          '<div class="lst-sheet-sigla">' + esc(cfg.titulo || 'CFIS — Central de Física') + (isGab ? ' • <span class="badge badge-amber">GABARITO</span>' : '') + '</div>' +
-          '<h2>' + esc(titulo) + '</h2>' +
-          '<div class="lst-sheet-meta">' + [turma, data, (cfg.professor && cfg.professor.nome)].filter(Boolean).map(esc).join(' • ') + '</div>' +
+        '<div class="lst-sheet-header-row">' +
+          '<div>' +
+            '<div class="lst-sheet-sigla">' + esc(cfg.titulo || 'CFIS — Central de Física') + (isGab ? ' • <span class="badge badge-amber">GABARITO</span>' : '') + '</div>' +
+            '<h2>' + esc(titulo) + '</h2>' +
+            '<div class="lst-sheet-meta">' + [turma, data, (cfg.professor && cfg.professor.nome)].filter(Boolean).map(esc).join(' • ') + '</div>' +
+          '</div>' +
+          (window.CFIS_QR ? '<div class="lst-qr-box"><canvas id="lst-qr-cv" class="lst-qr-canvas" width="64" height="64" aria-label="QR Code para o portal"></canvas><span>Abrir portal</span></div>' : '') +
         '</div>' +
         (!isGab ? (
           '<div class="lst-aluno-campos">' +
@@ -98,6 +101,12 @@
     }).join('');
 
     out.innerHTML = '<div class="lst-sheet">' + cabHtml + corpoHtml + '</div>';
+    var qrCv = document.getElementById('lst-qr-cv');
+    if (qrCv && window.CFIS_QR && typeof window.CFIS_QR.renderCanvas === 'function') {
+      try {
+        window.CFIS_QR.renderCanvas(qrCv, new URL('index.html', window.location.href).href, 64);
+      } catch (e) {}
+    }
     if (window.CFIS && window.CFIS.renderizarMath) window.CFIS.renderizarMath(out);
   }
 

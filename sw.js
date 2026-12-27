@@ -1,16 +1,15 @@
 /* =========================================================================
    CFIS — Service Worker (Modo Offline Completo + Revalidação Imediata)
-   - APIs externas (GAS / OAuth): sempre rede.
-   - Assets estáticos (KaTeX / fontes / imagens / ícones): Cache-First.
-   - Páginas / JS / CSS / dados: Network-First (cache: 'no-cache') com fallback offline.
    ========================================================================= */
-const CACHE_NAME = 'cfis-offline-v2026-12-26d';
+const CACHE_NAME = 'cfis-offline-v2026-12-26e';
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./formulas.html",
   "./listas.html",
+  "./simulado.html",
+  "./pitch.html",
   "./saiba-mais.html",
   "./lab-dados.html",
   "./como-usar.html",
@@ -21,6 +20,7 @@ const PRECACHE_URLS = [
   "./assets/img/icon-512.png",
   "./assets/img/apple-touch-icon.png",
   "./assets/css/cfis.css",
+  "./assets/css/cfis-extras.css",
   "./assets/css/saiba-mais.css",
   "./assets/vendor/katex/katex.min.css",
   "./assets/vendor/katex/katex.min.js",
@@ -45,6 +45,7 @@ const PRECACHE_URLS = [
   "./assets/js/cfis-modulo-pratica.js",
   "./assets/js/cfis-progresso-ui.js",
   "./assets/js/cfis-qrcode.js",
+  "./assets/js/cfis-simulado.js",
   "./assets/js/cfis-turmas.js",
   "./assets/js/lab-dados-app.js",
   "./assets/js/lab-dados-math.js",

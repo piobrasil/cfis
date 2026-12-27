@@ -7,6 +7,7 @@ Verifica:
   3. Alinhamento 1:1 entre slides .conceito-slide e tópicos t1..tN em dados/saiba-mais/
   4. Integridade dos bancos de questões e chamadas de marca d'água nos simuladores
   5. Paridade estrutural opcional com o projeto irmão (--parity ../CFIS2)
+  6. Paridade profunda da API pública window.CFIS (--deep)
 """
 import argparse
 import glob
@@ -118,22 +119,40 @@ def check_modules(root):
     return len(mod_files), errors, warnings
 
 
-def check_parity(root, other_root):
+def extract_cfis_api_keys(path):
+    txt = open(path, encoding='utf-8').read()
+    m = re.search(r'window\.CFIS\s*=\s*\{(.*?)\n  \};', txt, re.S)
+    if not m:
+        return set()
+    return set(re.findall(r'^\s*([a-zA-Z0-9_]+)\s*:', m.group(1), re.M))
+
+
+def check_parity(root, other_root, deep=False):
     shared = [
         'assets/css/cfis.css',
+        'assets/css/cfis-extras.css',
         'assets/css/saiba-mais.css',
         'assets/js/cfis-core.js',
         'assets/js/cfis-classroom.js',
         'assets/js/cfis-eleicao.js',
+        'assets/js/cfis-formulas.js',
         'assets/js/cfis-guru.js',
+        'assets/js/cfis-listas.js',
         'assets/js/cfis-modulo-pratica.js',
+        'assets/js/cfis-progresso-ui.js',
+        'assets/js/cfis-simulado.js',
         'assets/js/cfis-turmas.js',
         'assets/js/saiba-mais.js',
+        'formulas.html',
+        'listas.html',
+        'pitch.html',
         'saiba-mais.html',
+        'simulado.html',
         'votar.html',
         'manifest.json',
         'sw.js',
         'tools/check-cfis.py',
+        'tools/e2e-smoke.mjs',
     ]
     missing = []
     diffs = []
@@ -147,13 +166,21 @@ def check_parity(root, other_root):
             l2 = len(open(p2, encoding='utf-8', errors='replace').readlines())
             if abs(l1 - l2) > 0:
                 diffs.append(f'{s} (base={l1}L, other={l2}L)')
-    return missing, diffs
+
+    api_diffs = []
+    if deep:
+        k1 = extract_cfis_api_keys(os.path.join(root, 'assets/js/cfis-core.js'))
+        k2 = extract_cfis_api_keys(os.path.join(other_root, 'assets/js/cfis-core.js'))
+        if k1 != k2:
+            api_diffs.append(f'only in base: {sorted(k1 - k2)} | only in other: {sorted(k2 - k1)}')
+    return missing, diffs, api_diffs
 
 
 def main():
     parser = argparse.ArgumentParser(description='Validador automatizado da CFIS')
     parser.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     parser.add_argument('--parity', default='', help='Caminho para o projeto irmão CFIS2')
+    parser.add_argument('--deep', action='store_true', help='Compara também as chaves da API window.CFIS')
     args = parser.parse_args()
 
     root = os.path.abspath(args.root)
@@ -177,13 +204,17 @@ def main():
     if args.parity:
         other = os.path.abspath(args.parity)
         print(f'\nParidade estrutural com: {other}')
-        miss, diffs = check_parity(root, other)
+        miss, diffs, api_diffs = check_parity(root, other, deep=args.deep)
         for m in miss:
             print(f'  [FALTANDO NO IRMÃO] {m}')
         for d in diffs:
             print(f'  [LINHAS DIFERENTES] {d}')
-        if not miss and not diffs:
+        for a in api_diffs:
+            print(f'  [API DIVERGENTE] {a}')
+        if not miss and not diffs and not api_diffs:
             print('  Paridade estrutural 100% alinhada.')
+        if args.deep and not api_diffs:
+            print('  API window.CFIS 100% idêntica.')
 
     if all_errors:
         sys.exit(1)

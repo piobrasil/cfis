@@ -11,6 +11,43 @@
   var CHAVE_LIBERADOS = 'cfis_unidades_liberadas_v1';
   var CHAVE_MODULOS_LIB = 'cfis_modulos_liberados_v1';
   var CHAVE_PROGRESSO = 'cfis_progresso_estudo_v1';
+  var CHAVE_TEMA = 'cfis_tema_v1';
+
+  function aplicarTema(tema) {
+    var t = tema === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try { window.localStorage.setItem(CHAVE_TEMA, t); } catch (e) {}
+    var btn = byId('btn-tema-topo');
+    if (btn) {
+      btn.setAttribute('title', t === 'dark' ? 'Mudar para modo claro' : 'Mudar para modo escuro');
+      btn.setAttribute('aria-label', t === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro');
+      btn.innerHTML = t === 'dark'
+        ? '<svg class="tema-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>'
+        : '<svg class="tema-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    }
+  }
+
+  function alternarTema() {
+    var atual = document.documentElement.getAttribute('data-theme') || 'light';
+    aplicarTema(atual === 'dark' ? 'light' : 'dark');
+  }
+
+  // Aplica tema salvo o quanto antes para evitar flash
+  try {
+    var temaSalvo = window.localStorage.getItem(CHAVE_TEMA);
+    if (temaSalvo === 'dark' || temaSalvo === 'light') {
+      document.documentElement.setAttribute('data-theme', temaSalvo);
+    }
+  } catch (e) {}
+
+  function injetarCssExtras() {
+    if (!document.head || document.querySelector('link[data-cfis-extras]')) return;
+    var lnk = document.createElement('link');
+    lnk.rel = 'stylesheet';
+    lnk.href = getBase() + 'assets/css/cfis-extras.css?v=' + encodeURIComponent(getAssetVersion());
+    lnk.setAttribute('data-cfis-extras', 'true');
+    document.head.appendChild(lnk);
+  }
 
   function getAssetVersion() {
     var cfg = getConfig();
@@ -98,9 +135,10 @@
     var icoForms = '<svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h5"></path><path d="M8 17h3"></path><circle cx="16.5" cy="16" r="1.6" fill="currentColor"></circle></svg>';
     var icoVotacao = '<svg class="topbar-link-ico topbar-votacao-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"></path><rect x="3" y="4" width="18" height="16" rx="2"></rect></svg>';
 
+    injetarCssExtras();
     var topbarRight = document.querySelector('.topbar-right');
     if (topbarRight && !topbarRight.querySelector('[data-abrir-busca-global]') && document.body.getAttribute('data-pagina') !== 'votar.html') {
-      var icoBusca = '<svg class="topbar-link-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>';
+      var icoBusca = '<svg class="busca-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>';
       var btnBusca = document.createElement('button');
       btnBusca.type = 'button';
       btnBusca.className = 'topbar-link topbar-btn-busca';
@@ -113,6 +151,18 @@
         abrirBuscaGlobal();
       });
       topbarRight.insertBefore(btnBusca, topbarRight.firstChild);
+    }
+
+    if (topbarRight && !byId('btn-tema-topo') && document.body.getAttribute('data-pagina') !== 'votar.html') {
+      var btnTema = document.createElement('button');
+      btnTema.type = 'button';
+      btnTema.id = 'btn-tema-topo';
+      btnTema.className = 'topbar-link topbar-btn-tema';
+      btnTema.addEventListener('click', alternarTema);
+      var projRef = topbarRight.querySelector('#btn-projetor');
+      if (projRef) topbarRight.insertBefore(btnTema, projRef);
+      else topbarRight.appendChild(btnTema);
+      aplicarTema(document.documentElement.getAttribute('data-theme') || 'light');
     }
 
     if (topbarRight && !topbarRight.querySelector('[data-abrir-votacao-rapida]') && document.body.getAttribute('data-pagina') !== 'votar.html') {
@@ -443,6 +493,14 @@
       '<a class="nav-item' + (pagina === 'listas.html' ? ' ativo' : '') + '" href="' + base + 'listas.html">' +
         '<span class="nav-item-top">Gerador de Listas</span>' +
         '<span class="nav-item-sub">PDF do Aluno + Gabarito</span>' +
+      '</a>' +
+      '<a class="nav-item' + (pagina === 'simulado.html' ? ' ativo' : '') + '" href="' + base + 'simulado.html">' +
+        '<span class="nav-item-top">Simulado Cronometrado</span>' +
+        '<span class="nav-item-sub">Quiz interativo dos bancos 11/6/4</span>' +
+      '</a>' +
+      '<a class="nav-item' + (pagina === 'pitch.html' ? ' ativo' : '') + '" href="' + base + 'pitch.html">' +
+        '<span class="nav-item-top">Apresentação / Pitch</span>' +
+        '<span class="nav-item-sub">Visão geral &amp; instalar como app</span>' +
       '</a>' +
       '<button type="button" id="btn-gaveta-progresso" class="nav-item">' +
         '<span class="nav-item-top">Meu Progresso</span>' +
@@ -988,6 +1046,8 @@
       { tipo: 'Ferramenta', titulo: 'Laboratório de Dados (MMQ)', desc: 'Linearização, regressão linear, incertezas e gráfico HiDPI', href: base + 'lab-dados.html', tags: 'lab dados mmq regressao linear incerteza grafico png' },
       { tipo: 'Ferramenta', titulo: 'Folha de Fórmulas (PDF)', desc: 'Formulário consolidado imprimível em 1–2 páginas A4', href: base + 'formulas.html', tags: 'folha formulas cola revisao prova pdf imprimir' },
       { tipo: 'Ferramenta', titulo: 'Gerador de Listas (PDF)', desc: 'Gera Lista do Aluno e Gabarito dos bancos 11/6/4', href: base + 'listas.html', tags: 'gerador lista pdf exercicios gabarito' },
+      { tipo: 'Ferramenta', titulo: 'Simulado Cronometrado (Quiz)', desc: 'Quiz interativo com timer, autocorreção e revisão no Saiba Mais', href: base + 'simulado.html', tags: 'simulado quiz cronometrado treino prova revisao' },
+      { tipo: 'Apresentação', titulo: 'Pitch / Apresentação da CFIS', desc: 'Recursos, diferenciais e guia completo para instalar como app (PWA)', href: base + 'pitch.html', tags: 'pitch apresentacao instalar app pwa offline android ios' },
       { tipo: 'Guia', titulo: 'Como Usar a CFIS', desc: 'Tutorial de abas, projetor, Guru, Forms e bancada', href: base + 'como-usar.html', tags: 'como usar ajuda tutorial guia projetor guru' },
       { tipo: 'Ferramenta', titulo: 'Votação Rápida (QR-Code)', desc: 'Enquetes e eleições ao vivo em sala', href: base + 'votar.html', tags: 'votacao rapida eleicao qr code enquete' }
     ];
@@ -2508,6 +2568,7 @@
     abrirPainelProgresso: abrirPainelProgresso,
     canvasVisivel: canvasVisivel,
     prepararCanvasHiDPI: prepararCanvasHiDPI,
+    alternarTema: alternarTema,
     exportarCanvasPNG: exportarCanvasSimuladorPNG
   };
 

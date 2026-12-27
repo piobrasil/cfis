@@ -1,0 +1,380 @@
+/* =========================================================================
+   CFIS — Estilos Modulares Extras (Dark Mode, Lupa, Simulado, Pitch & QR)
+   Carregado automaticamente por cfis-core.js • Compatível com CFIS e CFIS2
+   ========================================================================= */
+
+/* Botão de Busca (lupa sempre visível em desktop, tablet e mobile) */
+.topbar-right .topbar-btn-busca,
+.topbar-right .topbar-btn-tema {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 !important;
+  cursor: pointer;
+  color: var(--primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.topbar-right .topbar-btn-busca:hover,
+.topbar-right .topbar-btn-tema:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.busca-ico,
+.tema-ico {
+  display: block !important;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   MODO ESCURO (DARK MODE) — ativado por [data-theme="dark"] em <html>
+   ========================================================================= */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #0B1220;
+  --bg-subtle: #111A2C;
+  --bg-card: #131E33;
+  --text-main: #E2E8F0;
+  --text-sec: #94A3B8;
+  --text-muted: #64748B;
+  --border: #24324B;
+  --border-strong: #334565;
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --primary-border: rgba(56, 189, 248, 0.35);
+  --green-soft: rgba(34, 197, 94, 0.15);
+  --green-border: rgba(34, 197, 94, 0.38);
+  --green-hover: #4ADE80;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --amber-border: rgba(245, 158, 11, 0.42);
+  --amber-hover: #FBBF24;
+  --red-soft: rgba(239, 68, 68, 0.16);
+  --red-border: rgba(239, 68, 68, 0.42);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+
+:root[data-theme="dark"] body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .topbar {
+  background: rgba(11, 18, 32, 0.92);
+  border-bottom-color: var(--border);
+}
+
+:root[data-theme="dark"] .papel-milimetrado {
+  background-color: #0F172A;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+}
+
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .unidade-card,
+:root[data-theme="dark"] .mod-link,
+:root[data-theme="dark"] .modal-caixa,
+:root[data-theme="dark"] .gaveta,
+:root[data-theme="dark"] .lst-sheet,
+:root[data-theme="dark"] .formula-card,
+:root[data-theme="dark"] .sm-hero,
+:root[data-theme="dark"] .sm-topico,
+:root[data-theme="dark"] .sm-refs,
+:root[data-theme="dark"] .pitch-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .brand-logo-svg text,
+:root[data-theme="dark"] .brand-logo-svg path {
+  fill: #7DD3FC;
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background-color: #0F172A;
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="dark"] .btn-outline {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="dark"] .topbar-link {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .btn-copiar-latex {
+  background: #0F172A;
+  color: var(--text-sec);
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="dark"] .busca-rodape,
+:root[data-theme="dark"] .busca-rodape kbd {
+  background: #0F172A;
+  border-color: var(--border);
+  color: var(--text-sec);
+}
+
+:root[data-theme="dark"] canvas {
+  border-radius: 8px;
+}
+
+/* =========================================================================
+   QR-CODES NA FOLHA DE FÓRMULAS E NAS LISTAS
+   ========================================================================= */
+.formula-qr-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.72rem;
+  color: var(--text-sec);
+}
+
+.formula-qr-canvas,
+.lst-qr-canvas {
+  border-radius: 4px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.lst-sheet-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lst-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  font-size: 0.68rem;
+  color: var(--text-sec);
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   SIMULADO / QUIZ INTERATIVO CRONOMETRADO (simulado.html)
+   ========================================================================= */
+.simq-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  margin-bottom: 1rem;
+}
+
+.simq-timer {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.simq-timer.alerta {
+  color: #DC2626;
+}
+
+.simq-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.simq-progress-fill {
+  height: 100%;
+  background: var(--green);
+  transition: width 0.25s ease;
+}
+
+.simq-card-enun {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin: 0.7rem 0 1rem;
+}
+
+.simq-res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.simq-stat-box {
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.simq-stat-num {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+/* =========================================================================
+   PÁGINA DE APRESENTAÇÃO / PITCH (pitch.html)
+   ========================================================================= */
+.pitch-hero {
+  padding: 2rem 1.75rem;
+  border-radius: 16px;
+  border: 1px solid var(--primary-border);
+  margin-bottom: 1.25rem;
+}
+
+.pitch-hero h1 {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  margin: 0.35rem 0 0.5rem;
+  color: var(--primary);
+  line-height: 1.15;
+}
+
+.pitch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.pitch-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.pitch-card h3 {
+  margin: 0.35rem 0 0.35rem;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.pitch-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-sec);
+  line-height: 1.5;
+}
+
+.pitch-num-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.pitch-num-item {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  text-align: center;
+}
+
+.pitch-num-val {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.pitch-num-lbl {
+  font-size: 0.76rem;
+  color: var(--text-sec);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.pitch-pwa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.pitch-pwa-step {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.86rem;
+}
+
+.pitch-pwa-step strong {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 860px) {
+  .topbar-link-lbl {
+    display: none !important;
+  }
+  .topbar-link-ico {
+    display: inline-block !important;
+  }
+  .topbar-right .topbar-link,
+  .topbar-right .topbar-btn-busca,
+  .topbar-right .topbar-btn-tema {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 !important;
+    justify-content: center;
+  }
+  .topbar-left {
+    min-width: 0;
+    flex: 1;
+    gap: 0.45rem;
+  }
+  .topbar-right {
+    gap: 0.28rem;
+    flex-shrink: 0;
+  }
+  .trilha,
+  .trilha-sep {
+    display: none !important;
+  }
+}
+
+@media print {
+  .topbar-btn-tema {
+    display: none !important;
+  }
+}

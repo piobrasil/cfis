@@ -206,7 +206,7 @@
               <div class="lab-piece-group"><span class="lab-group-lbl">Ângulos</span><button type="button" class="lab-chip" data-vet-preset="20,30">30°</button><button type="button" class="lab-chip ativo" data-vet-preset="25,37">37° (3-4-5)</button><button type="button" class="lab-chip" data-vet-preset="20,45">45°</button><button type="button" class="lab-chip" data-vet-preset="20,60">60°</button></div>
               <button type="button" class="lab-btn-sobre" data-lab-guia="vetores">ⓘ Sobre</button>
             </div>
-            <div class="lab-canvas-interactive"><canvas id="canvas-m6-vet" width="960" height="400"></canvas></div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m6-vet" width="960" height="400" role="img" aria-label="Simulação interativa de decomposição vetorial"></canvas></div>
             <div class="lab-slider-bar" id="vet-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$v_0$:</span><input id="vet-v0" type="range" min="10" max="50" step="1" value="25" /><span class="mono" id="val-vet-v0" style="font-size:0.82rem;font-weight:800;min-width:56px;">25 m/s</span></div>
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$\theta$:</span><input id="vet-ang" type="range" min="0" max="90" step="1" value="37" /><span class="mono" id="val-vet-ang" style="font-size:0.82rem;font-weight:800;min-width:44px;">37°</span></div>
@@ -232,7 +232,7 @@
               <div class="lab-mode-group"><button id="btn-can-play" type="button" class="btn btn-primary btn-sm">Disparar</button><button id="btn-can-reset" type="button" class="btn btn-outline btn-sm">Limpar</button></div>
               <button type="button" class="lab-btn-sobre" data-lab-guia="canhao">ⓘ Sobre</button>
             </div>
-            <div class="lab-canvas-interactive"><canvas id="canvas-m6-can" width="960" height="420"></canvas></div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m6-can" width="960" height="420" role="img" aria-label="Simulação interativa de lançamento oblíquo"></canvas></div>
             <div class="lab-slider-bar" id="can-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$v_0$:</span><input id="can-v0" type="range" min="10" max="40" step="1" value="20" /><span class="mono" id="val-can-v0" style="font-size:0.82rem;font-weight:800;min-width:56px;">20 m/s</span></div>
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$\theta$:</span><input id="can-ang" type="range" min="10" max="80" step="1" value="45" /><span class="mono" id="val-can-ang" style="font-size:0.82rem;font-weight:800;min-width:44px;">45°</span></div>
@@ -257,7 +257,7 @@
               <div class="lab-piece-group"><span class="lab-group-lbl">Ângulo</span><button type="button" class="lab-chip" data-obs-ang="30">30° (colide!)</button><button type="button" class="lab-chip ativo" data-obs-ang="60">60° (supera!)</button></div>
               <button type="button" class="lab-btn-sobre" data-lab-guia="obstaculo">ⓘ Sobre</button>
             </div>
-            <div class="lab-canvas-interactive"><canvas id="canvas-m6-obs" width="960" height="400"></canvas></div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m6-obs" width="960" height="400" role="img" aria-label="Simulação interativa de alcance e obstáculos no lançamento oblíquo"></canvas></div>
             <div class="lab-slider-bar" id="obs-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$\theta$:</span><input id="obs-ang" type="range" min="20" max="75" step="1" value="60" /><span class="mono" id="val-obs-ang" style="font-size:0.82rem;font-weight:800;min-width:44px;">60°</span></div>
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B91C1C;">Viga $h$:</span><input id="obs-hv" type="range" min="2" max="14" step="1" value="6" /><span class="mono" id="val-obs-hv" style="font-size:0.82rem;font-weight:800;min-width:44px;">6 m</span></div>
