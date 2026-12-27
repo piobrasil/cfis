@@ -1,7 +1,7 @@
 /* =========================================================================
    CFIS — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cfis-offline-v2026-12-27a';
+const CACHE_NAME = 'cfis-offline-v2026-12-27b';
 
 const PRECACHE_URLS = [
   "./",
@@ -44,6 +44,7 @@ const PRECACHE_URLS = [
   "./assets/js/cfis-guru.js",
   "./assets/js/cfis-listas.js",
   "./assets/js/cfis-modulo-pratica.js",
+  "./assets/js/cfis-pitch.js",
   "./assets/js/cfis-progresso-ui.js",
   "./assets/js/cfis-qrcode.js",
   "./assets/js/cfis-simulado.js",
