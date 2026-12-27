@@ -126,34 +126,6 @@
       gap: 0.75rem;
       line-height: 1.65;
     }
-    /* Aba Roteiro docente — última posição, tom bem apagado e protegida por senha */
-    .tabs-bar .tab-btn.tab-btn-docente-discreto {
-      margin-left: auto;
-      opacity: 0.42;
-      color: var(--text-muted);
-      border-color: transparent;
-      background: transparent;
-      font-weight: 600;
-      font-size: 0.84rem;
-      transition: opacity 0.18s ease, color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-    .tabs-bar .tab-btn.tab-btn-docente-discreto:hover {
-      opacity: 0.78;
-      color: var(--text-sec);
-      background: var(--bg-subtle);
-      border-color: var(--border);
-    }
-    .tabs-bar .tab-btn.tab-btn-docente-discreto.ativo {
-      opacity: 1;
-      color: var(--primary);
-      background: var(--primary-soft);
-      border-color: var(--primary-border);
-    }
-    @media (max-width: 680px) {
-      .tabs-bar .tab-btn.tab-btn-docente-discreto {
-        margin-left: 0;
-      }
-    }
     .guia-slide-subtitulo,
     .guia-slide-titulo {
       display: none;
@@ -177,7 +149,7 @@
     }
   </style>
 </head>
-<body data-base="./" data-pagina="como-usar.html" data-aba-inicial="mapa" data-slides-por-secao="true">
+<body data-base="./" data-pagina="como-usar.html" data-aba-inicial="visao" data-slides-por-secao="true">
 
   <header class="topbar">
     <div class="topbar-left">
@@ -224,17 +196,26 @@
       </section>
 
       <nav class="tabs-bar" role="tablist" aria-label="Seções do guia">
-        <button type="button" class="tab-btn ativo" data-tab="mapa" data-slide-label="1. Mapa das Seções" role="tab">1. Mapa das Seções</button>
+        <button type="button" class="tab-btn ativo" data-tab="visao" data-slide-label="0. Visão Geral" role="tab">0. Visão Geral</button>
+        <button type="button" class="tab-btn" data-tab="duvidas" data-slide-label="1. Dicas &amp; Atalhos" role="tab">1. Dicas &amp; Atalhos</button>
         <button type="button" class="tab-btn" data-tab="aluno" data-slide-label="2. Roteiro do Estudante" role="tab">2. Roteiro do Estudante</button>
-        <button type="button" class="tab-btn" data-tab="duvidas" data-slide-label="3. Dicas &amp; Atalhos" role="tab">3. Dicas &amp; Atalhos</button>
-        <button type="button" class="tab-btn tab-btn-docente-discreto" data-tab="docente" data-slide-label="Roteiro docente" data-requer-senha="true" data-auth-titulo="Roteiro docente (Acesso Restrito)" role="tab" title="Acesso restrito ao docente">🔒 Roteiro docente</button>
+        <button type="button" class="tab-btn" data-tab="mapa" data-slide-label="3. Mapa das Seções" role="tab">3. Mapa das Seções</button>
       </nav>
 
-      <!-- ==================== ABA 1: MAPA DAS SEÇÕES ==================== -->
-      <section class="tab-panel ativo" data-panel="mapa">
+      <!-- ==================== ABA 0: VISÃO GERAL (PITCH INTERATIVO) ==================== -->
+      <section class="tab-panel ativo" data-panel="visao">
+        <div class="guia-visao-bar form-no-print">
+          <span class="text-sec" style="font-size:0.86rem;">Tour interativo completo da CFIS com exemplos ao vivo, simulador, Guru e guia de instalação.</span>
+          <a href="pitch.html" class="btn btn-primary btn-sm">Abrir apresentação em tela cheia →</a>
+        </div>
+        <iframe id="iframe-visao-geral" class="guia-visao-frame" src="pitch.html?embed=1" title="Visão Geral Interativa — Pitch da CFIS"></iframe>
+      </section>
+
+      <!-- ==================== ABA 3: MAPA DAS SEÇÕES ==================== -->
+      <section class="tab-panel" data-panel="mapa">
         <div class="guia-slides-stack">
           <article class="card secao-slide">
-            <span class="kicker guia-slide-subtitulo">1. Mapa das Seções • Slide 1</span>
+            <span class="kicker guia-slide-subtitulo">3. Mapa das Seções • Slide 1</span>
             <h2 class="card-title">Estrutura de cada Módulo</h2>
             <p class="text-sec" style="margin-top:0.25rem;">
               Todo módulo segue a mesma arquitetura em <strong>4 abas</strong>, facilitando a navegação tanto para quem estuda sozinho quanto para quem acompanha a aula projetada em sala:
@@ -284,7 +265,7 @@
           </article>
 
           <article class="card secao-slide">
-            <span class="kicker guia-slide-subtitulo">1. Mapa das Seções • Slide 2</span>
+            <span class="kicker guia-slide-subtitulo">3. Mapa das Seções • Slide 2</span>
             <h2 class="card-title">Ferramentas Globais — Navegação &amp; Dados</h2>
             <div class="grid-3" style="margin-top:0.85rem;">
               <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
@@ -303,7 +284,7 @@
           </article>
 
           <article class="card secao-slide">
-            <span class="kicker guia-slide-subtitulo">1. Mapa das Seções • Slide 3</span>
+            <span class="kicker guia-slide-subtitulo">3. Mapa das Seções • Slide 3</span>
             <h2 class="card-title">Ferramentas Globais — Sala, Tutoria &amp; Mobile</h2>
             <div class="grid-3" style="margin-top:0.85rem;">
               <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
@@ -375,11 +356,11 @@
         </div>
       </section>
 
-      <!-- ==================== ABA 3: DICAS & ATALHOS ==================== -->
+      <!-- ==================== ABA 1: DICAS & ATALHOS ==================== -->
       <section class="tab-panel" data-panel="duvidas">
         <div class="guia-slides-stack">
           <article class="card secao-slide">
-            <span class="kicker guia-slide-subtitulo">3. Dicas &amp; Atalhos • Slide 1</span>
+            <span class="kicker guia-slide-subtitulo">1. Dicas &amp; Atalhos • Slide 1</span>
             <h2 class="card-title">Atalhos Úteis de Teclado</h2>
             <div class="grid-2" style="margin-top:0.75rem;">
               <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:var(--bg-page);">
@@ -402,7 +383,7 @@
           </article>
 
           <article class="card secao-slide">
-            <span class="kicker guia-slide-subtitulo">3. Dicas &amp; Atalhos • Slide 2</span>
+            <span class="kicker guia-slide-subtitulo">1. Dicas &amp; Atalhos • Slide 2</span>
             <h2 class="card-title">Perguntas Frequentes</h2>
             <div class="guia-faq" style="margin-top:0.75rem;">
               <details>
@@ -441,53 +422,6 @@
         </div>
       </section>
 
-      <!-- ==================== ABA 4: ROTEIRO DOCENTE (RESTRITA) ==================== -->
-      <section class="tab-panel" data-panel="docente">
-        <div class="card guia-rotina-card">
-          <div class="guia-rotina-intro">
-            <span class="kicker kicker-amber" style="margin-bottom:0.25rem;">Área Restrita • Docente</span>
-            <h2 class="card-title">Fluxo recomendado em Sala de Aula</h2>
-            <p class="text-sec" style="margin-top:0.25rem;">
-              A CFIS foi projetada para conduzir aulas teóricas e experimentais diretamente no projetor, sem depender de arquivos PowerPoint ou planilhas paralelas.
-            </p>
-          </div>
-
-          <div class="guia-rotina-grid" style="margin-top:0.95rem;">
-            <article class="callout callout-primary secao-slide" style="margin:0;">
-              <span class="kicker guia-slide-subtitulo">Roteiro docente • Slide 1</span>
-              <h2 class="card-title guia-slide-titulo">Antes da Aula: Preparação Docente</h2>
-              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Antes da Aula</span>
-              <ol class="guia-passo-lista" style="margin-top:0.4rem;">
-                <li>Confira na página inicial quais módulos estão liberados (cadeado local com senha do professor).</li>
-                <li>Se for aplicar coleta digital, gere o link curto e o <strong>QR-Code</strong> no botão <strong>Forms</strong> da barra superior.</li>
-                <li>Teste o botão <strong>Lab de Dados</strong> do módulo para confirmar o preset correto (MRU, MRUV, Queda Livre ou Hooke).</li>
-              </ol>
-            </article>
-
-            <article class="callout callout-amber secao-slide" style="margin:0;">
-              <span class="kicker guia-slide-subtitulo">Roteiro docente • Slide 2</span>
-              <h2 class="card-title guia-slide-titulo">Durante a Aula: Modo Projetor</h2>
-              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Durante a Aula (Modo Projetor)</span>
-              <ol class="guia-passo-lista" style="margin-top:0.4rem;">
-                <li>Na aba <strong>3. Bancada Experimental</strong>, clique no ícone <strong>Modo Projetor</strong> no topo direito.</li>
-                <li>Avance a sequência única: <em>Apresentação → Revisão/Aquecimento → Roteiro → Mãos à obra! → Fixação → Situações-Problema</em>.</li>
-                <li>Nos votos da turma, digite os números e pressione <span class="guia-kbd">Tab</span> ou <span class="guia-kbd">Enter</span> para pular de alternativa; no último campo (D), revela o gabarito automaticamente.</li>
-              </ol>
-            </article>
-
-            <article class="callout callout-green secao-slide" style="margin:0;">
-              <span class="kicker guia-slide-subtitulo">Roteiro docente • Slide 3</span>
-              <h2 class="card-title guia-slide-titulo">Após a Aula: Fechamento &amp; Análise</h2>
-              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Após a Aula</span>
-              <ol class="guia-passo-lista" style="margin-top:0.4rem;">
-                <li>Clique em <strong>Copiar</strong> no placar da turma para registrar participação e % de acertos/erros no seu diário ou planilha.</li>
-                <li>Use o <strong>Lab de Dados</strong> para validar gráficos enviados pelos grupos ou discutir fontes de erro sistemático vs. aleatório.</li>
-                <li>Libere o próximo módulo no painel inicial quando desejar orientar o estudo prévio da semana seguinte.</li>
-              </ol>
-            </article>
-          </div>
-        </div>
-      </section>
     </div>
   </main>
 
@@ -520,5 +454,36 @@
   <script src="assets/js/cfis-qrcode.js"></script>
   <script src="assets/js/cfis-turmas.js"></script>
   <script src="assets/js/cfis-eleicao.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var iframe = document.getElementById('iframe-visao-geral');
+      if (!iframe) return;
+
+      window.addEventListener('message', function (ev) {
+        if (!ev || !ev.data || ev.data.type !== 'cfis-pitch-height') return;
+        if (ev.source !== iframe.contentWindow) return;
+        var h = Number(ev.data.height);
+        if (Number.isFinite(h) && h > 300) {
+          iframe.style.height = Math.ceil(h + 24) + 'px';
+        }
+      });
+
+      function enviarTema() {
+        try {
+          var t = document.documentElement.getAttribute('data-theme') || 'light';
+          if (iframe.contentWindow) {
+            iframe.contentWindow.postMessage({ type: 'cfis-theme-sync', theme: t }, window.location.origin === 'null' ? '*' : window.location.origin);
+          }
+        } catch (e) {}
+      }
+
+      iframe.addEventListener('load', enviarTema);
+      if (window.MutationObserver) {
+        var obs = new MutationObserver(enviarTema);
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -2431,6 +2431,52 @@ body.modo-projetor[data-pagina="pitch.html"] .pitch-corner-ctrl {
   }
 }
 
+/* --- Modo embutido do Pitch dentro de Como Usar (0. Visão Geral) --- */
+body.pitch-embed {
+  background: transparent;
+}
+
+body.pitch-embed .topbar,
+body.pitch-embed footer,
+body.pitch-embed #gaveta,
+body.pitch-embed #gaveta-fundo,
+body.pitch-embed #cfis-guru-fab,
+body.pitch-embed .guru-fab,
+body.pitch-embed .pitch-hero-topo-acoes {
+  display: none !important;
+}
+
+body.pitch-embed main {
+  padding: 0.15rem 0 0.85rem !important;
+  min-height: 0 !important;
+}
+
+body.pitch-embed .container {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.guia-visao-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+}
+
+.guia-visao-frame {
+  display: block;
+  width: 100%;
+  min-height: 760px;
+  border: 0;
+  background: transparent;
+}
+
 @media (max-width: 860px) {
   .topbar-link-lbl {
     display: none !important;

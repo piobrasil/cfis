@@ -214,7 +214,13 @@
       if (!dentroPitch) return;
 
       var emProj = document.body.classList.contains('modo-projetor');
+      var emEmbed = document.body.classList.contains('pitch-embed');
       var forcarOverlay = a.hasAttribute('data-pitch-overlay');
+      if (emEmbed && !emProj && !forcarOverlay) {
+        ev.preventDefault();
+        window.top.location.href = a.href;
+        return;
+      }
       if (!emProj && !forcarOverlay) return;
 
       ev.preventDefault();
@@ -1336,7 +1342,45 @@
   /* -----------------------------------------------------------------------
      12) BOOT & OBSERVADOR DE TEMA
      ----------------------------------------------------------------------- */
+  function initEmbedMode() {
+    var params;
+    try { params = new URLSearchParams(window.location.search || ''); } catch (e) { return; }
+    if (params.get('embed') !== '1') return;
+    document.body.classList.add('pitch-embed');
+
+    function enviarAltura() {
+      try {
+        var h = Math.max(
+          document.documentElement.scrollHeight || 0,
+          document.body.scrollHeight || 0
+        );
+        if (window.parent && window.parent !== window && h > 200) {
+          window.parent.postMessage({ type: 'cfis-pitch-height', height: h }, window.location.origin === 'null' ? '*' : window.location.origin);
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('message', function (ev) {
+      if (!ev || !ev.data || ev.data.type !== 'cfis-theme-sync') return;
+      if (ev.data.theme === 'dark' || ev.data.theme === 'light') {
+        document.documentElement.setAttribute('data-theme', ev.data.theme);
+        window.setTimeout(enviarAltura, 60);
+      }
+    });
+
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { enviarAltura(); });
+      ro.observe(document.body);
+    }
+    window.addEventListener('load', enviarAltura);
+    window.addEventListener('resize', enviarAltura);
+    document.addEventListener('click', function () { window.setTimeout(enviarAltura, 120); });
+    window.setTimeout(enviarAltura, 180);
+    window.setTimeout(enviarAltura, 700);
+  }
+
   function init() {
+    initEmbedMode();
     construirCornerCtrl();
     iniciarAtalhos();
     iniciarInterceptacaoLinks();
