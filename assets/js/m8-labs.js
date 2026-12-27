@@ -136,7 +136,7 @@
 
   function initLabAtrito() {
     const cv = el('cv-atrito'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
     let pts = 0, curDes = null, bx = 0, last = performance.now();
     document.querySelectorAll('[data-at8-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-at8-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
@@ -168,6 +168,9 @@
     el('at8-pre-3').addEventListener('click', () => { el('at8-m').value = 10; el('at8-f').value = 60; el('at8-ue').value = 0.5; el('at8-uc').value = 0.3; });
 
     function draw(now) {
+      if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
+        last = now; requestAnimationFrame(draw); return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const m = +el('at8-m').value, F = +el('at8-f').value, ue = +el('at8-ue').value, uc = Math.min(ue, +el('at8-uc').value);
       const N = m * 10, lim = ue * N, fcin = uc * N;
@@ -224,7 +227,7 @@
 
   function initLabRampa() {
     const cv = el('cv-rampa'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
     let running = false, s = 0, v = 0, last = performance.now(), pts = 0, curDes = null;
     document.querySelectorAll('[data-rp-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-rp-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
@@ -258,6 +261,9 @@
     el('rp-reset').addEventListener('click', () => { s = 0; v = 0; running = false; });
 
     function draw(now) {
+      if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
+        last = now; requestAnimationFrame(draw); return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const thDeg = +el('rp-th').value, th = thDeg * Math.PI / 180;
       const ue = +el('rp-ue').value, uc = Math.min(ue, +el('rp-uc').value);
@@ -327,7 +333,7 @@
 
   function initLabAcoplado() {
     const cv = el('cv-acoplado'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
     let pos = 0, last = performance.now(), pts = 0, curDes = null;
     document.querySelectorAll('[data-ac-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-ac-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
@@ -359,6 +365,9 @@
     el('ac-pre-3').addEventListener('click', () => { el('ac-m1').value = 2; el('ac-m2').value = 2; el('ac-th').value = 30; el('ac-u').value = 0.2; pos = 0; });
 
     function draw(now) {
+      if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
+        last = now; requestAnimationFrame(draw); return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const m1 = +el('ac-m1').value, m2 = +el('ac-m2').value, thDeg = +el('ac-th').value, u = +el('ac-u').value;
       const th = thDeg * Math.PI / 180, g = 10;

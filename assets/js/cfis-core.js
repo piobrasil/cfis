@@ -436,6 +436,18 @@
         '<span class="nav-item-top">Laboratório de Dados</span>' +
         '<span class="nav-item-sub">Linearização, MMQ e Exportação PNG</span>' +
       '</a>' +
+      '<a class="nav-item' + (pagina === 'formulas.html' ? ' ativo' : '') + '" href="' + base + 'formulas.html">' +
+        '<span class="nav-item-top">Folha de Fórmulas</span>' +
+        '<span class="nav-item-sub">Resumo imprimível A4 (pré-prova)</span>' +
+      '</a>' +
+      '<a class="nav-item' + (pagina === 'listas.html' ? ' ativo' : '') + '" href="' + base + 'listas.html">' +
+        '<span class="nav-item-top">Gerador de Listas / Provas</span>' +
+        '<span class="nav-item-sub">PDF do Aluno + Gabarito do Professor</span>' +
+      '</a>' +
+      '<button type="button" id="btn-gaveta-progresso" class="nav-item">' +
+        '<span class="nav-item-top">Meu Progresso &amp; Offline</span>' +
+        '<span class="nav-item-sub">Resumo, backup JSON e baixar tudo</span>' +
+      '</button>' +
       '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
         '<span class="nav-item-top">Forms</span>' +
         '<span class="nav-item-sub">Links, QR-Codes e resultados em tempo real</span>' +
@@ -523,6 +535,15 @@
         ev.stopPropagation();
         fecharGaveta();
         abrirClassroomGlobal();
+      });
+    }
+
+    var btnGavetaProg = byId('btn-gaveta-progresso');
+    if (btnGavetaProg) {
+      btnGavetaProg.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        fecharGaveta();
+        abrirPainelProgresso();
       });
     }
 
@@ -912,11 +933,51 @@
     });
   }
 
+  function canvasVisivel(cv) {
+    if (!cv || document.hidden) return false;
+    var r = cv.getBoundingClientRect ? cv.getBoundingClientRect() : null;
+    if (r && (r.width === 0 || r.height === 0)) return false;
+    return true;
+  }
+
+  function prepararCanvasHiDPI(cv, logicalW, logicalH) {
+    if (!cv) return null;
+    var dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    var w = logicalW || cv.width || 960;
+    var h = logicalH || cv.height || 400;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      cv.style.width = '100%';
+      cv.style.height = 'auto';
+      cv.style.aspectRatio = w + ' / ' + h;
+    }
+    var ctx = cv.getContext('2d');
+    if (ctx && ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function abrirPainelProgresso() {
+    if (window.CFIS_PROGRESSO_UI && typeof window.CFIS_PROGRESSO_UI.abrir === 'function') {
+      window.CFIS_PROGRESSO_UI.abrir();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = getBase() + 'assets/js/cfis-progresso-ui.js?v=' + encodeURIComponent(getAssetVersion());
+    s.onload = function () {
+      if (window.CFIS_PROGRESSO_UI && typeof window.CFIS_PROGRESSO_UI.abrir === 'function') {
+        window.CFIS_PROGRESSO_UI.abrir();
+      }
+    };
+    document.body.appendChild(s);
+  }
+
   /* =======================================================================
      BUSCA GLOBAL RÁPIDA (Ctrl+K / Cmd+K)
      ======================================================================= */
   var buscaItensCache = null;
   var buscaAtivoIdx = 0;
+  var buscaTopicosCarregado = false;
 
   function construirIndiceBusca() {
     if (buscaItensCache) return buscaItensCache;
@@ -925,9 +986,23 @@
       { tipo: 'Página', titulo: 'Início — Unidades e Módulos', desc: 'Grade completa da disciplina', href: base + 'index.html', tags: 'inicio home grade unidades modulos' },
       { tipo: 'Página', titulo: 'Aula Inaugural', desc: 'Apresentação interativa em Atos (Capa + Atos 1–8)', href: base + 'aula-inaugural.html', tags: 'aula inaugural mars orbiter notacao ordem grandeza' },
       { tipo: 'Ferramenta', titulo: 'Laboratório de Dados (MMQ)', desc: 'Linearização, regressão linear, incertezas e gráfico HiDPI', href: base + 'lab-dados.html', tags: 'lab dados mmq regressao linear incerteza grafico png' },
+      { tipo: 'Ferramenta', titulo: 'Folha de Fórmulas (PDF)', desc: 'Formulário consolidado imprimível em 1–2 páginas A4', href: base + 'formulas.html', tags: 'folha formulas cola revisao prova pdf imprimir' },
+      { tipo: 'Ferramenta', titulo: 'Gerador de Listas & Provas (PDF)', desc: 'Gera Lista do Aluno e Gabarito do Professor dos bancos 11/6/4', href: base + 'listas.html', tags: 'gerador lista prova pdf exercicios gabarito' },
       { tipo: 'Guia', titulo: 'Como Usar a CFIS', desc: 'Tutorial de abas, projetor, Guru, Forms e bancada', href: base + 'como-usar.html', tags: 'como usar ajuda tutorial guia projetor guru' },
       { tipo: 'Ferramenta', titulo: 'Votação Rápida (QR-Code)', desc: 'Enquetes e eleições ao vivo em sala', href: base + 'votar.html', tags: 'votacao rapida eleicao qr code enquete' }
     ];
+
+    if (Array.isArray(window.CFIS_BUSCA_TOPICOS)) {
+      window.CFIS_BUSCA_TOPICOS.forEach(function (tp) {
+        itens.push({
+          tipo: tp.tipo || 'Tópico Saiba Mais',
+          titulo: tp.titulo,
+          desc: tp.desc || '',
+          href: base + tp.href,
+          tags: tp.tags || ''
+        });
+      });
+    }
 
     var est = window.CFIS_ESTRUTURA;
     if (est && Array.isArray(est.unidades)) {
@@ -1069,6 +1144,16 @@
     f.classList.add('aberto');
     var input = byId('busca-global-input');
     renderResultadosBusca(input ? input.value : '');
+    if (!buscaTopicosCarregado && !Array.isArray(window.CFIS_BUSCA_TOPICOS)) {
+      buscaTopicosCarregado = true;
+      var sc = document.createElement('script');
+      sc.src = getBase() + 'dados/indice-busca.js?v=' + encodeURIComponent(getAssetVersion());
+      sc.onload = function () {
+        buscaItensCache = null;
+        renderResultadosBusca(input ? input.value : '');
+      };
+      document.body.appendChild(sc);
+    }
     window.setTimeout(function () { if (input) input.focus(); }, 25);
   }
 
@@ -2420,6 +2505,9 @@
     abrirBuscaGlobal: abrirBuscaGlobal,
     fecharBuscaGlobal: fecharBuscaGlobal,
     progresso: progressoApi,
+    abrirPainelProgresso: abrirPainelProgresso,
+    canvasVisivel: canvasVisivel,
+    prepararCanvasHiDPI: prepararCanvasHiDPI,
     exportarCanvasPNG: exportarCanvasSimuladorPNG
   };
 
@@ -2593,6 +2681,7 @@
       if (ev.key === 'Escape') {
         fecharBuscaGlobal();
         fecharModalConfirmar(false);
+        if (window.CFIS_PROGRESSO_UI && window.CFIS_PROGRESSO_UI.fechar) window.CFIS_PROGRESSO_UI.fechar();
         fecharGaveta();
         fecharModalCadeado();
         fecharModalInfo();

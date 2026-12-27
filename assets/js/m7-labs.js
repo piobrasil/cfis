@@ -142,7 +142,7 @@
 
   function initLabBlocos() {
     const cv = el('cv-blocos'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
     let running = false, x = 0, v = 0, pullSide = 'B', last = performance.now(), pts = 0, curDes = null;
     // Botão dinâmico para inverter o lado da força F (puxar B vs puxar A)
     const pane = document.querySelector('[data-lab-pane="blocos"]');
@@ -194,6 +194,9 @@
     el('bl-reset').addEventListener('click', () => { running = false; x = 0; v = 0; el('bl-play').textContent = 'Iniciar'; });
 
     function draw(now) {
+      if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
+        last = now; requestAnimationFrame(draw); return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const mA = +el('bl-ma').value, mB = +el('bl-mb').value, F = +el('bl-f').value;
       const a = F / (mA + mB), mArrastada = pullSide === 'B' ? mA : mB, T = mArrastada * a;
@@ -284,7 +287,7 @@
 
   function initLabAtwood() {
     const cv = el('cv-atwood'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
     let playing = true, pos = 0, last = performance.now(), pts = 0, curDes = null;
     document.querySelectorAll('[data-at-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-at-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
@@ -318,6 +321,9 @@
     el('at-reset').addEventListener('click', () => { pos = 0; });
 
     function draw(now) {
+      if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
+        last = now; requestAnimationFrame(draw); return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const modo = el('at-modo').value, m1 = +el('at-m1').value, p2 = +el('at-p2').value, g = 10;
       el('at-m1-val').textContent = `${m1} kg`; el('at-p2-val').textContent = fmt(p2, 1);
@@ -372,7 +378,7 @@
 
   function initLabHooke() {
     const cv = el('cv-hooke'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
     let osc = 0, t = 0, last = performance.now(), pts = 0, curDes = null;
     document.querySelectorAll('[data-hk-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-hk-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
@@ -405,6 +411,9 @@
     el('hk-reset').addEventListener('click', () => { osc = 1; t = 0; });
 
     function draw(now) {
+      if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
+        last = now; requestAnimationFrame(draw); return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const k = +el('hk-k').value, m = +el('hk-m').value, g = +el('hk-g').value;
       const P = m * g, dx = P / k;

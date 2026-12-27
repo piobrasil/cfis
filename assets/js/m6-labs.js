@@ -189,6 +189,7 @@
 
   function redraw() { if (activeLab === 'vetores') drawVet(); else if (activeLab === 'canhao') drawCan(); else drawObs(); }
   function tick(ts) {
+    if (document.hidden) { lastTs = ts; rafId = requestAnimationFrame(tick); return; }
     if (lastTs === null) lastTs = ts; var dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
     if (activeLab === 'canhao' && state.can.running) {
       state.can.t += dt; var tTot = (2 * state.can.v0 * Math.sin(rad(state.can.ang))) / 10;

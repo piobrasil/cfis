@@ -67,6 +67,10 @@
             }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Determine a dimensão $[M]^a[L]^b[T]^c$ da <strong>energia cinética</strong> $E_c = \\frac{1}{2}mv^2$.',
+          solucao: 'O fator $\\frac{1}{2}$ é adimensional. $[E_c] = [M]\\cdot([L][T]^{-1})^2 = \\mathbf{[M][L]^2[T]^{-2}}$ (mesma dimensão de trabalho e joule!).'
+        },
         simbolos: [
           { simbolo: '$[M]$', nome: 'Dimensão de Massa', detalhe: 'SI: $\\mathrm{kg}$' },
           { simbolo: '$[L]$', nome: 'Dimensão de Comprimento', detalhe: 'SI: $\\mathrm{m}$' },
@@ -140,6 +144,10 @@
               explicacao: 'O número $2$ some; $L \\cdot L = L^2$. Deu exatamente $L^2 T^{-2}$!'
             }
           ]
+        },
+        exemploResolvido: {
+          enunciado: 'Verifique se a equação $s = s_0 + v t + \\frac{1}{2} a t^2$ é dimensionalmente homogênea.',
+          solucao: '$[s] = [L]$; $[s_0] = [L]$; $[vt] = [L][T]^{-1}[T] = [L]$; $[at^2] = [L][T]^{-2}[T]^2 = [L]$. Como todos os termos valem $[L]$, a equação é <strong>homogênea</strong>.'
         },
         simbolos: [
           { simbolo: '$[A]=[B]=[C]$', nome: 'Homogeneidade', detalhe: 'Em $A + B = C$' },
@@ -222,6 +230,10 @@
             }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Sabendo que $P = F/A$, encontre a dimensão de pressão em função de $[M]$, $[L]$ e $[T]$.',
+          solucao: '$[F] = [M][L][T]^{-2}$ e $[A] = [L]^2 \\implies [P] = \\dfrac{[M][L][T]^{-2}}{[L]^2} = \\mathbf{[M][L]^{-1}[T]^{-2}}$.'
+        },
         simbolos: [
           { simbolo: '$\\mathrm{N}$', nome: 'Newton (força)', detalhe: '$\\mathrm{kg\\cdot m/s^2}$' },
           { simbolo: '$\\mathrm{J}$', nome: 'Joule (energia)', detalhe: '$\\mathrm{kg\\cdot m^2/s^2}$' },
@@ -301,6 +313,10 @@
               explicacao: 'Para determinar o valor exato $k = 2\\pi$, basta medir um único pêndulo no laboratório!'
             }
           ]
+        },
+        exemploResolvido: {
+          enunciado: 'Se o comprimento $L$ de um pêndulo simples quadruplicar ($L\\\' = 4L$), o que ocorre com o período $T = 2\\pi\\sqrt{L/g}$?',
+          solucao: '$T\\\' = 2\\pi\\sqrt{4L/g} = 2\\cdot 2\\pi\\sqrt{L/g} = \\mathbf{2T}$: o período dobra (e independe da massa!).'
         },
         simbolos: [
           { simbolo: '$T$', nome: 'Período de 1 oscilação', detalhe: 'Unidade SI: $\\mathrm{s}$' },

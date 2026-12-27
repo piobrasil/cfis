@@ -140,7 +140,7 @@
 
   function initLabDisco() {
     const cv = el('cv-disco'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
     let playing = true, theta = 0, last = performance.now(), pts = 0, curDes = null;
     document.querySelectorAll('[data-dk-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-dk-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
@@ -175,6 +175,9 @@
     el('dk-reset').addEventListener('click', () => { theta = 0; });
 
     function draw(now) {
+      if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
+        last = now; requestAnimationFrame(draw); return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const f = +el('dk-f').value, rA = +el('dk-ra').value, rB = +el('dk-rb').value;
       const w = 2 * Math.PI * f, T = 1 / f, vA = w * rA, vB = w * rB, acpB = w * w * rB;
@@ -243,7 +246,7 @@
 
   function initLabPolias() {
     const cv = el('cv-polias'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
     let angA = 0, angB = 0, last = performance.now(), pts = 0, curDes = null;
     document.querySelectorAll('[data-pl-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-pl-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
@@ -291,6 +294,9 @@
     }
 
     function draw(now) {
+      if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
+        last = now; requestAnimationFrame(draw); return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const tipo = el('pl-tipo').value, rA = +el('pl-ra').value, rB = +el('pl-rb').value, fA = +el('pl-fa').value;
       const fB = tipo === 'coaxial' ? fA : fA * (rA / rB);
@@ -355,7 +361,7 @@
 
   function initLabPneu() {
     const cv = el('cv-pneu'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
     let playing = true, ang = 0, road = 0, last = performance.now(), pts = 0, curDes = null;
     document.querySelectorAll('[data-pn-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-pn-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
@@ -390,6 +396,9 @@
     el('pn-reset').addEventListener('click', () => { ang = 0; road = 0; });
 
     function draw(now) {
+      if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
+        last = now; requestAnimationFrame(draw); return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const vi = +el('pn-vi').value, d0 = +el('pn-d0').value, d1 = +el('pn-d1').value;
       const vr = vi * (d1 / d0), err = ((d1 - d0) / d0) * 100, vms = vr / 3.6;

@@ -53,6 +53,10 @@
             { titulo: 'Se $L_{\\text{obj}}$ é comparável a $D$', eq: '$$\\text{Ex.: trem de } 100\\,\\mathrm{m} \\text{ atravessando túnel de } 300\\,\\mathrm{m}$$', explicacao: 'Modelamos como corpo extenso — o comprimento do trem soma ao do túnel!' }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Um passageiro caminha a $1\\,\\mathrm{m/s}$ para a frente dentro de um trem que anda a $20\\,\\mathrm{m/s}$ em relação à estação. Qual sua velocidade em relação (a) ao trem e (b) à estação?',
+          solucao: '(a) No referencial do trem: $\\mathbf{1\\,\\mathrm{m/s}}$. (b) No referencial da estação: $20 + 1 = \\mathbf{21\\,\\mathrm{m/s}}$.'
+        },
         simbolos: [
           { simbolo: '$s$', nome: 'Posição no eixo', detalhe: 'Unidade SI: $\\mathrm{m}$' },
           { simbolo: '$0$', nome: 'Origem do referencial', detalhe: 'Ponto escolhido livremente' }
@@ -102,6 +106,10 @@
             { titulo: 'Distância total (soma dos módulos)', eq: '$$d = |50 - 10| + |30 - 50| = 40 + 20 = 60\\,\\mathrm{m}$$', explicacao: 'Cada trecho entra sempre positivo.' }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Um carro vai do km $20$ ao km $80$ e depois volta até o km $50$. Calcule o deslocamento $\\Delta s$ e a distância percorrida $d$.',
+          solucao: '$\\Delta s = s_f - s_i = 50 - 20 = \\mathbf{+30\\,\\mathrm{km}}$. Já $d = |80-20| + |50-80| = 60 + 30 = \\mathbf{90\\,\\mathrm{km}}$.'
+        },
         simbolos: [
           { simbolo: '$\\Delta s$', nome: 'Deslocamento escalar', detalhe: 'Pode ser $+$, $-$ ou $0$' },
           { simbolo: '$d$', nome: 'Distância percorrida', detalhe: 'Sempre $d \\ge 0$' }
@@ -147,6 +155,10 @@
             { titulo: 'Escreva o tempo de cada trecho', eq: '$$t_1 = \\frac{d}{v_1}, \\qquad t_2 = \\frac{d}{v_2}$$', explicacao: 'Da definição $v = d/t$, isolamos $t = d/v$.' },
             { titulo: 'Aplique $v_m = d_{\\text{total}} / t_{\\text{total}}$', eq: '$$v_m = \\frac{2d}{\\frac{d}{v_1} + \\frac{d}{v_2}} = \\frac{2}{\\frac{v_1+v_2}{v_1 v_2}} = \\frac{2 v_1 v_2}{v_1 + v_2}$$', explicacao: 'A distância $d$ corta! O resultado independe do tamanho do trecho.' }
           ]
+        },
+        exemploResolvido: {
+          enunciado: 'Um veículo percorre a primeira metade de um trajeto a $40\\,\\mathrm{km/h}$ e a segunda metade a $60\\,\\mathrm{km/h}$. Qual a velocidade média total?',
+          solucao: 'Como as <strong>distâncias</strong> são iguais, usamos a média harmônica: $v_m = \\dfrac{2 \\cdot 40 \\cdot 60}{40 + 60} = \\dfrac{4\\,800}{100} = \\mathbf{48\\,\\mathrm{km/h}}$ (e não $50\\,\\mathrm{km/h}$!).'
         },
         simbolos: [
           { simbolo: '$v_m$', nome: 'Velocidade média', detalhe: 'Sempre $\\Delta s / \\Delta t$' },
@@ -204,6 +216,10 @@
             { titulo: 'Divida pela velocidade', eq: '$$\\Delta t = \\frac{L_{\\text{trem}} + L_{\\text{túnel}}}{v}$$', explicacao: 'Para passar por um <em>poste</em> (largura $\\approx 0$), basta fazer $L_{\\text{túnel}} = 0$.' }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Um trem de $180\\,\\mathrm{m}$ a $72\\,\\mathrm{km/h}$ ($20\\,\\mathrm{m/s}$) atravessa um túnel de $320\\,\\mathrm{m}$. Quanto tempo leva para cruzar totalmente?',
+          solucao: '$\\Delta s_{\\text{total}} = 180 + 320 = 500\\,\\mathrm{m} \\implies \\Delta t = \\dfrac{500}{20} = \\mathbf{25\\,\\mathrm{s}}$.'
+        },
         simbolos: [
           { simbolo: '$L_{\\text{trem}}$', nome: 'Comprimento do móvel', detalhe: 'Unidade SI: $\\mathrm{m}$' },
           { simbolo: '$L_{\\text{túnel}}$', nome: 'Comprimento do obstáculo', detalhe: 'Unidade SI: $\\mathrm{m}$' }
@@ -257,6 +273,10 @@
             { titulo: 'Isole $t_e$', eq: '$$t_e = \\frac{s_{0B} - s_{0A}}{v_A - v_B} = \\frac{\\text{distância inicial}}{\\text{velocidade relativa}}$$', explicacao: 'Se $t_e < 0$, o encontro ocorreu antes de $t=0$ (não ocorrerá no futuro).' }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Dois carros seguem $s_A(t) = 20 + 10t$ e $s_B(t) = 140 - 20t$ (SI). Quando e onde se encontram?',
+          solucao: '$20 + 10t = 140 - 20t \\implies 30t = 120 \\implies t = \\mathbf{4\\,\\mathrm{s}}$. Posição: $s(4) = 20 + 40 = \\mathbf{60\\,\\mathrm{m}}$.'
+        },
         simbolos: [
           { simbolo: '$s_0$', nome: 'Posição inicial', detalhe: 'Em $t=0$' },
           { simbolo: '$v_A - v_B$', nome: 'Velocidade relativa', detalhe: 'Se sentidos opostos, os módulos se somam!' }
@@ -308,6 +328,10 @@
           passos: [
             { titulo: 'Leia os valores numéricos de dois pontos', eq: '$$v = \\frac{s_2 - s_1}{t_2 - t_1}$$', explicacao: 'A expressão $\\tan\\theta$ só vale em sentido numérico ($\\Delta s/\\Delta t$); usar transferidor falha se as escalas forem distintas.' }
           ]
+        },
+        exemploResolvido: {
+          enunciado: 'Em um gráfico $v \\times t$, um móvel mantém $v = 12\\,\\mathrm{m/s}$ de $t = 2\\,\\mathrm{s}$ a $t = 7\\,\\mathrm{s}$. Qual seu deslocamento?',
+          solucao: 'A área do retângulo sob a reta vale $\\Delta s = b \\cdot h = (7 - 2) \\times 12 = \\mathbf{60\\,\\mathrm{m}}$.'
         },
         simbolos: [
           { simbolo: '$\\text{Inclin.}(s\\times t)$', nome: 'Velocidade', detalhe: 'Reta horizontal ($v=0$): parado' },

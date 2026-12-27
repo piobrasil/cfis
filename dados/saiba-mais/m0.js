@@ -71,6 +71,10 @@
             }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Ao medir uma peça metálica, um estudante anota apenas “$12{,}4$”. O que falta para que seja uma grandeza física completa?',
+          solucao: 'Falta a <strong>unidade</strong> (ex.: $\\mathrm{mm}$ ou $\\mathrm{cm}$) e, em laboratório, a <strong>incerteza</strong> do instrumento (ex.: $12{,}40 \\pm 0{,}05\\,\\mathrm{mm}$). Sem unidade não há como distinguir $12{,}4\\,\\mathrm{mm}$ de $12{,}4\\,\\mathrm{cm}$!'
+        },
         simbolos: [
           { simbolo: '$G$', nome: 'Grandeza física', detalhe: 'Propriedade que pode ser medida' },
           { simbolo: '$\\{\\text{valor}\\}$', nome: 'Medida numérica', detalhe: 'Escalar real (ex.: $12{,}4$)' },
@@ -144,6 +148,10 @@
             }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Converta uma densidade de $\\rho = 2{,}7\\,\\mathrm{g/cm^3}$ (alumínio) para o SI ($\\mathrm{kg/m^3}$).',
+          solucao: 'Como $1\\,\\mathrm{g/cm^3} = 1\\,000\\,\\mathrm{kg/m^3}$, temos $\\rho = 2{,}7 \\times 10^3 = \\mathbf{2\\,700\\,\\mathrm{kg/m^3}}$.'
+        },
         simbolos: [
           { simbolo: '$\\mathrm{m, kg, s}$', nome: 'Base da Mecânica', detalhe: 'Comprimento, massa e tempo' },
           { simbolo: '$\\mathrm{A, K}$', nome: 'Elétrica e Térmica', detalhe: 'Corrente elétrica e temperatura' },
@@ -213,6 +221,10 @@
               explicacao: 'Em escala logarítmica, $48\\,000$ está mais perto de $100\\,000$ ($10^5$) do que de $10\\,000$ ($10^4$).'
             }
           ]
+        },
+        exemploResolvido: {
+          enunciado: 'Escreva $0{,}00048\\,\\mathrm{m}$ e $6\\,370\\,000\\,\\mathrm{m}$ em notação científica e indique a ordem de grandeza de cada um.',
+          solucao: '$0{,}00048 = 4{,}8 \\times 10^{-4}\\,\\mathrm{m}$ (como $4{,}8 \\ge 3{,}16$, OG $= \\mathbf{10^{-3}\\,\\mathrm{m}}$); $6\\,370\\,000 = 6{,}37 \\times 10^{6}\\,\\mathrm{m}$ (OG $= \\mathbf{10^{7}\\,\\mathrm{m}}$).'
         },
         simbolos: [
           { simbolo: '$a$', nome: 'Mantissa / coeficiente', detalhe: 'Sempre entre $1$ e $9{,}999\\dots$' },
@@ -290,6 +302,10 @@
               explicacao: 'Cabem $10 \\times 10 \\times 10 = 1000$ caixas de $1$ litro dentro de um cubo de $1\\,\\mathrm{m}$ de lado.'
             }
           ]
+        },
+        exemploResolvido: {
+          enunciado: 'Um reservatório de $2{,}5\\,\\mathrm{m^3}$ abastece garrafas de $500\\,\\mathrm{mL}$. Quantas garrafas podem ser enchidas?',
+          solucao: '$2{,}5\\,\\mathrm{m^3} = 2\\,500\\,\\mathrm{L} = 2\\,500\\,000\\,\\mathrm{mL}$. Dividindo por $500\\,\\mathrm{mL}$: $N = \\mathbf{5\\,000\\text{ garrafas}}$.'
         },
         simbolos: [
           { simbolo: '$1\\,\\mathrm{m^2}$', nome: 'Metro quadrado', detalhe: '$10^4\\,\\mathrm{cm^2} = 10^6\\,\\mathrm{mm^2}$' },
@@ -373,6 +389,10 @@
               explicacao: 'A última casa decimal da média $\\bar{x}$ deve coincidir com a casa decimal da incerteza $\\sigma_{\\bar{x}}$!'
             }
           ]
+        },
+        exemploResolvido: {
+          enunciado: 'Em 4 medições de um tempo obteve-se $\\bar{t} = 2{,}40\\,\\mathrm{s}$ e desvio padrão amostral $s = 0{,}08\\,\\mathrm{s}$. Qual a incerteza da média?',
+          solucao: '$\\sigma_{\\bar{t}} = \\dfrac{s}{\\sqrt{n}} = \\dfrac{0{,}08}{\\sqrt{4}} = \\mathbf{0{,}04\\,\\mathrm{s}}$. Resultado: $t = \\mathbf{(2{,}40 \\pm 0{,}04)\\,\\mathrm{s}}$.'
         },
         simbolos: [
           { simbolo: '$\\bar{x}$', nome: 'Média amostral', detalhe: 'Melhor estimativa central' },

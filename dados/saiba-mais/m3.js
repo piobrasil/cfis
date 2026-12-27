@@ -104,6 +104,10 @@
             }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Um carro acelera de $36\\,\\mathrm{km/h}$ para $108\\,\\mathrm{km/h}$ em $5{,}0\\,\\mathrm{s}$. Calcule sua aceleração média no SI.',
+          solucao: 'Convertendo: $v_0 = 10\\,\\mathrm{m/s}$ e $v = 30\\,\\mathrm{m/s}$. Logo $a = \\dfrac{30 - 10}{5{,}0} = \\mathbf{4{,}0\\,\\mathrm{m/s}^2}$.'
+        },
         simbolos: [
           { simbolo: '$v(t)$', nome: 'Velocidade no instante t', detalhe: 'Unidade SI: $\\mathrm{m/s}$' },
           { simbolo: '$v_0$', nome: 'Velocidade inicial (t = 0)', detalhe: 'Unidade SI: $\\mathrm{m/s}$' },
@@ -225,6 +229,10 @@
             }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Um móvel obedece a $v(t) = -12 + 3t$ (SI). Em que instante ele inverte o sentido e para $t = 2\\,\\mathrm{s}$ o movimento é acelerado ou retardado?',
+          solucao: 'Inverte o sentido quando $v = 0 \\implies -12 + 3t = 0 \\implies t = \\mathbf{4\\,\\mathrm{s}}$. Em $t = 2\\,\\mathrm{s}$, $v = -6 < 0$ e $a = +3 > 0$ (sinais opostos): <strong>retardado</strong>!'
+        },
         simbolos: [
           { simbolo: '$v \\cdot a > 0$', nome: 'Acelerado', detalhe: 'Mesmo sinal: rapidez $|v|$ cresce' },
           { simbolo: '$v \\cdot a < 0$', nome: 'Retardado', detalhe: 'Sinais opostos: rapidez $|v|$ diminui' },
@@ -336,6 +344,10 @@
             }
           ]
         },
+        exemploResolvido: {
+          enunciado: 'Partindo do repouso com $a = 2\\,\\mathrm{m/s}^2$, que distância o corpo percorre nos primeiros $4\\,\\mathrm{s}$?',
+          solucao: '$s - s_0 = \\frac{1}{2}at^2 = \\frac{1}{2}(2)(4^2) = \\mathbf{16\\,\\mathrm{m}}$. Pelos números de Galileu: $1 + 3 + 5 + 7 = 16\\,\\mathrm{m}$!'
+        },
         simbolos: [
           { simbolo: '$s(t)$', nome: 'Posição no instante t', detalhe: 'Unidade SI: $\\mathrm{m}$' },
           { simbolo: '$s_0$', nome: 'Posição inicial (t = 0)', detalhe: 'Unidade SI: $\\mathrm{m}$' },
@@ -424,6 +436,10 @@
               explicacao: 'Pronto! Uma relação direta entre velocidades, aceleração e deslocamento — totalmente livre do tempo $t$.'
             }
           ]
+        },
+        exemploResolvido: {
+          enunciado: 'Um veículo a $20\\,\\mathrm{m/s}$ freia com desaceleração de $a = -4\\,\\mathrm{m/s}^2$. Qual a distância de frenagem até parar?',
+          solucao: 'Por Torricelli: $0^2 = 20^2 + 2(-4)\\Delta s \\implies 8\\Delta s = 400 \\implies \\Delta s = \\mathbf{50\\,\\mathrm{m}}$.'
         },
         simbolos: [
           { simbolo: '$v^2$', nome: 'Quadrado da vel. final', detalhe: 'Unidade SI: $\\mathrm{m^2/s^2}$' },
@@ -537,6 +553,10 @@
               explicacao: 'O $\\Delta t$ em cima e em baixo se cancelam, sobrando a média aritmética simples entre $v_0$ e $v_f$.'
             }
           ]
+        },
+        exemploResolvido: {
+          enunciado: 'No gráfico $v \\times t$, a velocidade sobe linearmente de $4\\,\\mathrm{m/s}$ ($t=0$) para $12\\,\\mathrm{m/s}$ ($t=4\\,\\mathrm{s}$). Ache $a$ e $\\Delta s$.',
+          solucao: 'Inclinação: $a = \\dfrac{12-4}{4} = \\mathbf{2{,}0\\,\\mathrm{m/s}^2}$. Área do trapézio: $\\Delta s = \\dfrac{(4+12)\\cdot 4}{2} = \\mathbf{32\\,\\mathrm{m}}$.'
         },
         simbolos: [
           { simbolo: 'Inclinação($s\\times t$)', nome: 'Velocidade $v$', detalhe: 'Taxa de variação da posição' },

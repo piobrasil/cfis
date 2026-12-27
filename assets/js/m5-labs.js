@@ -215,6 +215,7 @@
 
   function redraw() { if (activeLab === 'queda') drawQ(); else if (activeLab === 'horiz') drawHz(); else drawReg(); }
   function tick(ts) {
+    if (document.hidden) { lastTs = ts; rafId = requestAnimationFrame(tick); return; }
     if (lastTs === null) lastTs = ts;
     var dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
     var any = false;
