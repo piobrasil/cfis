@@ -100,14 +100,14 @@
 
     var topbarRight = document.querySelector('.topbar-right');
     if (topbarRight && !topbarRight.querySelector('[data-abrir-busca-global]') && document.body.getAttribute('data-pagina') !== 'votar.html') {
-      var icoBusca = '<svg class="topbar-link-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>';
+      var icoBusca = '<svg class="topbar-link-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>';
       var btnBusca = document.createElement('button');
       btnBusca.type = 'button';
       btnBusca.className = 'topbar-link topbar-btn-busca';
       btnBusca.setAttribute('data-abrir-busca-global', '');
       btnBusca.setAttribute('title', 'Busca Rápida (Ctrl+K)');
       btnBusca.setAttribute('aria-label', 'Buscar módulos, tópicos e equações');
-      btnBusca.innerHTML = icoBusca + '<span class="topbar-link-lbl">Buscar</span><kbd class="busca-kbd">⌘K</kbd>';
+      btnBusca.innerHTML = icoBusca;
       btnBusca.addEventListener('click', function (ev) {
         ev.preventDefault();
         abrirBuscaGlobal();

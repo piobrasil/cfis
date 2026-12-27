@@ -4892,6 +4892,9 @@ body.modo-projetor .btn-saiba-mais,
 
 .topbar-btn-busca {
   cursor: pointer;
+  padding: 0.42rem 0.56rem;
+  min-width: 34px;
+  justify-content: center;
 }
 
 @media (max-width: 1040px) {
