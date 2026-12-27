@@ -39,12 +39,14 @@
     function upd1() {
       const s = mcuData[p1], th = s.ang * Math.PI / 180, cx = 126, cy = 82, R = 50;
       const px = cx + R * Math.cos(th), py = cy - R * Math.sin(th);
-      const vx = px - 40 * Math.sin(th), vy = py - 40 * Math.cos(th);
+      const ux = -Math.sin(th), uy = -Math.cos(th);
+      const vx = px + 36 * ux, vy = py + 36 * uy;
+      const tipX = px + 44 * ux, tipY = py + 44 * uy;
       el('m9-mcu-r').setAttribute('x2', px); el('m9-mcu-r').setAttribute('y2', py);
       el('m9-mcu-p').setAttribute('cx', px); el('m9-mcu-p').setAttribute('cy', py);
       el('m9-mcu-v').setAttribute('x1', px); el('m9-mcu-v').setAttribute('y1', py);
       el('m9-mcu-v').setAttribute('x2', vx); el('m9-mcu-v').setAttribute('y2', vy);
-      el('m9-mcu-vh').setAttribute('cx', vx); el('m9-mcu-vh').setAttribute('cy', vy);
+      el('m9-mcu-vh').setAttribute('points', `${tipX},${tipY} ${tipX - ux * 10 - uy * 5},${tipY - uy * 10 + ux * 5} ${tipX - ux * 10 + uy * 5},${tipY - uy * 10 - ux * 5}`);
       el('m9-mcu-arc').setAttribute('d', s.arc);
       el('m9-mcu-ang').textContent = s.lbl;
       el('ind-m9-mcu').textContent = s.txt;

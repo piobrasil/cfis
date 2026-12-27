@@ -1918,7 +1918,9 @@
       }
 
       // Vetor viés (centro -> média)
-      if (vies > 4) {
+      if (vies > 6 && window.CFIS && window.CFIS.desenharSeta) {
+        window.CFIS.desenharSeta(ctx, cx, cy, cx + mx, cy + my, { cor: '#B91C1C', largura: 2.4, cabeca: 9, minLen: 6 });
+      } else if (vies > 4) {
         ctx.strokeStyle = '#B91C1C'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + mx, cy + my); ctx.stroke();
       }

@@ -18,6 +18,7 @@
   function byId(id) { return document.getElementById(id); }
   function fmt(n, c) { return window.CFIS ? window.CFIS.fmtBr(n, c) : String(Number(n).toFixed(c || 2)); }
   function wm(ctx, w, h) { if (window.CFIS && window.CFIS.desenharMarcaDagua) window.CFIS.desenharMarcaDagua(ctx, w, h); }
+  function drawArrow(ctx, x1, y1, x2, y2, opts) { if (window.CFIS && window.CFIS.desenharSeta) window.CFIS.desenharSeta(ctx, x1, y1, x2, y2, opts); }
   function setupCanvas(id, lw, lh) {
     var c = byId(id); if (!c) return null;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -56,10 +57,9 @@
     var ex = ox + vx * scPx, ey = oy - vy * scPx;
     ctx.setLineDash([5, 4]); ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(ex, oy); ctx.lineTo(ex, ey); ctx.lineTo(ox, ey); ctx.stroke(); ctx.setLineDash([]);
-    ctx.strokeStyle = '#00526B'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, oy); ctx.stroke();
-    ctx.strokeStyle = '#B91C1C'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, ey); ctx.stroke();
-    ctx.strokeStyle = '#D97706'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
-    ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill();
+    drawArrow(ctx, ox, oy, ex, oy, { cor: '#00526B', largura: 3.6, cabeca: 11, minLen: 8, rotulo: 'v₀ₓ', offX: -8, offY: 16 });
+    drawArrow(ctx, ox, oy, ox, ey, { cor: '#B91C1C', largura: 3.6, cabeca: 11, minLen: 8, rotulo: 'v₀ᵧ', offX: -20, offY: 4 });
+    drawArrow(ctx, ox, oy, ex, ey, { cor: '#D97706', largura: 3.8, cabeca: 12, minLen: 8, rotulo: 'v₀', offX: 14, offY: -10 });
     // Arco do ângulo
     ctx.strokeStyle = '#00526B'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(ox, oy, 42, -rad(s.ang), 0); ctx.stroke();
     ctx.fillStyle = '#00526B'; ctx.font = '800 12px ui-monospace, monospace'; ctx.fillText(s.ang + '°', ox + 48, oy - 12);
@@ -124,8 +124,25 @@
       ctx.fillStyle = '#92400E'; ctx.font = '800 14px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('Trajetória oculta — calcule A = v₀²·sin(2θ) / g', gx + gw / 2, gy + gh / 2);
     }
-    ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(mX(xCur), mY(yCur), 7.5, 0, Math.PI * 2); ctx.fill();
+    var bx = mX(xCur), by = mY(yCur);
+    var vyCur = vy0 - g * tCur;
+    var scV = 1.7;
+    var vxLen = Math.min(72, vx * scV);
+    var vyLen = Math.max(-68, Math.min(68, -vyCur * scV));
+    if (Math.abs(vyCur) > 0.5 && Math.abs(vyLen) >= 12) {
+      ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(bx + vxLen, by); ctx.lineTo(bx + vxLen, by + vyLen); ctx.lineTo(bx, by + vyLen); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(bx, by, 7.5, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
+    // Vetores vₓ, vᵧ e resultante v
+    var corVy = vyCur >= 0 ? '#15803D' : '#B91C1C';
+    drawArrow(ctx, bx, by, bx + vxLen, by, { cor: '#00526B', largura: 2.8, cabeca: 9.5, rotulo: Math.abs(vyLen) < 12 ? 'v = v₀ₓ' : 'vₓ', offX: 12, offY: vyCur >= 0 ? 13 : -12 });
+    if (Math.abs(vyCur) > 0.5 && Math.abs(vyLen) >= 12) {
+      drawArrow(ctx, bx, by, bx, by + vyLen, { cor: corVy, largura: 2.8, cabeca: 9.5, rotulo: 'vᵧ', offX: -14, offY: vyLen < 0 ? 4 : -4 });
+      drawArrow(ctx, bx, by, bx + vxLen, by + vyLen, { cor: '#D97706', largura: 3, cabeca: 10, rotulo: 'v', offX: 12, offY: vyLen < 0 ? -8 : 10 });
+    }
 
     byId('val-can-v0').textContent = s.v0 + ' m/s'; byId('val-can-ang').textContent = s.ang + '°';
     byId('tel-can-a').textContent = isDes ? '??? m' : (fmt(A, 1) + ' m');
@@ -232,6 +249,7 @@
         byId('m6-tr-b').setAttribute('cx', String(d.x)); byId('m6-tr-b').setAttribute('cy', String(d.y));
         byId('m6-tr-vx').setAttribute('x1', String(d.x)); byId('m6-tr-vx').setAttribute('y1', String(d.y)); byId('m6-tr-vx').setAttribute('x2', String(d.x + 38)); byId('m6-tr-vx').setAttribute('y2', String(d.y));
         byId('m6-tr-vy').setAttribute('x1', String(d.x)); byId('m6-tr-vy').setAttribute('y1', String(d.y)); byId('m6-tr-vy').setAttribute('x2', String(d.x)); byId('m6-tr-vy').setAttribute('y2', String(d.y + d.vy)); byId('m6-tr-vy').setAttribute('stroke', d.c);
+        byId('m6-tr-vy').setAttribute('marker-end', d.vy < 0 ? 'url(#m6-tr-arr-green)' : (d.vy > 0 ? 'url(#m6-tr-arr-red)' : 'none'));
         byId('m6-tr-lbl').textContent = d.t; byId('m6-tr-lbl').setAttribute('fill', d.c);
         byId('ltx-m6-traj').innerHTML = d.ltx; byId('ind-m6-traj').textContent = d.i; rM(byId('ltx-m6-traj'));
       },

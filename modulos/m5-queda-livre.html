@@ -161,6 +161,10 @@
             </div>
             <figure class="conceito-ilustra animavel" data-anim="m5-horiz" title="Clique para percorrer a parábola e decompor vₓ e vᵧ">
               <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Trajetória parabólica no lançamento horizontal">
+                <defs>
+                  <marker id="m5-arr-pri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1.5 L9,5 L0,8.5 Z" fill="#00526B"/></marker>
+                  <marker id="m5-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1.5 L9,5 L0,8.5 Z" fill="#B91C1C"/></marker>
+                </defs>
                 <line x1="36" y1="138" x2="332" y2="138" stroke="#334155" stroke-width="2"/>
                 <polygon points="338,138 328,133 328,143" fill="#334155"/>
                 <line x1="48" y1="138" x2="48" y2="20" stroke="#334155" stroke-width="2"/>
@@ -171,8 +175,8 @@
                 <path d="M48 44 Q180 44 312 138" fill="none" stroke="#D97706" stroke-width="2.6" stroke-dasharray="5,3"/>
                 <rect x="26" y="44" width="22" height="94" fill="#CBD5E1" stroke="#64748B" stroke-width="1.4"/>
                 <circle id="m5-hz-b" cx="48" cy="44" r="6" fill="#00526B" stroke="#FFFFFF" stroke-width="1.5"/>
-                <line id="m5-hz-vx" x1="48" y1="44" x2="88" y2="44" stroke="#00526B" stroke-width="2.8"/>
-                <line id="m5-hz-vy" x1="48" y1="44" x2="48" y2="44" stroke="#B91C1C" stroke-width="2.8"/>
+                <line id="m5-hz-vx" x1="48" y1="44" x2="88" y2="44" stroke="#00526B" stroke-width="2.8" marker-end="url(#m5-arr-pri)"/>
+                <line id="m5-hz-vy" x1="48" y1="44" x2="48" y2="44" stroke="#B91C1C" stroke-width="2.8" marker-end="none"/>
                 <text id="m5-hz-lbl" x="180" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#00526B">Saída: vₓ = v₀, vᵧ = 0</text>
               </svg>
               <div class="ilustra-latex-badge" id="ltx-m5-horiz">$t=0$: $v_x = v_0$, $v_y = 0$</div>

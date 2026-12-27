@@ -110,6 +110,58 @@
   }
 
   /* =======================================================================
+     HELPER COMPARTILHADO PARA DESENHO DE VETORES (SETA COM PONTA NÍTIDA)
+     opts: { cor, largura, cabeca, larguraCabeca, minLen, rotulo, offX, offY, font, halo, corHalo, corRotulo, textAlign, textBaseline }
+     ======================================================================= */
+  function desenharSeta(ctx, x1, y1, x2, y2, opts) {
+    if (!ctx) return;
+    var o = opts || {};
+    var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    var minLen = o.minLen != null ? o.minLen : 4;
+    if (len < minLen) return;
+    var cor = o.cor || '#00526B';
+    var lw = o.largura || 2.8;
+    var head = o.cabeca != null ? o.cabeca : Math.min(len * 0.55, Math.max(8, lw * 3.2));
+    var halfW = o.larguraCabeca != null ? (o.larguraCabeca / 2) : (head * 0.5);
+    var ux = dx / len, uy = dy / len;
+    var bx = x2 - ux * (head * 0.85), by = y2 - uy * (head * 0.85);
+
+    ctx.save();
+    ctx.strokeStyle = cor;
+    ctx.fillStyle = cor;
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'butt';
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(bx, by);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - ux * head - uy * halfW, y2 - uy * head + ux * halfW);
+    ctx.lineTo(x2 - ux * head + uy * halfW, y2 - uy * head - ux * halfW);
+    ctx.closePath();
+    ctx.fill();
+
+    if (o.rotulo) {
+      ctx.font = o.font || '800 12px ui-monospace, SFMono-Regular, monospace';
+      ctx.textAlign = o.textAlign || 'center';
+      ctx.textBaseline = o.textBaseline || 'middle';
+      var lx = x2 + (o.offX != null ? o.offX : ux * 12);
+      var ly = y2 + (o.offY != null ? o.offY : uy * 12);
+      if (o.halo !== false) {
+        ctx.lineWidth = 3.2;
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = o.corHalo || 'rgba(255, 255, 255, 0.88)';
+        ctx.strokeText(o.rotulo, lx, ly);
+      }
+      ctx.fillStyle = o.corRotulo || cor;
+      ctx.fillText(o.rotulo, lx, ly);
+    }
+    ctx.restore();
+  }
+
+  /* =======================================================================
      LOGOTIPO CFIS EM SVG PURO (ARCO PARABÓLICO AFUNILADO ABAIXO DAS LETRAS)
      ======================================================================= */
   function gerarLogoSVG(altura) {
@@ -2540,6 +2592,7 @@
     mostrarAviso: mostrarAviso,
     copiarTexto: copiarTexto,
     desenharMarcaDagua: desenharMarcaDagua,
+    desenharSeta: desenharSeta,
     gerarLogoSVG: gerarLogoSVG,
     renderizarMath: renderizarMath,
     iniciarSlidesConceito: iniciarSlidesConceito,
