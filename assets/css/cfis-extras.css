@@ -801,6 +801,25 @@
   color: var(--text-main);
 }
 
+/* Destaque azul cobalto (mesmo tom de "Abrir no Laboratório de Dados") */
+#btn-simq-ver-oficial,
+#btn-simq-ver-oficial-direto,
+:root[data-theme="dark"] #btn-simq-ver-oficial,
+:root[data-theme="dark"] #btn-simq-ver-oficial-direto {
+  background: #3B76F6;
+  border-color: #3B76F6;
+  color: #FFFFFF;
+}
+
+#btn-simq-ver-oficial:hover:not(:disabled),
+#btn-simq-ver-oficial-direto:hover:not(:disabled),
+:root[data-theme="dark"] #btn-simq-ver-oficial:hover:not(:disabled),
+:root[data-theme="dark"] #btn-simq-ver-oficial-direto:hover:not(:disabled) {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+
 .simq-check-badge {
   display: inline-flex;
   align-items: center;
