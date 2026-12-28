@@ -1,7 +1,7 @@
 /* =========================================================================
    CFIS — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cfis-offline-v2026-12-28e';
+const CACHE_NAME = 'cfis-offline-v2026-12-28h';
 
 const PRECACHE_URLS = [
   "./",
@@ -23,6 +23,8 @@ const PRECACHE_URLS = [
   "./assets/img/apple-touch-icon.png",
   "./assets/css/cfis.css",
   "./assets/css/cfis-extras.css",
+  "./assets/css/cfis-pitch.css",
+  "./assets/css/cfis-lightbox-guru.css",
   "./assets/css/saiba-mais.css",
   "./assets/vendor/katex/katex.min.css",
   "./assets/vendor/katex/katex.min.js",
@@ -40,6 +42,7 @@ const PRECACHE_URLS = [
   "./assets/js/cfis-bancada-atividades.js",
   "./assets/js/cfis-classroom.js",
   "./assets/js/cfis-core.js",
+  "./assets/js/cfis-lightbox.js",
   "./assets/js/cfis-eleicao.js",
   "./assets/js/cfis-formulas.js",
   "./assets/js/cfis-guru.js",

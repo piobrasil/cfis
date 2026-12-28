@@ -571,7 +571,8 @@
     else drawReb();
   }
   function tick(ts) {
-    if (document.hidden) { lastTs = ts; rafId = requestAnimationFrame(tick); return; }
+    var _lp = document.querySelector('.tab-panel[data-panel="lab"]');
+    if (document.hidden || (_lp && !_lp.classList.contains('ativo'))) { lastTs = ts; rafId = requestAnimationFrame(tick); return; }
     if (lastTs === null) lastTs = ts;
     var dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
     var any = false;
