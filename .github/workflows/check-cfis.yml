@@ -22,3 +22,5 @@ jobs:
           python-version: '3.12'
       - name: Executar validador CFIS
         run: python3 tools/check-cfis.py
+      - name: Executar smoke test headless (labs, KaTeX, Guru e dark mode)
+        run: node tools/lab-smoke.mjs
