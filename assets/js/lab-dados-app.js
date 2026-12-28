@@ -518,6 +518,11 @@
         window.LAB_PLOT.renderizar(canvas, ultimoCalculo, hoverIdx);
       }, 100);
     });
+    if (window.CFIS && typeof window.CFIS.aoMudarTema === 'function') {
+      window.CFIS.aoMudarTema(function () {
+        window.LAB_PLOT.renderizar(canvas, ultimoCalculo, hoverIdx);
+      });
+    }
 
     // Modal "Sobre" do Laboratório de Dados
     var btnSobre = byId('btn-lab-sobre');

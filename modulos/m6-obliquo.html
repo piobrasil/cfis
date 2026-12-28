@@ -77,9 +77,9 @@
             <figure class="conceito-ilustra animavel" data-anim="m6-vet" title="Clique para alternar entre 30°, 45° e 60°">
               <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Decomposição do vetor velocidade inicial">
                 <defs>
-                  <marker id="m6-arr-pri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1.5 L9,5 L0,8.5 Z" fill="#00526B"/></marker>
-                  <marker id="m6-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1.5 L9,5 L0,8.5 Z" fill="#B91C1C"/></marker>
-                  <marker id="m6-arr-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1.5 L9,5 L0,8.5 Z" fill="#D97706"/></marker>
+                  <marker id="m6-arr-pri" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 Z" fill="#00526B"/></marker>
+                  <marker id="m6-arr-red" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 Z" fill="#B91C1C"/></marker>
+                  <marker id="m6-arr-amb" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 Z" fill="#D97706"/></marker>
                 </defs>
                 <line x1="54" y1="132" x2="320" y2="132" stroke="#334155" stroke-width="2"/><polygon points="326,132 316,127 316,137" fill="#334155"/>
                 <line x1="54" y1="132" x2="54" y2="20" stroke="#334155" stroke-width="2"/><polygon points="54,14 49,24 59,24" fill="#334155"/>
@@ -116,9 +116,9 @@
             <figure class="conceito-ilustra animavel" data-anim="m6-traj" title="Clique para mover o projétil pela parábola">
               <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" aria-label="Trajetória parabólica no lançamento oblíquo">
                 <defs>
-                  <marker id="m6-tr-arr-pri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1.5 L9,5 L0,8.5 Z" fill="#00526B"/></marker>
-                  <marker id="m6-tr-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1.5 L9,5 L0,8.5 Z" fill="#15803D"/></marker>
-                  <marker id="m6-tr-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1.5 L9,5 L0,8.5 Z" fill="#B91C1C"/></marker>
+                  <marker id="m6-tr-arr-pri" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 Z" fill="#00526B"/></marker>
+                  <marker id="m6-tr-arr-green" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 Z" fill="#15803D"/></marker>
+                  <marker id="m6-tr-arr-red" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 Z" fill="#B91C1C"/></marker>
                 </defs>
                 <line x1="36" y1="134" x2="332" y2="134" stroke="#334155" stroke-width="2"/><polygon points="338,134 328,129 328,139" fill="#334155"/>
                 <line x1="48" y1="134" x2="48" y2="20" stroke="#334155" stroke-width="2"/><polygon points="48,14 43,24 53,24" fill="#334155"/>
@@ -239,13 +239,14 @@
             <div class="lab-toolbar">
               <div class="lab-mode-group"><span class="lab-group-lbl">Modo</span><button type="button" class="lab-chip ativo" data-can-mode="explorar">Explorar</button><button type="button" class="lab-chip amber" data-can-mode="desafio">Desafio (Acertar Alvo)</button></div>
               <div class="lab-piece-group"><span class="lab-group-lbl">Ângulos</span><button type="button" class="lab-chip" data-can-ang="30">30°</button><button type="button" class="lab-chip ativo" data-can-ang="45">45° (máx)</button><button type="button" class="lab-chip" data-can-ang="60">60°</button></div>
-              <div class="lab-mode-group"><button id="btn-can-play" type="button" class="btn btn-primary btn-sm">Disparar</button><button id="btn-can-reset" type="button" class="btn btn-outline btn-sm">Limpar</button></div>
+              <div class="lab-mode-group"><button id="btn-can-play" type="button" class="btn btn-primary btn-sm">Disparar</button><button id="btn-can-apex" type="button" class="btn btn-outline btn-sm" title="Posicionar exatamente no ponto mais alto">Ápice</button><button id="btn-can-reset" type="button" class="btn btn-outline btn-sm">Limpar</button></div>
               <button type="button" class="lab-btn-sobre" data-lab-guia="canhao">ⓘ Sobre</button>
             </div>
             <div class="lab-canvas-interactive"><canvas id="canvas-m6-can" width="960" height="420" role="img" aria-label="Simulação interativa de lançamento oblíquo"></canvas></div>
             <div class="lab-slider-bar" id="can-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
-              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$v_0$:</span><input id="can-v0" type="range" min="10" max="40" step="1" value="20" /><span class="mono" id="val-can-v0" style="font-size:0.82rem;font-weight:800;min-width:56px;">20 m/s</span></div>
-              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$\theta$:</span><input id="can-ang" type="range" min="10" max="80" step="1" value="45" /><span class="mono" id="val-can-ang" style="font-size:0.82rem;font-weight:800;min-width:44px;">45°</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$v_0$:</span><input id="can-v0" type="range" min="10" max="40" step="1" value="20" /><span class="mono" id="val-can-v0" style="font-size:0.82rem;font-weight:800;min-width:56px;">20 m/s</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$\theta$:</span><input id="can-ang" type="range" min="10" max="80" step="1" value="45" /><span class="mono" id="val-can-ang" style="font-size:0.82rem;font-weight:800;min-width:44px;">45°</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#15803D;">$t$:</span><input id="can-t" type="range" min="0" max="2.83" step="0.01" value="0" /><span class="mono" id="val-can-t" style="font-size:0.82rem;font-weight:800;min-width:52px;">0,00 s</span></div>
             </div>
             <div class="lab-kpi-strip">
               <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Alcance $A$</span><span class="lab-kpi-val" id="tel-can-a">40,0 m</span><span class="lab-kpi-sub">$v_0^2\sin(2\theta)/g$</span></div>
@@ -264,13 +265,16 @@
           <div class="lab-hero-stage" data-lab-pane="obstaculo" style="display:none;">
             <div class="lab-toolbar">
               <div class="lab-mode-group"><span class="lab-group-lbl">Modo</span><button type="button" class="lab-chip ativo" data-obs-mode="explorar">Explorar</button><button type="button" class="lab-chip amber" data-obs-mode="desafio">Desafio</button></div>
-              <div class="lab-piece-group"><span class="lab-group-lbl">Ângulo</span><button type="button" class="lab-chip" data-obs-ang="30">30° (colide!)</button><button type="button" class="lab-chip ativo" data-obs-ang="60">60° (supera!)</button></div>
+              <div class="lab-piece-group"><span class="lab-group-lbl">Ângulo</span><button type="button" class="lab-chip" data-obs-ang="30">30° (colide!)</button><button type="button" class="lab-chip" data-obs-ang="45">45°</button><button type="button" class="lab-chip ativo" data-obs-ang="60">60° (supera!)</button></div>
+              <div class="lab-mode-group"><button id="btn-obs-play" type="button" class="btn btn-primary btn-sm">▶ Lançar</button><button id="btn-obs-ghost" type="button" class="btn btn-outline btn-sm" title="Mostrar ou ocultar ângulo complementar (90°−θ)">Complementar</button><button id="btn-obs-reset" type="button" class="btn btn-outline btn-sm">Reset</button></div>
               <button type="button" class="lab-btn-sobre" data-lab-guia="obstaculo">ⓘ Sobre</button>
             </div>
-            <div class="lab-canvas-interactive"><canvas id="canvas-m6-obs" width="960" height="400" role="img" aria-label="Simulação interativa de alcance e obstáculos no lançamento oblíquo"></canvas></div>
-            <div class="lab-slider-bar" id="obs-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
-              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$\theta$:</span><input id="obs-ang" type="range" min="20" max="75" step="1" value="60" /><span class="mono" id="val-obs-ang" style="font-size:0.82rem;font-weight:800;min-width:44px;">60°</span></div>
-              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:210px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B91C1C;">Viga $h$:</span><input id="obs-hv" type="range" min="2" max="14" step="1" value="6" /><span class="mono" id="val-obs-hv" style="font-size:0.82rem;font-weight:800;min-width:44px;">6 m</span></div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m6-obs" width="960" height="420" role="img" aria-label="Simulação interativa de alcance e obstáculos no lançamento oblíquo"></canvas></div>
+            <div class="lab-slider-bar" id="obs-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$v_0$:</span><input id="obs-v0" type="range" min="12" max="30" step="1" value="20" /><span class="mono" id="val-obs-v0" style="font-size:0.82rem;font-weight:800;min-width:52px;">20 m/s</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:165px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$\theta$:</span><input id="obs-ang" type="range" min="15" max="78" step="1" value="60" /><span class="mono" id="val-obs-ang" style="font-size:0.82rem;font-weight:800;min-width:40px;">60°</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:165px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#334155;">Viga $x$:</span><input id="obs-xv" type="range" min="6" max="28" step="1" value="15" /><span class="mono" id="val-obs-xv" style="font-size:0.82rem;font-weight:800;min-width:42px;">15 m</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:165px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B91C1C;">Viga $h$:</span><input id="obs-hv" type="range" min="2" max="14" step="0.5" value="6" /><span class="mono" id="val-obs-hv" style="font-size:0.82rem;font-weight:800;min-width:46px;">6,0 m</span></div>
             </div>
             <div class="lab-kpi-strip">
               <div class="lab-kpi"><span class="lab-kpi-lbl">Altura em $x=15\,\text{m}$</span><span class="lab-kpi-val" id="tel-obs-y">14,7 m</span><span class="lab-kpi-sub">equação $y(x)$</span></div>
@@ -425,6 +429,7 @@
   <script src="../assets/js/cfis-qrcode.js"></script>
   <script src="../assets/js/cfis-turmas.js"></script>
   <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../dados/lab-saibamais/m6.js"></script>
   <script src="../assets/js/m6-labs.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {

@@ -1,3 +1,4 @@
+/* Reforço Engenharia (M4–M9) */
 /* =========================================================================
    CFIS — Saiba Mais • Módulo M8: Força de Atrito & Plano Inclinado
    Guia expandido, Ponte Matemática, deduções passo a passo e SVGs autorais
@@ -33,13 +34,13 @@
             '<rect x="6" y="6" width="668" height="183" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
             '<line x1="80" y1="156" x2="620" y2="156" stroke="#334155" stroke-width="2"/><polygon points="628,156 616,151 616,161" fill="#334155"/>' +
             '<line x1="80" y1="156" x2="80" y2="34" stroke="#334155" stroke-width="2"/><polygon points="80,28 75,38 85,38" fill="#334155"/>' +
-            '<text x="72" y="42" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">F_at</text>' +
+            '<text x="72" y="42" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">F<tspan dy="2.4" font-size="74%">at</tspan></text>' +
             '<text x="618" y="174" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">F aplicada</text>' +
             '<path d="M80 156 L290 56 L320 96 L580 96" fill="none" stroke="#00526B" stroke-width="3.4"/>' +
             '<circle cx="290" cy="56" r="5.5" fill="#B91C1C"/>' +
-            '<text x="290" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">Pico: F_at,e,máx = μ_e · N</text>' +
-            '<text x="165" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#00526B">Repouso: F_at = F</text>' +
-            '<text x="456" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Deslizando: F_at,c = μ_c · N (cte)</text>' +
+            '<text x="290" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">Pico: F<tspan dy="2.4" font-size="74%">at</tspan><tspan dy="-2.4">,e,máx = μ</tspan><tspan dy="2.4" font-size="74%">e</tspan><tspan dy="-2.4"> · N</tspan></text>' +
+            '<text x="165" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#00526B">Repouso: F<tspan dy="2.4" font-size="74%">at</tspan><tspan dy="-2.4"> = F</tspan></text>' +
+            '<text x="456" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Deslizando: F<tspan dy="2.4" font-size="74%">at</tspan><tspan dy="-2.4">,c = μ</tspan><tspan dy="2.4" font-size="74%">c</tspan><tspan dy="-2.4"> · N (cte)</tspan></text>' +
             '<line x1="290" y1="56" x2="290" y2="156" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3"/>' +
           '</svg>',
         legendaSvg: 'Enquanto não escorrega, o atrito sobe em linha reta ($45^\\circ$); após romper o pico estático, cai para o patamar cinético.',
@@ -95,16 +96,16 @@
               '<text x="12" y="-76" font-size="11" font-weight="800" fill="#15803D">N</text>' +
               '<!-- Px -->' +
               '<line x1="0" y1="-18" x2="-62" y2="-18" stroke="#D97706" stroke-width="3"/><polygon points="-68,-18 -58,-23 -58,-13" fill="#D97706"/>' +
-              '<text x="-74" y="-14" text-anchor="end" font-size="10.5" font-weight="800" fill="#B45309">P_x</text>' +
+              '<text x="-74" y="-14" text-anchor="end" font-size="10.5" font-weight="800" fill="#B45309">P<tspan dy="2.4" font-size="74%">x</tspan></text>' +
               '<!-- Py -->' +
               '<line x1="0" y1="-18" x2="0" y2="38" stroke="#B91C1C" stroke-width="2.6" stroke-dasharray="4,2"/>' +
-              '<text x="10" y="34" font-size="10" font-weight="800" fill="#B91C1C">P_y</text>' +
+              '<text x="10" y="34" font-size="10" font-weight="800" fill="#B91C1C">P<tspan dy="2.4" font-size="74%">y</tspan></text>' +
             '</g>' +
             '<rect x="470" y="42" width="184" height="126" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>' +
             '<text x="562" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#00526B">Componentes do Peso</text>' +
-            '<text x="562" y="96" text-anchor="middle" font-size="10.8" font-family="monospace" font-weight="700" fill="#B45309">P_x = m·g·sin θ</text>' +
-            '<text x="562" y="120" text-anchor="middle" font-size="10.8" font-family="monospace" font-weight="700" fill="#15803D">N = P_y = m·g·cos θ</text>' +
-            '<text x="562" y="146" text-anchor="middle" font-size="10.5" font-family="monospace" font-weight="800" fill="#00526B">a_liso = g·sin θ</text>' +
+            '<text x="562" y="96" text-anchor="middle" font-size="10.8" font-family="monospace" font-weight="700" fill="#B45309">P<tspan dy="2.4" font-size="74%">x</tspan><tspan dy="-2.4"> = m·g·sin θ</tspan></text>' +
+            '<text x="562" y="120" text-anchor="middle" font-size="10.8" font-family="monospace" font-weight="700" fill="#15803D">N = P<tspan dy="2.4" font-size="74%">y</tspan><tspan dy="-2.4"> = m·g·cos θ</tspan></text>' +
+            '<text x="562" y="146" text-anchor="middle" font-size="10.5" font-family="monospace" font-weight="800" fill="#00526B">a<tspan dy="2.4" font-size="74%">liso</tspan><tspan dy="-2.4"> = g·sin θ</tspan></text>' +
           '</svg>',
         legendaSvg: 'Na rampa, a Normal <strong>não</strong> é igual ao Peso: ela vale apenas $mg\\cos\\theta$!',
         deducao: {
@@ -136,7 +137,7 @@
         id: 't3',
         kicker: 'Tópico 3 de 4 • Bancada de Medição',
         tituloCurto: 'Ângulo Limite (μₑ = tan θ)',
-        titulo: 'Ângulo Limite (μₑ = tan θ_lim)',
+        titulo: 'Ângulo Limite ($\\mu_e = \\tan\\theta_{\\text{lim}}$)',
         resumoExpandido:
           'Se inclinarmos uma rampa devagar até o exato ângulo $\\theta_{\\lim}$ em que o bloco está <strong>prestes a escorregar</strong>, a massa e a gravidade se cancelam e obtemos uma forma elegante de medir o atrito estático apenas com um transferidor: <strong>$\\mu_e = \\tan\\theta_{\\lim}$</strong>!',
         introducao:
@@ -148,12 +149,12 @@
           '<svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rampa no ângulo limite onde o atrito estático máximo iguala Px">' +
             '<rect x="6" y="6" width="668" height="168" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
             '<polygon points="90,148 390,148 390,56" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
-            '<text x="150" y="139" font-size="11.5" font-weight="800" fill="#B45309">θ_lim</text>' +
+            '<text x="150" y="139" font-size="11.5" font-weight="800" fill="#B45309">θ<tspan dy="2.4" font-size="74%">lim</tspan></text>' +
             '<text x="400" y="106" font-size="11" font-weight="800" fill="#B45309">h</text>' +
             '<text x="240" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">b (base)</text>' +
             '<rect x="444" y="44" width="206" height="98" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>' +
             '<text x="547" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">Iminência de deslizar</text>' +
-            '<text x="547" y="98" text-anchor="middle" font-size="12.5" font-family="monospace" font-weight="800" fill="#14532D">μ_e = tan θ_lim</text>' +
+            '<text x="547" y="98" text-anchor="middle" font-size="12.5" font-family="monospace" font-weight="800" fill="#14532D">μ<tspan dy="2.4" font-size="74%">e</tspan><tspan dy="-2.4"> = tan θ</tspan><tspan dy="2.4" font-size="74%">lim</tspan></text>' +
             '<text x="547" y="122" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#166534">= h / b</text>' +
           '</svg>',
         legendaSvg: 'Não precisa nem de transferidor: basta medir a altura $h$ e a base $b$ do triângulo da rampa ($\\mu_e = h/b$)!',
@@ -199,12 +200,12 @@
             '<rect x="6" y="6" width="326" height="173" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8"/>' +
             '<text x="169" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">NBR 9050 (i = 8,33% ≈ 4,8°)</text>' +
             '<polygon points="40,136 298,136 298,114" fill="rgba(21,128,61,0.22)" stroke="#15803D" stroke-width="2"/>' +
-            '<text x="169" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D">P_x ≈ 0,083 · P  (autonomia real!)</text>' +
+            '<text x="169" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D">P<tspan dy="2.4" font-size="74%">x</tspan><tspan dy="-2.4"> ≈ 0,083 · P  (autonomia real!)</tspan></text>' +
             '<text x="169" y="88" text-anchor="middle" font-size="10" fill="#166534">Para subir 1 m → 12 m de rampa</text>' +
             '<rect x="348" y="6" width="326" height="173" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>' +
             '<text x="511" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">Rampa íngreme (37°)</text>' +
             '<polygon points="400,136 600,136 600,56" fill="rgba(185,28,28,0.2)" stroke="#B91C1C" stroke-width="2"/>' +
-            '<text x="511" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991B1B">P_x ≈ 0,60 · P  (7× mais pesado!)</text>' +
+            '<text x="511" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991B1B">P<tspan dy="2.4" font-size="74%">x</tspan><tspan dy="-2.4"> ≈ 0,60 · P  (7× mais pesado!)</tspan></text>' +
           '</svg>',
         legendaSvg: 'Para um conjunto cadeirante + cadeira de $1000\\,\\mathrm{N}$, a força paralela cai de $600\\,\\mathrm{N}$ ($37^\\circ$) para apenas $83\\,\\mathrm{N}$ na NBR 9050!',
         deducao: {
@@ -223,12 +224,17 @@
           { simbolo: '$1:12$', nome: 'Proporção padrão', detalhe: '$1\\,\\mathrm{m}$ vertical → $12\\,\\mathrm{m}$ horizontal' }
         ],
         aplicacoes: [
-          { titulo: 'Arquitetura, Engenharia Civil e Urbanismo', texto: 'Além da inclinação máxima, a norma especifica pisos antiderrapantes (atrito adequado mesmo molhado!), corrimãos duplos e patamares de descanso.' }
+          { titulo: 'Arquitetura, Engenharia Civil e Urbanismo', texto: 'Além da inclinação máxima, a norma especifica pisos antiderrapantes (atrito adequado mesmo molhado!), corrimãos duplos e patamares de descanso.' },
+          { titulo: 'Projeto de rampas de acessibilidade, correias e freios a disco', texto: 'O ângulo máximo de rampa sem deslizamento depende diretamente de $\\mu_e$ via $\\tan\\theta_{\\lim} = \\mu_e$, independentemente da massa do objeto.' },
+          { titulo: 'Análise de frenagem em pista seca vs. molhada', texto: 'A água reduz drasticamente $\\mu_e$ e $\\mu_c$; manter o pneu em atrito estático (ABS) assegura distância de parada menor do que deslizar travado.' }
         ],
         historia:
           'A primeira versão da NBR 9050 foi publicada pela ABNT em 1985, trazendo critérios quantitativos de Física e ergonomia para promover desenho universal e acessibilidade.',
         errosComuns: [
-          '<strong>Confundir $8{,}33\\%$ com $8{,}33^\\circ$:</strong> $8{,}33\\%$ é a tangente ($0{,}0833$), que corresponde a $\\arctan(0{,}0833) \\approx 4{,}76^\\circ$!'
+          '<strong>Confundir $8{,}33\\%$ com $8{,}33^\\circ$:</strong> $8{,}33\\%$ é a tangente ($0{,}0833$), que corresponde a $\\arctan(0{,}0833) \\approx 4{,}76^\\circ$!',
+          '<strong>Usar $f_e = \\mu_e N$ quando o corpo ainda está em repouso:</strong> $\\mu_e N$ é apenas o valor <em>máximo</em>! Se $F_{\\text{pux}} < \\mu_e N$, então $f_e = F_{\\text{pux}}$ e $a = 0$.',
+          '<strong>Adotar $N = mg$ no plano inclinado:</strong> na rampa, $N = mg\\cos\\theta$ (a menos que exista força vertical ou perpendicular extra).',
+          '<strong>Esquecer de trocar $\\mu_e$ por $\\mu_c$ após romper a inércia:</strong> para manter o corpo em movimento, o atrito cinético costuma ser menor ($\\mu_c < \\mu_e$).'
         ]
       }
     ],

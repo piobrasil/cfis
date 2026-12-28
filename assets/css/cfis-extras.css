@@ -258,6 +258,70 @@
   border-color: var(--red-border);
   color: var(--text-main);
 }
+/* Dark mode do toggle Saiba Mais (padrão CDIN) nos modais ⓘ Sobre */
+:root[data-theme="dark"] .lab-guia-sm {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--border-strong);
+}
+:root[data-theme="dark"] .lab-guia-sm > summary:hover {
+  background: rgba(56, 189, 248, 0.14);
+}
+:root[data-theme="dark"] .lab-sm-badge {
+  background: var(--primary-solid);
+  color: #FFFFFF;
+}
+:root[data-theme="dark"] .lab-guia-sm-body {
+  background: #0F172A;
+  border-top-color: var(--border-strong);
+}
+:root[data-theme="dark"] .lab-guia-sm-sec {
+  background: #131E33;
+  border-color: var(--border-strong);
+}
+:root[data-theme="dark"] .lab-sm-eq-banner {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+:root[data-theme="dark"] .lab-sm-figure {
+  background: #0B1220;
+  border-color: var(--border-strong);
+  --sm-ink: #F1F5F9;
+  --sm-sec: #94A3B8;
+  --sm-grid: #334155;
+  --sm-card: #131E33;
+  --sm-pri: #38BDF8;
+  --sm-acc: #FBBF24;
+  --sm-ok: #34D399;
+  --sm-bad: #F87171;
+  --sm-blu: #60A5FA;
+}
+:root[data-theme="dark"] .lab-sm-card,
+:root[data-theme="dark"] .lab-sm-minucia {
+  background: #0F172A;
+  border-color: var(--border-strong);
+}
+:root[data-theme="dark"] .lab-sm-minucia strong {
+  color: var(--primary-hover);
+}
+:root[data-theme="dark"] .lab-sm-exemplo { background: rgba(96, 165, 250, 0.08); border-color: rgba(96, 165, 250, 0.32); }
+:root[data-theme="dark"] .lab-sm-exemplo h4,
+:root[data-theme="dark"] .lab-sm-exemplo .lab-sm-list li::marker { color: #60A5FA; }
+:root[data-theme="dark"] .lab-sm-warn { background: rgba(248, 113, 113, 0.08); border-color: rgba(248, 113, 113, 0.3); }
+:root[data-theme="dark"] .lab-sm-warn h4,
+:root[data-theme="dark"] .lab-sm-warn .lab-sm-list li::marker { color: #F87171; }
+:root[data-theme="dark"] .lab-sm-exp { background: rgba(52, 211, 153, 0.08); border-color: rgba(52, 211, 153, 0.3); }
+:root[data-theme="dark"] .lab-sm-exp h4,
+:root[data-theme="dark"] .lab-sm-exp .lab-sm-list li::marker { color: #34D399; }
+:root[data-theme="dark"] .lab-sm-apps { background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.3); }
+:root[data-theme="dark"] .lab-sm-apps h4,
+:root[data-theme="dark"] .lab-sm-apps .lab-sm-list li::marker { color: #FBBF24; }
+:root[data-theme="dark"] .lab-sm-table th { background: rgba(56, 189, 248, 0.08); color: var(--primary-hover); }
+:root[data-theme="dark"] .lab-guia-sm-body code,
+:root[data-theme="dark"] .lab-sm-table code { background: rgba(255, 255, 255, 0.09); }
+:root[data-theme="dark"] .lab-sm-chip { background: #1E293B; border-color: var(--border-strong); }
+:root[data-theme="dark"] .lab-sm-chip.kpi { background: rgba(56, 189, 248, 0.14); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.35); }
+:root[data-theme="dark"] .lab-sm-chip.perfil { background: rgba(96, 165, 250, 0.14); color: #60A5FA; border-color: rgba(96, 165, 250, 0.35); }
+:root[data-theme="dark"] .lab-sm-chip.tool { background: rgba(52, 211, 153, 0.14); color: #34D399; border-color: rgba(52, 211, 153, 0.35); }
 
 :root[data-theme="dark"] .sobre-cor-pill.vermelho,
 :root[data-theme="dark"] .lab-feedback.erro,
@@ -3307,8 +3371,104 @@ body.cfis-fig-lock {
 }
 
 :root[data-theme="dark"] .plab-canvas-shell {
-  background: #FFFFFF;
+  background: #131E33;
+  border-color: var(--border-strong);
 }
+
+/* Faixa de equação KaTeX ao vivo nos laboratórios */
+.cfis-lab-eq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0.25rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--primary);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  overflow-x: auto;
+  min-height: 2.25rem;
+}
+.cfis-lab-eq .katex { font-size: 0.96em; }
+:root[data-theme="dark"] .cfis-lab-eq {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--border-strong);
+  border-left-color: var(--primary);
+}
+:root[data-theme="dark"] .lab-canvas-interactive {
+  background: #131E33;
+  border-color: var(--border-strong);
+}
+
+/* Painel Meu Diagnóstico dentro de Meu Progresso */
+.prog-diag-card {
+  margin: 0.85rem 0;
+  padding: 0.8rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle, rgba(0, 82, 107, 0.04));
+}
+.prog-diag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.prog-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.prog-diag-stat {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.prog-diag-num {
+  font-family: var(--font-mono);
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+.prog-diag-lbl {
+  font-size: 0.72rem;
+  color: var(--text-sec);
+  font-weight: 600;
+}
+.prog-diag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+}
+.prog-diag-chip {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+.prog-diag-chip.warn {
+  border-color: var(--red-border, #FCA5A5);
+  color: var(--red, #B91C1C);
+}
+.prog-diag-chip.ok {
+  border-color: #86EFAC;
+  color: #15803D;
+}
+:root[data-theme="dark"] .prog-diag-chip.ok { color: #4ADE80; border-color: rgba(74, 222, 128, 0.4); }
+:root[data-theme="dark"] .prog-diag-chip.warn { color: #F87171; border-color: rgba(248, 113, 113, 0.4); }
 
 @media (max-width: 900px) {
   .plab-split,
@@ -3330,4 +3490,149 @@ body.cfis-fig-lock {
   .plab-split {
     grid-template-columns: 1fr 1.15fr;
   }
+}
+
+/* =========================================================================
+   GURU CONTEXTUAL — Paleta da Central + Chips por Módulo/Seção
+   ========================================================================= */
+.guru-header {
+  background: linear-gradient(135deg, #00526B 0%, #003E52 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+:root[data-theme="dark"] .guru-header {
+  background: linear-gradient(135deg, #0369A1 0%, #0F172A 100%);
+}
+.guru-ctx-banner {
+  padding: 0.56rem 0.9rem;
+  background: var(--primary-soft);
+  border-bottom: 1px solid var(--primary-border);
+  color: var(--primary);
+  display: block;
+}
+.guru-ctx-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.guru-ctx-top {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+.guru-ctx-top strong {
+  color: #003E52;
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.guru-ctx-pill {
+  flex-shrink: 0;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #FFFFFF;
+}
+.guru-ctx-sec {
+  font-size: 0.72rem;
+  color: var(--primary);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.guru-ctx-sec em {
+  font-style: normal;
+  font-weight: 700;
+  color: #003E52;
+}
+.guru-saudacao-sub {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--primary);
+}
+.guru-ctx-notice {
+  font-size: 0.78rem;
+  color: var(--text-sec);
+}
+.guru-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 0.55rem 0.85rem 0.6rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+}
+.guru-chips-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-sec);
+}
+.guru-chips-scope {
+  color: var(--primary);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 72%;
+}
+.guru-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+.guru-chip {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+.guru-chip:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+.guru-chip:active {
+  transform: translateY(0);
+}
+:root[data-theme="dark"] .guru-ctx-top strong,
+:root[data-theme="dark"] .guru-ctx-sec,
+:root[data-theme="dark"] .guru-ctx-sec em {
+  color: #7DD3FC;
+}
+:root[data-theme="dark"] .guru-ctx-pill {
+  background: var(--primary-solid);
+  color: #FFFFFF;
+}
+:root[data-theme="dark"] .guru-chips-scope,
+:root[data-theme="dark"] .guru-saudacao-sub {
+  color: #38BDF8;
+}
+:root[data-theme="dark"] .guru-chip {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #7DD3FC;
+}
+:root[data-theme="dark"] .guru-chip:hover {
+  background: var(--primary-solid);
+  border-color: var(--primary-solid);
+  color: #FFFFFF;
 }

@@ -245,7 +245,7 @@
             </div>
             <div class="lab-canvas-interactive"><canvas id="cv-disco" width="960" height="400" role="img" aria-label="Simulação interativa de disco girante no MCU"></canvas></div>
             <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
-              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$f$:</span><input type="range" id="dk-f" min="0.2" max="5" step="0.1" value="1.0" /><span class="mono" id="dk-f-val" style="font-size:0.82rem;font-weight:800;min-width:52px;">1,0 Hz</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$f$:</span><input type="range" id="dk-f" min="0" max="10" step="0.1" value="1.0" /><span class="mono" id="dk-f-val" style="font-size:0.82rem;font-weight:800;min-width:62px;">1,0 Hz</span></div>
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$R_A$:</span><input type="range" id="dk-ra" min="0.2" max="1.2" step="0.05" value="0.50" /><span class="mono" id="dk-ra-val" style="font-size:0.82rem;font-weight:800;min-width:52px;">0,50 m</span></div>
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#15803D;">$R_B$:</span><input type="range" id="dk-rb" min="0.4" max="1.5" step="0.05" value="1.00" /><span class="mono" id="dk-rb-val" style="font-size:0.82rem;font-weight:800;min-width:52px;">1,00 m</span></div>
               <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" id="dk-play">Pausar</button><button type="button" class="btn btn-outline btn-sm" id="dk-reset">Reset</button></div>
@@ -471,6 +471,7 @@
   <script src="../assets/js/cfis-qrcode.js"></script>
   <script src="../assets/js/cfis-turmas.js"></script>
   <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../dados/lab-saibamais/m9.js"></script>
   <script src="../assets/js/m9-labs.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {

@@ -1,3 +1,4 @@
+/* Reforço Engenharia (M4–M9) */
 /* =========================================================================
    CFIS — Saiba Mais • Módulo M7: Leis de Newton, Blocos, Polias & Hooke
    Guia expandido, Ponte Matemática, deduções passo a passo e SVGs autorais
@@ -33,19 +34,19 @@
           '<svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Resumo visual das três leis de Newton">' +
             '<rect x="6" y="6" width="212" height="173" rx="12" fill="#EBF5F8" stroke="#00526B" stroke-width="2"/>' +
             '<text x="112" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#00526B">1ª Lei • Inércia</text>' +
-            '<text x="112" y="72" text-anchor="middle" font-size="15" font-weight="900" fill="#1E293B">F_R = 0</text>' +
+            '<text x="112" y="72" text-anchor="middle" font-size="15" font-weight="900" fill="#1E293B">F<tspan dy="2.4" font-size="74%">R</tspan><tspan dy="-2.4"> = 0</tspan></text>' +
             '<text x="112" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#00526B">⇒ v = constante</text>' +
             '<text x="112" y="130" text-anchor="middle" font-size="9.5" fill="#334155">Repouso ou MRU</text>' +
             '<text x="112" y="148" text-anchor="middle" font-size="9.5" fill="#334155">(sempre em ref. inercial)</text>' +
             '<rect x="234" y="6" width="212" height="173" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
             '<text x="340" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">2ª Lei • Fundamental</text>' +
-            '<text x="340" y="72" text-anchor="middle" font-size="16" font-weight="900" fill="#1E293B">F_R = m · a</text>' +
-            '<text x="340" y="102" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">a na mesma direção de F_R</text>' +
+            '<text x="340" y="72" text-anchor="middle" font-size="16" font-weight="900" fill="#1E293B">F<tspan dy="2.4" font-size="74%">R</tspan><tspan dy="-2.4"> = m · a</tspan></text>' +
+            '<text x="340" y="102" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">a na mesma direção de F<tspan dy="2.4" font-size="74%">R</tspan></text>' +
             '<text x="340" y="132" text-anchor="middle" font-size="9.5" fill="#78350F">1 N = 1 kg · m/s²</text>' +
             '<text x="340" y="150" text-anchor="middle" font-size="9.5" fill="#78350F">m = inércia do corpo</text>' +
             '<rect x="462" y="6" width="212" height="173" rx="12" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>' +
             '<text x="568" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">3ª Lei • Ação e Reação</text>' +
-            '<text x="568" y="72" text-anchor="middle" font-size="14.5" font-weight="900" fill="#1E293B">F_AB = −F_BA</text>' +
+            '<text x="568" y="72" text-anchor="middle" font-size="14.5" font-weight="900" fill="#1E293B">F<tspan dy="2.4" font-size="74%">AB</tspan><tspan dy="-2.4"> = −F</tspan><tspan dy="2.4" font-size="74%">BA</tspan></text>' +
             '<text x="568" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">Mesmo módulo e direção</text>' +
             '<text x="568" y="130" text-anchor="middle" font-size="9.5" fill="#14532D">Sentidos opostos em</text>' +
             '<text x="568" y="148" text-anchor="middle" font-size="9.8" font-weight="800" fill="#14532D">CORPOS DIFERENTES!</text>' +
@@ -157,20 +158,20 @@
             '<rect x="6" y="6" width="668" height="168" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
             '<line x1="50" y1="126" x2="630" y2="126" stroke="#334155" stroke-width="2.4"/>' +
             '<rect x="110" y="76" width="76" height="50" rx="6" fill="#EBF5F8" stroke="#00526B" stroke-width="2.4"/>' +
-            '<text x="148" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#00526B">A (m_A)</text>' +
+            '<text x="148" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#00526B">A (m<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4">)</tspan></text>' +
             '<line x1="186" y1="101" x2="296" y2="101" stroke="#334155" stroke-width="3"/>' +
             '<line x1="186" y1="101" x2="224" y2="101" stroke="#D97706" stroke-width="3.2"/><polygon points="230,101 220,96 220,106" fill="#D97706"/>' +
             '<text x="212" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">T</text>' +
             '<line x1="296" y1="101" x2="258" y2="101" stroke="#D97706" stroke-width="3.2"/><polygon points="252,101 262,96 262,106" fill="#D97706"/>' +
             '<text x="272" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">T</text>' +
             '<rect x="296" y="70" width="90" height="56" rx="6" fill="#00526B"/>' +
-            '<text x="341" y="103" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">B (m_B)</text>' +
+            '<text x="341" y="103" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">B (m<tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4">)</tspan></text>' +
             '<line x1="386" y1="98" x2="462" y2="98" stroke="#15803D" stroke-width="4"/><polygon points="470,98 458,92 458,104" fill="#15803D"/>' +
             '<text x="428" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">F</text>' +
             '<rect x="492" y="48" width="158" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>' +
             '<text x="571" y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00526B">Sistema (sem atrito)</text>' +
-            '<text x="571" y="100" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#1E293B">a = F / (m_A + m_B)</text>' +
-            '<text x="571" y="122" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#B45309">T = m_A · a</text>' +
+            '<text x="571" y="100" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#1E293B">a = F / (m<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> + m</tspan><tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4">)</tspan></text>' +
+            '<text x="571" y="122" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#B45309">T = m<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> · a</tspan></text>' +
           '</svg>',
         legendaSvg: 'A tração $T$ é sempre menor que $F$ (pois $T = \\frac{m_A}{m_A + m_B} F$): o fio só precisa acelerar o bloco A!',
         deducao: {
@@ -203,7 +204,7 @@
         id: 't4',
         kicker: 'Tópico 4 de 4 • Elasticidade Linear',
         tituloCurto: 'Lei de Hooke (Molas)',
-        titulo: 'Lei de Hooke (F_el = k · Δx)',
+        titulo: 'Lei de Hooke ($F_{\\text{el}} = k\\,\\Delta x$)',
         resumoExpandido:
           'Dentro do regime elástico linear, a força restauradora de uma mola é diretamente proporcional à sua deformação $\\Delta x = x - x_0$: <strong>$F_{el} = k\\,\\Delta x$</strong>. A <strong>constante elástica $k = \\Delta F / \\Delta x$</strong> ($\\mathrm{N/m}$) mede a rigidez da mola.',
         introducao:
@@ -223,7 +224,7 @@
             '<text x="195" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">Inclinação = k</text>' +
             '<rect x="404" y="48" width="244" height="96" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>' +
             '<text x="526" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">Lei de Hooke (linear)</text>' +
-            '<text x="526" y="102" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800" fill="#78350F">F_el = k · Δx</text>' +
+            '<text x="526" y="102" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800" fill="#78350F">F<tspan dy="2.4" font-size="74%">el</tspan><tspan dy="-2.4"> = k · Δx</tspan></text>' +
             '<text x="526" y="126" text-anchor="middle" font-size="9.8" fill="#78350F">Quanto maior k, mais “dura” a mola!</text>' +
           '</svg>',
         legendaSvg: 'A linearidade $F \\propto \\Delta x$ é a base de dinamômetros, balanças mecânicas e células de carga.',
@@ -243,13 +244,18 @@
           { simbolo: '$\\Delta x$', nome: 'Deformação', detalhe: '$L - L_0$ (em $\\mathrm{m}$!)' }
         ],
         aplicacoes: [
-          { titulo: 'Suspensão automotiva e Engenharia de Materiais', texto: 'Molas de carro têm $k$ da ordem de $20\\,\\text{a}\\,50\\,\\mathrm{kN/m}$. A própria Lei de Hooke em escala de tensão-deformação ($\\sigma = E\\varepsilon$) define o Módulo de Young $E$ do aço e do concreto!' }
+          { titulo: 'Suspensão automotiva e Engenharia de Materiais', texto: 'Molas de carro têm $k$ da ordem de $20\\,\\text{a}\\,50\\,\\mathrm{kN/m}$. A própria Lei de Hooke em escala de tensão-deformação ($\\sigma = E\\varepsilon$) define o Módulo de Young $E$ do aço e do concreto!' },
+          { titulo: 'Dimensionamento de cabos de elevadores e guindastes', texto: 'Na partida acelerada para cima, a tração no cabo sobe para $T = m(g+a)$, superando o peso estático $mg$ — fator crítico de segurança estrutural.' },
+          { titulo: 'Suspensões automotivas e molas calibradas (Lei de Hooke)', texto: 'A rigidez equivalente $k$ (em $\\mathrm{N/m}$) define a deflexão sob carga estática e o conforto vibracional do veículo.' }
         ],
         historia:
           '<strong>Robert Hooke</strong> anunciou a lei em 1676 como um anagrama em latim — <em>ceiiinosssttuv</em> — que decifrado dizia <em>Ut tensio, sic vis</em> (“assim como a extensão, assim é a força”).',
         errosComuns: [
           '<strong>Usar o comprimento total $L$ da mola no lugar da deformação $\\Delta x = L - L_0$.</strong>',
-          '<strong>Esquecer de converter $\\Delta x$ de $\\mathrm{cm}$ para $\\mathrm{m}$</strong> ao calcular $k$ em $\\mathrm{N/m}$.'
+          '<strong>Esquecer de converter $\\Delta x$ de $\\mathrm{cm}$ para $\\mathrm{m}$</strong> ao calcular $k$ em $\\mathrm{N/m}$.',
+          '<strong>Incluir $m\\cdot a$ como seta de força no DCL:</strong> $m\\vec{a}$ é o resultado da soma vetorial das forças externas reais, nunca uma força extra.',
+          '<strong>Confundir ação–reação com equilíbrio:</strong> peso e normal sobre uma mesa agem no <em>mesmo</em> corpo; o par ação–reação age sempre em <em>corpos distintos</em>!',
+          '<strong>Usar $k$ em $\\mathrm{N/cm}$ com $\\Delta x$ em metros:</strong> converta sempre para o SI ($1\\,\\mathrm{N/cm} = 100\\,\\mathrm{N/m}$).'
         ]
       }
     ],

@@ -33,20 +33,27 @@
     c.width = lw * dpr; c.height = lh * dpr;
     var ctx = c.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (window.CFIS && window.CFIS.aplicarTemaCanvasAuto) window.CFIS.aplicarTemaCanvasAuto(ctx);
     ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, lw, lh);
     return { ctx: ctx, w: lw, h: lh };
   }
   function drawArrow(ctx, x1, y1, x2, y2, color, width, label) {
     var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
     if (len < 6) return;
-    var ang = Math.atan2(dy, dx), head = 9;
+    var lw = width || 2.8;
+    var ux = dx / len, uy = dy / len;
+    var head = Math.min(len * 0.65, Math.max(9.5, lw * 3.1));
+    var halfW = Math.max(head * 0.52, Math.min(head * 0.65, lw * 1.15));
+    var shaftEnd = Math.max(0, len - head * 0.85);
     ctx.save();
-    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width || 2.8; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'butt';
+    if (shaftEnd > 0.5) {
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + ux * shaftEnd, y1 + uy * shaftEnd); ctx.stroke();
+    }
     ctx.beginPath();
     ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
-    ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+    ctx.lineTo(x2 - ux * head - uy * halfW, y2 - uy * head + ux * halfW);
+    ctx.lineTo(x2 - ux * head + uy * halfW, y2 - uy * head - ux * halfW);
     ctx.closePath(); ctx.fill();
     if (label) {
       ctx.font = '800 12px ui-monospace, monospace'; ctx.textAlign = 'center';
@@ -1154,13 +1161,13 @@
     byId('btn-ref-check').addEventListener('click', function () {
       var v = parseBrNum('ref-ans'), fb = byId('ref-feedback');
       var tQ = Math.sqrt((2 * state.ref.h) / 9.8), esp = state.ref.vtrem * tQ;
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite um número em metros (ex.: 20,0).'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.textContent = 'Digite um número em metros (ex.: 20,0).'; fb.style.display = 'block'; return; }
       state.ref.tentativas++;
       if (Math.abs(v - esp) <= Math.max(0.6, esp * 0.04)) {
-        state.ref.acertos++; state.ref.resolvido = true; fb.className = 'lab-feedback ok';
+        state.ref.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "ref", true); state.ref.resolvido = true; fb.className = 'lab-feedback ok';
         fb.innerHTML = 'Correto! t<sub>q</sub> = ' + fmt(tQ, 2) + ' s → x = ' + fmt(esp, 1) + ' m.';
       } else {
-        fb.className = 'lab-feedback erro'; fb.innerHTML = 'Ainda não. Calcule t<sub>q</sub> = √(2h/g) e multiplique por v<sub>trem</sub>.';
+        fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.innerHTML = 'Ainda não. Calcule t<sub>q</sub> = √(2h/g) e multiplique por v<sub>trem</sub>.';
       }
       fb.style.display = 'block'; byId('ref-score').textContent = 'Acertos: ' + state.ref.acertos + ' / ' + state.ref.tentativas; drawRef();
     });
@@ -1201,13 +1208,13 @@
       var v = parseBrNum('vm-ans'), fb = byId('vm-feedback');
       var t1 = state.vm.d1 / state.vm.v1, t2 = state.vm.d2 / state.vm.v2;
       var esp = (state.vm.d1 + state.vm.d2) / (t1 + t2);
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite a rapidez média em m/s (ex.: 13,33).'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.textContent = 'Digite a rapidez média em m/s (ex.: 13,33).'; fb.style.display = 'block'; return; }
       state.vm.tentativas++;
       if (Math.abs(v - esp) <= Math.max(0.35, esp * 0.03)) {
-        state.vm.acertos++; state.vm.resolvido = true; fb.className = 'lab-feedback ok';
+        state.vm.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "vm", true); state.vm.resolvido = true; fb.className = 'lab-feedback ok';
         fb.textContent = 'Correto! Rapidez média = ' + fmt(esp, 2) + ' m/s (menor que a média aritmética!).';
       } else {
-        fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Some as distâncias e divida pela soma dos tempos (d₁/v₁ + d₂/v₂).';
+        fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.textContent = 'Ainda não. Some as distâncias e divida pela soma dos tempos (d₁/v₁ + d₂/v₂).';
       }
       fb.style.display = 'block'; byId('vm-score').textContent = 'Acertos: ' + state.vm.acertos + ' / ' + state.vm.tentativas; drawVm();
     });
@@ -1245,13 +1252,13 @@
     byId('btn-ext-check').addEventListener('click', function () {
       var v = parseBrNum('ext-ans'), fb = byId('ext-feedback');
       var esp = (state.ext.ltrem + state.ext.ltunel) / state.ext.v;
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite um tempo em segundos (ex.: 26,0).'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.textContent = 'Digite um tempo em segundos (ex.: 26,0).'; fb.style.display = 'block'; return; }
       state.ext.tentativas++;
       if (Math.abs(v - esp) <= Math.max(0.4, esp * 0.03)) {
-        state.ext.acertos++; state.ext.resolvido = true; fb.className = 'lab-feedback ok';
+        state.ext.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "ext", true); state.ext.resolvido = true; fb.className = 'lab-feedback ok';
         fb.textContent = 'Correto! Δs = ' + (state.ext.ltrem + state.ext.ltunel) + ' m → Δt = ' + fmt(esp, 2) + ' s.';
       } else {
-        fb.className = 'lab-feedback erro'; fb.innerHTML = 'Ainda não. Lembre-se de somar L<sub>trem</sub> + L<sub>túnel</sub> antes de dividir por v.';
+        fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.innerHTML = 'Ainda não. Lembre-se de somar L<sub>trem</sub> + L<sub>túnel</sub> antes de dividir por v.';
       }
       fb.style.display = 'block'; byId('ext-score').textContent = 'Acertos: ' + state.ext.acertos + ' / ' + state.ext.tentativas; drawExt();
     });
@@ -1289,13 +1296,13 @@
     });
     byId('btn-ana-check').addEventListener('click', function () {
       var v = parseBrNum('ana-ans'), fb = byId('ana-feedback');
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite a velocidade com sinal (ex.: -10 ou 12).'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.textContent = 'Digite a velocidade com sinal (ex.: -10 ou 12).'; fb.style.display = 'block'; return; }
       state.ana.tentativas++;
       if (Math.abs(v - state.ana.v) <= 0.5) {
-        state.ana.acertos++; state.ana.resolvido = true; fb.className = 'lab-feedback ok';
+        state.ana.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "ana", true); state.ana.resolvido = true; fb.className = 'lab-feedback ok';
         fb.textContent = 'Correto! Inclinação v = Δs/Δt = ' + state.ana.v + ' m/s.';
       } else {
-        fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Calcule (s(10) − s(0)) ÷ 10 e confira o sinal!';
+        fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.textContent = 'Ainda não. Calcule (s(10) − s(0)) ÷ 10 e confira o sinal!';
       }
       fb.style.display = 'block'; byId('ana-score').textContent = 'Acertos: ' + state.ana.acertos + ' / ' + state.ana.tentativas; drawAna();
     });
@@ -1338,13 +1345,13 @@
     byId('btn-mru-check').addEventListener('click', function () {
       var v = parseBrNum('mru-ans'), fb = byId('mru-feedback');
       var esp = (state.mru.s0b - state.mru.s0a) / (state.mru.va - state.mru.vb);
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite o instante em segundos (ex.: 4,0).'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.textContent = 'Digite o instante em segundos (ex.: 4,0).'; fb.style.display = 'block'; return; }
       state.mru.tentativas++;
       if (Math.abs(v - esp) <= Math.max(0.25, esp * 0.04)) {
-        state.mru.acertos++; state.mru.resolvido = true; fb.className = 'lab-feedback ok';
+        state.mru.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "mru", true); state.mru.resolvido = true; fb.className = 'lab-feedback ok';
         fb.textContent = 'Correto! Encontro em tₑ = ' + fmt(esp, 2) + ' s (s = ' + fmt(state.mru.s0a + state.mru.va * esp, 1) + ' m).';
       } else {
-        fb.className = 'lab-feedback erro'; fb.innerHTML = 'Ainda não. Iguale s<sub>A</sub>(t) = s<sub>B</sub>(t) e isole t<sub>e</sub>!';
+        fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m2", "desafio", false); fb.innerHTML = 'Ainda não. Iguale s<sub>A</sub>(t) = s<sub>B</sub>(t) e isole t<sub>e</sub>!';
       }
       fb.style.display = 'block'; byId('mru-score').textContent = 'Acertos: ' + state.mru.acertos + ' / ' + state.mru.tentativas; drawMru();
     });
@@ -1359,5 +1366,6 @@
       if (ev.detail && ev.detail.aba === 'lab') redrawActive();
     });
     selectLab('referencial');
+    if (window.CFIS && window.CFIS.aoMudarTema) window.CFIS.aoMudarTema(function () { selectLab(activeLab); });
   });
 })();

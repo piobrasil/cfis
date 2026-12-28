@@ -18,10 +18,15 @@
   function arrow(ctx, x1, y1, x2, y2, col, lw = 3) {
     const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
     if (L < 3) return;
-    const ux = dx / L, uy = dy / L, hs = 9;
-    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * hs - uy * 5, y2 - uy * hs + ux * 5); ctx.lineTo(x2 - ux * hs + uy * 5, y2 - uy * hs - ux * 5); ctx.closePath(); ctx.fill();
+    const ux = dx / L, uy = dy / L;
+    const hs = Math.min(L * 0.65, Math.max(9.5, lw * 3.1));
+    const hw = Math.max(hs * 0.52, Math.min(hs * 0.65, lw * 1.15));
+    const shaftEnd = Math.max(0, L - hs * 0.85);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'butt';
+    if (shaftEnd > 0.5) {
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + ux * shaftEnd, y1 + uy * shaftEnd); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * hs - uy * hw, y2 - uy * hs + ux * hw); ctx.lineTo(x2 - ux * hs + uy * hw, y2 - uy * hs - ux * hw); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
   function setFb(fb, cls, html) {
@@ -160,8 +165,8 @@
       if (!curDes) return;
       const val = parseFloat(String(el('at8-des-inp').value).replace(',', '.'));
       if (isNaN(val)) return setFb(el('at8-des-fb'), 'erro', 'Digite um número válido.');
-      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; el('at8-des-pts').textContent = `Acertos: ${pts}`; setFb(el('at8-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 1)}.`); }
-      else setFb(el('at8-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 1)}.`);
+      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m8", "desafio", true); el('at8-des-pts').textContent = `Acertos: ${pts}`; setFb(el('at8-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 1)}.`); }
+      else setFb(el('at8-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 1)}.`); if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m8", "desafio", false);
     });
     el('at8-pre-1').addEventListener('click', () => { el('at8-m').value = 10; el('at8-f').value = 20; el('at8-ue').value = 0.5; el('at8-uc').value = 0.3; });
     el('at8-pre-2').addEventListener('click', () => { el('at8-m').value = 10; el('at8-f').value = 50; el('at8-ue').value = 0.5; el('at8-uc').value = 0.3; });
@@ -251,8 +256,8 @@
       if (!curDes) return;
       const val = parseFloat(String(el('rp-des-inp').value).replace(',', '.'));
       if (isNaN(val)) return setFb(el('rp-des-fb'), 'erro', 'Digite um número válido.');
-      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; el('rp-des-pts').textContent = `Acertos: ${pts}`; setFb(el('rp-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 2)}.`); }
-      else setFb(el('rp-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 2)}.`);
+      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m8", "desafio", true); el('rp-des-pts').textContent = `Acertos: ${pts}`; setFb(el('rp-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 2)}.`); }
+      else setFb(el('rp-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 2)}.`); if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m8", "desafio", false);
     });
     el('rp-pre-1').addEventListener('click', () => { el('rp-th').value = 37; el('rp-ue').value = 0.4; el('rp-uc').value = 0.3; s = 0; v = 0; running = false; });
     el('rp-pre-2').addEventListener('click', () => { el('rp-th').value = 22; el('rp-ue').value = 0.4; el('rp-uc').value = 0.3; s = 0; v = 0; running = false; });
@@ -333,8 +338,27 @@
 
   function initLabAcoplado() {
     const cv = el('cv-acoplado'); if (!cv) return;
-    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
-    let pos = 0, last = performance.now(), pts = 0, curDes = null;
+    const W = 960, H = 420, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
+    let pos = 0, vel = 0, wheelAng = 0, showForces = true, playing = true, last = performance.now(), pts = 0, curDes = null;
+
+    if (el('ac-toggle-forcas')) {
+      el('ac-toggle-forcas').addEventListener('click', () => {
+        showForces = !showForces;
+        el('ac-toggle-forcas').textContent = showForces ? 'Ocultar forças' : 'Mostrar forças';
+        el('ac-toggle-forcas').classList.toggle('btn-primary', showForces);
+        el('ac-toggle-forcas').classList.toggle('btn-outline', !showForces);
+      });
+    }
+    if (el('ac-play')) {
+      el('ac-play').addEventListener('click', () => {
+        playing = !playing;
+        el('ac-play').textContent = playing ? 'Pausar' : 'Continuar';
+      });
+    }
+    if (el('ac-reset')) {
+      el('ac-reset').addEventListener('click', () => { pos = 0; vel = 0; });
+    }
+
     document.querySelectorAll('[data-ac-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-ac-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
       const isD = btn.dataset.acMode === 'desafio'; el('ac-des-box').style.display = isD ? 'block' : 'none';
@@ -348,6 +372,7 @@
     function novoDes() {
       curDes = listDes[Math.floor(Math.random() * listDes.length)];
       el('ac-m1').value = curDes.m1; el('ac-m2').value = curDes.m2; el('ac-th').value = curDes.th; el('ac-u').value = curDes.u;
+      pos = 0; vel = 0;
       el('ac-des-txt').innerHTML = curDes.txt; mth(el('ac-des-box'));
       el('ac-des-inp').value = ''; el('ac-des-fb').style.display = 'none';
     }
@@ -357,12 +382,29 @@
       if (!curDes) return;
       const val = parseFloat(String(el('ac-des-inp').value).replace(',', '.'));
       if (isNaN(val)) return setFb(el('ac-des-fb'), 'erro', 'Digite um número válido.');
-      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; el('ac-des-pts').textContent = `Acertos: ${pts}`; setFb(el('ac-des-fb'), 'ok', `✓ Correto! a = ${fmt(curDes.ans, 2)} m/s².`); }
-      else setFb(el('ac-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 2)} m/s².`);
+      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m8", "desafio", true); el('ac-des-pts').textContent = `Acertos: ${pts}`; setFb(el('ac-des-fb'), 'ok', `✓ Correto! a = ${fmt(curDes.ans, 2)} m/s².`); }
+      else setFb(el('ac-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 2)} m/s².`); if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m8", "desafio", false);
     });
-    el('ac-pre-1').addEventListener('click', () => { el('ac-m1').value = 3; el('ac-m2').value = 2; el('ac-th').value = 30; el('ac-u').value = 0; pos = 0; });
-    el('ac-pre-2').addEventListener('click', () => { el('ac-m1').value = 50; el('ac-m2').value = 30; el('ac-th').value = 30; el('ac-u').value = 0; pos = 0; });
-    el('ac-pre-3').addEventListener('click', () => { el('ac-m1').value = 2; el('ac-m2').value = 2; el('ac-th').value = 30; el('ac-u').value = 0.2; pos = 0; });
+    el('ac-pre-1').addEventListener('click', () => { el('ac-m1').value = 3; el('ac-m2').value = 2; el('ac-th').value = 30; el('ac-u').value = 0; pos = 0; vel = 0; });
+    el('ac-pre-2').addEventListener('click', () => { el('ac-m1').value = 50; el('ac-m2').value = 30; el('ac-th').value = 30; el('ac-u').value = 0; pos = 0; vel = 0; });
+    el('ac-pre-3').addEventListener('click', () => { el('ac-m1').value = 2; el('ac-m2').value = 2; el('ac-th').value = 30; el('ac-u').value = 0.2; pos = 0; vel = 0; });
+
+    function drawVec(x1, y1, x2, y2, col, lw, lbl, ox, oy) {
+      if (Math.hypot(x2 - x1, y2 - y1) < 5) return;
+      arrow(ctx, x1, y1, x2, y2, col, lw);
+      if (lbl) {
+        ctx.save();
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 3.2; ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+        ctx.strokeText(lbl, x2 + ox, y2 + oy);
+        ctx.fillStyle = col;
+        ctx.fillText(lbl, x2 + ox, y2 + oy);
+        ctx.restore();
+      }
+    }
 
     function draw(now) {
       if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
@@ -371,46 +413,241 @@
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const m1 = +el('ac-m1').value, m2 = +el('ac-m2').value, thDeg = +el('ac-th').value, u = +el('ac-u').value;
       const th = thDeg * Math.PI / 180, g = 10;
-      const P1x = m1 * g * Math.sin(th), P2 = m2 * g, fat = u * m1 * g * Math.cos(th);
-      let a = 0;
-      if (P2 - P1x > fat) a = (P2 - P1x - fat) / (m1 + m2);
-      else if (P1x - P2 > fat) a = -(P1x - P2 - fat) / (m1 + m2);
+      const P1 = m1 * g, P1x = P1 * Math.sin(th), P1y = P1 * Math.cos(th), P2 = m2 * g;
+      const fatMax = u * P1y;
+      let a = 0, fatEff = 0, fatDir = 0; // fatDir: +1 sobe rampa, -1 desce rampa
+      if (P2 - P1x > fatMax) { a = (P2 - P1x - fatMax) / (m1 + m2); fatEff = fatMax; fatDir = -1; }
+      else if (P1x - P2 > fatMax) { a = -(P1x - P2 - fatMax) / (m1 + m2); fatEff = fatMax; fatDir = +1; }
+      else {
+        fatEff = Math.abs(P2 - P1x);
+        fatDir = P2 > P1x ? -1 : (P1x > P2 ? +1 : 0);
+      }
       const T = P2 - m2 * a;
-      if (Math.abs(a) > 0.05) { pos = Math.max(-55, Math.min(55, pos + a * dt * 10)); if (Math.abs(pos) >= 55) pos = 0; }
-      el('ac-m1-val').textContent = `${m1} kg`; el('ac-m2-val').textContent = `${m2} kg`; el('ac-th-val').textContent = `${thDeg}°`; el('ac-u-val').textContent = fmt(u, 2);
+
+      if (playing && Math.abs(a) > 0.04) {
+        vel += a * dt * 18;
+        pos += vel * dt;
+        wheelAng += vel * dt * 0.045;
+        if (pos > 78 || pos < -78) { pos = 0; vel = 0; }
+      } else if (Math.abs(a) <= 0.04) { vel = 0; }
+
+      el('ac-m1-val').textContent = `${m1} kg`; el('ac-m2-val').textContent = `${m2} kg`;
+      el('ac-th-val').textContent = `${thDeg}°`; el('ac-u-val').textContent = fmt(u, 2);
       el('ac-out-px').textContent = `${fmt(P1x, 1)} N`; el('ac-out-p2').textContent = `${fmt(P2, 1)} N`;
       el('ac-out-a').textContent = `${fmt(a, 2)} m/s²`; el('ac-out-t').textContent = `${fmt(T, 1)} N`;
 
-      ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H); grid(ctx, W, H);
-      const x0 = 200, y0 = 330, xTop = 580, yTop = 330 - 380 * Math.tan(th) * 0.55;
-      ctx.fillStyle = '#E2E8F0'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xTop, y0); ctx.lineTo(xTop, yTop); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(xTop + 8, yTop - 8, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      const frac = 0.5 + pos / 160, b1x = x0 + (xTop - x0) * frac, b1y = y0 + (yTop - y0) * frac;
-      const angR = Math.atan2(y0 - yTop, xTop - x0);
-      ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(b1x, b1y - 16); ctx.lineTo(xTop + 2, yTop - 24); ctx.stroke();
+      // Fundo suave de laboratório
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#F8FAFC'); bg.addColorStop(1, '#F1F5F9');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); grid(ctx, W, H);
+
+      // Geometria ampla aproveitando toda a área esquerda (x: 52..540)
+      const x0 = 58, y0 = 368;
+      const maxH = 266;
+      const rampBase = Math.min(480, maxH / Math.tan(th));
+      const xTop = x0 + rampBase;
+      const yTop = y0 - rampBase * Math.tan(th);
+      const angR = th;
+      const rampLen = Math.hypot(xTop - x0, y0 - yTop);
+      const tx = Math.cos(angR), ty = -Math.sin(angR); // unitário ao longo da rampa (p/ cima)
+      const nx = -Math.sin(angR), ny = -Math.cos(angR); // normal p/ fora da rampa
+
+      // Solo hachurado
+      ctx.fillStyle = '#CBD5E1'; ctx.fillRect(0, y0, 690, H - y0);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(690, y0); ctx.stroke();
+      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.4;
+      for (let hx = 14; hx < 685; hx += 22) {
+        ctx.beginPath(); ctx.moveTo(hx, y0); ctx.lineTo(hx - 10, y0 + 14); ctx.stroke();
+      }
+
+      // Plano inclinado realista com gradiente e textura de reforço
+      const wedgeGrad = ctx.createLinearGradient(x0, yTop, xTop, y0);
+      wedgeGrad.addColorStop(0, '#E2E8F0');
+      wedgeGrad.addColorStop(1, '#CBD5E1');
+      ctx.fillStyle = wedgeGrad;
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xTop, y0); ctx.lineTo(xTop, yTop); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Estrutura interna decorativa do plano inclinado (hachura leve)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(51,65,85,0.12)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xTop, y0); ctx.lineTo(xTop, yTop); ctx.closePath(); ctx.clip();
+      for (let dx = -100; dx < rampBase + 100; dx += 26) {
+        ctx.beginPath(); ctx.moveTo(x0 + dx, y0); ctx.lineTo(x0 + dx + 80, yTop); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Rugosidade na superfície quando μ > 0
+      if (u > 0.005) {
+        ctx.save();
+        ctx.strokeStyle = '#B45309'; ctx.lineWidth = 1.6;
+        const tooth = 2 + u * 8;
+        ctx.beginPath();
+        for (let d = 14; d < rampLen - 16; d += 14) {
+          const px = x0 + tx * d, py = y0 + ty * d;
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + tx * 6 - nx * tooth, py + ty * 6 - ny * tooth);
+          ctx.lineTo(px + tx * 12, py + ty * 12);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Arco transferidor do ângulo θ
+      ctx.strokeStyle = '#00526B'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x0, y0, 56, -angR, 0); ctx.stroke();
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left';
+      ctx.fillText(`θ=${thDeg}°`, x0 + 62 * Math.cos(angR / 2), y0 - 62 * Math.sin(angR / 2) + 4);
+
+      // Polia montada em suporte metálico afastado da parede do plano inclinado!
+      const pR = 20;
+      const pDistAlong = 14;
+      const pulX = xTop + tx * pDistAlong + nx * (pR + 2) + 38;
+      const pulY = yTop + ty * pDistAlong + ny * (pR + 2) - 4;
+      // Haste metálica que afasta a polia para a direita (garantindo folga p/ m2!)
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(xTop - 2, yTop + 4); ctx.lineTo(pulX, pulY); ctx.stroke();
+      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(xTop - 2, yTop + 4); ctx.lineTo(pulX, pulY); ctx.stroke();
+      ctx.lineCap = 'butt';
+
+      // Bloco m1 sobre a rampa
+      const w1 = 62, h1 = 40;
+      const dist1 = Math.max(54, Math.min(rampLen - 52, rampLen * 0.5 + pos));
+      const b1x = x0 + tx * dist1, b1y = y0 + ty * dist1;
+      const hook1x = b1x + tx * (w1 / 2) + nx * (h1 / 2);
+      const hook1y = b1y + ty * (w1 / 2) + ny * (h1 / 2);
+      // Tangente do fio na polia (lado superior esquerdo)
+      const ropeEnd1X = pulX + nx * pR;
+      const ropeEnd1Y = pulY + ny * pR;
+      // Fio vertical saindo da borda direita da polia — COM FOLGA DO PLANO INCLINADO!
+      const ropeX = pulX + pR;
+      const gapReal = ropeX - 28 - xTop; // referência visual de folga!
+      const b2w = 56, b2h = 48;
+      const b2TopMin = pulY + pR + 24;
+      const b2TopMax = y0 - b2h - 14;
+      const b2y = Math.max(b2TopMin, Math.min(b2TopMax, (b2TopMin + b2TopMax) * 0.45 + pos * 0.85));
+
+      // Desenhar corda contínua (bloco 1 -> polia -> arco -> bloco 2)
+      ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(hook1x, hook1y);
+      ctx.lineTo(ropeEnd1X, ropeEnd1Y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(ropeX, pulY);
+      ctx.lineTo(ropeX, b2y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(pulX, pulY, pR, -Math.PI / 2 - angR, 0, false);
+      ctx.stroke();
+
+      // Desenhar roda da polia giratória
+      ctx.save(); ctx.translate(pulX, pulY); ctx.rotate(wheelAng);
+      ctx.fillStyle = '#E2E8F0'; ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, pR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.8;
+      for (let i = 0; i < 4; i++) {
+        const ra = i * Math.PI / 2;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ra) * (pR - 3), Math.sin(ra) * (pR - 3)); ctx.stroke();
+      }
+      ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Bloco m1 com sombreamento realista + ilhós
       ctx.save(); ctx.translate(b1x, b1y); ctx.rotate(-angR);
-      ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#00526B'; ctx.fillRect(-26, -34, 52, 34); ctx.strokeRect(-26, -34, 52, 34);
-      ctx.fillStyle = '#00526B'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.fillText(`m₁ ${m1}`, 0, -13); ctx.restore();
-      const b2y = 190 + pos;
-      ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xTop + 26, yTop - 8); ctx.lineTo(xTop + 26, b2y); ctx.stroke();
-      ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.fillRect(xTop, b2y, 52, 42); ctx.strokeRect(xTop, b2y, 52, 42);
-      ctx.fillStyle = '#B45309'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.fillText(`m₂ ${m2}`, xTop + 26, b2y + 25); ctx.textAlign = 'left';
-      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(670, 54, 260, 230); ctx.strokeRect(670, 54, 260, 230);
-      ctx.fillStyle = '#00526B'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('Disputa de Forças', 692, 86);
+      const b1g = ctx.createLinearGradient(0, -h1, 0, 0);
+      b1g.addColorStop(0, '#E0F2FE'); b1g.addColorStop(1, '#BAE6FD');
+      ctx.fillStyle = b1g; ctx.strokeStyle = '#00526B'; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.roundRect(-w1 / 2, -h1, w1, h1, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 12.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`m₁ ${m1}kg`, 0, -h1 / 2 + 4);
+      // Olhal do fio
+      ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(w1 / 2, -h1 / 2, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Bloco m2 pendente — CLARAMENTE AFASTADO da parede do plano inclinado!
+      const b2x = ropeX - b2w / 2;
+      ctx.save();
+      const b2g = ctx.createLinearGradient(b2x, b2y, b2x, b2y + b2h);
+      b2g.addColorStop(0, '#FEF3C7'); b2g.addColorStop(1, '#FDE68A');
+      ctx.fillStyle = b2g; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.roundRect(b2x, b2y, b2w, b2h, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#B45309'; ctx.font = 'bold 12.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`m₂ ${m2}kg`, ropeX, b2y + b2h / 2 + 5);
+      // Olhal superior
+      ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(ropeX, b2y, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Cota visual discreta do pequeno espaço entre a parede do plano e m2
+      if (gapReal >= -2 && b2x > xTop + 4) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(100,116,139,0.55)'; ctx.lineWidth = 1.2; ctx.setLineDash([2, 2]);
+        ctx.beginPath(); ctx.moveTo(xTop, b2y + b2h + 8); ctx.lineTo(b2x, b2y + b2h + 8); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Vetores de Força atuantes nos corpos (ativados/desativados pelo botão!)
+      if (showForces) {
+        const cm1x = b1x + nx * (h1 / 2), cm1y = b1y + ny * (h1 / 2);
+        const maxF = Math.max(P1, P2, T, 25);
+        const fSc = 72 / maxF;
+        const lenN = Math.max(24, Math.min(72, P1y * fSc));
+        const lenP1 = Math.max(28, Math.min(76, P1 * fSc));
+        const lenP1x = Math.max(18, Math.min(64, P1x * fSc));
+        const lenT = Math.max(22, Math.min(70, T * fSc));
+        const lenP2 = Math.max(26, Math.min(76, P2 * fSc));
+
+        // Em m1: N, P1 (vertical) + P1x tracejado, T, Fat
+        drawVec(cm1x, cm1y, cm1x + nx * lenN, cm1y + ny * lenN, '#0284C7', 3, 'N', nx * 12, ny * 12);
+        drawVec(cm1x, cm1y, cm1x, cm1y + lenP1, '#64748B', 3, 'P₁', 12, 6);
+        drawVec(cm1x, cm1y, cm1x - tx * lenP1x, cm1y - ty * lenP1x, '#00526B', 2.6, 'P₁ₓ', -tx * 14, -ty * 14);
+        drawVec(hook1x, hook1y, hook1x + tx * lenT, hook1y + ty * lenT, '#15803D', 3, 'T', tx * 12, ty * 12 - 6);
+        if (fatEff > 0.3 && fatDir !== 0) {
+          const lenFat = Math.max(18, Math.min(54, fatEff * fSc));
+          drawVec(b1x, b1y, b1x + tx * fatDir * lenFat, b1y + ty * fatDir * lenFat, '#B91C1C', 2.8, 'Fₐₜ', tx * fatDir * 14, 14);
+        }
+
+        // Em m2: P2 e T
+        drawVec(ropeX, b2y, ropeX, b2y - lenT, '#15803D', 3, 'T', 16, 4);
+        drawVec(ropeX, b2y + b2h, ropeX, b2y + b2h + lenP2, '#B91C1C', 3.2, 'P₂', 18, -2);
+      }
+
+      // Painel lateral compacto de Disputa de Forças (x: 702..942)
+      const px = 702, py = 26, pw = 238, ph = 290;
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 14); ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#00526B'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('Disputa de Forças', px + 18, py + 32);
+
       const totF = Math.max(1, P1x + P2);
-      const barX = 692, barY = 104, barW = 216, barH = 18;
-      ctx.fillStyle = '#00526B'; ctx.fillRect(barX, barY, barW * (P1x / totF), barH);
-      ctx.fillStyle = '#D97706'; ctx.fillRect(barX + barW * (P1x / totF), barY, barW * (P2 / totF), barH);
+      const barX = px + 18, barY = py + 50, barW = pw - 36, barH = 18;
+      ctx.fillStyle = '#00526B'; ctx.beginPath(); ctx.roundRect(barX, barY, barW * (P1x / totF), barH, [4, 0, 0, 4]); ctx.fill();
+      ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.roundRect(barX + barW * (P1x / totF), barY, barW * (P2 / totF), barH, [0, 4, 4, 0]); ctx.fill();
       ctx.font = 'bold 10.5px monospace'; ctx.fillStyle = '#00526B'; ctx.fillText(`P₁ₓ ${fmt(P1x, 0)}N`, barX, barY + 34);
-      ctx.fillStyle = '#B45309'; ctx.fillText(`P₂ ${fmt(P2, 0)}N`, barX + 148, barY + 34);
-      ctx.fillStyle = '#1E293B'; ctx.font = 'bold 13px monospace';
-      ctx.fillText(`Fₐₜ = ${fmt(fat, 1)} N`, 692, 168);
-      ctx.fillText(`a = ${fmt(a, 2)} m/s²`, 692, 196);
-      ctx.fillText(`T = ${fmt(T, 1)} N`, 692, 224);
-      ctx.fillStyle = a > 0.05 ? '#B45309' : (a < -0.05 ? '#00526B' : '#15803D');
-      ctx.font = 'bold 12px sans-serif';
-      ctx.fillText(a > 0.05 ? '▶ m₂ desce puxando m₁' : (a < -0.05 ? '◀ m₁ desce puxando m₂' : '⚖ Sistema em equilíbrio'), 692, 258);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#B45309'; ctx.fillText(`P₂ ${fmt(P2, 0)}N`, barX + barW, barY + 34);
+      ctx.textAlign = 'left';
+
+      const rows = [
+        ['Fₐₜ', `${fmt(fatEff, 1)} N`, '#B91C1C'],
+        ['Tração T', `${fmt(T, 1)} N`, '#15803D'],
+        ['Acel. a', `${fmt(a, 2)} m/s²`, '#00526B']
+      ];
+      rows.forEach((r, idx) => {
+        const ry = py + 114 + idx * 36;
+        ctx.fillStyle = '#F8FAFC'; ctx.beginPath(); ctx.roundRect(barX, ry - 16, barW, 28, 6); ctx.fill();
+        ctx.fillStyle = '#475569'; ctx.font = '600 11px sans-serif'; ctx.fillText(r[0], barX + 10, ry + 2);
+        ctx.fillStyle = r[2]; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'right'; ctx.fillText(r[1], barX + barW - 10, ry + 2); ctx.textAlign = 'left';
+      });
+
+      ctx.fillStyle = a > 0.04 ? '#B45309' : (a < -0.04 ? '#00526B' : '#15803D');
+      ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(a > 0.04 ? '▶ m₂ desce puxando m₁' : (a < -0.04 ? '◀ m₁ desce puxando m₂' : '⚖ Sistema em equilíbrio'), px + pw / 2, py + 244);
+      ctx.fillStyle = '#64748B'; ctx.font = '600 10px sans-serif';
+      ctx.fillText(showForces ? 'Vetores de força: ON' : 'Vetores de força: OFF', px + pw / 2, py + 268);
+
       wm(ctx, W, H); requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);
@@ -461,5 +698,6 @@
       if (g && window.CFIS && window.CFIS.abrirGuiaBancada) window.CFIS.abrirGuiaBancada(g);
     }));
   }
+  if (window.CFIS && window.CFIS.aoMudarTema) { window.CFIS.aoMudarTema(function () { document.querySelectorAll(".lab-hero-stage input[type=range]").forEach(function (inp) { inp.dispatchEvent(new Event("input")); }); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

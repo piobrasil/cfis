@@ -375,7 +375,7 @@
         (eleicaoAtiva.titulo && modoAtual !== 'questao' ? '<div style="font-size:1.05rem;font-weight:800;color:var(--text-main);max-width:600px;">' + esc(eleicaoAtiva.titulo) + '</div>' : '') +
         '<strong style="color:var(--primary);font-size:1.12rem;">Aponte a câmera do celular para votar</strong>' +
         '<div style="background:#FFFFFF;padding:0.85rem;border:1.5px solid var(--primary-border);border-radius:14px;box-shadow:var(--shadow-sm);">' +
-          '<canvas id="canvas-qr-eleicao" width="320" height="320"></canvas>' +
+          '<canvas id="canvas-qr-eleicao" width="320" height="320" role="img" aria-label="QR Code para votação ao vivo"></canvas>' +
         '</div>' +
         '<a data-el-link href="' + esc(linkExib) + '" target="_blank" rel="noopener" style="font-size:1.02rem;font-weight:800;color:#2563EB;word-break:break-all;">' + esc(linkExib) + '</a>' +
         '<div class="btn-row" style="justify-content:center;">' +

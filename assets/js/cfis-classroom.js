@@ -380,7 +380,7 @@
             '<div class="text-muted" style="font-size:0.78rem;">Código da turma</div>' +
             '<div id="gc-qr-codigo" class="mono gclass-codigo-grande"></div>' +
           '</div>' +
-          '<div class="qr-canvas-box"><canvas id="canvas-qr-gclass" width="260" height="260"></canvas></div>' +
+          '<div class="qr-canvas-box"><canvas id="canvas-qr-gclass" width="260" height="260" role="img" aria-label="QR Code de acesso à turma no Google Classroom"></canvas></div>' +
           '<div class="qr-link-box" id="gc-qr-link-txt"></div>' +
           '<div class="btn-row" style="justify-content:center;width:100%;">' +
             '<button id="gc-qr-copiar-cod" type="button" class="btn btn-outline btn-sm">Copiar Código</button>' +

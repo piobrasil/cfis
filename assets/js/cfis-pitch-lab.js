@@ -305,7 +305,7 @@
       formula: 'u = v²',
       dominio: 'Qualquer número real',
       propY: 'Δ(y²) ≈ |2·y·Δy|',
-      uso: isCFIS2() ? 'Energia cinética (E_c × v²) e 3ª Lei de Kepler (T² × a³).' : 'MRUV (Δs × t²) e Queda Livre (h × t²).',
+      uso: isCFIS2() ? 'Energia cinética (E<sub>c</sub> × v²) e 3ª Lei de Kepler (T² × a³).' : 'MRUV (Δs × t²) e Queda Livre (h × t²).',
       testeOk: 0.80,
       testeRuim: null,
       exemploRuim: 'Sem restrição numérica (mas atenção: negativo vira positivo!).'
@@ -416,6 +416,16 @@
     var est = calcularDataset(cfg);
     r2Demo.estado = est;
     window.LAB_PLOT.renderizar(canvas, est, r2Demo.hoverIdx);
+    if (!r2Demo._temaBound && window.CFIS && typeof window.CFIS.aoMudarTema === 'function') {
+      r2Demo._temaBound = true;
+      window.CFIS.aoMudarTema(function () {
+        if (typeof renderizarR2 === 'function') renderizarR2();
+        Object.keys(estadosEx).forEach(function (sl) {
+          var cv = byId('plab-ex' + sl + '-canvas');
+          if (cv && estadosEx[sl] && estadosEx[sl].ultimo) window.LAB_PLOT.renderizar(cv, estadosEx[sl].ultimo, estadosEx[sl].hoverIdx);
+        });
+      });
+    }
 
     var reg = est.regressao;
     if (stats && reg && reg.ok) {

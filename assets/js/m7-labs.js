@@ -18,10 +18,15 @@
   function arrow(ctx, x1, y1, x2, y2, col, lw = 3) {
     const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
     if (L < 3) return;
-    const ux = dx / L, uy = dy / L, hs = 9;
-    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * hs - uy * 5, y2 - uy * hs + ux * 5); ctx.lineTo(x2 - ux * hs + uy * 5, y2 - uy * hs - ux * 5); ctx.closePath(); ctx.fill();
+    const ux = dx / L, uy = dy / L;
+    const hs = Math.min(L * 0.65, Math.max(9.5, lw * 3.1));
+    const hw = Math.max(hs * 0.52, Math.min(hs * 0.65, lw * 1.15));
+    const shaftEnd = Math.max(0, L - hs * 0.85);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'butt';
+    if (shaftEnd > 0.5) {
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + ux * shaftEnd, y1 + uy * shaftEnd); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * hs - uy * hw, y2 - uy * hs + ux * hw); ctx.lineTo(x2 - ux * hs + uy * hw, y2 - uy * hs - ux * hw); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
   function setFb(fb, cls, html) {
@@ -184,8 +189,8 @@
       if (!curDes) return;
       const val = parseFloat(String(el('bl-des-inp').value).replace(',', '.'));
       if (isNaN(val)) return setFb(el('bl-des-fb'), 'erro', 'Digite um número válido.');
-      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; el('bl-des-pts').textContent = `Acertos: ${pts}`; setFb(el('bl-des-fb'), 'ok', `✓ Correto! T = ${fmt(curDes.ans, 1)} N.`); }
-      else setFb(el('bl-des-fb'), 'erro', `✗ Ainda não. Esperado T = ${fmt(curDes.ans, 1)} N.`);
+      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m7", "desafio", true); el('bl-des-pts').textContent = `Acertos: ${pts}`; setFb(el('bl-des-fb'), 'ok', `✓ Correto! T = ${fmt(curDes.ans, 1)} N.`); }
+      else setFb(el('bl-des-fb'), 'erro', `✗ Ainda não. Esperado T = ${fmt(curDes.ans, 1)} N.`); if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m7", "desafio", false);
     });
     el('bl-pre-1').addEventListener('click', () => { el('bl-ma').value = 10; el('bl-mb').value = 20; el('bl-f').value = 60; x = 0; v = 0; });
     el('bl-pre-2').addEventListener('click', () => { el('bl-ma').value = 10; el('bl-mb').value = 20; el('bl-f').value = 120; x = 0; v = 0; });
@@ -287,21 +292,40 @@
 
   function initLabAtwood() {
     const cv = el('cv-atwood'); if (!cv) return;
-    const W = 960, H = 400, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
-    let playing = true, pos = 0, last = performance.now(), pts = 0, curDes = null;
+    const W = 960, H = 420, ctx = (window.CFIS && window.CFIS.prepararCanvasHiDPI) ? window.CFIS.prepararCanvasHiDPI(cv, W, H) : cv.getContext('2d');
+    let playing = true, pos = 0, vel = 0, wheelAng = 0, modo = 'elevador', last = performance.now(), pts = 0, curDes = null;
+
+    function setSys(m) {
+      modo = m;
+      el('at-modo').value = m;
+      pos = 0; vel = 0;
+      document.querySelectorAll('[data-at-sys]').forEach(b => b.classList.toggle('ativo', b.dataset.atSys === m));
+      if (el('at-bar-elev')) el('at-bar-elev').style.display = m === 'elevador' ? 'flex' : 'none';
+      if (el('at-bar-atw')) el('at-bar-atw').style.display = m === 'atwood' ? 'flex' : 'none';
+    }
+    document.querySelectorAll('[data-at-sys]').forEach(btn => btn.addEventListener('click', () => setSys(btn.dataset.atSys)));
+    el('at-modo').addEventListener('change', () => setSys(el('at-modo').value));
+
     document.querySelectorAll('[data-at-mode]').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('[data-at-mode]').forEach(b => b.classList.remove('ativo')); btn.classList.add('ativo');
       const isD = btn.dataset.atMode === 'desafio'; el('at-des-box').style.display = isD ? 'block' : 'none';
       if (isD && !curDes) novoDes();
     }));
     const listDes = [
-      { txt: 'Elevador de $500\\,\\text{kg}$ sobe acelerado com $a = +2\\,\\text{m/s}^2$. Calcule $T$ (N).', m: 'elevador', m1: 500, p2: 2, ans: 6000, tol: 10, dica: '$T = m(g + a)$.' },
-      { txt: 'Elevador de $500\\,\\text{kg}$ desce acelerado com $a = -2\\,\\text{m/s}^2$. Calcule $T$ (N).', m: 'elevador', m1: 500, p2: -2, ans: 4000, tol: 10, dica: '$T = m(g - |a|)$.' },
-      { txt: 'Atwood com $m_1 = 30\\,\\text{kg}$ e $m_2 = 10\\,\\text{kg}$ ($g = 10$). Qual $|a|$ (m/s²)?', m: 'atwood', m1: 30, p2: 1, ans: 5, tol: 0.2, dica: '$a = (m_1 - m_2)g/(m_1 + m_2)$.' }
+      { txt: 'Elevador de $500\\,\\text{kg}$ sobe acelerado com $a = +2\\,\\text{m/s}^2$ ($g = 10$). Calcule $T$ (N).', m: 'elevador', m1: 500, a: 2, ans: 6000, tol: 10, dica: '$T = m(g + a) = 500 \\cdot 12$.' },
+      { txt: 'Elevador de $500\\,\\text{kg}$ desce acelerado com $a = -2\\,\\text{m/s}^2$ ($g = 10$). Calcule $T$ (N).', m: 'elevador', m1: 500, a: -2, ans: 4000, tol: 10, dica: '$T = m(g + a) = 500 \\cdot 8$.' },
+      { txt: 'Atwood com $m_1 = 30\\,\\text{kg}$ e $m_2 = 10\\,\\text{kg}$ ($g = 10$). Qual $|a|$ (m/s²)?', m: 'atwood', am1: 30, am2: 10, g: 10, ans: 5, tol: 0.2, dica: '$a = (m_1 - m_2)g/(m_1 + m_2)$.' },
+      { txt: 'Atwood com $m_1 = 12\\,\\text{kg}$ e $m_2 = 8\\,\\text{kg}$ ($g = 10$). Calcule a tração $T$ (N).', m: 'atwood', am1: 12, am2: 8, g: 10, ans: 96, tol: 1, dica: '$T = 2 m_1 m_2 g / (m_1 + m_2)$.' }
     ];
     function novoDes() {
       curDes = listDes[Math.floor(Math.random() * listDes.length)];
-      el('at-modo').value = curDes.m; el('at-m1').value = curDes.m1; el('at-p2').value = curDes.p2;
+      setSys(curDes.m);
+      if (curDes.m === 'elevador') { el('at-m1').value = curDes.m1; el('at-p2').value = curDes.a; }
+      else {
+        if (el('at-am1')) el('at-am1').value = curDes.am1;
+        if (el('at-am2')) el('at-am2').value = curDes.am2;
+        if (el('at-g')) el('at-g').value = curDes.g;
+      }
       el('at-des-txt').innerHTML = curDes.txt; mth(el('at-des-box'));
       el('at-des-inp').value = ''; el('at-des-fb').style.display = 'none';
     }
@@ -311,65 +335,316 @@
       if (!curDes) return;
       const val = parseFloat(String(el('at-des-inp').value).replace(',', '.'));
       if (isNaN(val)) return setFb(el('at-des-fb'), 'erro', 'Digite um número válido.');
-      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; el('at-des-pts').textContent = `Acertos: ${pts}`; setFb(el('at-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 1)}.`); }
-      else setFb(el('at-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 1)}.`);
+      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m7", "desafio", true); el('at-des-pts').textContent = `Acertos: ${pts}`; setFb(el('at-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 1)}.`); }
+      else setFb(el('at-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 1)}.`); if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m7", "desafio", false);
     });
-    el('at-pre-1').addEventListener('click', () => { el('at-modo').value = 'atwood'; el('at-m1').value = 30; el('at-p2').value = 1; });
-    el('at-pre-2').addEventListener('click', () => { el('at-modo').value = 'elevador'; el('at-m1').value = 500; el('at-p2').value = 2; });
-    el('at-pre-3').addEventListener('click', () => { el('at-modo').value = 'elevador'; el('at-m1').value = 500; el('at-p2').value = -2; });
-    el('at-play').addEventListener('click', () => { playing = !playing; el('at-play').textContent = playing ? 'Pausar' : 'Continuar'; });
-    el('at-reset').addEventListener('click', () => { pos = 0; });
+    el('at-pre-1').addEventListener('click', () => { setSys('atwood'); if (el('at-am1')) el('at-am1').value = 30; if (el('at-am2')) el('at-am2').value = 10; if (el('at-g')) el('at-g').value = 10; });
+    el('at-pre-2').addEventListener('click', () => { setSys('elevador'); el('at-m1').value = 500; el('at-p2').value = 2; });
+    el('at-pre-3').addEventListener('click', () => { setSys('elevador'); el('at-m1').value = 500; el('at-p2').value = -2; });
+    if (el('at-pre-4')) el('at-pre-4').addEventListener('click', () => { setSys('elevador'); el('at-m1').value = 500; el('at-p2').value = -10; });
+
+    function togglePlay() {
+      playing = !playing;
+      const t = playing ? 'Pausar' : 'Continuar';
+      if (el('at-play')) el('at-play').textContent = t;
+      if (el('at-play-2')) el('at-play-2').textContent = t;
+    }
+    function doReset() { pos = 0; vel = 0; }
+    el('at-play').addEventListener('click', togglePlay);
+    el('at-reset').addEventListener('click', doReset);
+    if (el('at-play-2')) el('at-play-2').addEventListener('click', togglePlay);
+    if (el('at-reset-2')) el('at-reset-2').addEventListener('click', doReset);
+
+    function drawPulley(px, py, r, ang, highlightCol) {
+      ctx.save(); ctx.translate(px, py);
+      // Suporte no teto
+      ctx.fillStyle = '#334155'; ctx.fillRect(-10, -r - 22, 20, r + 24);
+      ctx.rotate(ang);
+      ctx.fillStyle = '#E2E8F0'; ctx.strokeStyle = highlightCol || '#1E293B'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        const a = i * Math.PI / 2;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * (r - 4), Math.sin(a) * (r - 4)); ctx.stroke();
+      }
+      ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(0, 0, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawVecLbl(x1, y1, x2, y2, col, lw, lbl, ox, oy) {
+      if (Math.hypot(x2 - x1, y2 - y1) < 5) return;
+      arrow(ctx, x1, y1, x2, y2, col, lw);
+      ctx.save();
+      ctx.font = 'bold 11px monospace';
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+      ctx.strokeText(lbl, x2 + ox, y2 + oy);
+      ctx.fillStyle = col;
+      ctx.fillText(lbl, x2 + ox, y2 + oy);
+      ctx.restore();
+    }
 
     function draw(now) {
       if (window.CFIS && window.CFIS.canvasVisivel && !window.CFIS.canvasVisivel(cv)) {
         last = now; requestAnimationFrame(draw); return;
       }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
-      const modo = el('at-modo').value, m1 = +el('at-m1').value, p2 = +el('at-p2').value, g = 10;
-      el('at-m1-val').textContent = `${m1} kg`; el('at-p2-val').textContent = fmt(p2, 1);
-
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H); grid(ctx, W, H);
+
       if (modo === 'elevador') {
-        const a = p2, P = m1 * g, T = m1 * (g + a);
-        if (playing) { pos += (a === 0 ? 0.4 : a * 0.5) * dt * 28; if (pos > 55) pos = -55; if (pos < -55) pos = 55; }
-        el('at-out-t').textContent = `${fmt(T, 0)} N`; el('at-out-p').textContent = `${fmt(P, 0)} N`;
+        const m = +el('at-m1').value, a = +el('at-p2').value, g = 10;
+        const lim = el('at-lim') ? +el('at-lim').value : 7000;
+        const P = m * g, T = Math.max(0, m * (g + a));
+        const ratio = T / Math.max(1, P);
+        const over = T > lim;
+        const freeFall = a <= -9.9;
+        if (playing) {
+          const spd = a === 0 ? 18 : a * 6.5;
+          pos += spd * dt;
+          if (pos > 66) pos = -66;
+          if (pos < -66) pos = 66;
+          wheelAng += spd * dt * 0.05;
+        }
+        el('at-m1-val').textContent = `${m} kg`;
+        el('at-p2-val').textContent = `${a >= 0 ? '+' : ''}${fmt(a, 1)} m/s²`;
+        if (el('at-lim-val')) el('at-lim-val').textContent = `${lim} N`;
+        el('at-out-t').textContent = `${fmt(T, 0)} N`;
+        el('at-out-p').textContent = `${fmt(P, 0)} N`;
         el('at-out-a').textContent = `${a >= 0 ? '+' : ''}${fmt(a, 1)} m/s²`;
-        el('at-out-seg').textContent = T <= 7000 ? 'Seguro' : 'SOBRECARGA!'; el('at-out-seg').style.color = T <= 7000 ? '#15803D' : '#B91C1C';
-        const cx = 310, cy = 195 - pos;
-        ctx.strokeStyle = T > 7000 ? '#B91C1C' : '#334155'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, cy - 60); ctx.stroke();
-        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#00526B'; ctx.lineWidth = 4; ctx.fillRect(cx - 65, cy - 60, 130, 120); ctx.strokeRect(cx - 65, cy - 60, 130, 120);
-        ctx.fillStyle = '#1E293B'; ctx.font = 'bold 15px monospace'; ctx.textAlign = 'center'; ctx.fillText(`${m1} kg`, cx, cy + 5);
-        arrow(ctx, cx, cy - 60, cx, cy - 60 - Math.min(90, T / 90), T > 7000 ? '#B91C1C' : '#15803D', 4);
-        arrow(ctx, cx + 22, cy + 15, cx + 22, cy + 15 + Math.min(90, P / 90), '#B91C1C', 3.5); ctx.textAlign = 'left';
-        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(500, 62, 410, 260); ctx.strokeRect(500, 62, 410, 260);
-        ctx.fillStyle = '#00526B'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('SP1 • Elevador de Obra (Fadiga do Cabo)', 526, 98);
-        ctx.fillStyle = T > 7000 ? '#B91C1C' : '#15803D'; ctx.font = 'bold 28px monospace'; ctx.fillText(`T = ${fmt(T, 0)} N`, 526, 146);
-        ctx.fillStyle = '#B91C1C'; ctx.font = 'bold 15px monospace'; ctx.fillText(`Peso real P = ${fmt(P, 0)} N  •  N/P = ${fmt(T / P, 2)}×`, 526, 178);
-        // Medidor visual de fadiga (0 -> 10 000 N, limite em 7 000 N)
-        const gxB = 526, gyB = 202, gwB = 356, ghB = 24;
-        const pctLim = Math.min(1, T / 10000);
-        ctx.fillStyle = '#E2E8F0'; ctx.fillRect(gxB, gyB, gwB, ghB);
-        ctx.fillStyle = T > 7000 ? '#DC2626' : (T > 5600 ? '#D97706' : '#15803D');
-        ctx.fillRect(gxB, gyB, gwB * pctLim, ghB);
-        const xLim = gxB + gwB * 0.7;
-        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xLim, gyB - 6); ctx.lineTo(xLim, gyB + ghB + 6); ctx.stroke();
-        ctx.fillStyle = '#0F172A'; ctx.font = 'bold 11px monospace'; ctx.fillText('Limite 7000 N', xLim - 38, gyB + ghB + 18);
-        ctx.fillStyle = T > 7000 ? '#B91C1C' : '#15803D'; ctx.font = 'bold 13.5px sans-serif';
-        ctx.fillText(T > 7000 ? `⚠ ${fmt(100 * T / 7000, 0)}% do limite — SOBRECARGA!` : `✓ ${fmt(100 * T / 7000, 0)}% do limite de fadiga (Seguro)`, 526, 286);
+        el('at-out-seg').textContent = over ? 'SOBRECARGA!' : (freeFall ? 'Queda Livre!' : 'Seguro');
+        el('at-out-seg').style.color = over ? '#B91C1C' : (freeFall ? '#D97706' : '#15803D');
+
+        // Poço do elevador + trilhos + motor
+        const cx = 250, cy = 220 - pos;
+        ctx.fillStyle = '#E2E8F0'; ctx.fillRect(cx - 115, 18, 230, 384);
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 3;
+        ctx.strokeRect(cx - 115, 18, 230, 384);
+        // Trilhos laterais
+        ctx.fillStyle = '#64748B';
+        ctx.fillRect(cx - 88, 20, 8, 380);
+        ctx.fillRect(cx + 80, 20, 8, 380);
+        // Teto com motor e polia giratória
+        ctx.fillStyle = '#1E293B'; ctx.fillRect(cx - 122, 8, 244, 16);
+        drawPulley(cx, 44, 22, wheelAng, over ? '#DC2626' : '#0F172A');
+
+        // Cabo de aço com cor proporcional ao estresse
+        const cableCol = over ? '#DC2626' : (T > lim * 0.8 ? '#D97706' : '#334155');
+        ctx.strokeStyle = cableCol; ctx.lineWidth = over ? 5.5 : 4.5;
+        ctx.beginPath(); ctx.moveTo(cx, 66); ctx.lineTo(cx, cy - 68); ctx.stroke();
+
+        // Cabine realista com janela de corte
+        const shake = over ? Math.sin(now * 0.04) * 2.2 : 0;
+        ctx.save(); ctx.translate(cx + shake, cy);
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = over ? '#DC2626' : '#00526B'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(-72, -68, 144, 136, 8); ctx.fill(); ctx.stroke();
+        // Teto e piso da cabine
+        ctx.fillStyle = '#00526B'; ctx.fillRect(-72, -68, 144, 14);
+        ctx.fillStyle = '#334155'; ctx.fillRect(-72, 54, 144, 14);
+        // Janela interior
+        ctx.fillStyle = '#F0F9FF'; ctx.fillRect(-60, -48, 120, 96);
+        // Balança digital no piso
+        ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.roundRect(-34, 42, 68, 12, 3); ctx.fill();
+        ctx.fillStyle = '#0F172A'; ctx.fillRect(-20, 44, 40, 8);
+        ctx.fillStyle = '#4ADE80'; ctx.font = 'bold 7.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(fmt(T, 0) + 'N', 0, 50.5);
+        // Passageiro estilizado
+        ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.arc(0, -10, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#00526B'; ctx.beginPath(); ctx.roundRect(-14, 4, 28, 36, 6); ctx.fill();
+        // Massa na cabine
+        ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 10.5px monospace'; ctx.fillText(`${m}kg`, 0, 26);
+        ctx.restore();
+
+        // Vetores de força T e P
+        const maxLen = 84;
+        const lenT = Math.min(maxLen, (T / Math.max(lim, 8000)) * maxLen);
+        const lenP = Math.min(maxLen, (P / Math.max(lim, 8000)) * maxLen);
+        if (T > 5) drawVecLbl(cx + shake, cy - 68, cx + shake, cy - 68 - lenT, over ? '#DC2626' : '#15803D', 4, `T = ${fmt(T, 0)} N`, 44, 6);
+        drawVecLbl(cx + shake + 28, cy + 54, cx + shake + 28, cy + 54 + lenP, '#B91C1C', 3.5, `P = ${fmt(P, 0)} N`, 44, -4);
+
+        // Seta lateral de aceleração a
+        if (Math.abs(a) > 0.1) {
+          const axX = cx - 140, aDir = a > 0 ? -1 : 1, aLen = Math.min(62, 16 + Math.abs(a) * 4.5);
+          drawVecLbl(axX, cy, axX, cy + aDir * aLen, '#D97706', 3.8, `a=${a >= 0 ? '+' : ''}${fmt(a, 1)}`, 0, aDir * 14);
+        } else {
+          ctx.fillStyle = '#15803D'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('MRU / Rep.', cx - 142, cy + 4);
+        }
+
+        // Painel direito: Medidor de arco + Barra de peso aparente + Equações
+        const px = 445, py = 24, pw = 488, ph = 372;
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 14); ctx.fill(); ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#00526B'; ctx.font = 'bold 16px sans-serif';
+        ctx.fillText('SP1 • Elevador de Obra & Fadiga do Cabo', px + 24, py + 34);
+        ctx.fillStyle = '#475569'; ctx.font = '12.5px monospace';
+        ctx.fillText(`T = m·(g + a) = ${m} × (${g} ${a >= 0 ? '+' : '−'} ${fmt(Math.abs(a), 1)})`, px + 24, py + 62);
+
+        // Gauge semicircular de tração
+        const gcx = px + pw / 2, gcy = py + 178, gr = 86;
+        const pctLim = Math.min(1.15, T / Math.max(1, lim));
+        const maxScale = Math.max(lim * 1.25, 10000);
+        const startA = Math.PI, endA = Math.PI * 2;
+        // Fundo do arco
+        ctx.lineWidth = 18; ctx.lineCap = 'butt';
+        ctx.strokeStyle = '#DCFCE7'; ctx.beginPath(); ctx.arc(gcx, gcy, gr, startA, startA + (lim * 0.75 / maxScale) * Math.PI); ctx.stroke();
+        ctx.strokeStyle = '#FEF3C7'; ctx.beginPath(); ctx.arc(gcx, gcy, gr, startA + (lim * 0.75 / maxScale) * Math.PI, startA + (lim / maxScale) * Math.PI); ctx.stroke();
+        ctx.strokeStyle = '#FEE2E2'; ctx.beginPath(); ctx.arc(gcx, gcy, gr, startA + (lim / maxScale) * Math.PI, endA); ctx.stroke();
+        // Valor preenchido
+        const valA = startA + Math.min(1, T / maxScale) * Math.PI;
+        ctx.strokeStyle = over ? '#DC2626' : (T > lim * 0.75 ? '#D97706' : '#15803D');
+        ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(gcx, gcy, gr, startA, valA); ctx.stroke();
+        // Marca do limite
+        const limA = startA + Math.min(1, lim / maxScale) * Math.PI;
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(gcx + (gr - 14) * Math.cos(limA), gcy + (gr - 14) * Math.sin(limA));
+        ctx.lineTo(gcx + (gr + 14) * Math.cos(limA), gcy + (gr + 14) * Math.sin(limA)); ctx.stroke();
+        // Ponteiro
+        arrow(ctx, gcx, gcy, gcx + (gr - 20) * Math.cos(valA), gcy + (gr - 20) * Math.sin(valA), '#0F172A', 3.5);
+        ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(gcx, gcy, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = over ? '#B91C1C' : '#15803D'; ctx.font = 'bold 26px monospace';
+        ctx.fillText(`${fmt(T, 0)} N`, gcx, gcy + 34);
+        ctx.fillStyle = '#475569'; ctx.font = 'bold 11px monospace';
+        ctx.fillText(`Limite configurado: ${lim} N (${fmt(pctLim * 100, 0)}%)`, gcx, gcy + 52);
+
+        // Barra de Peso Aparente N/P
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#1E293B'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(`Sensação de peso aparente (N / P = ${fmt(ratio, 2)}×)`, px + 24, py + 266);
+        const bw = pw - 48, bh = 18, bx = px + 24, by = py + 276;
+        ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 6); ctx.fill();
+        ctx.fillStyle = freeFall ? '#64748B' : (ratio > 1.02 ? '#DC2626' : (ratio < 0.98 ? '#0284C7' : '#15803D'));
+        ctx.beginPath(); ctx.roundRect(bx, by, Math.min(bw, (ratio / 2.0) * bw), bh, 6); ctx.fill();
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(bx + bw / 2, by - 4); ctx.lineTo(bx + bw / 2, by + bh + 4); ctx.stroke();
+        ctx.fillStyle = '#475569'; ctx.font = 'bold 10px monospace';
+        ctx.fillText('0× (Imponderabilidade)', bx, by + 32);
+        ctx.textAlign = 'center'; ctx.fillText('1× (Normal)', bx + bw / 2, by + 32);
+        ctx.textAlign = 'right'; ctx.fillText('2× (+100%)', bx + bw, by + 32);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = over ? '#B91C1C' : (freeFall ? '#B45309' : '#15803D');
+        ctx.font = 'bold 13.5px sans-serif';
+        const stMsg = over ? '⚠ SOBRECARGA NO CABO — RISCO DE RUPTURA!'
+          : (freeFall ? '★ Queda livre: N = 0 N (imponderabilidade aparente!)'
+          : (a > 0 ? '↑ Subindo acelerado (ou descendo freado): mais pesado'
+          : (a < 0 ? '↓ Descendo acelerado (ou subindo freado): mais leve'
+          : '✓ Repouso ou MRU: N = P')));
+        ctx.fillText(stMsg, px + pw / 2, py + 344);
       } else {
-        const m2 = Math.max(1, Math.round(Math.abs(p2) * 10 || 10));
-        const a = ((m1 - m2) / (m1 + m2)) * g, T = (2 * m1 * m2 * g) / (m1 + m2);
-        if (playing) { pos = Math.max(-65, Math.min(65, pos + a * dt * 5)); }
-        el('at-out-t').textContent = `${fmt(T, 1)} N`; el('at-out-p').textContent = `${fmt(m1 * g, 0)} / ${fmt(m2 * g, 0)}`;
-        el('at-out-a').textContent = `${fmt(Math.abs(a), 2)} m/s²`; el('at-out-seg').textContent = `m₂ = ${m2} kg`; el('at-out-seg').style.color = '#00526B';
-        const px = 480, py = 78;
-        ctx.fillStyle = '#E2E8F0'; ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(px, py, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        const y1 = 190 + pos, y2 = 190 - pos;
-        ctx.strokeStyle = '#334155'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px - 34, py); ctx.lineTo(px - 34, y1); ctx.moveTo(px + 34, py); ctx.lineTo(px + 34, y2); ctx.stroke();
-        ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#00526B'; ctx.fillRect(px - 68, y1, 68, 56); ctx.strokeRect(px - 68, y1, 68, 56);
-        ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.fillRect(px, y2, 68, 56); ctx.strokeRect(px, y2, 68, 56);
-        ctx.fillStyle = '#00526B'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center'; ctx.fillText(`m₁ ${m1}`, px - 34, y1 + 33);
-        ctx.fillStyle = '#B45309'; ctx.fillText(`m₂ ${m2}`, px + 34, y2 + 33); ctx.textAlign = 'left';
+        // MODO MÁQUINA DE ATWOOD
+        const m1 = el('at-am1') ? +el('at-am1').value : 30;
+        const m2 = el('at-am2') ? +el('at-am2').value : 10;
+        const g = el('at-g') ? +el('at-g').value : 10;
+        const P1 = m1 * g, P2 = m2 * g;
+        const a = ((m1 - m2) / (m1 + m2)) * g; // > 0 => m1 desce, m2 sobe
+        const T = (2 * m1 * m2 * g) / (m1 + m2);
+        if (playing) {
+          if (Math.abs(a) > 0.01) {
+            vel += a * dt * 16;
+            pos += vel * dt;
+            if (pos > 78) { pos = 78; vel = 0; }
+            if (pos < -78) { pos = -78; vel = 0; }
+            wheelAng -= vel * dt * 0.03;
+          } else { vel = 0; }
+        }
+        if (el('at-am1-val')) el('at-am1-val').textContent = `${m1} kg`;
+        if (el('at-am2-val')) el('at-am2-val').textContent = `${m2} kg`;
+        if (el('at-g-val')) el('at-g-val').textContent = `${fmt(g, 1)} m/s²`;
+        el('at-out-t').textContent = `${fmt(T, 1)} N`;
+        el('at-out-p').textContent = `${fmt(P1, 0)} / ${fmt(P2, 0)} N`;
+        el('at-out-a').textContent = `${fmt(Math.abs(a), 2)} m/s²`;
+        el('at-out-seg').textContent = Math.abs(a) < 0.01 ? 'Equilíbrio!' : (a > 0 ? 'm₁ desce' : 'm₂ desce');
+        el('at-out-seg').style.color = '#00526B';
+
+        // Suporte / Teto / Piso
+        const px = 260, py = 74, R = 42;
+        ctx.fillStyle = '#1E293B'; ctx.fillRect(px - 140, 12, 280, 18);
+        ctx.fillStyle = '#E2E8F0'; ctx.fillRect(px - 160, 386, 320, 22);
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(px - 160, 386); ctx.lineTo(px + 160, 386); ctx.stroke();
+
+        // Posições verticais dos blocos
+        const h1 = 44 + Math.min(26, m1 * 0.45), w1 = 56 + Math.min(28, m1 * 0.5);
+        const h2 = 44 + Math.min(26, m2 * 0.45), w2 = 56 + Math.min(28, m2 * 0.5);
+        const y1 = 210 + pos, y2 = 210 - pos;
+
+        // Corda passando pela polia
+        ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3.6;
+        ctx.beginPath();
+        ctx.moveTo(px - R, py); ctx.lineTo(px - R, y1);
+        ctx.moveTo(px + R, py); ctx.lineTo(px + R, y2);
+        ctx.stroke();
+
+        // Polia giratória
+        drawPulley(px, py, R, wheelAng, '#00526B');
+
+        // Blocos m1 e m2 com sombreamento e gancho
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(px - R, y1, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px + R, y2, 4.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#00526B'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(px - R - w1 / 2, y1, w1, h1, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#00526B'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`m₁ ${m1}kg`, px - R, y1 + h1 / 2 + 5);
+
+        ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(px + R - w2 / 2, y2, w2, h2, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#B45309';
+        ctx.fillText(`m₂ ${m2}kg`, px + R, y2 + h2 / 2 + 5);
+
+        // Vetores proporcionais P1, T, P2, T
+        const maxF = Math.max(P1, P2, T, 100);
+        const fSc = 72 / maxF;
+        drawVecLbl(px - R, y1, px - R, y1 - Math.max(18, T * fSc), '#15803D', 3.4, `T=${fmt(T, 0)}N`, -42, 4);
+        drawVecLbl(px - R, y1 + h1, px - R, y1 + h1 + Math.max(18, P1 * fSc), '#B91C1C', 3.6, `P₁=${fmt(P1, 0)}N`, -42, -2);
+        drawVecLbl(px + R, y2, px + R, y2 - Math.max(18, T * fSc), '#15803D', 3.4, `T=${fmt(T, 0)}N`, 42, 4);
+        drawVecLbl(px + R, y2 + h2, px + R, y2 + h2 + Math.max(18, P2 * fSc), '#B91C1C', 3.6, `P₂=${fmt(P2, 0)}N`, 42, -2);
+
+        // Setas de aceleração a
+        if (Math.abs(a) > 0.08) {
+          const dir1 = a > 0 ? 1 : -1;
+          drawVecLbl(px - R - w1 / 2 - 22, y1 + h1 / 2 - dir1 * 20, px - R - w1 / 2 - 22, y1 + h1 / 2 + dir1 * 24, '#D97706', 3, 'a', 0, dir1 * 12);
+          drawVecLbl(px + R + w2 / 2 + 22, y2 + h2 / 2 + dir1 * 20, px + R + w2 / 2 + 22, y2 + h2 / 2 - dir1 * 24, '#D97706', 3, 'a', 0, -dir1 * 12);
+        }
+
+        // Painel direito: Equações e Comparação de Forças
+        const rx = 470, ry = 28, rw = 462, rh = 360;
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, 14); ctx.fill(); ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#00526B'; ctx.font = 'bold 16px sans-serif';
+        ctx.fillText('Máquina de Atwood — Dinâmica & DCL', rx + 24, ry + 36);
+        ctx.fillStyle = '#334155'; ctx.font = 'bold 12.5px monospace';
+        ctx.fillText(`a = (m₁ − m₂)·g / (m₁ + m₂) = ${fmt(a, 2)} m/s²`, rx + 24, ry + 72);
+        ctx.fillStyle = '#15803D';
+        ctx.fillText(`T = 2·m₁·m₂·g / (m₁ + m₂) = ${fmt(T, 1)} N`, rx + 24, ry + 100);
+
+        // Barras comparativas P1 vs T vs P2
+        const bars = [
+          { lbl: `P₁ (${m1} kg)`, val: P1, col: '#00526B' },
+          { lbl: 'Tração T', val: T, col: '#15803D' },
+          { lbl: `P₂ (${m2} kg)`, val: P2, col: '#D97706' }
+        ];
+        bars.forEach((b, i) => {
+          const by = ry + 146 + i * 44;
+          ctx.fillStyle = '#1E293B'; ctx.font = 'bold 11.5px monospace';
+          ctx.fillText(b.lbl, rx + 24, by);
+          ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.roundRect(rx + 122, by - 13, 250, 18, 5); ctx.fill();
+          ctx.fillStyle = b.col; ctx.beginPath(); ctx.roundRect(rx + 122, by - 13, Math.max(4, (b.val / maxF) * 250), 18, 5); ctx.fill();
+          ctx.fillStyle = b.col; ctx.fillText(`${fmt(b.val, 1)} N`, rx + 382, by);
+        });
+
+        // Diagnóstico didático
+        ctx.fillStyle = '#F0F9FF'; ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(rx + 24, ry + 286, rw - 48, 52, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#00526B'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'center';
+        const diag = Math.abs(a) < 0.05
+          ? '⚖ Equilíbrio: P₁ = T = P₂ (sistema parado ou MRU)'
+          : (a > 0 ? '◀ m₁ vence: P₁ > T > P₂ (m₁ desce acelerado!)' : '▶ m₂ vence: P₂ > T > P₁ (m₂ desce acelerado!)');
+        ctx.fillText(diag, rx + rw / 2, ry + 317);
       }
       wm(ctx, W, H); requestAnimationFrame(draw);
     }
@@ -402,8 +677,8 @@
       if (!curDes) return;
       const val = parseFloat(String(el('hk-des-inp').value).replace(',', '.'));
       if (isNaN(val)) return setFb(el('hk-des-fb'), 'erro', 'Digite um número válido.');
-      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; el('hk-des-pts').textContent = `Acertos: ${pts}`; setFb(el('hk-des-fb'), 'ok', `✓ Correto! Δx = ${fmt(curDes.ans, 3)} m.`); }
-      else setFb(el('hk-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 3)} m.`);
+      if (Math.abs(val - curDes.ans) <= curDes.tol) { pts++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m7", "desafio", true); el('hk-des-pts').textContent = `Acertos: ${pts}`; setFb(el('hk-des-fb'), 'ok', `✓ Correto! Δx = ${fmt(curDes.ans, 3)} m.`); }
+      else setFb(el('hk-des-fb'), 'erro', `✗ Ainda não. Esperado ${fmt(curDes.ans, 3)} m.`); if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m7", "desafio", false);
     });
     el('hk-pre-1').addEventListener('click', () => { el('hk-k').value = 50; el('hk-m').value = 1.5; el('hk-g').value = 10; });
     el('hk-pre-2').addEventListener('click', () => { el('hk-k').value = 100; el('hk-m').value = 2.0; el('hk-g').value = 10; });
@@ -512,5 +787,6 @@
       if (g && window.CFIS && window.CFIS.abrirGuiaBancada) window.CFIS.abrirGuiaBancada(g);
     }));
   }
+  if (window.CFIS && window.CFIS.aoMudarTema) { window.CFIS.aoMudarTema(function () { document.querySelectorAll(".lab-hero-stage input[type=range]").forEach(function (inp) { inp.dispatchEvent(new Event("input")); }); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

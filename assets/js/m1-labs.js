@@ -73,6 +73,7 @@
     c.width = lw * dpr; c.height = lh * dpr;
     var ctx = c.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (window.CFIS && window.CFIS.aplicarTemaCanvasAuto) window.CFIS.aplicarTemaCanvasAuto(ctx);
     ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, lw, lh);
     return { ctx: ctx, w: lw, h: lh };
   }
@@ -195,12 +196,12 @@
     var fb = byId('lego-feedback');
     state.lego.tentativas++;
     if (state.lego.a === ch.a && state.lego.b === ch.b && state.lego.c === ch.c) {
-      state.lego.acertos++;
+      state.lego.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m1", "lego", true);
       state.lego.resolvido = true;
       fb.className = 'lab-feedback ok';
       fb.textContent = 'Correto! ' + ch.nome + ' = ' + fmtDim(ch.a, ch.b, ch.c) + '.';
     } else {
-      fb.className = 'lab-feedback erro';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m1", "desafio", false);
       fb.textContent = 'Ainda não! Confira sua montagem ' + fmtDim(state.lego.a, state.lego.b, state.lego.c) + ' e tente novamente.';
     }
     fb.style.display = 'block';
@@ -322,11 +323,11 @@
     state.eq.tentativas++;
     state.eq.resolvido = true;
     if (chuteOk === realOk) {
-      state.eq.acertos++;
+      state.eq.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m1", "eq", true);
       fb.className = 'lab-feedback ok';
       fb.textContent = 'Correto! ' + eq.nota;
     } else {
-      fb.className = 'lab-feedback erro';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m1", "desafio", false);
       fb.textContent = 'Incorreto. ' + eq.nota;
     }
     fb.style.display = 'block';
@@ -466,17 +467,17 @@
     var val = Number(raw);
     var fb = byId('pend-feedback');
     if (!isFinite(val) || val <= 0) {
-      fb.className = 'lab-feedback erro'; fb.textContent = 'Digite um valor numérico positivo em segundos (ex.: 2,01).'; fb.style.display = 'block'; return;
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m1", "desafio", false); fb.textContent = 'Digite um valor numérico positivo em segundos (ex.: 2,01).'; fb.style.display = 'block'; return;
     }
     var esperado = 2 * Math.PI * Math.sqrt(state.pend.L / state.pend.g);
     state.pend.tentativas++;
     if (Math.abs(val - esperado) <= Math.max(0.08, esperado * 0.04)) {
-      state.pend.acertos++;
+      state.pend.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m1", "pend", true);
       state.pend.resolvido = true;
       fb.className = 'lab-feedback ok';
       fb.textContent = 'Correto! T = 2π√(' + fmt(state.pend.L, 2) + '/' + fmt(state.pend.g, 1) + ') = ' + fmt(esperado, 2) + ' s.';
     } else {
-      fb.className = 'lab-feedback erro';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m1", "desafio", false);
       fb.textContent = 'Ainda não. Lembre-se: T = 2π√(L/g) e a massa m não entra na conta!';
     }
     fb.style.display = 'block';
@@ -923,5 +924,6 @@
       if (ev.detail && ev.detail.aba === 'lab') selectLab(activeLab);
     });
     selectLab('lego');
+    if (window.CFIS && window.CFIS.aoMudarTema) window.CFIS.aoMudarTema(function () { selectLab(activeLab); });
   });
 })();

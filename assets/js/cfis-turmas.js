@@ -354,7 +354,7 @@
               '<span class="badge badge-primary" id="qr-turma-badge">CFIS • Turma</span>' +
               '<div class="text-sec" style="font-size:0.8rem;margin-top:0.25rem;" id="qr-turma-sub">Escaneie para responder</div>' +
             '</div>' +
-            '<div class="qr-canvas-box"><canvas id="canvas-qr-turma" width="240" height="240"></canvas></div>' +
+            '<div class="qr-canvas-box"><canvas id="canvas-qr-turma" width="240" height="240" role="img" aria-label="QR Code do formulário Google Forms da turma"></canvas></div>' +
             '<div class="qr-link-box" id="qr-link-texto"></div>' +
             '<div class="btn-row" style="justify-content:center;width:100%;">' +
               '<button id="btn-copiar-qr-link" type="button" class="btn btn-outline btn-sm">Copiar Link</button>' +

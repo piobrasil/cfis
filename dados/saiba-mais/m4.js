@@ -1,3 +1,4 @@
+/* Reforço Engenharia (M4–M9) */
 /* =========================================================================
    CFIS — Saiba Mais • Módulo M4: Derivadas na Cinemática & Otimização
    Guia expandido, Ponte Matemática, deduções passo a passo e SVGs autorais
@@ -42,7 +43,7 @@
             '<text x="290" y="120" text-anchor="end" font-size="10.5" font-weight="800" fill="#B45309">t</text>' +
             '<text x="504" y="64" font-size="10.5" font-weight="700" fill="#475569">t + Δt</text>' +
             '<text x="415" y="124" font-size="10.5" font-weight="800" fill="#B45309">Tangente: v(t) = ds/dt</text>' +
-            '<text x="380" y="84" font-size="10" font-weight="700" fill="#64748B">Secante: v_m = Δs/Δt</text>' +
+            '<text x="380" y="84" font-size="10" font-weight="700" fill="#64748B">Secante: v<tspan dy="2.4" font-size="74%">m</tspan><tspan dy="-2.4"> = Δs/Δt</tspan></text>' +
             '<text x="340" y="188" text-anchor="middle" font-size="9.8" font-weight="700" fill="#475569">Quanto menor Δt, mais a velocidade média se aproxima da leitura do velocímetro.</text>' +
           '</svg>',
         legendaSvg: 'A derivada nasceu exatamente da tentativa de definir velocidade em um único instante.',
@@ -227,12 +228,17 @@
           { simbolo: '$\\beta v^2$', nome: 'Parcela aerodinâmica', detalhe: 'Cresce rapidamente com $v$' }
         ],
         aplicacoes: [
-          { titulo: 'Transporte rodoviário, naval e aéreo', texto: 'Empresas de frete e companhias aéreas calculam a velocidade de cruzeiro ótima (<em>slow steaming</em> em navios) economizando milhões de litros de combustível.' }
+          { titulo: 'Transporte rodoviário, naval e aéreo', texto: 'Empresas de frete e companhias aéreas calculam a velocidade de cruzeiro ótima (<em>slow steaming</em> em navios) economizando milhões de litros de combustível.' },
+          { titulo: 'Telemetria de freios ABS e controle de estabilidade (ESP)', texto: 'Sensores de roda estimam a taxa de variação instantânea $dv/dt$ em milissegundos para evitar o travamento dos pneus e manter a dirigibilidade em curvas.' },
+          { titulo: 'Projeto de elevadores e trens de alta velocidade (controle de Jerk)', texto: 'A derivada terceira da posição ($j = da/dt = d^3s/dt^3$) é limitada em normas de conforto humano para evitar trancos bruscos na partida e na parada.' }
         ],
         historia:
           'A otimização via derivadas é um dos pilares da Engenharia moderna — da aerodinâmica de veículos até o treinamento de redes neurais por descida do gradiente.',
         errosComuns: [
-          '<strong>Derivar $1/v$ como $1$ ou $0$:</strong> lembre que $1/v = v^{-1}$, então a derivada é $-v^{-2} = -1/v^2$.'
+          '<strong>Derivar $1/v$ como $1$ ou $0$:</strong> lembre que $1/v = v^{-1}$, então a derivada é $-v^{-2} = -1/v^2$.',
+          '<strong>Confundir secante com tangente:</strong> velocidade média entre $t_1$ e $t_2$ é secante; velocidade instantânea em $t_0$ exige o limite $\\Delta t \\to 0$ (derivada).',
+          '<strong>Parar em $f\\\'(x^*)=0$ sem classificar:</strong> sempre verifique o sinal da segunda derivada ($f\\\'\\\'(x^*) > 0$ é mínimo; $f\\\'\\\'(x^*) < 0$ é máximo).',
+          '<strong>Esquecer unidades derivadas:</strong> se $s(t) = c\\,t^3$ em metros e segundos, a constante $c$ tem unidade $\\mathrm{m/s^3}$, garantindo coerência dimensional!'
         ]
       }
     ],

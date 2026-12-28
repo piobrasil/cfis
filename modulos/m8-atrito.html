@@ -290,9 +290,14 @@
                 <button type="button" class="lab-chip" id="ac-pre-2">A10EP2 (50/30)</button>
                 <button type="button" class="lab-chip" id="ac-pre-3">Com Atrito (0,2)</button>
               </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="ac-toggle-forcas">Ocultar forças</button>
+                <button type="button" class="btn btn-outline btn-sm" id="ac-play">Pausar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="ac-reset">Reset</button>
+              </div>
               <button type="button" class="lab-btn-sobre" data-lab-guia="acoplado" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
             </div>
-            <div class="lab-canvas-interactive"><canvas id="cv-acoplado" width="960" height="400" role="img" aria-label="Simulação interativa de bloco e polia com atrito"></canvas></div>
+            <div class="lab-canvas-interactive"><canvas id="cv-acoplado" width="960" height="420" role="img" aria-label="Simulação interativa de bloco e polia com atrito"></canvas></div>
             <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:155px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$m_1$:</span><input type="range" id="ac-m1" min="1" max="50" step="1" value="3" /><span class="mono" id="ac-m1-val" style="font-size:0.82rem;font-weight:800;min-width:44px;">3 kg</span></div>
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:155px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$m_2$:</span><input type="range" id="ac-m2" min="1" max="50" step="1" value="2" /><span class="mono" id="ac-m2-val" style="font-size:0.82rem;font-weight:800;min-width:44px;">2 kg</span></div>
@@ -448,6 +453,7 @@
   <script src="../assets/js/cfis-qrcode.js"></script>
   <script src="../assets/js/cfis-turmas.js"></script>
   <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../dados/lab-saibamais/m8.js"></script>
   <script src="../assets/js/m8-labs.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {

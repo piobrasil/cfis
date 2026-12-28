@@ -16,7 +16,7 @@
   var state = {
     ana: { s0: 0, v0: 4, a: 2, t: 0, tmax: 8, running: false, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null },
     inv: { v0: 15, a: -3, t: 0, tmax: 10, running: false, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null },
-    fre: { v0: 30, a: -5, dist: 50, t: 0, running: false, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null },
+    fre: { v0: 30, a: -5, dist: 50, t: 0, running: false, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null, radarStamped: false, radarFlash: 0 },
     reb: { t: 0, running: false, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null }
   };
 
@@ -31,6 +31,7 @@
     c.width = lw * dpr; c.height = lh * dpr;
     var ctx = c.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (window.CFIS && window.CFIS.aplicarTemaCanvasAuto) window.CFIS.aplicarTemaCanvasAuto(ctx);
     ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, lw, lh);
     return { ctx: ctx, w: lw, h: lh };
   }
@@ -58,12 +59,19 @@
     ctx.restore();
   }
   function drawVec(ctx, x1, y, x2, color, lbl) {
-    if (Math.abs(x2 - x1) < 6) return;
+    var len = Math.abs(x2 - x1);
+    if (len < 6) return;
     var dir = x2 > x1 ? 1 : -1;
-    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x2, y); ctx.lineTo(x2 - dir * 8, y - 4.5); ctx.lineTo(x2 - dir * 8, y + 4.5); ctx.closePath(); ctx.fill();
-    if (lbl) { ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(lbl, (x1 + x2) / 2, y - 6); }
+    var lw = 3;
+    var hs = Math.min(len * 0.65, 9.5);
+    var hw = Math.max(hs * 0.52, lw * 1.15);
+    var shaftEnd = Math.max(0, len - hs * 0.85);
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'butt';
+    if (shaftEnd > 0.5) {
+      ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x1 + dir * shaftEnd, y); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(x2, y); ctx.lineTo(x2 - dir * hs, y - hw); ctx.lineTo(x2 - dir * hs, y + hw); ctx.closePath(); ctx.fill();
+    if (lbl) { ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText(lbl, (x1 + x2) / 2, y - 7); }
     ctx.restore();
   }
   function parseBrNum(id) {
@@ -241,8 +249,11 @@
     var tStop = s.v0 / aAbs;
     var tCur = Math.min(s.t, tStop);
     var xCur = s.v0 * tCur - 0.5 * aAbs * tCur * tCur;
+    var vCur = Math.max(0, s.v0 - aAbs * tCur);
     var v2Rad = s.v0 * s.v0 - 2 * aAbs * s.dist;
     var vRad = v2Rad > 0 ? Math.sqrt(v2Rad) : 0;
+    var cruzou = xCur >= s.dist - 0.05 && dStop > s.dist;
+    if (cruzou && !s.radarStamped) { s.radarStamped = true; s.radarFlash = 1.0; }
 
     var maxM = Math.max(150, dStop + 16, s.dist + 16);
     var px0 = 64, pw = w - 128;
@@ -256,29 +267,123 @@
                        : ('v₀ = ' + s.v0 + ' m/s (' + fmt(s.v0 * 3.6, 0) + ' km/h)  •  |a| = ' + fmt(aAbs, 1) + ' m/s²  •  d parada = ' + fmt(dStop, 1) + ' m'), 28, 54);
 
     // Pista
-    ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.roundRect(px0 - 16, 176, pw + 32, 56, 10); ctx.fill();
+    ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.roundRect(px0 - 16, 188, pw + 32, 58, 10); ctx.fill();
     ctx.strokeStyle = '#94A3B8'; ctx.setLineDash([12, 8]); ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(px0, 204); ctx.lineTo(px0 + pw, 204); ctx.stroke(); ctx.setLineDash([]);
-    // Marcas de pneu
-    ctx.fillStyle = 'rgba(30,41,59,0.22)';
-    ctx.fillRect(mX(0), 192, Math.max(0, mX(xCur) - mX(0)), 4);
-    ctx.fillRect(mX(0), 212, Math.max(0, mX(xCur) - mX(0)), 4);
-    // Radar
-    ctx.fillStyle = '#B91C1C'; ctx.fillRect(mX(s.dist) - 3, 120, 6, 114);
+    ctx.beginPath(); ctx.moveTo(px0, 217); ctx.lineTo(px0 + pw, 217); ctx.stroke(); ctx.setLineDash([]);
+    // Marcas de pneu (intensidade de frenagem)
+    ctx.fillStyle = 'rgba(30,41,59,0.24)';
+    ctx.fillRect(mX(0), 205, Math.max(0, mX(xCur) - mX(0)), 4);
+    ctx.fillRect(mX(0), 225, Math.max(0, mX(xCur) - mX(0)), 4);
+
+    // Pórtico do Radar
+    var rx = mX(s.dist);
+    // Feixe / flash do radar ao cruzar
+    if (s.radarFlash > 0.04) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(253, 224, 71, ' + (s.radarFlash * 0.45).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.moveTo(rx, 132);
+      ctx.lineTo(rx - 44, 246);
+      ctx.lineTo(rx + 44, 246);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.fillStyle = '#B91C1C';
+    ctx.fillRect(rx - 3, 128, 6, 118);
+    // Câmera do radar no topo
+    ctx.fillStyle = '#1E293B';
+    ctx.beginPath(); ctx.roundRect(rx - 14, 122, 28, 14, 4); ctx.fill();
+    ctx.fillStyle = s.radarStamped && !isDes ? '#FDE047' : '#EF4444';
+    ctx.beginPath(); ctx.arc(rx - 6, 129, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38BDF8';
+    ctx.beginPath(); ctx.arc(rx + 6, 129, 3, 0, Math.PI * 2); ctx.fill();
+
+    // Rótulo do Radar
     ctx.fillStyle = '#B91C1C'; ctx.font = '800 11.5px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('RADAR (' + s.dist + ' m)', mX(s.dist), 110);
+    ctx.fillText('RADAR (' + s.dist + ' m)', rx, 114);
+
+    // Valor marcado sobre o radar ao passar (permanece visível enquanto freia!)
+    if (s.radarStamped && cruzou) {
+      var radTxt = isDes ? '📸 ??? km/h' : ('📸 ' + fmt(vRad, 1) + ' m/s (' + fmt(vRad * 3.6, 0) + ' km/h)');
+      ctx.font = '800 12px ui-monospace, monospace';
+      var rbw = ctx.measureText(radTxt).width + 18;
+      var rbx = Math.max(20, Math.min(w - rbw - 20, rx - rbw / 2));
+      var rby = 76;
+      ctx.fillStyle = '#FEF2F2';
+      ctx.strokeStyle = '#DC2626';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(rbx, rby, rbw, 26, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#991B1B';
+      ctx.textAlign = 'center';
+      ctx.fillText(radTxt, rbx + rbw / 2, rby + 17);
+    } else if (!isDes && tCur >= tStop - 0.01 && dStop <= s.dist) {
+      var okTxt = '✓ Parou antes!';
+      ctx.font = '800 11.5px sans-serif';
+      var obw = ctx.measureText(okTxt).width + 16;
+      var obx = Math.max(20, Math.min(w - obw - 20, rx - obw / 2));
+      ctx.fillStyle = '#F0FDF4'; ctx.strokeStyle = '#16A34A'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.roundRect(obx, 76, obw, 24, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#15803D'; ctx.fillText(okTxt, obx + obw / 2, 92);
+    }
+
     // Régua de parada
     if (!isDes) {
-      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.moveTo(mX(0), 278); ctx.lineTo(mX(dStop), 278); ctx.stroke();
-      ctx.fillStyle = '#B45309'; ctx.font = '800 12.5px ui-monospace, monospace';
-      ctx.fillText('d parada = ' + fmt(dStop, 1) + ' m', (mX(0) + mX(dStop)) / 2, 300);
+      var yReg = 294;
+      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(mX(0), yReg); ctx.lineTo(mX(dStop), yReg); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(mX(0), yReg - 6); ctx.lineTo(mX(0), yReg + 6); ctx.moveTo(mX(dStop), yReg - 6); ctx.lineTo(mX(dStop), yReg + 6); ctx.stroke();
+      ctx.fillStyle = '#B45309'; ctx.font = '800 12.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillText('d parada = ' + fmt(dStop, 1) + ' m', (mX(0) + mX(dStop)) / 2, yReg + 20);
+      // Marcador de parada na pista
+      ctx.strokeStyle = '#D97706'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(mX(dStop), 188); ctx.lineTo(mX(dStop), yReg - 6); ctx.stroke(); ctx.setLineDash([]);
     }
+
     // Escala de metros
     for (var m = 0; m <= maxM; m += 25) {
-      ctx.fillStyle = '#475569'; ctx.font = '700 10px ui-monospace, monospace'; ctx.fillText(m + 'm', mX(m), 252);
+      ctx.fillStyle = '#475569'; ctx.font = '700 10px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(m + 'm', mX(m), 264);
     }
-    drawCar(ctx, mX(xCur), 198, '#00526B', 1);
+
+    // Carro e velocidade instantânea sobre o carrinho
+    var carX = mX(xCur);
+    drawCar(ctx, carX, 211, vCur < 0.05 ? '#15803D' : '#00526B', 1);
+    // Luz de freio vermelha enquanto freia
+    if (vCur > 0.05) {
+      ctx.fillStyle = '#EF4444';
+      ctx.fillRect(carX - 24, 211, 4, 6);
+    }
+    // Vetor velocidade sobre o carro
+    if (vCur > 0.3) {
+      drawVec(ctx, carX, 188, carX + Math.min(82, vCur * 2.1), '#00526B', '');
+    }
+    // Badge v = ... acima do carrinho (sempre visível e acompanha o carro!)
+    var vBadgeTxt = vCur < 0.05 ? 'v = 0,0 m/s (Parado)' : ('v = ' + fmt(vCur, 1) + ' m/s (' + fmt(vCur * 3.6, 0) + ' km/h)');
+    ctx.font = '800 11.5px ui-monospace, monospace';
+    var vbw = ctx.measureText(vBadgeTxt).width + 14;
+    var vbx = Math.max(12, Math.min(w - vbw - 12, carX - vbw / 2));
+    var vby = 152;
+    // Pequeno ponteiro/conector vertical entre badge e carro
+    ctx.strokeStyle = vCur < 0.05 ? '#16A34A' : '#00526B';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(carX, vby + 22); ctx.lineTo(carX, 186); ctx.stroke();
+    ctx.fillStyle = vCur < 0.05 ? '#F0FDF4' : '#FFFFFF';
+    ctx.strokeStyle = vCur < 0.05 ? '#16A34A' : '#00526B';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(vbx, vby, vbw, 22, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = vCur < 0.05 ? '#15803D' : '#00526B';
+    ctx.textAlign = 'center';
+    ctx.fillText(vBadgeTxt, vbx + vbw / 2, vby + 15);
+
+    // Barra inferior informativa
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(px0 - 16, 332, pw + 32, 34, 8); ctx.fill(); ctx.stroke();
+    ctx.textAlign = 'left'; ctx.fillStyle = '#334155'; ctx.font = '700 11.5px ui-monospace, monospace';
+    ctx.fillText('t = ' + fmt(tCur, 2) + ' s  •  x = ' + fmt(xCur, 1) + ' m  •  v² = v₀² − 2|a|x', px0, 353);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = s.radarStamped ? '#B91C1C' : '#64748B';
+    ctx.fillText(s.radarStamped && !isDes ? ('Registro do radar: ' + fmt(vRad, 1) + ' m/s (' + fmt(vRad * 3.6, 0) + ' km/h)') : 'Aguardando passagem no radar', px0 + pw, 353);
 
     byId('val-fre-v0').textContent = s.v0 + ' m/s';
     byId('val-fre-a').textContent = fmt(aAbs, 1) + ' m/s²';
@@ -302,11 +407,12 @@
 
     ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#00526B'; ctx.font = '800 16px -apple-system, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('Rebocadores A × H — Deslocamento como Área sob v(t)', 28, 32);
+    ctx.fillText('Rebocadores A × H — Velocidade, Área sob v(t) e Corrida Paralela', 28, 28);
 
-    var gx = 72, gy = 66, gw = 824, gh = 250;
+    // Painel superior: Gráfico v(t)
+    var gx = 72, gy = 52, gw = 824, gh = 194;
     ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.roundRect(gx - 38, gy - 14, gw + 58, gh + 56, 12); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(gx - 38, gy - 12, gw + 58, gh + 44, 12); ctx.fill(); ctx.stroke();
     function mT(tv) { return gx + (tv / 30) * gw; }
     function mV(vv) { return gy + gh - (vv / 14) * gh; }
     ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1;
@@ -318,30 +424,139 @@
     ctx.fillStyle = '#64748B'; ctx.font = '700 10px ui-monospace, monospace'; ctx.textAlign = 'center';
     [0, 5, 10, 15, 20, 25, 30].forEach(function (tv) { ctx.fillText(tv + 's', mT(tv), gy + gh + 14); });
     ctx.fillStyle = '#1E293B'; ctx.font = '800 10.5px sans-serif';
-    ctx.fillText('t (s)', gx + gw / 2, gy + gh + 28);
+    ctx.fillText('t (s)', gx + gw / 2, gy + gh + 26);
     ctx.textAlign = 'left'; ctx.fillText('v (m/s)', gx + 8, gy + 10);
 
-    // Áreas preenchidas até t
     var tLim = Math.min(30, s.t);
-    ctx.fillStyle = 'rgba(0,82,107,0.18)';
+    var curVA = vA(tLim), curVH = vH(tLim);
+    var aA = areaA(tLim), aH = areaH(tLim);
+
+    // Áreas preenchidas até tLim
+    ctx.fillStyle = 'rgba(0,82,107,0.16)';
     ctx.beginPath(); ctx.moveTo(mT(0), mV(0));
     for (var i = 0; i <= 60; i++) { var ti = (i / 60) * tLim; ctx.lineTo(mT(ti), mV(vA(ti))); }
     ctx.lineTo(mT(tLim), mV(0)); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(217,119,6,0.18)';
-    ctx.beginPath(); ctx.moveTo(mT(0), mV(0)); ctx.lineTo(mT(tLim), mV(vH(tLim))); ctx.lineTo(mT(tLim), mV(0)); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(217,119,6,0.20)';
+    ctx.beginPath(); ctx.moveTo(mT(0), mV(0)); ctx.lineTo(mT(tLim), mV(curVH)); ctx.lineTo(mT(tLim), mV(0)); ctx.closePath(); ctx.fill();
 
-    // Curvas completas
-    ctx.strokeStyle = '#00526B'; ctx.lineWidth = 3.2;
+    // Curvas completas (fundo tracejado suave) + trecho percorrido (forte)
+    ctx.strokeStyle = 'rgba(0,82,107,0.32)'; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]);
     ctx.beginPath(); ctx.moveTo(mT(0), mV(0)); ctx.lineTo(mT(5), mV(10)); ctx.lineTo(mT(30), mV(10)); ctx.stroke();
-    ctx.strokeStyle = '#D97706'; ctx.lineWidth = 3.2;
+    ctx.strokeStyle = 'rgba(217,119,6,0.36)'; ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.moveTo(mT(0), mV(0)); ctx.lineTo(mT(30), mV(12)); ctx.stroke();
+    ctx.setLineDash([]);
 
-    // Legenda
-    ctx.font = '800 12px sans-serif'; ctx.textAlign = 'left';
-    ctx.fillStyle = '#00526B'; ctx.fillText('● Rebocador A: 0→10 m/s em 5 s, depois constante', 74, 386);
-    ctx.fillStyle = '#B45309'; ctx.fillText('● Rebocador H: aceleração constante até 12 m/s em 30 s', 466, 386);
+    // Trechos percorridos até tLim
+    ctx.strokeStyle = '#00526B'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(mT(0), mV(0));
+    if (tLim <= 5) ctx.lineTo(mT(tLim), mV(curVA));
+    else { ctx.lineTo(mT(5), mV(10)); ctx.lineTo(mT(tLim), mV(10)); }
+    ctx.stroke();
 
-    var aA = areaA(tLim), aH = areaH(tLim);
+    ctx.strokeStyle = '#D97706'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(mT(0), mV(0)); ctx.lineTo(mT(tLim), mV(curVH)); ctx.stroke();
+
+    // Marcação do ponto de cruzamento de velocidades (t = 25 s, v = 10 m/s)
+    ctx.save();
+    ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(mT(25), mV(10)); ctx.lineTo(mT(25), mV(0)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(mT(25), mV(10), 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '700 9.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('vA=vH (25s)', mT(25), mV(10) - 10);
+    ctx.restore();
+
+    // Linha vertical de varredura do tempo t
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(mT(tLim), gy); ctx.lineTo(mT(tLim), mV(0)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Partícula AZUL (Rebocador A) evoluindo sobre a curva
+    var pAx = mT(tLim), pAy = mV(curVA);
+    ctx.fillStyle = 'rgba(0,82,107,0.22)';
+    ctx.beginPath(); ctx.arc(pAx, pAy, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#00526B'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(pAx, pAy, 6.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Partícula LARANJA (Rebocador H) evoluindo sobre a curva
+    var pHx = mT(tLim), pHy = mV(curVH);
+    ctx.fillStyle = 'rgba(217,119,6,0.24)';
+    ctx.beginPath(); ctx.arc(pHx, pHy, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#D97706'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(pHx, pHy, 6.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Rótulos dinâmicos ao lado das partículas (evitando sobreposição)
+    ctx.font = '800 10.5px ui-monospace, monospace';
+    var lblAlign = tLim > 23 ? 'right' : 'left';
+    var dxL = tLim > 23 ? -12 : 12;
+    var sep = Math.abs(pAy - pHy) < 18 ? 1 : 0;
+    ctx.textAlign = lblAlign;
+    ctx.fillStyle = '#00526B';
+    ctx.fillText('A: ' + fmt(curVA, 1) + ' m/s', pAx + dxL, pAy - (sep ? (pAy <= pHy ? 8 : -10) : 2));
+    ctx.fillStyle = '#B45309';
+    ctx.fillText('H: ' + fmt(curVH, 1) + ' m/s', pHx + dxL, pHy + (sep ? (pHy >= pAy ? 12 : -8) : 4));
+
+    // Etiquetas de regime
+    ctx.font = '700 10px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#00526B';
+    ctx.fillText(tLim <= 5 ? 'MUV (arranque)' : 'MRU (10 m/s cte)', mT(5.3), mV(10) - 9);
+    ctx.fillStyle = '#B45309';
+    ctx.fillText('MUV (a = 0,4 m/s²)', mT(13.5), mV(vH(13.5)) + 16);
+
+    // Painel inferior: Canal paralelo (Deslocamento real = Área acumulada!)
+    var cx0 = 72, cw = 824, cy0 = 300, ch = 92;
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(cx0 - 38, cy0 - 12, cw + 58, ch + 18, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1E293B'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('Posição real no canal (Δs = área acumulada sob a curva v × t)', cx0, cy0 + 4);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#475569'; ctx.font = '700 10.5px ui-monospace, monospace';
+    ctx.fillText('t = ' + fmt(tLim, 1) + ' / 30,0 s', cx0 + cw, cy0 + 4);
+
+    function mS(sv) { return cx0 + (sv / 300) * cw; }
+    // Grade de metros no canal
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1;
+    [0, 50, 100, 150, 200, 250, 300].forEach(function (sv) {
+      ctx.beginPath(); ctx.moveTo(mS(sv), cy0 + 16); ctx.lineTo(mS(sv), cy0 + 78); ctx.stroke();
+      ctx.fillStyle = '#64748B'; ctx.font = '700 9.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(sv + 'm', mS(sv), cy0 + 91);
+    });
+
+    function drawBoat(x, y, color, label) {
+      ctx.save(); ctx.translate(x, y);
+      // Casco estilizado de rebocador
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(-14, 5); ctx.lineTo(10, 5); ctx.lineTo(18, -2); ctx.lineTo(10, -7); ctx.lineTo(-14, -7);
+      ctx.closePath(); ctx.fill();
+      // Cabine
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.roundRect(-8, -13, 12, 7, 2); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 9px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(label, -2, 2);
+      ctx.restore();
+    }
+
+    // Raia Azul (A)
+    var yA = cy0 + 30;
+    ctx.fillStyle = 'rgba(0,82,107,0.10)';
+    ctx.beginPath(); ctx.roundRect(cx0, yA - 11, cw, 22, 6); ctx.fill();
+    ctx.fillStyle = 'rgba(0,82,107,0.28)';
+    ctx.beginPath(); ctx.roundRect(cx0, yA - 11, Math.max(0, mS(aA) - cx0), 22, 6); ctx.fill();
+    drawBoat(Math.max(cx0 + 14, Math.min(cx0 + cw - 14, mS(aA))), yA + 1, '#00526B', 'A');
+    ctx.fillStyle = '#00526B'; ctx.font = '800 10.5px ui-monospace, monospace'; ctx.textAlign = 'left';
+    if (!isDes) ctx.fillText(fmt(aA, 0) + ' m', Math.min(cx0 + cw - 48, mS(aA) + 22), yA + 4);
+
+    // Raia Laranja (H)
+    var yH = cy0 + 62;
+    ctx.fillStyle = 'rgba(217,119,6,0.10)';
+    ctx.beginPath(); ctx.roundRect(cx0, yH - 11, cw, 22, 6); ctx.fill();
+    ctx.fillStyle = 'rgba(217,119,6,0.30)';
+    ctx.beginPath(); ctx.roundRect(cx0, yH - 11, Math.max(0, mS(aH) - cx0), 22, 6); ctx.fill();
+    drawBoat(Math.max(cx0 + 14, Math.min(cx0 + cw - 14, mS(aH))), yH + 1, '#D97706', 'H');
+    ctx.fillStyle = '#B45309'; ctx.font = '800 10.5px ui-monospace, monospace'; ctx.textAlign = 'left';
+    if (!isDes) ctx.fillText(fmt(aH, 0) + ' m', Math.min(cx0 + cw - 48, mS(aH) + 22), yH + 4);
+
     byId('tel-reb-t').textContent = fmt(tLim, 1) + ' s';
     byId('tel-reb-a').textContent = isDes ? '??? m' : (fmt(aA, 1) + ' m');
     byId('tel-reb-h').textContent = isDes ? '??? m' : (fmt(aH, 1) + ' m');
@@ -364,9 +579,16 @@
       state.ana.t += dt; if (state.ana.t >= state.ana.tmax) { state.ana.t = state.ana.tmax; state.ana.running = false; } else any = true; drawAna();
     } else if (activeLab === 'inversao' && state.inv.running) {
       state.inv.t += dt; if (state.inv.t >= state.inv.tmax) { state.inv.t = state.inv.tmax; state.inv.running = false; } else any = true; drawInv();
-    } else if (activeLab === 'frenagem' && state.fre.running) {
-      state.fre.t += dt; var tS = state.fre.v0 / Math.abs(state.fre.a);
-      if (state.fre.t >= tS) { state.fre.t = tS; state.fre.running = false; } else any = true; drawFre();
+    } else if (activeLab === 'frenagem' && (state.fre.running || state.fre.radarFlash > 0.01)) {
+      if (state.fre.running) {
+        state.fre.t += dt; var tS = state.fre.v0 / Math.abs(state.fre.a);
+        if (state.fre.t >= tS) { state.fre.t = tS; state.fre.running = false; } else any = true;
+      }
+      if (state.fre.radarFlash > 0) {
+        state.fre.radarFlash = Math.max(0, state.fre.radarFlash - dt * 1.6);
+        if (state.fre.radarFlash > 0.01) any = true;
+      }
+      drawFre();
     } else if (activeLab === 'rebocadores' && state.reb.running) {
       state.reb.t += dt * 4; if (state.reb.t >= 30) { state.reb.t = 30; state.reb.running = false; } else any = true; drawReb();
     }
@@ -630,10 +852,10 @@
     });
     byId('btn-ana-check').addEventListener('click', function () {
       var v = parseBrNum('ana-ans'), fb = byId('ana-feedback');
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite um número (ex.: 2,5 ou -3).'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "desafio", false); fb.textContent = 'Digite um número (ex.: 2,5 ou -3).'; fb.style.display = 'block'; return; }
       state.ana.tentativas++;
-      if (Math.abs(v - state.ana.a) <= 0.25) { state.ana.acertos++; state.ana.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! a = ' + fmt(state.ana.a, 1) + ' m/s².'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Tente novamente: a = (v(8) − v(0)) ÷ 8.'; }
+      if (Math.abs(v - state.ana.a) <= 0.25) { state.ana.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "ana", true); state.ana.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! a = ' + fmt(state.ana.a, 1) + ' m/s².'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "desafio", false); fb.textContent = 'Tente novamente: a = (v(8) − v(0)) ÷ 8.'; }
       fb.style.display = 'block'; byId('ana-score').textContent = 'Acertos: ' + state.ana.acertos + ' / ' + state.ana.tentativas; drawAna();
     });
     byId('btn-ana-hint').addEventListener('click', function () {
@@ -662,10 +884,10 @@
     });
     byId('btn-inv-check').addEventListener('click', function () {
       var v = parseBrNum('inv-ans'), fb = byId('inv-feedback'), esp = -state.inv.v0 / state.inv.a;
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite um tempo em segundos.'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "desafio", false); fb.textContent = 'Digite um tempo em segundos.'; fb.style.display = 'block'; return; }
       state.inv.tentativas++;
-      if (Math.abs(v - esp) <= 0.25) { state.inv.acertos++; state.inv.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! Inversão em t = ' + fmt(esp, 2) + ' s.'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Resolva v₀ + a·t = 0.'; }
+      if (Math.abs(v - esp) <= 0.25) { state.inv.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "inv", true); state.inv.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! Inversão em t = ' + fmt(esp, 2) + ' s.'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "desafio", false); fb.textContent = 'Ainda não. Resolva v₀ + a·t = 0.'; }
       fb.style.display = 'block'; byId('inv-score').textContent = 'Acertos: ' + state.inv.acertos + ' / ' + state.inv.tentativas; drawInv();
     });
     byId('btn-inv-hint').addEventListener('click', function () {
@@ -674,31 +896,31 @@
     });
 
     // Frenagem
-    byId('fre-v0').addEventListener('input', function () { state.fre.v0 = +this.value; state.fre.t = 0; drawFre(); });
-    byId('fre-a').addEventListener('input', function () { state.fre.a = -Math.abs(+this.value); state.fre.t = 0; drawFre(); });
-    byId('fre-d').addEventListener('input', function () { state.fre.dist = +this.value; state.fre.t = 0; drawFre(); });
-    byId('btn-fre-play').addEventListener('click', function () { state.fre.t = 0; state.fre.running = true; startLoop(); });
+    byId('fre-v0').addEventListener('input', function () { state.fre.v0 = +this.value; state.fre.t = 0; state.fre.radarStamped = false; state.fre.radarFlash = 0; drawFre(); });
+    byId('fre-a').addEventListener('input', function () { state.fre.a = -Math.abs(+this.value); state.fre.t = 0; state.fre.radarStamped = false; state.fre.radarFlash = 0; drawFre(); });
+    byId('fre-d').addEventListener('input', function () { state.fre.dist = +this.value; state.fre.t = 0; state.fre.radarStamped = false; state.fre.radarFlash = 0; drawFre(); });
+    byId('btn-fre-play').addEventListener('click', function () { state.fre.t = 0; state.fre.radarStamped = false; state.fre.radarFlash = 0; state.fre.running = true; startLoop(); });
     document.querySelectorAll('[data-fre-preset]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = b.getAttribute('data-fre-preset').split(',').map(Number);
-        state.fre.v0 = p[0]; state.fre.a = -p[1]; state.fre.dist = p[2]; state.fre.t = 0; state.fre.running = false;
+        state.fre.v0 = p[0]; state.fre.a = -p[1]; state.fre.dist = p[2]; state.fre.t = 0; state.fre.radarStamped = false; state.fre.radarFlash = 0; state.fre.running = false;
         byId('fre-v0').value = String(p[0]); byId('fre-a').value = String(p[1]); byId('fre-d').value = String(p[2]);
         document.querySelectorAll('[data-fre-preset]').forEach(function (x) { x.classList.toggle('ativo', x === b); });
         drawFre();
       });
     });
     setupDesafio('fre', [{ v0: 20, a: -5, d: 50 }, { v0: 30, a: -5, d: 60 }, { v0: 20, a: -4, d: 55 }, { v0: 30, a: -9, d: 40 }], function (ch) {
-      state.fre.v0 = ch.v0; state.fre.a = ch.a; state.fre.dist = ch.d; state.fre.t = 0;
+      state.fre.v0 = ch.v0; state.fre.a = ch.a; state.fre.dist = ch.d; state.fre.t = 0; state.fre.radarStamped = false; state.fre.radarFlash = 0;
       byId('fre-v0').value = String(ch.v0); byId('fre-a').value = String(Math.abs(ch.a)); byId('fre-d').value = String(ch.d);
       byId('fre-chal-enunciado').textContent = 'Para v₀ = ' + ch.v0 + ' m/s e |a| = ' + fmt(Math.abs(ch.a), 1) + ' m/s², qual a distância de parada (m)?';
     });
     byId('btn-fre-check').addEventListener('click', function () {
       var v = parseBrNum('fre-ans'), fb = byId('fre-feedback');
       var esp = (state.fre.v0 * state.fre.v0) / (2 * Math.abs(state.fre.a));
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite uma distância em metros.'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "desafio", false); fb.textContent = 'Digite uma distância em metros.'; fb.style.display = 'block'; return; }
       state.fre.tentativas++;
-      if (Math.abs(v - esp) <= Math.max(1, esp * 0.03)) { state.fre.acertos++; state.fre.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! d = ' + fmt(esp, 1) + ' m.'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Use Torricelli: d = v₀² ÷ (2|a|).'; }
+      if (Math.abs(v - esp) <= Math.max(1, esp * 0.03)) { state.fre.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "fre", true); state.fre.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! d = ' + fmt(esp, 1) + ' m.'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "desafio", false); fb.textContent = 'Ainda não. Use Torricelli: d = v₀² ÷ (2|a|).'; }
       fb.style.display = 'block'; byId('fre-score').textContent = 'Acertos: ' + state.fre.acertos + ' / ' + state.fre.tentativas; drawFre();
     });
     byId('btn-fre-hint').addEventListener('click', function () {
@@ -716,10 +938,10 @@
     byId('btn-reb-check').addEventListener('click', function () {
       var ch = state.reb.chal; if (!ch) return;
       var v = parseBrNum('reb-ans'), fb = byId('reb-feedback');
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite a área em metros.'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "desafio", false); fb.textContent = 'Digite a área em metros.'; fb.style.display = 'block'; return; }
       state.reb.tentativas++;
-      if (Math.abs(v - ch.esp) <= Math.max(2, ch.esp * 0.03)) { state.reb.acertos++; state.reb.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! Δs = ' + ch.esp + ' m.'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Calcule a área sob a curva do rebocador ' + ch.who + '.'; }
+      if (Math.abs(v - ch.esp) <= Math.max(2, ch.esp * 0.03)) { state.reb.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "reb", true); state.reb.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! Δs = ' + ch.esp + ' m.'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m3", "desafio", false); fb.textContent = 'Ainda não. Calcule a área sob a curva do rebocador ' + ch.who + '.'; }
       fb.style.display = 'block'; byId('reb-score').textContent = 'Acertos: ' + state.reb.acertos + ' / ' + state.reb.tentativas; drawReb();
     });
     byId('btn-reb-hint').addEventListener('click', function () {
@@ -731,5 +953,6 @@
 
     document.addEventListener('cfis:tabchange', function (ev) { if (ev.detail && ev.detail.aba === 'lab') redraw(); });
     selectLab('anatomia');
+    if (window.CFIS && window.CFIS.aoMudarTema) window.CFIS.aoMudarTema(function () { selectLab(activeLab); });
   });
 })();

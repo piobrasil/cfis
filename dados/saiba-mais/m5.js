@@ -1,3 +1,4 @@
+/* Reforço Engenharia (M4–M9) */
 /* =========================================================================
    CFIS — Saiba Mais • Módulo M5: Queda Livre, Lançamento Vertical & Horizontal
    Guia expandido, Ponte Matemática, deduções passo a passo e SVGs autorais
@@ -98,9 +99,9 @@
             '<text x="260" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">Topo: v = 0, mas a = −g ≠ 0!</text>' +
             '<rect x="385" y="64" width="250" height="96" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6"/>' +
             '<text x="510" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">Simetria perfeita (sem ar)</text>' +
-            '<text x="510" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">t_subida = t_descida = v₀ / g</text>' +
-            '<text x="510" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">H_máx = v₀² / (2g)</text>' +
-            '<text x="510" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">t_total = 2 · v₀ / g</text>' +
+            '<text x="510" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">t<tspan dy="2.4" font-size="74%">subida</tspan><tspan dy="-2.4"> = t</tspan><tspan dy="2.4" font-size="74%">descida</tspan><tspan dy="-2.4"> = v₀ / g</tspan></text>' +
+            '<text x="510" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">H<tspan dy="2.4" font-size="74%">máx</tspan><tspan dy="-2.4"> = v₀² / (2g)</tspan></text>' +
+            '<text x="510" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">t<tspan dy="2.4" font-size="74%">total</tspan><tspan dy="-2.4"> = 2 · v₀ / g</tspan></text>' +
           '</svg>',
         legendaSvg: 'Na mesma altura, a bola sobe com $+v$ e desce com $-v$. A gravidade $-g$ nunca “desliga” no topo!',
         deducao: {
@@ -156,7 +157,7 @@
             '<circle cx="138" cy="74" r="4" fill="#15803D"/><circle cx="138" cy="109" r="4" fill="#15803D"/><circle cx="138" cy="168" r="4" fill="#15803D"/>' +
             '<line x1="138" y1="62" x2="188" y2="62" stroke="#00526B" stroke-width="2.6"/><polygon points="194,62 184,57 184,67" fill="#00526B"/>' +
             '<text x="166" y="53" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00526B">v₀ (cte)</text>' +
-            '<text x="330" y="188" text-anchor="middle" font-size="11" font-weight="800" fill="#00526B">Alcance A = v₀ · t_queda = v₀ · √(2h/g)</text>' +
+            '<text x="330" y="188" text-anchor="middle" font-size="11" font-weight="800" fill="#00526B">Alcance A = v₀ · t<tspan dy="2.4" font-size="74%">queda</tspan><tspan dy="-2.4"> = v₀ · √(2h/g)</tspan></text>' +
             '<text x="530" y="74" font-size="10.5" font-weight="800" fill="#15803D">Eixo Y: Queda livre (y = ½gt²)</text>' +
             '<text x="530" y="94" font-size="10.5" font-weight="800" fill="#00526B">Eixo X: MRU (x = v₀·t)</text>' +
           '</svg>',
@@ -202,7 +203,7 @@
         svg:
           '<svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escala de conversão entre distância de queda da régua e tempo de reação">' +
             '<rect x="6" y="6" width="668" height="173" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
-            '<text x="340" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#00526B">Régua como cronômetro humano: t_r = √(2d/g)</text>' +
+            '<text x="340" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#00526B">Régua como cronômetro humano: t<tspan dy="2.4" font-size="74%">r</tspan><tspan dy="-2.4"> = √(2d/g)</tspan></text>' +
             '<rect x="90" y="64" width="500" height="32" rx="6" fill="#EBF5F8" stroke="#00526B" stroke-width="2"/>' +
             '<line x1="140" y1="64" x2="140" y2="96" stroke="#15803D" stroke-width="2.5"/><text x="140" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">5 cm → 0,10 s</text>' +
             '<line x1="290" y1="64" x2="290" y2="96" stroke="#00526B" stroke-width="2.5"/><text x="290" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00526B">20 cm → 0,20 s</text>' +
@@ -228,12 +229,17 @@
         ],
         aplicacoes: [
           { titulo: 'Engenharia de segurança viária', texto: 'Normas rodoviárias consideram $t_r \\approx 1{,}0\\,\\text{a}\\,2{,}5\\,\\mathrm{s}$ para o tempo de percepção + reação do motorista antes do início da frenagem.' },
-          { titulo: 'Biossegurança e distanciamento (TBL)', texto: 'O alcance de gotículas balísticas maiores depende da altura da boca ($h \\approx 1{,}6\\,\\mathrm{m}$) e da velocidade inicial do jato.' }
+          { titulo: 'Biossegurança e distanciamento (TBL)', texto: 'O alcance de gotículas balísticas maiores depende da altura da boca ($h \\approx 1{,}6\\,\\mathrm{m}$) e da velocidade inicial do jato.' },
+          { titulo: 'Ensaios de queda livre para calibração de acelerômetros (MEMS)', texto: 'Em câmaras de vácuo ou torres de queda, a aceleração medida aproxima-se de $g \\approx 9{,}81\\,\\mathrm{m/s^2}$, servindo para calibrar sensores de smartphones e drones.' },
+          { titulo: 'Cálculo de alcance de drenagem e vertedouros hidráulicos', texto: 'A lâmina d\\\'água que deixa uma calha horizontal obedece ao lançamento horizontal ($t_q = \\sqrt{2H/g}$, $x = v_0 t_q$).' }
         ],
         historia:
           'A medida fisiológica do tempo de reação usando física básica começou no século XIX com experimentos de <strong>Hermann von Helmholtz</strong> para medir a velocidade dos impulsos nervosos.',
         errosComuns: [
-          '<strong>Jogar $d$ em centímetros dentro da fórmula com $g = 10\\,\\mathrm{m/s^2}$:</strong> dá um tempo $10\\times$ maior que o real!'
+          '<strong>Jogar $d$ em centímetros dentro da fórmula com $g = 10\\,\\mathrm{m/s^2}$:</strong> dá um tempo $10\\times$ maior que o real!',
+          '<strong>Dizer que $a = 0$ no ponto mais alto:</strong> apenas $v_y = 0$ se anula por um instante; a gravidade $g$ atua durante toda a subida, topo e descida!',
+          '<strong>Achar que corpo mais pesado cai mais rápido:</strong> desprezando o arrasto do ar, a massa se cancela na 2ª Lei ($mg = ma \\Rightarrow a = g$).',
+          '<strong>Somar $v_x + v_y$ algebricamente:</strong> são vetores perpendiculares! Use Pitágoras: $v = \\sqrt{v_x^2 + v_y^2}$.'
         ]
       }
     ],

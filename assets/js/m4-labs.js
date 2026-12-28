@@ -1,8 +1,8 @@
 /* =========================================================================
    CFIS — Módulo M4 • Laboratório Interativo (3 Bancadas 960px + Desafio)
-   1. Secante → Tangente (Limite Δt → 0 + Desafio)
-   2. Polinômio Cinemático (s, v, a + Pontos Críticos + Desafio)
-   3. Otimizador Energético (Consumo mínimo C(v) + Tangente + Desafio)
+   1. Secante → Tangente (Limite Δt → 0 + Autoplay + Lupa + Desafio)
+   2. Polinômio Cinemático (Animação parcelada s→v e v→a + Pontos Críticos + Desafio)
+   3. Otimizador Energético (Decomposição α/v + βv² + Autoplay + Carro/Vento + Desafio)
    + 4 Figuras Clicáveis em Conceito & Síntese (LaTeX via KaTeX)
    + EXDES_M4 (4 tópicos × 5 pares = 20 pares Exemplo / Desafio)
    Prof. Dr. Pedro Ivo Brasil
@@ -11,10 +11,11 @@
   'use strict';
 
   var activeLab = 'tangente';
+  var rafId = null, lastTs = null;
   var state = {
-    tan:  { t0: 2.0, dt: 2.0, k: 0.5, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null },
-    poli: { c1: 6, c2: -3, c3: 0.4, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null },
-    otm:  { v: 60, alpha: 1600, beta: 0.002, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null }
+    tan:  { t0: 2.0, dt: 2.0, k: 0.5, playing: false, dir: -1, hold: 0, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null },
+    poli: { c1: 6, c2: -3, c3: 0.4, t: 0, phase: 1, playing: false, pulsePhase: 0, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null },
+    otm:  { v: 60, alpha: 1600, beta: 0.002, playing: false, road: 0, wind: 0, mode: 'explorar', resolvido: false, acertos: 0, tentativas: 0, chal: null }
   };
 
   function byId(id) { return document.getElementById(id); }
@@ -28,6 +29,7 @@
     c.width = lw * dpr; c.height = lh * dpr;
     var ctx = c.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (window.CFIS && window.CFIS.aplicarTemaCanvasAuto) window.CFIS.aplicarTemaCanvasAuto(ctx);
     ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, lw, lh);
     return { ctx: ctx, w: lw, h: lh };
   }
@@ -44,33 +46,66 @@
     var s = String(byId(id).value || '').trim().replace(',', '.');
     return s === '' ? NaN : Number(s);
   }
+  function polyRoots(s) {
+    var roots = [];
+    if (Math.abs(s.c3) < 1e-6) {
+      if (Math.abs(s.c2) > 1e-6) {
+        var r0 = -s.c1 / (2 * s.c2);
+        if (r0 > 0.05 && r0 < 5.95) roots.push(r0);
+      }
+    } else {
+      var A = 3 * s.c3, B = 2 * s.c2, C = s.c1, disc = B * B - 4 * A * C;
+      if (disc >= 0) {
+        [(-B - Math.sqrt(disc)) / (2 * A), (-B + Math.sqrt(disc)) / (2 * A)].forEach(function (rr) {
+          if (rr > 0.05 && rr < 5.95) roots.push(rr);
+        });
+      }
+    }
+    roots.sort(function (a, b) { return a - b; });
+    return roots;
+  }
+  function accelRoot(s) {
+    if (Math.abs(s.c3) < 1e-6) return null;
+    var r = -s.c2 / (3 * s.c3);
+    return (r > 0.05 && r < 5.95) ? r : null;
+  }
 
-  /* 1. SECANTE -> TANGENTE (960×400) */
+  /* =====================================================================
+     1. SECANTE -> TANGENTE (960×400) — Autoplay + Triângulo Δs/Δt + Lupa
+     ===================================================================== */
   function drawTan() {
     var sc = setupCanvas('canvas-m4-tan', 960, 400); if (!sc) return;
     var ctx = sc.ctx, w = sc.w, h = sc.h, s = state.tan;
     var isDes = s.mode === 'desafio' && !s.resolvido;
     function f(t) { return s.k * t * t; }
     function df(t) { return 2 * s.k * t; }
-    var t1 = s.t0, t2 = s.t0 + s.dt;
-    var sec = (f(t2) - f(t1)) / s.dt;
+    var t1 = s.t0, t2 = Math.min(6, s.t0 + s.dt);
+    var dtEff = Math.max(0.01, t2 - t1);
+    var ds = f(t2) - f(t1);
+    var sec = ds / dtEff;
     var inst = df(t1);
+    var err = Math.abs(sec - inst);
     var sMax = Math.max(20, Math.ceil(f(6) / 5) * 5);
 
     ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#00526B'; ctx.font = '800 16px -apple-system, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('Secante → Tangente — Velocidade Instantânea como Limite (Δt → 0)', 28, 32);
+    ctx.fillText('Secante → Tangente — Velocidade Instantânea como Limite (Δt → 0)', 28, 30);
 
-    var gx = 72, gy = 62, gw = 824, gh = 278;
+    // Painel do gráfico principal (esquerda)
+    var gx = 68, gy = 54, gw = 590, gh = 266;
     ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.roundRect(gx - 38, gy - 12, gw + 58, gh + 54, 12); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(gx - 38, gy - 12, gw + 56, gh + 54, 12); ctx.fill(); ctx.stroke();
     function mT(tv) { return gx + (tv / 6) * gw; }
     function mS(sv) { return gy + gh - (sv / sMax) * gh; }
     ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1;
-    for (var sv = 0; sv <= sMax; sv += Math.max(5, Math.round(sMax / 4))) {
+    var stepS = Math.max(5, Math.round(sMax / 4));
+    for (var sv = 0; sv <= sMax; sv += stepS) {
       ctx.beginPath(); ctx.moveTo(gx, mS(sv)); ctx.lineTo(gx + gw, mS(sv)); ctx.stroke();
       ctx.fillStyle = '#64748B'; ctx.font = '700 10px ui-monospace, monospace'; ctx.textAlign = 'right'; ctx.fillText(String(sv), gx - 6, mS(sv) + 3.5);
     }
+    [1, 2, 3, 4, 5, 6].forEach(function (tv) {
+      ctx.beginPath(); ctx.moveTo(mT(tv), gy); ctx.lineTo(mT(tv), gy + gh); ctx.stroke();
+    });
     drawAxesArrows(ctx, gx, gy, gw, gh, mS(0));
     ctx.fillStyle = '#64748B'; ctx.font = '700 10px ui-monospace, monospace'; ctx.textAlign = 'center';
     [0, 1, 2, 3, 4, 5, 6].forEach(function (tv) { ctx.fillText(tv + 's', mT(tv), gy + gh + 14); });
@@ -78,65 +113,198 @@
     ctx.fillText('t (s)', gx + gw / 2, gy + gh + 28);
     ctx.textAlign = 'left'; ctx.fillText('s (m)', gx + 8, gy + 10);
 
-    ctx.save(); ctx.beginPath(); ctx.rect(gx, gy, gw, gh); ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.rect(gx - 2, gy - 2, gw + 4, gh + 4); ctx.clip();
+    // Curva s(t)
     ctx.strokeStyle = '#00526B'; ctx.lineWidth = 3.2; ctx.beginPath();
-    for (var i = 0; i <= 80; i++) { var ti = (i / 80) * 6; if (i === 0) ctx.moveTo(mT(ti), mS(f(ti))); else ctx.lineTo(mT(ti), mS(f(ti))); }
+    for (var i = 0; i <= 90; i++) {
+      var ti = (i / 90) * 6;
+      if (i === 0) ctx.moveTo(mT(ti), mS(f(ti))); else ctx.lineTo(mT(ti), mS(f(ti)));
+    }
     ctx.stroke();
 
     if (!isDes) {
-      // Tangente exata (verde)
-      ctx.strokeStyle = '#15803D'; ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.moveTo(mT(t1 - 1.2), mS(f(t1) - inst * 1.2)); ctx.lineTo(mT(t1 + 1.2), mS(f(t1) + inst * 1.2)); ctx.stroke();
-      // Secante (âmbar tracejada)
-      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
-      ctx.beginPath(); ctx.moveTo(mT(t1), mS(f(t1))); ctx.lineTo(mT(t2), mS(f(t2))); ctx.stroke(); ctx.setLineDash([]);
+      // Triângulo Δt / Δs sombreado
+      if (dtEff > 0.08) {
+        ctx.fillStyle = 'rgba(217,119,6,0.12)';
+        ctx.beginPath();
+        ctx.moveTo(mT(t1), mS(f(t1)));
+        ctx.lineTo(mT(t2), mS(f(t1)));
+        ctx.lineTo(mT(t2), mS(f(t2)));
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(217,119,6,0.65)'; ctx.lineWidth = 1.6; ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(mT(t1), mS(f(t1)));
+        ctx.lineTo(mT(t2), mS(f(t1)));
+        ctx.lineTo(mT(t2), mS(f(t2)));
+        ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#B45309'; ctx.font = '800 10px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText('Δt=' + fmt(dtEff, 2) + 's', (mT(t1) + mT(t2)) / 2, Math.min(gy + gh - 6, mS(f(t1)) + 13));
+        ctx.textAlign = 'left';
+        ctx.fillText('Δs=' + fmt(ds, 1) + 'm', Math.min(gx + gw - 58, mT(t2) + 6), (mS(f(t1)) + mS(f(t2))) / 2 + 3);
+      }
+
+      // Tangente exata (verde) estendida
+      ctx.strokeStyle = '#15803D'; ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(mT(t1 - 1.6), mS(f(t1) - inst * 1.6));
+      ctx.lineTo(mT(t1 + 1.8), mS(f(t1) + inst * 1.8));
+      ctx.stroke();
+
+      // Secante (âmbar tracejada) estendida para mostrar alinhamento angular
+      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.5;
+      ctx.setLineDash(dtEff <= 0.12 ? [] : [6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(mT(t1 - 0.9), mS(f(t1) - sec * 0.9));
+      ctx.lineTo(mT(t2 + 0.6), mS(f(t2) + sec * 0.6));
+      ctx.stroke(); ctx.setLineDash([]);
+
+      // Halo de convergência quando Δt está no limite!
+      if (dtEff <= 0.15) {
+        ctx.fillStyle = 'rgba(21,128,61,0.22)';
+        ctx.beginPath(); ctx.arc(mT(t1), mS(f(t1)), 18, 0, Math.PI * 2); ctx.fill();
+      }
+      // Ponto Q
       ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(mT(t2), mS(f(t2)), 6, 0, Math.PI * 2); ctx.fill();
-      ctx.font = '800 11px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('Q (t₀ + Δt)', mT(t2) + 8, mS(f(t2)) - 6);
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.6; ctx.stroke();
+      if (dtEff > 0.28) {
+        ctx.fillStyle = '#B45309'; ctx.font = '800 10.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('Q', mT(t2) + 8, mS(f(t2)) - 8);
+      }
     }
-    ctx.fillStyle = '#15803D'; ctx.beginPath(); ctx.arc(mT(t1), mS(f(t1)), 6.5, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.6; ctx.stroke();
-    ctx.font = '800 11px sans-serif'; ctx.textAlign = 'right';
-    ctx.fillText('P (t₀ = ' + fmt(t1, 1) + ' s)', mT(t1) - 10, mS(f(t1)) - 8);
+    // Ponto P
+    ctx.fillStyle = '#15803D'; ctx.beginPath(); ctx.arc(mT(t1), mS(f(t1)), 6.8, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = '#15803D'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText('P (t₀=' + fmt(t1, 1) + 's)', Math.max(gx + 68, mT(t1) - 10), Math.max(gy + 16, mS(f(t1)) - 10));
     ctx.restore();
 
-    ctx.font = '800 12px sans-serif'; ctx.textAlign = 'left';
-    ctx.fillStyle = '#15803D'; ctx.fillText('— Tangente exata: v(t₀) = ds/dt', 76, 376);
-    ctx.fillStyle = '#B45309'; ctx.fillText('-- Secante: vₘ = Δs / Δt', 320, 376);
+    // Painel direito: Lupa de Zoom Local + Barra de Convergência!
+    var lx = 690, ly = 42, lw = 244, lh = 316;
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(lx, ly, lw, lh, 12); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#00526B'; ctx.font = '800 12.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('🔍 Lupa em torno de P', lx + 14, ly + 22);
+    ctx.fillStyle = '#64748B'; ctx.font = '600 10px sans-serif';
+    ctx.fillText(dtEff <= 0.15 ? 'No limite, a curva parece RETA!' : 'Aproxime Q de P (Δt → 0)', lx + 14, ly + 36);
+
+    // Janela circular da lupa
+    var zcx = lx + lw / 2, zcy = ly + 114, zr = 66;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(zcx, zcy, zr, 0, Math.PI * 2); ctx.fillStyle = '#F8FAFC'; ctx.fill(); ctx.clip();
+    var spanT = Math.max(0.25, Math.min(1.6, dtEff * 1.15 + 0.18));
+    var spanS = Math.max(1.2, Math.abs(inst) * spanT * 1.35);
+    function zX(tv) { return zcx + ((tv - t1) / spanT) * zr * 0.85; }
+    function zY(sv) { return zcy - ((sv - f(t1)) / spanS) * zr * 0.85; }
+    // Grade fina na lupa
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(zcx - zr, zcy); ctx.lineTo(zcx + zr, zcy); ctx.moveTo(zcx, zcy - zr); ctx.lineTo(zcx, zcy + zr); ctx.stroke();
+    // Curva na lupa
+    ctx.strokeStyle = '#00526B'; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (var j = 0; j <= 40; j++) {
+      var tj = t1 - spanT * 1.2 + (j / 40) * spanT * 2.4;
+      if (j === 0) ctx.moveTo(zX(tj), zY(f(tj))); else ctx.lineTo(zX(tj), zY(f(tj)));
+    }
+    ctx.stroke();
+    if (!isDes) {
+      ctx.strokeStyle = '#15803D'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(zX(t1 - spanT), zY(f(t1) - inst * spanT)); ctx.lineTo(zX(t1 + spanT), zY(f(t1) + inst * spanT)); ctx.stroke();
+      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2; ctx.setLineDash(dtEff <= 0.12 ? [] : [4, 3]);
+      ctx.beginPath(); ctx.moveTo(zX(t1 - spanT * 0.8), zY(f(t1) - sec * spanT * 0.8)); ctx.lineTo(zX(t2 + spanT * 0.4), zY(f(t2) + sec * spanT * 0.4)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(zX(t2), zY(f(t2)), 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#15803D'; ctx.beginPath(); ctx.arc(zcx, zcy, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = dtEff <= 0.15 ? '#15803D' : '#00526B'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(zcx, zcy, zr, 0, Math.PI * 2); ctx.stroke();
+
+    // Cartão de inclinações e erro de aproximação
+    var cyM = ly + 202;
+    ctx.fillStyle = '#F8FAFC'; ctx.beginPath(); ctx.roundRect(lx + 14, cyM, lw - 28, 100, 8); ctx.fill();
+    ctx.textAlign = 'left'; ctx.font = '700 10.5px ui-monospace, monospace';
+    ctx.fillStyle = '#B45309'; ctx.fillText('Secante vₘ : ' + (isDes ? '???' : fmt(sec, 2) + ' m/s'), lx + 22, cyM + 20);
+    ctx.fillStyle = '#15803D'; ctx.fillText('Tangente v : ' + (isDes ? '???' : fmt(inst, 2) + ' m/s'), lx + 22, cyM + 38);
+    ctx.fillStyle = '#334155'; ctx.fillText('Erro |Δv|  : ' + (isDes ? '???' : fmt(err, 2) + ' m/s'), lx + 22, cyM + 56);
+    // Barra de convergência
+    var convPct = isDes ? 0 : Math.max(0, Math.min(1, 1 - err / Math.max(0.5, 3 * s.k)));
+    ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.roundRect(lx + 22, cyM + 68, lw - 44, 10, 5); ctx.fill();
+    ctx.fillStyle = convPct > 0.9 ? '#15803D' : (convPct > 0.5 ? '#D97706' : '#00526B');
+    ctx.beginPath(); ctx.roundRect(lx + 22, cyM + 68, Math.max(4, (lw - 44) * convPct), 10, 5); ctx.fill();
+    ctx.fillStyle = '#475569'; ctx.font = '700 9.5px sans-serif';
+    ctx.fillText(isDes ? 'Resolva o desafio!' : ('Convergência ao limite: ' + Math.round(convPct * 100) + '%'), lx + 22, cyM + 91);
+
+    // Legenda inferior limpa
+    ctx.font = '800 11.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#15803D'; ctx.fillText('— Tangente exata: v(t₀) = ds/dt', 38, 382);
+    ctx.fillStyle = '#B45309'; ctx.fillText('-- Secante: vₘ = Δs / Δt', 265, 382);
+    ctx.fillStyle = '#00526B'; ctx.fillText('s(t) = ' + fmt(s.k, 1) + 't²', 445, 382);
 
     byId('val-tan-t0').textContent = fmt(s.t0, 1) + ' s';
     byId('val-tan-dt').textContent = fmt(s.dt, 2) + ' s';
     byId('tel-tan-sec').textContent = isDes ? '???' : (fmt(sec, 2) + ' m/s');
     byId('tel-tan-inst').textContent = isDes ? '???' : (fmt(inst, 2) + ' m/s');
-    byId('tel-tan-err').textContent = isDes ? '???' : (fmt(Math.abs(sec - inst), 2) + ' m/s');
+    byId('tel-tan-err').textContent = isDes ? '???' : (fmt(err, 2) + ' m/s');
     byId('tel-tan-fn').innerHTML = 's(t) = ' + fmt(s.k, 1) + 't²';
     wm(ctx, w, h);
   }
 
-  /* 2. POLINÔMIO CINEMÁTICO (960×420) */
+  /* =====================================================================
+     2. POLINÔMIO CINEMÁTICO (960×440) — Animação parcelada s→v e v→a
+     ===================================================================== */
   function drawPoli() {
-    var sc = setupCanvas('canvas-m4-poli', 960, 420); if (!sc) return;
+    var sc = setupCanvas('canvas-m4-poli', 960, 440); if (!sc) return;
     var ctx = sc.ctx, w = sc.w, h = sc.h, s = state.poli;
     var isDes = s.mode === 'desafio' && !s.resolvido;
     function fnS(t) { return s.c1 * t + s.c2 * t * t + s.c3 * t * t * t; }
     function fnV(t) { return s.c1 + 2 * s.c2 * t + 3 * s.c3 * t * t; }
     function fnA(t) { return 2 * s.c2 + 6 * s.c3 * t; }
 
+    var roots = polyRoots(s);
+    var rA = accelRoot(s);
+    var tCur = Math.max(0, Math.min(6, s.t));
+    var nearCritV = !isDes && roots.some(function (rr) { return Math.abs(tCur - rr) < 0.24; });
+    var nearCritA = !isDes && rA !== null && Math.abs(tCur - rA) < 0.24;
+    var pulse = 0.5 + 0.5 * Math.sin(s.pulsePhase * 8);
+
     ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#00526B'; ctx.font = '800 16px -apple-system, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('Polinômio Cinemático — s(t), v(t) = s′(t) e a(t) = s″(t)', 28, 32);
+    ctx.fillText('Polinômio Cinemático — s(t), v(t) = s′(t) e a(t) = v′(t) = s″(t)', 28, 28);
 
-    var gW = 266, gH = 266, gY = 82, gap = 36, gx0 = 45;
-    function plot(gx, title, fn, color, unit) {
-      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
+    // Banner de fase da animação parcelada
+    var bx = 28, by = 38, bw = w - 56, bh = 28;
+    var p1Col = s.phase === 1 ? '#00526B' : '#CBD5E1';
+    var p2Col = s.phase === 2 ? '#B45309' : '#CBD5E1';
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 8); ctx.fill(); ctx.stroke();
+
+    // Progresso da fase 1 e fase 2
+    ctx.fillStyle = s.phase === 1 ? 'rgba(0,82,107,0.12)' : '#F1F5F9';
+    ctx.beginPath(); ctx.roundRect(bx + 2, by + 2, bw / 2 - 4, bh - 4, 6); ctx.fill();
+    ctx.fillStyle = s.phase === 2 ? 'rgba(217,119,6,0.14)' : '#F1F5F9';
+    ctx.beginPath(); ctx.roundRect(bx + bw / 2 + 2, by + 2, bw / 2 - 4, bh - 4, 6); ctx.fill();
+
+    ctx.font = '800 11.5px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = s.phase === 1 ? '#00526B' : '#64748B';
+    ctx.fillText('Fase 1: Tangente em s(t) → coef. angular = v(t)', bx + bw * 0.25, by + 18);
+    ctx.fillStyle = s.phase === 2 ? '#B45309' : '#64748B';
+    ctx.fillText('Fase 2: Tangente em v(t) → coef. angular = a(t)', bx + bw * 0.75, by + 18);
+    // Borda ativa
+    ctx.strokeStyle = s.phase === 1 ? p1Col : p2Col; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(s.phase === 1 ? bx + 2 : bx + bw / 2 + 2, by + 2, bw / 2 - 4, bh - 4, 6); ctx.stroke();
+
+    var gW = 282, gH = 264, gY = 104, gap = 22, gx0 = 35;
+    function plot(gx, title, fn, color, unit, isActivePanel) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = isActivePanel ? color : '#CBD5E1';
+      ctx.lineWidth = isActivePanel ? 2.4 : 1.4;
       ctx.beginPath(); ctx.roundRect(gx, gY - 26, gW, gH + 58, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#1E293B'; ctx.font = '800 12.5px -apple-system, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = isActivePanel ? color : '#1E293B'; ctx.font = '800 12.5px -apple-system, sans-serif'; ctx.textAlign = 'left';
       ctx.fillText(title, gx + 14, gY - 8);
       var iX = gx + 42, iW = gW - 56, iY = gY + 8, iH = gH - 16;
       var yMin = Infinity, yMax = -Infinity;
       for (var i = 0; i <= 60; i++) { var yv = fn((i / 60) * 6); if (yv < yMin) yMin = yv; if (yv > yMax) yMax = yv; }
       if (yMin > -1) yMin = -1; if (yMax < 1) yMax = 1;
-      var pad = (yMax - yMin) * 0.12; yMin -= pad; yMax += pad;
+      var pad = (yMax - yMin) * 0.14; yMin -= pad; yMax += pad;
       function mT(t) { return iX + (t / 6) * iW; }
       function mY(y) { return iY + iH - ((y - yMin) / (yMax - yMin)) * iH; }
       drawAxesArrows(ctx, iX, iY, iW, iH, mY(0));
@@ -146,66 +314,234 @@
       ctx.fillStyle = '#1E293B'; ctx.font = '800 9.5px sans-serif';
       ctx.fillText('t (s)', iX + iW / 2, iY + iH + 26); ctx.textAlign = 'left'; ctx.fillText(unit, iX + 5, iY + 9);
       ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.beginPath();
-      for (var j = 0; j <= 80; j++) { var tj = (j / 80) * 6; if (j === 0) ctx.moveTo(mT(tj), mY(fn(tj))); else ctx.lineTo(mT(tj), mY(fn(tj))); }
+      for (var j = 0; j <= 90; j++) { var tj = (j / 90) * 6; if (j === 0) ctx.moveTo(mT(tj), mY(fn(tj))); else ctx.lineTo(mT(tj), mY(fn(tj))); }
       ctx.stroke();
-      return { mT: mT, mY: mY };
+      return { mT: mT, mY: mY, iX: iX, iY: iY, iW: iW, iH: iH, fn: fn };
     }
 
-    var ps = plot(gx0, 'Posição s(t)', fnS, '#00526B', 's (m)');
-    var pv = plot(gx0 + gW + gap, 'Velocidade v(t)', fnV, '#D97706', 'v (m/s)');
-    plot(gx0 + (gW + gap) * 2, 'Aceleração a(t)', fnA, '#15803D', 'a (m/s²)');
+    var ps = plot(gx0, 'Posição s(t)', fnS, '#00526B', 's (m)', s.phase === 1);
+    var pv = plot(gx0 + gW + gap, 'Velocidade v(t)', fnV, '#D97706', 'v (m/s)', true);
+    var pa = plot(gx0 + (gW + gap) * 2, 'Aceleração a(t)', fnA, '#15803D', 'a (m/s²)', s.phase === 2);
 
-    // Raiz crítica t* em [0, 6]
-    var roots = [];
-    if (Math.abs(s.c3) < 1e-6) {
-      if (Math.abs(s.c2) > 1e-6) { var r0 = -s.c1 / (2 * s.c2); if (r0 > 0.05 && r0 < 5.95) roots.push(r0); }
-    } else {
-      var A = 3 * s.c3, B = 2 * s.c2, C = s.c1, disc = B * B - 4 * A * C;
-      if (disc >= 0) {
-        [(-B - Math.sqrt(disc)) / (2 * A), (-B + Math.sqrt(disc)) / (2 * A)].forEach(function (rr) {
-          if (rr > 0.05 && rr < 5.95) roots.push(rr);
-        });
+    function drawTangentOn(panel, t, slope, col, label) {
+      var x0 = panel.mT(t), y0 = panel.mY(panel.fn(t));
+      var span = 1.05;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(panel.iX - 4, panel.iY - 4, panel.iW + 8, panel.iH + 8); ctx.clip();
+      ctx.strokeStyle = col; ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(panel.mT(t - span), panel.mY(panel.fn(t) - slope * span));
+      ctx.lineTo(panel.mT(t + span), panel.mY(panel.fn(t) + slope * span));
+      ctx.stroke();
+      ctx.restore();
+
+      // Guia vertical
+      ctx.save();
+      ctx.strokeStyle = col; ctx.globalAlpha = 0.28; ctx.lineWidth = 1.3; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(x0, panel.iY); ctx.lineTo(x0, panel.iY + panel.iH); ctx.stroke();
+      ctx.restore();
+
+      // Ponto de tangência
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x0, y0, 6.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
+
+      // Pill com o coeficiente angular (m = ...)
+      if (label) {
+        ctx.font = '800 10.5px ui-monospace, monospace';
+        var tw = ctx.measureText(label).width + 12;
+        var tx = Math.max(panel.iX, Math.min(panel.iX + panel.iW - tw, x0 - tw / 2));
+        var ty = y0 > panel.iY + 34 ? y0 - 28 : y0 + 12;
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(tx, ty, tw, 18, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.textAlign = 'center';
+        ctx.fillText(label, tx + tw / 2, ty + 12.5);
       }
     }
+
+    function drawSyncedDot(panel, t, col, label) {
+      var x0 = panel.mT(t), y0 = panel.mY(panel.fn(t));
+      ctx.save();
+      ctx.strokeStyle = col; ctx.globalAlpha = 0.3; ctx.lineWidth = 1.3; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(x0, panel.iY); ctx.lineTo(x0, panel.iY + panel.iH); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = col; ctx.globalAlpha = 0.22;
+      ctx.beginPath(); ctx.arc(x0, y0, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x0, y0, 6.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
+      if (label) {
+        ctx.font = '800 10.5px ui-monospace, monospace';
+        var tw = ctx.measureText(label).width + 12;
+        var tx = Math.max(panel.iX, Math.min(panel.iX + panel.iW - tw, x0 - tw / 2));
+        var ty = y0 > panel.iY + 34 ? y0 - 28 : y0 + 12;
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(tx, ty, tw, 18, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.textAlign = 'center';
+        ctx.fillText(label, tx + tw / 2, ty + 12.5);
+      }
+    }
+
+    function drawGlowPoint(px, py, isGlowing, lbl) {
+      if (isGlowing) {
+        ctx.save();
+        var rOuter = 16 + pulse * 10;
+        var grad = ctx.createRadialGradient(px, py, 4, px, py, rOuter);
+        grad.addColorStop(0, 'rgba(251, 191, 36, 0.95)');
+        grad.addColorStop(0.5, 'rgba(220, 38, 38, 0.55)');
+        grad.addColorStop(1, 'rgba(220, 38, 38, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(px, py, rOuter, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(px, py, 10 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = isGlowing ? '#EF4444' : '#B91C1C';
+      ctx.beginPath(); ctx.arc(px, py, isGlowing ? 7.2 : 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.8; ctx.stroke();
+      if (isGlowing && lbl) {
+        ctx.font = '800 10.5px ui-monospace, monospace';
+        var lw = ctx.measureText(lbl).width + 10;
+        ctx.fillStyle = '#FEF2F2'; ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(px - lw / 2, py + 12, lw, 17, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#B91C1C'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, px, py + 24);
+      }
+    }
+
+    // Pontos críticos vermelhos (v = 0)
     if (!isDes) {
       roots.forEach(function (rr) {
-        ctx.fillStyle = '#B91C1C';
-        ctx.beginPath(); ctx.arc(ps.mT(rr), ps.mY(fnS(rr)), 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(pv.mT(rr), pv.mY(0), 5.5, 0, Math.PI * 2); ctx.fill();
+        var glow = s.phase === 1 && Math.abs(tCur - rr) < 0.24;
+        drawGlowPoint(ps.mT(rr), ps.mY(fnS(rr)), glow, 's′=0!');
+        drawGlowPoint(pv.mT(rr), pv.mY(0), glow, 'v=0!');
       });
+      if (rA !== null) {
+        var glowA = s.phase === 2 && Math.abs(tCur - rA) < 0.24;
+        if (glowA) {
+          drawGlowPoint(pv.mT(rA), pv.mY(fnV(rA)), true, 'v′=0!');
+          drawGlowPoint(pa.mT(rA), pa.mY(0), true, 'a=0!');
+        } else {
+          ctx.fillStyle = 'rgba(21,128,61,0.55)';
+          ctx.beginPath(); ctx.arc(pv.mT(rA), pv.mY(fnV(rA)), 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(pa.mT(rA), pa.mY(0), 4.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
     }
+
+    // Elementos animados da Fase 1 vs Fase 2
+    var curV = fnV(tCur), curA = fnA(tCur);
+    if (s.phase === 1) {
+      var col1 = nearCritV ? '#DC2626' : '#00526B';
+      drawTangentOn(ps, tCur, curV, col1, 'm = ' + fmt(curV, 1));
+      drawSyncedDot(pv, tCur, nearCritV ? '#DC2626' : '#D97706', 'v = ' + fmt(curV, 1));
+    } else {
+      var col2 = nearCritA ? '#15803D' : '#D97706';
+      drawTangentOn(pv, tCur, curA, col2, 'm = ' + fmt(curA, 1));
+      drawSyncedDot(pa, tCur, '#15803D', 'a = ' + fmt(curA, 1));
+    }
+
+    // Rodapé informativo ao vivo
+    ctx.fillStyle = '#334155'; ctx.font = '700 11.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+    var footTxt = s.phase === 1
+      ? ('t = ' + fmt(tCur, 2) + ' s  •  Inclinação da tangente em s(t) = ' + fmt(curV, 2) + ' m/s  (= valor em v(t))' + (nearCritV ? '  ★ DERIVADA ZERO!' : ''))
+      : ('t = ' + fmt(tCur, 2) + ' s  •  Inclinação da tangente em v(t) = ' + fmt(curA, 2) + ' m/s²  (= valor em a(t))' + (nearCritA ? '  ★ INFLEXÃO (a = 0)!' : ''));
+    ctx.fillStyle = (nearCritV || nearCritA) ? '#B91C1C' : '#334155';
+    ctx.fillText(footTxt, w / 2, 420);
 
     byId('val-poli-c1').textContent = fmt(s.c1, 1);
     byId('val-poli-c2').textContent = fmt(s.c2, 1);
     byId('val-poli-c3').textContent = fmt(s.c3, 1);
+    if (byId('val-poli-t')) byId('val-poli-t').textContent = fmt(tCur, 2) + ' s';
+    if (byId('poli-t')) byId('poli-t').value = String(tCur);
     byId('tel-poli-s').innerHTML = fmt(s.c1, 0) + 't + ' + fmt(s.c2, 1) + 't² + ' + fmt(s.c3, 1) + 't³';
     byId('tel-poli-v').innerHTML = fmt(s.c1, 0) + ' + ' + fmt(2 * s.c2, 1) + 't + ' + fmt(3 * s.c3, 1) + 't²';
     byId('tel-poli-a').innerHTML = fmt(2 * s.c2, 1) + ' + ' + fmt(6 * s.c3, 1) + 't';
-    byId('tel-poli-crit').textContent = isDes ? 't* = ???' : (roots.length ? ('t* = ' + fmt(roots[0], 2) + ' s') : 'Nenhum em (0,6)');
+    byId('tel-poli-crit').textContent = isDes ? 't* = ???' : (roots.length ? ('t* = ' + roots.map(function (r) { return fmt(r, 2); }).join('; ') + ' s') : 'Nenhum em (0,6)');
     wm(ctx, w, h);
   }
 
-  /* 3. OTIMIZADOR ENERGÉTICO (960×400) */
+  /* =====================================================================
+     3. OTIMIZADOR ENERGÉTICO (960×440) — Decomposição α/v + βv² + Veículo
+     ===================================================================== */
   function drawOtm() {
-    var sc = setupCanvas('canvas-m4-otm', 960, 400); if (!sc) return;
+    var sc = setupCanvas('canvas-m4-otm', 960, 440); if (!sc) return;
     var ctx = sc.ctx, w = sc.w, h = sc.h, s = state.otm;
     var isDes = s.mode === 'desafio' && !s.resolvido;
-    function C(v) { return s.alpha / v + s.beta * v * v; }
+    function cFix(v) { return s.alpha / v; }
+    function cAir(v) { return s.beta * v * v; }
+    function C(v) { return cFix(v) + cAir(v); }
     function dC(v) { return -s.alpha / (v * v) + 2 * s.beta * v; }
     var vOpt = Math.cbrt(s.alpha / (2 * s.beta));
     var cMin = C(vOpt);
-    var cMax = Math.max(C(25), C(135), cMin * 2.2);
-    var cLo = Math.max(0, Math.floor(cMin * 0.7));
+    var cMax = Math.max(C(25), C(135), cMin * 2.35);
+    var cLo = 0;
 
     ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#00526B'; ctx.font = '800 16px -apple-system, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('Otimização Energética — Consumo C(v) = α/v + βv²', 28, 32);
+    ctx.fillText('Otimização Energética — Consumo C(v) = α/v + βv²', 28, 28);
 
-    var gx = 76, gy = 62, gw = 820, gh = 278;
+    // Faixa superior: Animação do carro + fluxo aerodinâmico (∝ v²)
+    var rx = 28, ry = 40, rw = 904, rh = 68;
+    ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, 12); ctx.fill(); ctx.stroke();
+    // Pista
+    ctx.fillStyle = '#334155';
+    ctx.beginPath(); ctx.roundRect(rx + 2, ry + rh - 20, rw - 4, 18, [0, 0, 10, 10]); ctx.fill();
+    ctx.fillStyle = '#FDE047';
+    var dashOff = ((s.road % 48) + 48) % 48;
+    for (var dx = -dashOff; dx < rw - 20; dx += 48) {
+      if (rx + dx >= rx + 6) ctx.fillRect(rx + dx, ry + rh - 12, 22, 3);
+    }
+
+    // Carro estilizado + linhas de vento (arrasto)
+    var carX = rx + 250, carY = ry + rh - 22;
+    var airFrac = Math.min(1, cAir(s.v) / Math.max(1, cAir(135)));
+    ctx.save();
+    ctx.strokeStyle = 'rgba(220,38,38,' + (0.2 + airFrac * 0.65).toFixed(2) + ')';
+    ctx.lineWidth = 1.5 + airFrac * 2;
+    var nLines = 2 + Math.round(airFrac * 5);
+    for (var wl = 0; wl < nLines; wl++) {
+      var wy = ry + 14 + wl * (34 / Math.max(1, nLines - 1));
+      var wxStart = carX + 42 - ((s.wind * 1.4 + wl * 29) % 100);
+      ctx.beginPath(); ctx.moveTo(wxStart + 28, wy); ctx.lineTo(wxStart - 10 - airFrac * 26, wy); ctx.stroke();
+    }
+    // Carroceria
+    ctx.translate(carX, carY);
+    var isOpt = !isDes && Math.abs(s.v - vOpt) < 2.5;
+    ctx.fillStyle = isOpt ? '#15803D' : (s.v > vOpt ? '#B91C1C' : '#00526B');
+    ctx.beginPath(); ctx.roundRect(-34, -15, 68, 13, 5); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(-18, -26, 36, 13, 6); ctx.fill();
+    ctx.fillStyle = '#BAE6FD';
+    ctx.beginPath(); ctx.roundRect(-13, -23, 12, 8, 2); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(2, -23, 12, 8, 2); ctx.fill();
+    [-20, 20].forEach(function (wx) {
+      ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(wx, -1, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#CBD5E1'; ctx.beginPath(); ctx.arc(wx, -1, 2.5, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+
+    // HUD na faixa do carro: decomposição das perdas + autonomia
+    var cc = C(s.v), cf = cFix(s.v), ca = cAir(s.v), sl = dC(s.v);
+    var pctFix = (cf / cc) * 100, pctAir = (ca / cc) * 100;
+    var hudX = rx + 420, hudY = ry + 11, hudW = 468;
+    ctx.textAlign = 'left'; ctx.font = '800 11px sans-serif'; ctx.fillStyle = '#1E293B';
+    ctx.fillText('Decomposição das perdas em ' + s.v + ' km/h  •  Autonomia (60 kWh): ' + fmt(60000 / cc, 0) + ' km', hudX, hudY + 8);
+    // Barra empilhada
+    var barW = hudW - 10, barH = 16;
+    ctx.fillStyle = '#2563EB';
+    ctx.beginPath(); ctx.roundRect(hudX, hudY + 16, barW * (pctFix / 100), barH, [4, 0, 0, 4]); ctx.fill();
+    ctx.fillStyle = '#DC2626';
+    ctx.beginPath(); ctx.roundRect(hudX + barW * (pctFix / 100), hudY + 16, barW * (pctAir / 100), barH, [0, 4, 4, 0]); ctx.fill();
+    ctx.font = '700 10px ui-monospace, monospace';
+    ctx.fillStyle = '#1D4ED8'; ctx.fillText('Fixas (α/v): ' + fmt(pctFix, 0) + '%', hudX, hudY + 44);
+    ctx.fillStyle = '#B91C1C'; ctx.textAlign = 'right'; ctx.fillText('Arrasto (βv²): ' + fmt(pctAir, 0) + '%', hudX + barW, hudY + 44);
+
+    // Gráfico principal com as 3 curvas (α/v, βv², Total)
+    var gx = 72, gy = 132, gw = 824, gh = 248;
     ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.roundRect(gx - 42, gy - 12, gw + 62, gh + 54, 12); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(gx - 42, gy - 12, gw + 62, gh + 52, 12); ctx.fill(); ctx.stroke();
     function mV(vv) { return gx + ((vv - 20) / 120) * gw; }
-    function mC(cc) { return gy + gh - ((cc - cLo) / (cMax - cLo)) * gh; }
+    function mC(ccVal) { return gy + gh - ((ccVal - cLo) / (cMax - cLo)) * gh; }
     ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1;
     for (var i = 0; i <= 4; i++) {
       var cv = cLo + (i / 4) * (cMax - cLo);
@@ -216,39 +552,64 @@
     ctx.fillStyle = '#64748B'; ctx.font = '700 10px ui-monospace, monospace'; ctx.textAlign = 'center';
     [20, 40, 60, 80, 100, 120, 140].forEach(function (vv) { ctx.fillText(String(vv), mV(vv), gy + gh + 14); });
     ctx.fillStyle = '#1E293B'; ctx.font = '800 10.5px sans-serif';
-    ctx.fillText('v (km/h)', gx + gw / 2, gy + gh + 28);
+    ctx.fillText('v (km/h)', gx + gw / 2, gy + gh + 27);
     ctx.textAlign = 'left'; ctx.fillText('C (Wh/km)', gx + 8, gy + 10);
 
     ctx.save(); ctx.beginPath(); ctx.rect(gx, gy, gw, gh); ctx.clip();
-    ctx.strokeStyle = '#00526B'; ctx.lineWidth = 3.2; ctx.beginPath();
+    // Curva α/v (azul tracejada)
+    ctx.strokeStyle = 'rgba(37,99,235,0.65)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath();
+    for (var k1 = 0; k1 <= 100; k1++) { var v1 = 22 + (k1 / 100) * 116; if (k1 === 0) ctx.moveTo(mV(v1), mC(cFix(v1))); else ctx.lineTo(mV(v1), mC(cFix(v1))); }
+    ctx.stroke();
+    // Curva βv² (vermelha tracejada)
+    ctx.strokeStyle = 'rgba(220,38,38,0.65)'; ctx.lineWidth = 2; ctx.beginPath();
+    for (var k2 = 0; k2 <= 100; k2++) { var v2 = 22 + (k2 / 100) * 116; if (k2 === 0) ctx.moveTo(mV(v2), mC(cAir(v2))); else ctx.lineTo(mV(v2), mC(cAir(v2))); }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    // Curva Total C(v)
+    ctx.strokeStyle = '#00526B'; ctx.lineWidth = 3.4; ctx.beginPath();
     for (var k = 0; k <= 100; k++) { var vv = 22 + (k / 100) * 116; if (k === 0) ctx.moveTo(mV(vv), mC(C(vv))); else ctx.lineTo(mV(vv), mC(C(vv))); }
     ctx.stroke();
 
+    // Linha do ótimo
     if (!isDes && vOpt >= 20 && vOpt <= 140) {
       ctx.setLineDash([4, 3]); ctx.strokeStyle = '#15803D'; ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.moveTo(mV(vOpt), gy); ctx.lineTo(mV(vOpt), gy + gh); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#15803D'; ctx.beginPath(); ctx.arc(mV(vOpt), mC(cMin), 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#15803D'; ctx.beginPath(); ctx.arc(mV(vOpt), mC(cMin), isOpt ? 9 : 6.2, 0, Math.PI * 2); ctx.fill();
       ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'center';
-      var optTxt = 'Ótimo: ' + fmt(vOpt, 1) + ' km/h';
+      var optTxt = 'Ótimo: ' + fmt(vOpt, 1) + ' km/h (' + fmt(cMin, 1) + ' Wh/km)';
       var optW = ctx.measureText(optTxt).width + 12;
-      ctx.fillStyle = 'rgba(255,255,255,0.92)';
-      ctx.fillRect(mV(vOpt) - optW / 2, mC(cMin) - 29, optW, 17);
+      ctx.fillStyle = 'rgba(240,253,244,0.95)';
+      ctx.strokeStyle = '#16A34A'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.roundRect(mV(vOpt) - optW / 2, mC(cMin) - 31, optW, 19, 5); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#15803D';
-      ctx.fillText(optTxt, mV(vOpt), mC(cMin) - 16);
+      ctx.fillText(optTxt, mV(vOpt), mC(cMin) - 18);
     }
-    // Ponto atual e tangente
-    var cc = C(s.v), sl = dC(s.v);
-    ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.moveTo(mV(s.v - 14), mC(cc - sl * 14)); ctx.lineTo(mV(s.v + 14), mC(cc + sl * 14)); ctx.stroke();
-    ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(mV(s.v), mC(cc), 6.5, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.6; ctx.stroke();
+
+    // Ponto atual e tangente colorida pelo sinal de C'(v)
+    var tanCol = isOpt ? '#15803D' : (sl < 0 ? '#D97706' : '#DC2626');
+    if (isOpt) {
+      ctx.fillStyle = 'rgba(21,128,61,0.22)';
+      ctx.beginPath(); ctx.arc(mV(s.v), mC(cc), 16, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = tanCol; ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.moveTo(mV(s.v - 16), mC(cc - sl * 16)); ctx.lineTo(mV(s.v + 16), mC(cc + sl * 16)); ctx.stroke();
+    ctx.fillStyle = tanCol; ctx.beginPath(); ctx.arc(mV(s.v), mC(cc), 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.8; ctx.stroke();
     ctx.restore();
 
-    byId('val-otm-v').textContent = s.v + ' km/h';
+    // Legenda inferior
+    ctx.font = '800 11px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#00526B'; ctx.fillText('— Total C(v)', 72, 424);
+    ctx.fillStyle = '#2563EB'; ctx.fillText('-- Fixas α/v', 180, 424);
+    ctx.fillStyle = '#DC2626'; ctx.fillText('-- Arrasto βv²', 284, 424);
+    ctx.fillStyle = tanCol; ctx.textAlign = 'right';
+    ctx.fillText(isOpt ? '★ Tangente horizontal: C′(v*) = 0 (mínimo!)' : (sl < 0 ? 'C′(v) < 0: acelerar ainda reduz o consumo' : 'C′(v) > 0: arrasto domina, consumo sobe!'), 896, 424);
+
+    byId('val-otm-v').textContent = Math.round(s.v) + ' km/h';
     byId('tel-otm-c').textContent = fmt(cc, 1) + ' Wh/km';
     byId('tel-otm-dc').textContent = fmt(sl, 3);
     byId('tel-otm-opt').textContent = isDes ? '??? km/h' : (fmt(vOpt, 1) + ' km/h');
-    byId('tel-otm-st').textContent = Math.abs(s.v - vOpt) < 2.5 ? 'No ponto ótimo!' : (s.v < vOpt ? 'Abaixo do ótimo' : 'Acima (arrasto)');
+    byId('tel-otm-st').textContent = isOpt ? 'No ponto ótimo!' : (s.v < vOpt ? 'Abaixo do ótimo' : 'Acima (arrasto)');
     wm(ctx, w, h);
   }
 
@@ -257,8 +618,85 @@
     else if (activeLab === 'poli') drawPoli();
     else drawOtm();
   }
+
+  function tick(ts) {
+    if (document.hidden) { lastTs = ts; rafId = requestAnimationFrame(tick); return; }
+    if (lastTs === null) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    var keep = false;
+
+    if (activeLab === 'tangente' && state.tan.playing) {
+      keep = true;
+      if (state.tan.hold > 0) {
+        state.tan.hold -= dt;
+        if (state.tan.hold <= 0) { state.tan.dt = 2.8; }
+      } else {
+        // Redução exponencial suave: dá tempo de ver tanto secante larga quanto o limite!
+        state.tan.dt = state.tan.dt * Math.pow(0.45, dt) - 0.02 * dt;
+        if (state.tan.dt <= 0.05) {
+          state.tan.dt = 0.05;
+          state.tan.playing = false;
+          if (byId('btn-tan-play')) byId('btn-tan-play').textContent = '▶ Animar Δt → 0';
+          keep = false;
+        }
+      }
+      byId('tan-dt').value = String(state.tan.dt.toFixed(2));
+      drawTan();
+    } else if (activeLab === 'poli' && state.poli.playing) {
+      keep = true;
+      state.poli.pulsePhase += dt;
+      var roots = polyRoots(state.poli);
+      var rA = accelRoot(state.poli);
+      var nearRoot = (state.poli.phase === 1 && roots.some(function (r) { return Math.abs(state.poli.t - r) < 0.22; })) ||
+                     (state.poli.phase === 2 && rA !== null && Math.abs(state.poli.t - rA) < 0.22);
+      var spd = nearRoot ? 0.38 : 1.05;
+      state.poli.t += dt * spd;
+      if (state.poli.t >= 6) {
+        if (state.poli.phase === 1) {
+          state.poli.phase = 2;
+          state.poli.t = 0;
+        } else {
+          state.poli.t = 6;
+          state.poli.playing = false;
+          if (byId('btn-poli-play')) byId('btn-poli-play').textContent = '▶ Animar';
+          keep = false;
+        }
+      }
+      drawPoli();
+    } else if (activeLab === 'otm') {
+      // Carro sempre rola suavemente se playing; vento/estrada só animam em autoplay para poupar CPU
+      if (state.otm.playing) {
+        keep = true;
+        var vOpt = Math.cbrt(state.otm.alpha / (2 * state.otm.beta));
+        var nearOpt = Math.abs(state.otm.v - vOpt) < 5;
+        state.otm.v += dt * (nearOpt ? 9 : 22);
+        if (state.otm.v >= 135) {
+          state.otm.v = 135;
+          state.otm.playing = false;
+          if (byId('btn-otm-play')) byId('btn-otm-play').textContent = '▶ Varrer Velocidades';
+          keep = false;
+        }
+        state.otm.road += state.otm.v * dt * 1.4;
+        state.otm.wind += state.otm.v * dt * 1.8;
+        byId('otm-v').value = String(Math.round(state.otm.v));
+        drawOtm();
+      }
+    }
+
+    if (keep) rafId = requestAnimationFrame(tick);
+    else { rafId = null; lastTs = null; }
+  }
+
+  function startLoop() { if (!rafId) { lastTs = null; rafId = requestAnimationFrame(tick); } }
+  function stopAllAnims() {
+    state.tan.playing = false; state.poli.playing = false; state.otm.playing = false;
+    if (byId('btn-tan-play')) byId('btn-tan-play').textContent = '▶ Animar Δt → 0';
+    if (byId('btn-poli-play')) byId('btn-poli-play').textContent = '▶ Animar';
+    if (byId('btn-otm-play')) byId('btn-otm-play').textContent = '▶ Varrer Velocidades';
+  }
   function selectLab(id) {
     activeLab = id;
+    stopAllAnims();
     document.querySelectorAll('.lab-sel-btn[data-lab-id]').forEach(function (b) { b.classList.toggle('ativo', b.getAttribute('data-lab-id') === id); });
     document.querySelectorAll('[data-lab-pane]').forEach(function (p) { p.style.display = p.getAttribute('data-lab-pane') === id ? 'flex' : 'none'; });
     redraw();
@@ -303,8 +741,8 @@
       },
       'm4-crit': function () {
         var list = [
-          { l: 'Máximo local: $v = 0$ e $a = d^2s/dt^2 &lt; 0$', i: 'Máximo (1/2)' },
-          { l: 'Mínimo local: $v = 0$ e $a = d^2s/dt^2 &gt; 0$', i: 'Mínimo (2/2)' }
+          { l: 'Máximo local: $v = 0$ e $a = d^2s/dt^2 < 0$', i: 'Máximo (1/2)' },
+          { l: 'Mínimo local: $v = 0$ e $a = d^2s/dt^2 > 0$', i: 'Mínimo (2/2)' }
         ];
         st.crit = (st.crit + 1) % 2; stepG('m4-crit', st.crit, false);
         byId('ltx-m4-crit').innerHTML = list[st.crit].l; byId('ind-m4-crit').textContent = list[st.crit].i; rM(byId('ltx-m4-crit'));
@@ -312,8 +750,8 @@
       'm4-otm': function () {
         var list = [
           { cx: 188, cy: 112, t: [150,112,226,112], cor: '#15803D', lbl: 'Mínimo ótimo (v*)', l: '$v^* = 73{,}7\\,\\text{km/h} \\implies C\'(v^*) = 0$ (mínimo)', i: 'Ótimo (1/3)' },
-          { cx: 94.3, cy: 87.4, t: [74,71,114,104], cor: '#D97706', lbl: 'Baixa veloc. (perdas fixas)', l: '$v = 40\\,\\text{km/h}$: $C\'(v) &lt; 0$ (desce se acelerar)', i: 'Baixa v (2/3)' },
-          { cx: 294.8, cy: 77.2, t: [276,94,314,60], cor: '#B91C1C', lbl: 'Alta veloc. (arrasto v²)', l: '$v = 120\\,\\text{km/h}$: $C\'(v) &gt; 0$ (arrasto domina!)', i: 'Alta v (3/3)' }
+          { cx: 94.3, cy: 87.4, t: [74,71,114,104], cor: '#D97706', lbl: 'Baixa veloc. (perdas fixas)', l: '$v = 40\\,\\text{km/h}$: $C\'(v) < 0$ (desce se acelerar)', i: 'Baixa v (2/3)' },
+          { cx: 294.8, cy: 77.2, t: [276,94,314,60], cor: '#B91C1C', lbl: 'Alta veloc. (arrasto v²)', l: '$v = 120\\,\\text{km/h}$: $C\'(v) > 0$ (arrasto domina!)', i: 'Alta v (3/3)' }
         ];
         st.otm = (st.otm + 1) % 3; var d = list[st.otm];
         byId('m4-otm-dot').setAttribute('cx', String(d.cx)); byId('m4-otm-dot').setAttribute('cy', String(d.cy));
@@ -358,8 +796,8 @@
     ],
     'm4-t4': [
       { ex: 'Com $C(v) = \\frac{1600}{v} + 0{,}002v^2$: $C\'(v) = -\\frac{1600}{v^2} + 0{,}004v = 0 \\implies v^* = \\sqrt[3]{400.000} \\approx \\mathbf{73{,}7\\,\\text{km/h}}$.', ch: 'Para a fórmula geral $C(v) = \\frac{\\alpha}{v} + \\beta v^2$, isole $v^*$.', re: '$\\frac{\\alpha}{v^2} = 2\\beta v \\implies v^* = \\mathbf{\\sqrt[3]{\\dfrac{\\alpha}{2\\beta}}}$.' },
-      { ex: 'Abaixo de $v^*$, $C\'(v) < 0$: as perdas fixas do sistema ainda dominam o consumo por km.', ch: 'Acima de $v^*$, qual é o sinal de $C\'(v)$ e por quê?', re: '<strong>Positivo ($C\' > 0$)</strong>: o arrasto aerodinâmico ($\propto v^2$) faz o consumo subir!' },
-      { ex: 'Em veículos com maior arrasto ou massa ($\beta$ maior), a velocidade ótima $v^*$ diminui.', ch: 'Se $\\beta$ dobra mantendo $\\alpha$ fixo, $v^*$ aumenta ou diminui?', re: '<strong>Diminui</strong> pelo fator $1/\\sqrt[3]{2} \\approx 0{,}79$.' },
+      { ex: 'Abaixo de $v^*$, $C\'(v) < 0$: as perdas fixas do sistema ainda dominam o consumo por km.', ch: 'Acima de $v^*$, qual é o sinal de $C\'(v)$ e por quê?', re: '<strong>Positivo ($C\' > 0$)</strong>: o arrasto aerodinâmico ($\\propto v^2$) faz o consumo subir!' },
+      { ex: 'Em veículos com maior arrasto ou massa ($\\beta$ maior), a velocidade ótima $v^*$ diminui.', ch: 'Se $\\beta$ dobra mantendo $\\alpha$ fixo, $v^*$ aumenta ou diminui?', re: '<strong>Diminui</strong> pelo fator $1/\\sqrt[3]{2} \\approx 0{,}79$.' },
       { ex: 'Para um veículo aerodinâmico ($\\alpha = 1000, \\beta = 0{,}001$): $v^* = \\sqrt[3]{500.000} \\approx \\mathbf{79{,}4\\,\\text{km/h}}$.', ch: 'Calcule $v^*$ para um SUV com $\\alpha = 2000$ e $\\beta = 0{,}004$.', re: '$v^* = \\sqrt[3]{2000/0{,}008} = \\sqrt[3]{250.000} \\approx \\mathbf{63{,}0\\,\\text{km/h}}$.' },
       { ex: 'Otimizar consumo energético reduz tanto o custo operacional quanto as emissões.', ch: 'A derivada de segunda ordem $C\'\'(v^*) = \\frac{2\\alpha}{(v^*)^3} + 2\\beta$ é positiva ou negativa?', re: '<strong>Sempre positiva</strong> (para $\\alpha,\\beta,v>0$), provando que $v^*$ é um <em>mínimo global</em>!' }
     ]
@@ -372,29 +810,29 @@
       subtitulo: '$v(t_0) = \\lim_{\\Delta t\\to 0}\\frac{s(t_0+\\Delta t)-s(t_0)}{\\Delta t}$',
       conceitos: ['<strong>Velocidade média (secante):</strong> razão $\\Delta s/\\Delta t$ entre dois instantes distintos.', '<strong>Velocidade instantânea (tangente):</strong> limite quando $\\Delta t \\to 0$.'],
       passos: [
-        { titulo: 'Aproxime $\\Delta t$ de zero pelos presets', subitens: ['Alterne entre $\\Delta t = 2{,}0$, $0{,}5$ e $0{,}05\\,\\text{s}$ para observar o limite.'] },
-        { titulo: 'Compare secante e tangente', subitens: ['Veja no gráfico a reta secante tracejada girar até sobrepor a reta tangente verde no ponto $t_0$.'] },
+        { titulo: 'Anime o limite $\\Delta t \\to 0$', subitens: ['Clique em <strong>Animar Δt → 0</strong> ou use os presets ($2{,}0$, $0{,}5$, $0{,}05\\,\\text{s}$).'] },
+        { titulo: 'Observe a Lupa em torno de P', subitens: ['Veja o erro cair para zero e a curva parecer uma reta localmente.'] },
         { titulo: 'Derive no modo <strong>Desafio</strong>', subitens: ['Para $s(t) = kt^2$, calcule $v(t_0) = 2kt_0$ e valide sua resposta.'] }
       ],
       interacoes: [
-        { nome: 'Presets de Δt', desc: 'Reduz o intervalo em saltos até o limite.' },
-        { nome: 'Sliders t₀ e Δt', desc: 'Move o ponto de tangência e aproxima Q de P.' },
+        { nome: 'Autoplay Δt → 0', desc: 'Aproxima Q de P suavemente até o limite.' },
+        { nome: 'Lupa de zoom local', desc: 'Mostra a linearidade local no ponto de tangência.' },
         { nome: 'Modo Desafio', desc: 'Testa o cálculo exato de $v(t_0)$.' }
       ],
       dica: 'Para $s(t) = k\\,t^2$, a derivada é sempre $v(t) = 2k\\,t$.'
     },
     poli: {
       titulo: 'Polinômio Cinemático (s, v e a)',
-      subtitulo: 'Relações $v = s\'(t)$, $a = s\'\'(t)$ e pontos críticos ($v = 0$)',
-      conceitos: ['<strong>Regra da potência:</strong> $\\frac{d}{dt}(c\\,t^n) = c\\,n\\,t^{n-1}$.', '<strong>Pontos críticos:</strong> valores $t^*$ onde $v(t^*) = 0$ (máximos/mínimos de $s$).'],
+      subtitulo: 'Animação parcelada: $v = s\'(t)$ e $a = v\'(t)$ com pontos críticos',
+      conceitos: ['<strong>Fase 1 ($s \\to v$):</strong> a inclinação da tangente em $s(t)$ desenha o valor de $v(t)$.', '<strong>Fase 2 ($v \\to a$):</strong> a inclinação da tangente em $v(t)$ desenha o valor de $a(t)$.'],
       passos: [
-        { titulo: 'Explore perfis de curva', subitens: ['Teste os perfis prontos ou ajuste $c_1$, $c_2$ e $c_3$ nos controles.'] },
-        { titulo: 'Correlacione pontos críticos', subitens: ['Observe os pontos vermelhos nos máximos/mínimos de $s(t)$ alinhados exatamente às raízes $v(t)=0$.'] },
+        { titulo: 'Execute a animação parcelada', subitens: ['Clique em <strong>Animar</strong> para percorrer automaticamente Fase 1 e Fase 2.'] },
+        { titulo: 'Observe os pontos vermelhos brilhando', subitens: ['Quando $v = 0$, a tangente em $s(t)$ fica horizontal e ambos os pontos pulsam em destaque.'] },
         { titulo: 'Ache o instante crítico no <strong>Desafio</strong>', subitens: ['Derive $s(t)$, resolva $v(t^*) = 0$ e confira no gráfico.'] }
       ],
       interacoes: [
-        { nome: 'Perfis prontos', desc: 'Cúbico, Parábola e Inversão Dupla.' },
-        { nome: '3 gráficos com eixos', desc: '$s(t)$, $v(t)$ e $a(t)$ atualizados instantaneamente.' },
+        { nome: 'Fases 1 e 2', desc: 'Botões rápidos para rever s→v ou v→a separadamente.' },
+        { nome: 'Slider de tempo t', desc: 'Permite pausar e inspecionar qualquer ponto.' },
         { nome: 'Modo Desafio', desc: 'Oculta o marcador crítico até você acertar.' }
       ],
       dica: 'Onde $v(t)$ cruza o eixo zero, $s(t)$ apresenta tangente horizontal!'
@@ -402,15 +840,15 @@
     otm: {
       titulo: 'Otimizador Energético',
       subtitulo: 'Minimização de $C(v) = \\alpha/v + \\beta v^2$',
-      conceitos: ['<strong>Velocidade ótima:</strong> $C\'(v^*) = 0 \\implies v^* = \\sqrt[3]{\\alpha/(2\\beta)}$.', '<strong>Significado físico:</strong> equilíbrio entre perdas fixas e arrasto aerodinâmico ($\\propto v^2$).'],
+      conceitos: ['<strong>Velocidade ótima:</strong> $C\'(v^*) = 0 \\implies v^* = \\sqrt[3]{\\alpha/(2\\beta)}$.', '<strong>Por que existe um mínimo?</strong> $\\alpha/v$ cai com $v$, mas o arrasto $\\beta v^2$ dispara em alta velocidade!'],
       passos: [
-        { titulo: 'Selecione um perfil de veículo', subitens: ['Carregue um dos veículos disponíveis para alterar os parâmetros $\\alpha$ e $\\beta$ da curva.'] },
-        { titulo: 'Encontre o mínimo graficamente', subitens: ['Arraste $v$ até a reta tangente ficar perfeitamente horizontal ($C\'(v) = 0$).'] },
-        { titulo: 'Otimize analiticamente no <strong>Desafio</strong>', subitens: ['Derive $C(v) = \\alpha/v + \\beta v^2$, iguale a zero e calcule a velocidade ótima $v^*$.'] }
+        { titulo: 'Varra as velocidades', subitens: ['Clique em <strong>Varrer Velocidades</strong> e observe o vento, a barra de perdas e a autonomia.'] },
+        { titulo: 'Encontre o mínimo graficamente', subitens: ['Pare quando a reta tangente ficar horizontal e verde ($C\'(v) = 0$).'] },
+        { titulo: 'Otimize analiticamente no <strong>Desafio</strong>', subitens: ['Derive $C(v) = \\alpha/v + \\beta v^2$, iguale a zero e calcule $v^*$.'] }
       ],
       interacoes: [
-        { nome: 'Perfis de veículos', desc: 'Compacto EV, SUV Pesado e Aerodinâmico.' },
-        { nome: 'Tangente móvel', desc: 'Mostra visualmente o sinal de $C\'(v)$.' },
+        { nome: 'Decomposição visual', desc: 'Mostra α/v (azul), βv² (vermelho) e o total C(v).' },
+        { nome: 'Carro e arrasto', desc: 'Linhas de vento crescem com v².' },
         { nome: 'Modo Desafio', desc: 'Oculta a linha ótima até validar seu resultado.' }
       ],
       dica: 'Como o arrasto cresce com $v^2$, dirigir muito acima de $v^*$ dispara o consumo por km!'
@@ -420,6 +858,7 @@
   function setupDesafio(key, list, apply) {
     function setMode(mode) {
       state[key].mode = mode;
+      stopAllAnims();
       document.querySelectorAll('[data-' + key + '-mode]').forEach(function (b) { b.classList.toggle('ativo', b.getAttribute('data-' + key + '-mode') === mode); });
       byId(key + '-challenge-box').style.display = mode === 'desafio' ? 'flex' : 'none';
       if (mode === 'desafio') novo(); else { state[key].resolvido = false; redraw(); }
@@ -447,13 +886,27 @@
 
     // Tangente
     byId('tan-t0').addEventListener('input', function () { state.tan.t0 = +this.value; drawTan(); });
-    byId('tan-dt').addEventListener('input', function () { state.tan.dt = +this.value; drawTan(); });
+    byId('tan-dt').addEventListener('input', function () { state.tan.dt = +this.value; state.tan.playing = false; if (byId('btn-tan-play')) byId('btn-tan-play').textContent = '▶ Animar Δt → 0'; drawTan(); });
     document.querySelectorAll('[data-tan-dt]').forEach(function (b) {
       b.addEventListener('click', function () {
+        state.tan.playing = false; if (byId('btn-tan-play')) byId('btn-tan-play').textContent = '▶ Animar Δt → 0';
         state.tan.dt = +b.getAttribute('data-tan-dt'); byId('tan-dt').value = String(state.tan.dt);
         document.querySelectorAll('[data-tan-dt]').forEach(function (x) { x.classList.toggle('ativo', x === b); });
         drawTan();
       });
+    });
+    if (byId('btn-tan-play')) byId('btn-tan-play').addEventListener('click', function () {
+      if (state.tan.playing) { state.tan.playing = false; this.textContent = '▶ Animar Δt → 0'; }
+      else {
+        if (state.tan.dt <= 0.12) state.tan.dt = 2.8;
+        state.tan.playing = true; this.textContent = '⏸ Pausar'; startLoop();
+      }
+    });
+    if (byId('btn-tan-reset')) byId('btn-tan-reset').addEventListener('click', function () {
+      state.tan.playing = false; state.tan.dt = 2.0; state.tan.t0 = 2.0;
+      byId('tan-dt').value = '2.0'; byId('tan-t0').value = '2.0';
+      if (byId('btn-tan-play')) byId('btn-tan-play').textContent = '▶ Animar Δt → 0';
+      drawTan();
     });
     setupDesafio('tan', [{ k: 0.5, t0: 3.0 }, { k: 1.0, t0: 2.5 }, { k: 1.5, t0: 2.0 }, { k: 2.0, t0: 1.5 }], function (ch) {
       state.tan.k = ch.k; state.tan.t0 = ch.t0; byId('tan-t0').value = String(ch.t0);
@@ -461,10 +914,10 @@
     });
     byId('btn-tan-check').addEventListener('click', function () {
       var v = parseBrNum('tan-ans'), fb = byId('tan-feedback'), esp = 2 * state.tan.k * state.tan.t0;
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite um valor em m/s.'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m4", "desafio", false); fb.textContent = 'Digite um valor em m/s.'; fb.style.display = 'block'; return; }
       state.tan.tentativas++;
-      if (Math.abs(v - esp) <= 0.15) { state.tan.acertos++; state.tan.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! v(t₀) = 2·' + fmt(state.tan.k, 1) + '·' + fmt(state.tan.t0, 1) + ' = ' + fmt(esp, 2) + ' m/s.'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Derive s(t) = k·t² → v(t) = 2k·t.'; }
+      if (Math.abs(v - esp) <= 0.15) { state.tan.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m4", "tan", true); state.tan.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! v(t₀) = 2·' + fmt(state.tan.k, 1) + '·' + fmt(state.tan.t0, 1) + ' = ' + fmt(esp, 2) + ' m/s.'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m4", "desafio", false); fb.textContent = 'Ainda não. Derive s(t) = k·t² → v(t) = 2k·t.'; }
       fb.style.display = 'block'; byId('tan-score').textContent = 'Acertos: ' + state.tan.acertos + ' / ' + state.tan.tentativas; drawTan();
     });
     byId('btn-tan-hint').addEventListener('click', function () {
@@ -476,27 +929,52 @@
     byId('poli-c1').addEventListener('input', function () { state.poli.c1 = +this.value; drawPoli(); });
     byId('poli-c2').addEventListener('input', function () { state.poli.c2 = +this.value; drawPoli(); });
     byId('poli-c3').addEventListener('input', function () { state.poli.c3 = +this.value; drawPoli(); });
+    if (byId('poli-t')) byId('poli-t').addEventListener('input', function () {
+      state.poli.t = +this.value; state.poli.playing = false;
+      if (byId('btn-poli-play')) byId('btn-poli-play').textContent = '▶ Animar';
+      drawPoli();
+    });
+    if (byId('btn-poli-play')) byId('btn-poli-play').addEventListener('click', function () {
+      if (state.poli.playing) { state.poli.playing = false; this.textContent = '▶ Animar'; }
+      else {
+        if (state.poli.phase === 2 && state.poli.t >= 5.95) { state.poli.phase = 1; state.poli.t = 0; }
+        state.poli.playing = true; this.textContent = '⏸ Pausar'; startLoop();
+      }
+    });
+    if (byId('btn-poli-f1')) byId('btn-poli-f1').addEventListener('click', function () {
+      state.poli.phase = 1; state.poli.t = 0; state.poli.playing = true;
+      if (byId('btn-poli-play')) byId('btn-poli-play').textContent = '⏸ Pausar'; startLoop();
+    });
+    if (byId('btn-poli-f2')) byId('btn-poli-f2').addEventListener('click', function () {
+      state.poli.phase = 2; state.poli.t = 0; state.poli.playing = true;
+      if (byId('btn-poli-play')) byId('btn-poli-play').textContent = '⏸ Pausar'; startLoop();
+    });
+    if (byId('btn-poli-reset')) byId('btn-poli-reset').addEventListener('click', function () {
+      state.poli.phase = 1; state.poli.t = 0; state.poli.playing = false;
+      if (byId('btn-poli-play')) byId('btn-poli-play').textContent = '▶ Animar'; drawPoli();
+    });
     document.querySelectorAll('[data-poli-preset]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = b.getAttribute('data-poli-preset').split(',').map(Number);
-        state.poli.c1 = p[0]; state.poli.c2 = p[1]; state.poli.c3 = p[2];
+        state.poli.c1 = p[0]; state.poli.c2 = p[1]; state.poli.c3 = p[2]; state.poli.phase = 1; state.poli.t = 0; state.poli.playing = false;
+        if (byId('btn-poli-play')) byId('btn-poli-play').textContent = '▶ Animar';
         byId('poli-c1').value = String(p[0]); byId('poli-c2').value = String(p[1]); byId('poli-c3').value = String(p[2]);
         document.querySelectorAll('[data-poli-preset]').forEach(function (x) { x.classList.toggle('ativo', x === b); });
         drawPoli();
       });
     });
     setupDesafio('poli', [{ c1: 12, c2: -3, c3: 0, esp: 2 }, { c1: 15, c2: -2.5, c3: 0, esp: 3 }, { c1: 0, c2: 6, c3: -1, esp: 4 }, { c1: 12, c2: -1.5, c3: 0, esp: 4 }], function (ch) {
-      state.poli.c1 = ch.c1; state.poli.c2 = ch.c2; state.poli.c3 = ch.c3;
+      state.poli.c1 = ch.c1; state.poli.c2 = ch.c2; state.poli.c3 = ch.c3; state.poli.phase = 1; state.poli.t = 0;
       byId('poli-c1').value = String(ch.c1); byId('poli-c2').value = String(ch.c2); byId('poli-c3').value = String(ch.c3);
       byId('poli-chal-enunciado').textContent = 'Ache o instante t* > 0 em que v(t*) = 0 para o polinômio exibido.';
     });
     byId('btn-poli-check').addEventListener('click', function () {
       var ch = state.poli.chal; if (!ch) return;
       var v = parseBrNum('poli-ans'), fb = byId('poli-feedback');
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite um instante em segundos.'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m4", "desafio", false); fb.textContent = 'Digite um instante em segundos.'; fb.style.display = 'block'; return; }
       state.poli.tentativas++;
-      if (Math.abs(v - ch.esp) <= 0.15) { state.poli.acertos++; state.poli.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! Ponto crítico em t* = ' + fmt(ch.esp, 2) + ' s.'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Derive s(t) e resolva v(t*) = 0.'; }
+      if (Math.abs(v - ch.esp) <= 0.15) { state.poli.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m4", "poli", true); state.poli.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! Ponto crítico em t* = ' + fmt(ch.esp, 2) + ' s.'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m4", "desafio", false); fb.textContent = 'Ainda não. Derive s(t) e resolva v(t*) = 0.'; }
       fb.style.display = 'block'; byId('poli-score').textContent = 'Acertos: ' + state.poli.acertos + ' / ' + state.poli.tentativas; drawPoli();
     });
     byId('btn-poli-hint').addEventListener('click', function () {
@@ -505,7 +983,29 @@
     });
 
     // Otimizador
-    byId('otm-v').addEventListener('input', function () { state.otm.v = +this.value; drawOtm(); });
+    byId('otm-v').addEventListener('input', function () {
+      state.otm.v = +this.value; state.otm.playing = false;
+      if (byId('btn-otm-play')) byId('btn-otm-play').textContent = '▶ Varrer Velocidades';
+      drawOtm();
+    });
+    if (byId('btn-otm-play')) byId('btn-otm-play').addEventListener('click', function () {
+      if (state.otm.playing) { state.otm.playing = false; this.textContent = '▶ Varrer Velocidades'; }
+      else {
+        if (state.otm.v >= 134) state.otm.v = 25;
+        state.otm.playing = true; this.textContent = '⏸ Pausar'; startLoop();
+      }
+    });
+    if (byId('btn-otm-opt')) byId('btn-otm-opt').addEventListener('click', function () {
+      state.otm.playing = false; if (byId('btn-otm-play')) byId('btn-otm-play').textContent = '▶ Varrer Velocidades';
+      state.otm.v = Math.round(Math.cbrt(state.otm.alpha / (2 * state.otm.beta)));
+      byId('otm-v').value = String(state.otm.v);
+      drawOtm();
+    });
+    if (byId('btn-otm-reset')) byId('btn-otm-reset').addEventListener('click', function () {
+      state.otm.playing = false; state.otm.v = 25; byId('otm-v').value = '25';
+      if (byId('btn-otm-play')) byId('btn-otm-play').textContent = '▶ Varrer Velocidades';
+      drawOtm();
+    });
     document.querySelectorAll('[data-otm-preset]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = b.getAttribute('data-otm-preset').split(',').map(Number);
@@ -520,10 +1020,10 @@
     });
     byId('btn-otm-check').addEventListener('click', function () {
       var v = parseBrNum('otm-ans'), fb = byId('otm-feedback'), esp = Math.cbrt(state.otm.alpha / (2 * state.otm.beta));
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite uma velocidade em km/h.'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m4", "desafio", false); fb.textContent = 'Digite uma velocidade em km/h.'; fb.style.display = 'block'; return; }
       state.otm.tentativas++;
-      if (Math.abs(v - esp) <= 1.5) { state.otm.acertos++; state.otm.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! v* = ∛(α/(2β)) = ' + fmt(esp, 1) + ' km/h.'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Resolva −α/v² + 2βv = 0 → v* = ∛(α / (2β)).'; }
+      if (Math.abs(v - esp) <= 1.5) { state.otm.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m4", "otm", true); state.otm.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! v* = ∛(α/(2β)) = ' + fmt(esp, 1) + ' km/h.'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m4", "desafio", false); fb.textContent = 'Ainda não. Resolva −α/v² + 2βv = 0 → v* = ∛(α / (2β)).'; }
       fb.style.display = 'block'; byId('otm-score').textContent = 'Acertos: ' + state.otm.acertos + ' / ' + state.otm.tentativas; drawOtm();
     });
     byId('btn-otm-hint').addEventListener('click', function () {
@@ -533,5 +1033,6 @@
 
     document.addEventListener('cfis:tabchange', function (ev) { if (ev.detail && ev.detail.aba === 'lab') selectLab(activeLab); });
     selectLab('tangente');
+    if (window.CFIS && window.CFIS.aoMudarTema) window.CFIS.aoMudarTema(function () { selectLab(activeLab); });
   });
 })();

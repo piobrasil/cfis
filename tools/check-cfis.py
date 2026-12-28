@@ -155,6 +155,7 @@ def check_parity(root, other_root, deep=False):
         'sw.js',
         'tools/check-cfis.py',
         'tools/e2e-smoke.mjs',
+        'tools/lab-smoke.mjs',
     ]
     missing = []
     diffs = []
@@ -181,7 +182,17 @@ def check_parity(root, other_root, deep=False):
         if os.path.exists(e1) and os.path.exists(e2):
             def norm_extras(p):
                 txt = open(p, encoding='utf-8').read()
-                return re.sub(r'(--primary(?:-(?:hover|solid|solid-hover|soft|border))?\s*:\s*)[^;]+;', r'\1<BRAND>;', txt)
+                txt = re.sub(r'(--primary(?:-(?:hover|solid|solid-hover|soft|border))?\s*:\s*)[^;]+;', r'\1<BRAND>;', txt)
+                txt = re.sub(r'(--sm-pri\s*:\s*)[^;]+;', r'\1<BRAND>;', txt)
+                for pair in [
+                    ('#00526B', '#243E6E'), ('#003E52', '#1A2F54'),
+                    ('#0369A1', '#1E3A8A'), ('#38BDF8', '#93C5FD'),
+                    ('#7DD3FC', '#BFDBFE'), ('rgba(56, 189, 248,', 'rgba(147, 197, 253,'),
+                    ('rgba(56, 189, 248,', 'rgba(96, 165, 250,'), ('rgba(0, 82, 107,', 'rgba(36, 62, 110,'),
+                ]:
+                    txt = txt.replace(pair[0], '<B>').replace(pair[1], '<B>')
+                txt = re.sub(r'/\*.*?(?:CFIS(?: II)?).*?\*/', '/* <HDR> */', txt)
+                return txt
             if norm_extras(e1) != norm_extras(e2):
                 diffs.append('assets/css/cfis-extras.css (conteúdo difere além dos tokens de marca)')
     return missing, diffs, api_diffs

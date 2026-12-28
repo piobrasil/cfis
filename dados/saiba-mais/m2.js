@@ -41,7 +41,7 @@
             '<path d="M406 54 Q511 54 616 144" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="6,4"/>' +
             '<circle cx="406" cy="54" r="6" fill="#00526B"/><circle cx="616" cy="144" r="6" fill="#D97706"/>' +
             '<line x1="406" y1="54" x2="462" y2="54" stroke="#00526B" stroke-width="2.2"/><polygon points="468,54 458,49 458,59" fill="#00526B"/>' +
-            '<text x="436" y="47" text-anchor="middle" font-size="9.5" font-weight="800" fill="#00526B">v_trem</text>' +
+            '<text x="436" y="47" text-anchor="middle" font-size="9.5" font-weight="800" fill="#00526B">v<tspan dy="2.4" font-size="74%">trem</tspan></text>' +
             '<text x="511" y="168" text-anchor="middle" font-size="10.8" font-weight="800" fill="#B45309">Trajetória: arco de parábola</text>' +
           '</svg>',
         legendaSvg: 'O mesmo fenômeno físico pode ter trajetórias completamente diferentes dependendo de quem observa.',
@@ -88,7 +88,7 @@
             '<rect x="6" y="6" width="668" height="163" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
             '<line x1="60" y1="108" x2="620" y2="108" stroke="#334155" stroke-width="2.4"/><polygon points="628,108 616,102 616,114" fill="#334155"/>' +
             '<text x="140" y="128" text-anchor="middle" font-size="11" font-family="monospace" font-weight="800" fill="#00526B">s₀ = 10 m</text>' +
-            '<text x="340" y="128" text-anchor="middle" font-size="11" font-family="monospace" font-weight="800" fill="#15803D">s_f = 30 m</text>' +
+            '<text x="340" y="128" text-anchor="middle" font-size="11" font-family="monospace" font-weight="800" fill="#15803D">s<tspan dy="2.4" font-size="74%">f</tspan><tspan dy="-2.4"> = 30 m</tspan></text>' +
             '<text x="540" y="128" text-anchor="middle" font-size="11" font-family="monospace" font-weight="800" fill="#B45309">50 m</text>' +
             '<path d="M140 88 L536 88" stroke="#D97706" stroke-width="3"/><polygon points="542,88 530,83 530,93" fill="#D97706"/>' +
             '<text x="340" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">Ida: +40 m</text>' +
@@ -192,7 +192,7 @@
             '<text x="340" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#00526B">Acompanhe o nariz do trem (ponto vermelho)!</text>' +
             '<!-- Túnel -->' +
             '<rect x="210" y="56" width="240" height="72" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="2" stroke-dasharray="6,3"/>' +
-            '<text x="330" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">L_túnel</text>' +
+            '<text x="330" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">L<tspan dy="2.4" font-size="74%">túnel</tspan></text>' +
             '<!-- Trem entrando -->' +
             '<rect x="70" y="88" width="140" height="32" rx="4" fill="#00526B"/>' +
             '<circle cx="210" cy="104" r="5" fill="#EF4444"/>' +
@@ -200,12 +200,12 @@
             '<!-- Trem saindo -->' +
             '<rect x="450" y="88" width="140" height="32" rx="4" fill="rgba(21,128,61,0.85)"/>' +
             '<circle cx="590" cy="104" r="5" fill="#EF4444"/>' +
-            '<text x="520" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">t_f (saiu todo)</text>' +
+            '<text x="520" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">t<tspan dy="2.4" font-size="74%">f</tspan><tspan dy="-2.4"> (saiu todo)</tspan></text>' +
             '<!-- Cota total -->' +
             '<line x1="210" y1="146" x2="590" y2="146" stroke="#B91C1C" stroke-width="2.6"/>' +
             '<line x1="210" y1="138" x2="210" y2="154" stroke="#B91C1C" stroke-width="2"/>' +
             '<line x1="590" y1="138" x2="590" y2="154" stroke="#B91C1C" stroke-width="2"/>' +
-            '<text x="400" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">Δs_total = L_túnel + L_trem</text>' +
+            '<text x="400" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">Δs<tspan dy="2.4" font-size="74%">total</tspan><tspan dy="-2.4"> = L</tspan><tspan dy="2.4" font-size="74%">túnel</tspan><tspan dy="-2.4"> + L</tspan><tspan dy="2.4" font-size="74%">trem</tspan></text>' +
           '</svg>',
         legendaSvg: 'Da entrada da frente à saída da traseira, o nariz do trem percorre exatamente $L_{\\text{túnel}} + L_{\\text{trem}}$.',
         deducao: {
@@ -255,13 +255,13 @@
             '<text x="72" y="34" text-anchor="end" font-size="11" font-weight="800" fill="#1E293B">s</text>' +
             '<text x="600" y="164" text-anchor="end" font-size="11" font-weight="800" fill="#1E293B">t</text>' +
             '<line x1="80" y1="132" x2="540" y2="40" stroke="#00526B" stroke-width="3"/>' +
-            '<text x="195" y="102" font-size="11" font-weight="800" fill="#00526B">Móvel A (v_A &gt; 0)</text>' +
+            '<text x="195" y="102" font-size="11" font-weight="800" fill="#00526B">Móvel A (v<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> &gt; 0)</tspan></text>' +
             '<line x1="80" y1="48" x2="540" y2="122" stroke="#D97706" stroke-width="3"/>' +
-            '<text x="195" y="57" font-size="11" font-weight="800" fill="#B45309">Móvel B (v_B &lt; 0)</text>' +
+            '<text x="195" y="57" font-size="11" font-weight="800" fill="#B45309">Móvel B (v<tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4"> &lt; 0)</tspan></text>' +
             '<circle cx="322" cy="86" r="6" fill="#15803D" stroke="#FFFFFF" stroke-width="2"/>' +
             '<line x1="322" y1="86" x2="322" y2="146" stroke="#15803D" stroke-width="1.6" stroke-dasharray="4,3"/>' +
-            '<text x="322" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">t_e (encontro)</text>' +
-            '<text x="336" y="79" font-size="10.5" font-weight="800" fill="#15803D">s_A(t_e) = s_B(t_e)</text>' +
+            '<text x="322" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">t<tspan dy="2.4" font-size="74%">e</tspan><tspan dy="-2.4"> (encontro)</tspan></text>' +
+            '<text x="336" y="79" font-size="10.5" font-weight="800" fill="#15803D">s<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4">(t</tspan><tspan dy="2.4" font-size="74%">e</tspan><tspan dy="-2.4">) = s</tspan><tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4">(t</tspan><tspan dy="2.4" font-size="74%">e</tspan><tspan dy="-2.4">)</tspan></text>' +
           '</svg>',
         legendaSvg: 'No gráfico $s\\times t$, o encontro é simplesmente o ponto onde as duas retas se cruzam.',
         deducao: {

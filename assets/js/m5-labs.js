@@ -25,6 +25,7 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     c.width = lw * dpr; c.height = lh * dpr;
     var ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (window.CFIS && window.CFIS.aplicarTemaCanvasAuto) window.CFIS.aplicarTemaCanvasAuto(ctx);
     ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, lw, lh);
     return { ctx: ctx, w: lw, h: lh };
   }
@@ -432,10 +433,10 @@
     });
     byId('btn-q-check').addEventListener('click', function () {
       var v = parseBrNum('q-ans'), fb = byId('q-feedback'), esp = tempoSolo(state.q.h0, state.q.v0, state.q.g);
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite o tempo em segundos.'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m5", "desafio", false); fb.textContent = 'Digite o tempo em segundos.'; fb.style.display = 'block'; return; }
       state.q.tentativas++;
-      if (Math.abs(v - esp) <= 0.12) { state.q.acertos++; state.q.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! t = ' + fmt(esp, 2) + ' s.'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Use h = ½gt² (ou t = 2v₀/g se h₀ = 0).'; }
+      if (Math.abs(v - esp) <= 0.12) { state.q.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m5", "q", true); state.q.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! t = ' + fmt(esp, 2) + ' s.'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m5", "desafio", false); fb.textContent = 'Ainda não. Use h = ½gt² (ou t = 2v₀/g se h₀ = 0).'; }
       fb.style.display = 'block'; byId('q-score').textContent = 'Acertos: ' + state.q.acertos + ' / ' + state.q.tentativas; drawQ();
     });
     byId('btn-q-hint').addEventListener('click', function () {
@@ -464,10 +465,10 @@
     });
     byId('btn-hz-check').addEventListener('click', function () {
       var v = parseBrNum('hz-ans'), fb = byId('hz-feedback'), esp = state.hz.v0 * Math.sqrt((2 * state.hz.h) / 10);
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite o alcance em metros.'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m5", "desafio", false); fb.textContent = 'Digite o alcance em metros.'; fb.style.display = 'block'; return; }
       state.hz.tentativas++;
-      if (Math.abs(v - esp) <= Math.max(1, esp * 0.03)) { state.hz.acertos++; state.hz.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! A = ' + fmt(esp, 1) + ' m.'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Calcule t = √(2h/10) e multiplique por v₀.'; }
+      if (Math.abs(v - esp) <= Math.max(1, esp * 0.03)) { state.hz.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m5", "hz", true); state.hz.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! A = ' + fmt(esp, 1) + ' m.'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m5", "desafio", false); fb.textContent = 'Ainda não. Calcule t = √(2h/10) e multiplique por v₀.'; }
       fb.style.display = 'block'; byId('hz-score').textContent = 'Acertos: ' + state.hz.acertos + ' / ' + state.hz.tentativas; drawHz();
     });
     byId('btn-hz-hint').addEventListener('click', function () {
@@ -500,10 +501,10 @@
     });
     byId('btn-reg-check').addEventListener('click', function () {
       var v = parseBrNum('reg-ans'), fb = byId('reg-feedback'), esp = Math.sqrt(2 * (state.reg.dCm / 100) / 10);
-      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; fb.textContent = 'Digite o tempo em segundos (ex.: 0,20).'; fb.style.display = 'block'; return; }
+      if (!isFinite(v)) { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m5", "desafio", false); fb.textContent = 'Digite o tempo em segundos (ex.: 0,20).'; fb.style.display = 'block'; return; }
       state.reg.tentativas++;
-      if (Math.abs(v - esp) <= 0.02) { state.reg.acertos++; state.reg.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! t = ' + fmt(esp, 2) + ' s.'; }
-      else { fb.className = 'lab-feedback erro'; fb.textContent = 'Ainda não. Converta cm → m e use t = √(2d/10).'; }
+      if (Math.abs(v - esp) <= 0.02) { state.reg.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m5", "reg", true); state.reg.resolvido = true; fb.className = 'lab-feedback ok'; fb.textContent = 'Correto! t = ' + fmt(esp, 2) + ' s.'; }
+      else { fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m5", "desafio", false); fb.textContent = 'Ainda não. Converta cm → m e use t = √(2d/10).'; }
       fb.style.display = 'block'; byId('reg-score').textContent = 'Acertos: ' + state.reg.acertos + ' / ' + state.reg.tentativas; drawReg();
     });
     byId('btn-reg-hint').addEventListener('click', function () {
@@ -513,5 +514,6 @@
 
     document.addEventListener('cfis:tabchange', function (ev) { if (ev.detail && ev.detail.aba === 'lab') redraw(); });
     selectLab('queda');
+    if (window.CFIS && window.CFIS.aoMudarTema) window.CFIS.aoMudarTema(function () { selectLab(activeLab); });
   });
 })();

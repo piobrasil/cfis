@@ -37,7 +37,7 @@
       { id: 'm3a4', origem: 'Exercício 4 (A4EA12)', enunciado: 'Um carro a $36\\,\\text{km/h}$ freia com desaceleração de $4\\,\\text{m/s}^2$. Determine o tempo e a distância até parar.', gab: 'R.: $2{,}5\\,\\text{s}$; $12{,}5\\,\\text{m}$', res: '$v_0 = 10\\,\\text{m/s} \\implies t = 10/4 = 2{,}5\\,\\text{s}$ e $\\Delta s = 100/8 = 12{,}5\\,\\text{m}$.' },
       { id: 'm3a5', origem: 'Exercício 5 (A4EA14)', enunciado: 'Um jogador em repouso vê uma bola passar a $5\\,\\text{m/s}$ constantes e corre atrás com $a = 1{,}0\\,\\text{m/s}^2$. Em quanto tempo e distância a alcança?', gab: 'R.: $10\\,\\text{s}$; $50\\,\\text{m}$', res: '$5t = 0{,}5t^2 \\implies t = 10\\,\\text{s} \\implies s = 50\\,\\text{m}$.' },
       { id: 'm3a6', origem: 'Exercício 6 (A4EA15)', enunciado: 'Determine a posição em que o móvel $x = 2t^2 - 12t + 30$ (SI) muda de sentido.', gab: 'R.: $12\\,\\text{m}$', res: '$v = 4t - 12 = 0 \\implies t = 3\\,\\text{s} \\implies x(3) = 18 - 36 + 30 = 12\\,\\text{m}$.' },
-      { id: 'm3a7', origem: 'Exercício 7 (A4EA17)', enunciado: 'Um carro a $30\\,\\text{m/s}$ vê um radar (limite $60\\,\\text{km/h}$) a $50\\,\\text{m}$ e freia com $-5\\,\\text{m/s}^2$. Ele é multado? Com qual velocidade passa?', gab: 'Sim! Passa a $20\\,\\text{m/s} = 72\\,\\text{km/h}$', res: '$v^2 = 30^2 - 2(5)(50) = 400 \\implies v = 20\\,\\text{m/s} = 72\\,\\text{km/h} &gt; 60\\,\\text{km/h}$.' },
+      { id: 'm3a7', origem: 'Exercício 7 (A4EA17)', enunciado: 'Um carro a $30\\,\\text{m/s}$ vê um radar (limite $60\\,\\text{km/h}$) a $50\\,\\text{m}$ e freia com $-5\\,\\text{m/s}^2$. Ele é multado? Com qual velocidade passa?', gab: 'Sim! Passa a $20\\,\\text{m/s} = 72\\,\\text{km/h}$', res: '$v^2 = 30^2 - 2(5)(50) = 400 \\implies v = 20\\,\\text{m/s} = 72\\,\\text{km/h} > 60\\,\\text{km/h}$.' },
       { id: 'm3a8', origem: 'Exercício 8 (A5EA8)', enunciado: 'Em um gráfico $v\\times t$ reto passando por $(0, 20)$ e $(20, 0)$, sabendo $x(0) = -10\\,\\text{m}$, escreva $x(t)$.', gab: '$x(t) = -10 + 20t - 0{,}5t^2$', res: '$v_0=20\\,\\text{m/s}$ e $a = -20/20 = -1\\,\\text{m/s}^2 \\implies \\frac{1}{2}a = -0{,}5$.' }
     ],
 
@@ -60,7 +60,7 @@
       {
         id: 'm3sp4', tag: 'SP4 • Sonda Meteorológica (A5SP2)', titulo: 'Queda Livre + Abertura de Paraquedas (325 m)', bloom: 'Síntese & Segurança',
         texto: 'Uma sonda cai de $325\\,\\text{m}$ de altura: nos primeiros $5\\,\\text{s}$ em queda livre ($g=10\\,\\text{m/s}^2$), depois abre o paraquedas e desce em velocidade constante de $10\\,\\text{m/s}$. Calcule a velocidade antes da abertura, a altura percorrida na queda livre, o tempo total até o solo e avalie a segurança se o sensor suporta no máximo $5\\,\\text{m/s}$.',
-        parecer: 'Em $t=5\\,\\text{s}$: $v = 50\\,\\text{m/s}$ e $h_1 = \\frac{1}{2}(10)(25) = 125\\,\\text{m}$.<br>Restam $200\\,\\text{m}$ a $10\\,\\text{m/s} \\implies t_2 = 20\\,\\text{s} \\implies t_{\\text{total}} = 25\\,\\text{s}$.<br><strong>Segurança:</strong> $10\\,\\text{m/s} &gt; 5\\,\\text{m/s}$ — o paraquedas atual é <strong>inadequado</strong> e deve ser redimensionado.'
+        parecer: 'Em $t=5\\,\\text{s}$: $v = 50\\,\\text{m/s}$ e $h_1 = \\frac{1}{2}(10)(25) = 125\\,\\text{m}$.<br>Restam $200\\,\\text{m}$ a $10\\,\\text{m/s} \\implies t_2 = 20\\,\\text{s} \\implies t_{\\text{total}} = 25\\,\\text{s}$.<br><strong>Segurança:</strong> $10\\,\\text{m/s} > 5\\,\\text{m/s}$ — o paraquedas atual é <strong>inadequado</strong> e deve ser redimensionado.'
       }
     ],
 

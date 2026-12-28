@@ -484,8 +484,8 @@
         svg:
           '<svg viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceitual ligando gráficos s por t, v por t e a por t por inclinação e área">' +
             '<defs>' +
-              '<marker id="sm-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#00526B"/></marker>' +
-              '<marker id="sm-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#15803D"/></marker>' +
+              '<marker id="sm-arr-b" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L10 5 L0 9.2 z" fill="#00526B"/></marker>' +
+              '<marker id="sm-arr-g" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L10 5 L0 9.2 z" fill="#15803D"/></marker>' +
             '</defs>' +
             '<rect x="6" y="6" width="668" height="223" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
             '<text x="340" y="29" text-anchor="middle" font-size="12.5" font-weight="800" fill="#00526B">O mapa mestre dos gráficos do MUV (ponte para Derivadas e Integrais)</text>' +
@@ -534,7 +534,7 @@
           '</svg>',
         legendaSvg: 'Memorize esta ponte: ela funciona no MUV e continuará funcionando no Módulo 4 (Derivadas na Cinemática) e em toda a Engenharia.',
         deducao: {
-          titulo: 'Dedução passo a passo: por que vₘ = (v₀ + v_f) / 2 no MUV',
+          titulo: 'Dedução passo a passo: por que $v_m = (v_0 + v_f) / 2$ no MUV',
           condicao: 'aceleração escalar constante ($a = \\text{cte}$).',
           passos: [
             {

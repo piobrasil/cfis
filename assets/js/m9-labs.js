@@ -18,10 +18,15 @@
   function arrow(ctx, x1, y1, x2, y2, col, lw = 3) {
     const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
     if (L < 3) return;
-    const ux = dx / L, uy = dy / L, hs = 9;
-    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * hs - uy * 5, y2 - uy * hs + ux * 5); ctx.lineTo(x2 - ux * hs + uy * 5, y2 - uy * hs - ux * 5); ctx.closePath(); ctx.fill();
+    const ux = dx / L, uy = dy / L;
+    const hs = Math.min(L * 0.65, Math.max(9.5, lw * 3.1));
+    const hw = Math.max(hs * 0.52, Math.min(hs * 0.65, lw * 1.15));
+    const shaftEnd = Math.max(0, L - hs * 0.85);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'butt';
+    if (shaftEnd > 0.5) {
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + ux * shaftEnd, y1 + uy * shaftEnd); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * hs - uy * hw, y2 - uy * hs + ux * hw); ctx.lineTo(x2 - ux * hs + uy * hw, y2 - uy * hs - ux * hw); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
   function setFb(fb, cls, html) {
@@ -167,10 +172,10 @@
       if (!curDes) return;
       const v = parseFloat(String(el('dk-des-inp').value).replace(',', '.'));
       if (isNaN(v)) return setFb(el('dk-des-fb'), 'erro', 'Digite um número válido.');
-      if (Math.abs(v - curDes.ans) <= curDes.tol) { pts++; el('dk-des-pts').textContent = `Acertos: ${pts}`; setFb(el('dk-des-fb'), 'ok', `✓ Correto! Valor ≈ ${fmt(curDes.ans, 2)}.`); }
-      else setFb(el('dk-des-fb'), 'erro', `✗ Ainda não. Esperado ≈ ${fmt(curDes.ans, 2)}.`);
+      if (Math.abs(v - curDes.ans) <= curDes.tol) { pts++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m9", "desafio", true); el('dk-des-pts').textContent = `Acertos: ${pts}`; setFb(el('dk-des-fb'), 'ok', `✓ Correto! Valor ≈ ${fmt(curDes.ans, 2)}.`); }
+      else setFb(el('dk-des-fb'), 'erro', `✗ Ainda não. Esperado ≈ ${fmt(curDes.ans, 2)}.`); if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m9", "desafio", false);
     });
-    el('dk-pre-1').addEventListener('click', () => { el('dk-f').value = 5; el('dk-ra').value = 0.5; el('dk-rb').value = 1.0; });
+    el('dk-pre-1').addEventListener('click', () => { el('dk-f').value = 10; el('dk-ra').value = 0.5; el('dk-rb').value = 1.0; });
     el('dk-pre-2').addEventListener('click', () => { el('dk-f').value = 0.75; el('dk-ra').value = 0.4; el('dk-rb').value = 1.2; });
     el('dk-pre-3').addEventListener('click', () => { el('dk-f').value = 0.5; el('dk-ra').value = 0.5; el('dk-rb').value = 1.2; });
     el('dk-play').addEventListener('click', () => { playing = !playing; el('dk-play').textContent = playing ? 'Pausar' : 'Continuar'; });
@@ -182,10 +187,11 @@
       }
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const f = +el('dk-f').value, rA = +el('dk-ra').value, rB = +el('dk-rb').value;
-      const w = 2 * Math.PI * f, T = 1 / f, vA = w * rA, vB = w * rB, acpB = w * w * rB;
-      if (playing) theta += Math.min(w, 7) * dt * 0.65;
+      const w = 2 * Math.PI * f, T = f > 0 ? 1 / f : Infinity, vA = w * rA, vB = w * rB, acpB = w * w * rB;
+      // Frequência REAL de giro (ω = 2πf, sem clamp artificial!)
+      if (playing && f > 0) theta += w * dt;
       el('dk-f-val').textContent = `${fmt(f, 1)} Hz`; el('dk-ra-val').textContent = `${fmt(rA, 2)} m`; el('dk-rb-val').textContent = `${fmt(rB, 2)} m`;
-      el('dk-out-w').textContent = `${fmt(w, 2)} rad/s`; el('dk-out-t').textContent = `${fmt(T, 2)} s`;
+      el('dk-out-w').textContent = `${fmt(w, 2)} rad/s`; el('dk-out-t').textContent = f > 0 ? `${fmt(T, f >= 10 ? 3 : 2)} s` : '∞ s';
       el('dk-out-v').textContent = `${fmt(vA, 2)} / ${fmt(vB, 2)}`; el('dk-out-acp').textContent = `${fmt(acpB, 1)} m/s²`;
 
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H); grid(ctx, W, H);
@@ -194,6 +200,16 @@
       ctx.beginPath(); ctx.arc(cx, cy, rB * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = 'rgba(217,119,6,0.12)'; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.arc(cx, cy, rA * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      // Rastro de movimento proporcional à frequência (ajuda a perceber rotações altas em telas de 60 Hz)
+      if (playing && f >= 3) {
+        const trailArc = Math.min(Math.PI * 1.4, w * 0.018);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0,82,107,0.32)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(cx, cy, rB * sc, -theta, -(theta - trailArc), false); ctx.stroke();
+        ctx.strokeStyle = 'rgba(217,119,6,0.32)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(cx, cy, rA * sc, -theta, -(theta - trailArc), false); ctx.stroke();
+        ctx.restore();
+      }
       const ax = cx + rA * sc * Math.cos(theta), ay = cy - rA * sc * Math.sin(theta);
       const bx = cx + rB * sc * Math.cos(theta), by = cy - rB * sc * Math.sin(theta);
       // Arco de fase φ(t)
@@ -273,7 +289,7 @@
       if (!curDes) return;
       const v = parseFloat(String(el('pl-des-inp').value).replace(',', '.'));
       if (isNaN(v)) return setFb(el('pl-des-fb'), 'erro', 'Digite um número válido.');
-      if (Math.abs(v - curDes.ans) <= curDes.tol) { pts++; el('pl-des-pts').textContent = `Acertos: ${pts}`; setFb(el('pl-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 1)} rpm.`); }
+      if (Math.abs(v - curDes.ans) <= curDes.tol) { pts++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m9", "desafio", true); el('pl-des-pts').textContent = `Acertos: ${pts}`; setFb(el('pl-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 1)} rpm.`); }
       else setFb(el('pl-des-fb'), 'erro', `✗ Incorreto. Esperado ${fmt(curDes.ans, 1)} rpm.`);
     });
     el('pl-pre-1').addEventListener('click', () => { el('pl-tipo').value = 'correia'; el('pl-ra').value = 10; el('pl-rb').value = 20; el('pl-fa').value = 40; });
@@ -388,7 +404,7 @@
       if (!curDes) return;
       const v = parseFloat(String(el('pn-des-inp').value).replace(',', '.'));
       if (isNaN(v)) return setFb(el('pn-des-fb'), 'erro', 'Digite um número válido.');
-      if (Math.abs(v - curDes.ans) <= curDes.tol) { pts++; el('pn-des-pts').textContent = `Acertos: ${pts}`; setFb(el('pn-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 1)} km/h.`); }
+      if (Math.abs(v - curDes.ans) <= curDes.tol) { pts++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m9", "desafio", true); el('pn-des-pts').textContent = `Acertos: ${pts}`; setFb(el('pn-des-fb'), 'ok', `✓ Correto! ${fmt(curDes.ans, 1)} km/h.`); }
       else setFb(el('pn-des-fb'), 'erro', `✗ Incorreto. Esperado ${fmt(curDes.ans, 1)} km/h.`);
     });
     el('pn-pre-1').addEventListener('click', () => { el('pn-vi').value = 100; el('pn-d0').value = 20; el('pn-d1').value = 20; });
@@ -491,5 +507,6 @@
       if (g && window.CFIS && window.CFIS.abrirGuiaBancada) window.CFIS.abrirGuiaBancada(g);
     }));
   }
+  if (window.CFIS && window.CFIS.aoMudarTema) { window.CFIS.aoMudarTema(function () { document.querySelectorAll(".lab-hero-stage input[type=range]").forEach(function (inp) { inp.dispatchEvent(new Event("input")); }); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

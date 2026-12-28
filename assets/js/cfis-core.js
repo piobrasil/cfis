@@ -121,20 +121,25 @@
     if (len < minLen) return;
     var cor = o.cor || '#00526B';
     var lw = o.largura || 2.8;
-    var head = o.cabeca != null ? o.cabeca : Math.min(len * 0.55, Math.max(8, lw * 3.2));
-    var halfW = o.larguraCabeca != null ? (o.larguraCabeca / 2) : (head * 0.5);
+    var desiredHead = o.cabeca != null ? o.cabeca : Math.max(9, lw * 3.2);
+    var head = Math.min(len * 0.65, desiredHead);
+    var desiredHalfW = o.larguraCabeca != null ? (o.larguraCabeca / 2) : (head * 0.52);
+    var halfW = Math.max(desiredHalfW, Math.min(head * 0.65, lw * 1.15));
     var ux = dx / len, uy = dy / len;
-    var bx = x2 - ux * (head * 0.85), by = y2 - uy * (head * 0.85);
+    var shaftEnd = Math.max(0, len - head * 0.85);
+    var bx = x1 + ux * shaftEnd, by = y1 + uy * shaftEnd;
 
     ctx.save();
     ctx.strokeStyle = cor;
     ctx.fillStyle = cor;
     ctx.lineWidth = lw;
     ctx.lineCap = 'butt';
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(bx, by);
-    ctx.stroke();
+    if (shaftEnd > 0.5) {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    }
 
     ctx.beginPath();
     ctx.moveTo(x2, y2);
@@ -1058,6 +1063,7 @@
     }
     var ctx = cv.getContext('2d');
     if (ctx && ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    aplicarTemaCanvasAuto(ctx);
     return ctx;
   }
 
@@ -2346,6 +2352,255 @@
     });
   }
 
+  var _ultimoLabGuiaId = '';
+  var _ultimoLabGuiaBtn = null;
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-lab-guia]') : null;
+    if (b) {
+      _ultimoLabGuiaId = b.getAttribute('data-lab-guia') || '';
+      _ultimoLabGuiaBtn = b;
+    }
+  }, true);
+
+  function fmtNumPt(v) {
+    return String(v == null ? '' : v).replace('.', ',');
+  }
+
+  function limparTextoInline(html) {
+    return String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function extrairAnatomiaBancada(btn, guia) {
+    if (guia && guia.anatomia) return guia.anatomia;
+    var pane = null;
+    if (btn && btn.closest) {
+      pane = btn.closest('.lab-hero-stage[data-lab-pane]') || btn.closest('[data-lab-pane]');
+    }
+    if (!pane && _ultimoLabGuiaId) {
+      pane = document.querySelector('.lab-hero-stage[data-lab-pane="' + _ultimoLabGuiaId + '"]');
+    }
+    if (!pane) return null;
+
+    var controles = [];
+    var vistos = {};
+    pane.querySelectorAll('input[type="range"], select').forEach(function (inp) {
+      if (inp.closest('.lab-challenge-box, .lab-desafio-box, .lab-sm-painel')) return;
+      if (inp.id && vistos[inp.id]) return;
+      if (inp.id) vistos[inp.id] = true;
+
+      var nome = '';
+      var item = inp.closest('.lab-slider-item, .slider-grupo, .lab-ctrl, .form-group');
+      if (item) {
+        var lblEl = item.querySelector('.lab-slider-lbl, .slider-label > span:first-child, label');
+        if (lblEl) {
+          var clone = lblEl.cloneNode(true);
+          clone.querySelectorAll('.mono, .slider-val, output, small').forEach(function (s) { s.remove(); });
+          nome = clone.innerHTML.trim();
+        }
+      }
+      if (!nome && inp.id) {
+        var extLbl = pane.querySelector('label[for="' + inp.id + '"]');
+        if (extLbl) nome = extLbl.innerHTML.trim();
+      }
+      if (!nome) nome = (inp.getAttribute('aria-label') || inp.getAttribute('title') || inp.id || 'Controle').trim();
+      if (nome.length > 90) nome = limparTextoInline(nome).slice(0, 88) + '…';
+
+      if (inp.tagName === 'SELECT') {
+        var opts = Array.prototype.map.call(inp.options, function (o) { return o.textContent.trim(); }).filter(Boolean);
+        var faixaSel = opts.length > 4 ? (opts.slice(0, 4).join(' | ') + '…') : opts.join(' | ');
+        var padraoSel = inp.options[inp.selectedIndex] ? inp.options[inp.selectedIndex].textContent.trim() : '—';
+        controles.push({ nome: nome, faixa: faixaSel || '—', passo: '—', padrao: padraoSel });
+      } else {
+        var dflt = inp.getAttribute('value') != null ? inp.getAttribute('value') : (inp.defaultValue || inp.value);
+        controles.push({
+          nome: nome,
+          faixa: fmtNumPt(inp.min !== '' ? inp.min : '0') + ' a ' + fmtNumPt(inp.max !== '' ? inp.max : '—'),
+          passo: fmtNumPt(inp.step || '1'),
+          padrao: fmtNumPt(dflt)
+        });
+      }
+    });
+
+    var kpis = [];
+    var kpiSeen = {};
+    pane.querySelectorAll('.lab-kpi .lab-kpi-lbl').forEach(function (kl) {
+      var h = kl.innerHTML.trim();
+      var k = limparTextoInline(h).toLowerCase();
+      if (h && !kpiSeen[k]) { kpiSeen[k] = true; kpis.push(h); }
+    });
+
+    var perfis = [];
+    var recursos = [];
+    var recSeen = {};
+    function addRec(txt) {
+      var t = String(txt || '').replace(/\s+/g, ' ').trim();
+      if (!t || t === 'ⓘ Sobre' || /^Sobre$/i.test(t)) return;
+      var k = t.toLowerCase();
+      if (!recSeen[k]) { recSeen[k] = true; recursos.push(t); }
+    }
+
+    var tb = pane.querySelector('.lab-toolbar');
+    if (tb) {
+      tb.querySelectorAll('.lab-mode-group').forEach(function (grp) {
+        var gLbl = grp.querySelector('.lab-group-lbl');
+        var gTxt = gLbl ? gLbl.textContent.trim().toLowerCase() : '';
+        var btns = grp.querySelectorAll('button');
+        if (gTxt === 'modo' || gTxt === 'mode') {
+          btns.forEach(function (b) {
+            if (/desafio/i.test(b.textContent)) addRec('Modo Desafio interativo');
+          });
+        } else if (gTxt === 'ação' || gTxt === 'ações' || gTxt === 'controles' || gTxt === 'execução') {
+          btns.forEach(function (b) { addRec(b.textContent); });
+        } else {
+          btns.forEach(function (b) {
+            var t = b.textContent.replace(/\s+/g, ' ').trim();
+            if (t && perfis.indexOf(t) === -1) perfis.push(t);
+          });
+        }
+      });
+      tb.querySelectorAll(':scope > button').forEach(function (b) {
+        if (b.classList.contains('lab-btn-sobre')) return;
+        addRec(b.textContent);
+      });
+    }
+
+    if (!controles.length && !kpis.length && !perfis.length && !recursos.length) return null;
+    return { controles: controles, kpis: kpis, perfis: perfis, recursos: recursos };
+  }
+
+  function renderListaSm(val, tag) {
+    if (!val) return '';
+    if (Array.isArray(val)) {
+      return '<' + tag + ' class="lab-sm-list">' + val.map(function (item) {
+        if (item && typeof item === 'object') {
+          return '<li>' + (item.titulo ? '<strong>' + item.titulo + ':</strong> ' : '') + (item.desc || item.html || '') + '</li>';
+        }
+        return '<li>' + item + '</li>';
+      }).join('') + '</' + tag + '>';
+    }
+    return '<p>' + val + '</p>';
+  }
+
+  function renderizarSaibaMaisLab(sm, anatomia) {
+    if (!sm) return '';
+    var out = '';
+
+    if (sm.equacoes) {
+      out += '<div class="lab-sm-eq-banner"><span class="lab-sm-eq-tag">Modelo Matemático Central</span><div class="lab-sm-eq-body">' + sm.equacoes + '</div></div>';
+    } else if (sm.resumo) {
+      out += '<div class="lab-sm-eq-banner lab-sm-resumo-banner"><span class="lab-sm-eq-tag">Síntese &amp; Objetivo da Bancada</span><div class="lab-sm-resumo-body">' + sm.resumo + '</div></div>';
+    }
+
+    if (sm.svg) {
+      out += '<figure class="lab-sm-figure">' + sm.svg +
+        (sm.svgLegenda ? '<figcaption>' + sm.svgLegenda + '</figcaption>' : '') +
+        '</figure>';
+    }
+
+    if (sm.equacoes && sm.resumo) {
+      out += '<div class="lab-guia-sm-sec"><p>' + sm.resumo + '</p></div>';
+    }
+
+    if (Array.isArray(sm.teoria) && sm.teoria.length) {
+      var ehObjeto = sm.teoria[0] && typeof sm.teoria[0] === 'object';
+      if (ehObjeto) {
+        out += '<div class="lab-guia-sm-sec"><h4>📐 Fundamentação Teórica &amp; Dedução Passo a Passo</h4><div class="lab-sm-cards">';
+        sm.teoria.forEach(function (t) {
+          out += '<article class="lab-sm-card"><h5>' + (t.titulo || '') + '</h5>';
+          if (t.eq) out += '<div class="latex-block lab-sm-eq">' + t.eq + '</div>';
+          if (t.html) out += '<div class="lab-sm-txt">' + t.html + '</div>';
+          out += '</article>';
+        });
+        out += '</div></div>';
+      } else {
+        out += '<div class="lab-guia-sm-sec"><h4>📐 Fundamentação Teórica &amp; Dedução Passo a Passo</h4>' + renderListaSm(sm.teoria, 'ul') + '</div>';
+      }
+    }
+
+    if (anatomia) {
+      var aParts = [];
+      if (anatomia.controles && anatomia.controles.length) {
+        aParts.push(
+          '<div class="lab-sm-table-wrap"><table class="lab-sm-table">' +
+          '<thead><tr><th>Controle / Parâmetro</th><th>Faixa / Opções</th><th>Passo</th><th>Padrão</th></tr></thead>' +
+          '<tbody>' + anatomia.controles.map(function (c) {
+            return '<tr><td><strong>' + c.nome + '</strong></td><td><code>' + c.faixa + '</code></td><td><code>' + c.passo + '</code></td><td><code>' + c.padrao + '</code></td></tr>';
+          }).join('') + '</tbody></table></div>'
+        );
+      }
+      if (anatomia.kpis && anatomia.kpis.length) {
+        aParts.push('<div class="lab-sm-chips-row"><span class="lab-sm-chip-lbl">Saídas / KPIs ao vivo:</span>' +
+          anatomia.kpis.map(function (k) { return '<span class="lab-sm-chip kpi">' + k + '</span>'; }).join('') + '</div>');
+      }
+      if (anatomia.perfis && anatomia.perfis.length) {
+        aParts.push('<div class="lab-sm-chips-row"><span class="lab-sm-chip-lbl">Perfis / Opções:</span>' +
+          anatomia.perfis.map(function (p) { return '<span class="lab-sm-chip perfil">' + p + '</span>'; }).join('') + '</div>');
+      }
+      if (anatomia.recursos && anatomia.recursos.length) {
+        aParts.push('<div class="lab-sm-chips-row"><span class="lab-sm-chip-lbl">Ferramentas:</span>' +
+          anatomia.recursos.map(function (r) { return '<span class="lab-sm-chip tool">' + r + '</span>'; }).join('') + '</div>');
+      }
+      if (aParts.length) {
+        out += '<div class="lab-guia-sm-sec lab-sm-anatomia"><h4>🎛️ Anatomia Real da Bancada (Controles, KPIs &amp; Perfis)</h4>' + aParts.join('') + '</div>';
+      }
+    }
+
+    if (Array.isArray(sm.parametros) && sm.parametros.length) {
+      out += '<div class="lab-guia-sm-sec"><h4>🧭 Guia dos Parâmetros &amp; Efeitos na Simulação</h4>' +
+        '<div class="lab-sm-table-wrap"><table class="lab-sm-table"><thead><tr><th>Controle / Parâmetro</th><th>Faixa / Fórmula</th><th>Efeito Físico &amp; Visual</th></tr></thead><tbody>' +
+        sm.parametros.map(function (p) {
+          return '<tr><td><strong>' + (p.nome || '') + '</strong></td><td><code>' + (p.faixa || '—') + '</code></td><td>' + (p.efeito || '') + '</td></tr>';
+        }).join('') +
+        '</tbody></table></div></div>';
+    }
+
+    var simul = sm.simulacao || sm.minucias;
+    if (Array.isArray(simul) && simul.length) {
+      if (simul[0] && typeof simul[0] === 'object') {
+        out += '<div class="lab-guia-sm-sec"><h4>⚙️ Por Dentro da Simulação: Escalas, Algoritmos &amp; Hipóteses</h4><div class="lab-sm-grid">' +
+          simul.map(function (m) {
+            return '<div class="lab-sm-minucia"><strong>' + (m.titulo || '') + '</strong><span>' + (m.desc || '') + '</span></div>';
+          }).join('') + '</div></div>';
+      } else {
+        out += '<div class="lab-guia-sm-sec"><h4>⚙️ Por Dentro da Simulação: Escalas, Algoritmos &amp; Hipóteses</h4>' + renderListaSm(simul, 'ul') + '</div>';
+      }
+    }
+
+    if (sm.exemplo) {
+      out += '<div class="lab-guia-sm-sec lab-sm-exemplo"><h4>🧮 Exemplo Numérico Resolvido (Confira na Bancada!)</h4>' + renderListaSm(sm.exemplo, 'ol') + '</div>';
+    }
+
+    var erros = sm.errosComuns || sm.armadilhas;
+    if (erros && (!Array.isArray(erros) || erros.length)) {
+      out += '<div class="lab-guia-sm-sec lab-sm-warn"><h4>⚠️ Armadilhas &amp; Erros Comuns</h4>' + renderListaSm(erros, 'ul') + '</div>';
+    }
+
+    if (sm.experimentos && (!Array.isArray(sm.experimentos) || sm.experimentos.length)) {
+      out += '<div class="lab-guia-sm-sec lab-sm-exp"><h4>🔬 Roteiro de Experimentos Guiados</h4>' + renderListaSm(sm.experimentos, 'ol') + '</div>';
+    }
+
+    var apps = sm.aplicacoes || sm.conexao;
+    if (apps) {
+      out += '<div class="lab-guia-sm-sec lab-sm-apps"><h4>🏗️ Aplicações &amp; Conexão com o Curso</h4>' + renderListaSm(apps, 'ul') + '</div>';
+    }
+
+    if (sm.extraHtml) {
+      out += '<div class="lab-sm-extra">' + sm.extraHtml + '</div>';
+    }
+    return out;
+  }
+
+  function resolverSaibaMaisLab(guia) {
+    if (guia && guia.saibaMais) return guia.saibaMais;
+    var db = window.CFIS_LAB_SAIBAMAIS;
+    if (!db) return null;
+    var modCod = (window.CFIS_MODULO_CONTEXTO && window.CFIS_MODULO_CONTEXTO.codigo) || '';
+    var lid = (guia && guia.id) || _ultimoLabGuiaId || '';
+    if (modCod && lid && db[modCod + ':' + lid]) return db[modCod + ':' + lid];
+    if (lid && db[lid]) return db[lid];
+    return null;
+  }
+
   function abrirGuiaBancada(guia) {
     if (!guia) return;
     var f = byId('modal-guia-bancada');
@@ -2378,6 +2633,8 @@
       byId('btn-fechar-guia-x').addEventListener('click', fecharGuiaBancada);
     }
 
+    var caixa = byId('modal-guia-bancada-caixa');
+    caixa.classList.remove('sm-aberto');
     byId('guia-bancada-titulo').textContent = guia.titulo || 'Sobre esta bancada';
     byId('guia-bancada-sub').textContent = guia.subtitulo || '';
 
@@ -2415,10 +2672,43 @@
       html += '<div class="lab-guia-dica"><strong>Atenção:</strong> ' + guia.dica + '</div>';
     }
 
+    var sm = resolverSaibaMaisLab(guia);
+    var anatomia = sm ? extrairAnatomiaBancada(_ultimoLabGuiaBtn, guia) : null;
+    if (sm) {
+      html +=
+        '<details class="lab-guia-sm">' +
+          '<summary>' +
+            '<span>📚 Saiba Mais — Teoria Completa, Esquema Técnico &amp; Minúcias do Laboratório</span>' +
+            '<span class="lab-sm-badge">Guia Completo</span>' +
+          '</summary>' +
+          '<div class="lab-guia-sm-body">' +
+            renderizarSaibaMaisLab(sm, anatomia) +
+          '</div>' +
+        '</details>';
+    }
+
     var corpo = byId('guia-bancada-corpo');
     corpo.innerHTML = html;
+
+    var detSm = corpo.querySelector('details.lab-guia-sm');
+    if (detSm) {
+      var mathDone = false;
+      detSm.addEventListener('toggle', function () {
+        caixa.classList.toggle('sm-aberto', detSm.open);
+        if (detSm.open) {
+          if (!mathDone) {
+            mathDone = true;
+            renderizarMath(detSm);
+          }
+          setTimeout(function () {
+            detSm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 60);
+        }
+      });
+    }
+
     f.classList.add('aberto');
-    renderizarMath(byId('modal-guia-bancada-caixa'));
+    renderizarMath(caixa);
   }
 
   /* =======================================================================
@@ -2626,6 +2916,221 @@
   }
 
   /* =======================================================================
+     FAIXA DE EQUAÇÃO KaTeX AO VIVO NOS LABORATÓRIOS (setLabEq)
+     ======================================================================= */
+  var _labEqCache = {};
+
+  function setLabEq(canvasId, latex, opts) {
+    if (!canvasId || !latex) return;
+    if (_labEqCache[canvasId] === latex) return;
+    var cv = byId(canvasId);
+    if (!cv) return;
+    var stage = cv.closest('.lab-hero-stage, .lab-card, .card') || cv.parentElement;
+    if (!stage) return;
+    var box = stage.querySelector('.cfis-lab-eq[data-eq-for="' + canvasId + '"]');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'cfis-lab-eq';
+      box.setAttribute('data-eq-for', canvasId);
+      box.setAttribute('aria-live', 'off');
+      var wrap = cv.closest('.lab-canvas-interactive, .canvas-wrap') || cv;
+      if (wrap.parentNode) wrap.parentNode.insertBefore(box, wrap.nextSibling);
+      else stage.appendChild(box);
+    }
+    _labEqCache[canvasId] = latex;
+    if (window.katex && typeof window.katex.render === 'function') {
+      try {
+        window.katex.render(latex, box, { displayMode: !!(opts && opts.display), throwOnError: false, strict: false });
+        return;
+      } catch (e) {}
+    }
+    box.innerHTML = '$' + latex + '$';
+    renderizarMath(box);
+  }
+
+  function limparCacheLabEq() {
+    Object.keys(_labEqCache).forEach(function (k) { delete _labEqCache[k]; });
+  }
+
+  /* =======================================================================
+     TELEMETRIA LOCAL DE DESAFIOS DOS LABS & DIAGNÓSTICO DE ESTUDO
+     ======================================================================= */
+  var CHAVE_LAB_STATS = CHAVE_PROGRESSO.replace('progresso_estudo_v1', 'lab_stats_v1');
+
+  function lerLabStats() {
+    try {
+      var o = JSON.parse(window.localStorage.getItem(CHAVE_LAB_STATS) || '{}');
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+
+  function registrarDesafioLab(mod, labId, ok) {
+    if (!mod) return;
+    var m = String(mod).toLowerCase();
+    var stats = lerLabStats();
+    if (!stats[m]) stats[m] = { acertos: 0, tentativas: 0, labs: {} };
+    stats[m].tentativas += 1;
+    if (ok) stats[m].acertos += 1;
+    if (labId) {
+      if (!stats[m].labs[labId]) stats[m].labs[labId] = { acertos: 0, tentativas: 0 };
+      stats[m].labs[labId].tentativas += 1;
+      if (ok) stats[m].labs[labId].acertos += 1;
+    }
+    try { window.localStorage.setItem(CHAVE_LAB_STATS, JSON.stringify(stats)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('cfis:diagnostico-atualizado', { detail: { mod: m, labId: labId, ok: !!ok } }));
+  }
+
+  function obterDiagnosticoEstudo() {
+    var ns = CHAVE_PROGRESSO.split('_')[0];
+    var labStats = lerLabStats();
+    var simErros = [];
+    var simHist = [];
+    try { simErros = JSON.parse(window.localStorage.getItem(ns + '_simulado_erros_v1') || '[]') || []; } catch (e) {}
+    try { simHist = JSON.parse(window.localStorage.getItem(ns + '_simulado_historico_v1') || '[]') || []; } catch (e) {}
+    var modList = [];
+    var est = window.CFIS_ESTRUTURA || { unidades: [] };
+    (est.unidades || []).forEach(function (u) {
+      if (u.visivel === false) return;
+      (u.modulos || []).forEach(function (m) {
+        if (m.visivel === false) return;
+        var k = String(m.codigo || '').toLowerCase();
+        var st = labStats[k] || { acertos: 0, tentativas: 0 };
+        var taxa = st.tentativas > 0 ? Math.round((st.acertos / st.tentativas) * 100) : null;
+        var r = progressoApi.resumoModulo(m.codigo);
+        modList.push({ codigo: m.codigo, titulo: m.titulo, arquivo: m.arquivo, percentual: r.percentual, labAcertos: st.acertos, labTent: st.tentativas, labTaxa: taxa });
+      });
+    });
+    var errosPorMod = {};
+    simErros.forEach(function (item) {
+      var cod = String((item && (item.mod || item.modulo)) || '').toUpperCase();
+      if (cod) errosPorMod[cod] = (errosPorMod[cod] || 0) + 1;
+    });
+    return {
+      totalErrosSimulado: simErros.length,
+      errosPorMod: errosPorMod,
+      totalSimulados: simHist.length,
+      modulos: modList
+    };
+  }
+
+  /* =======================================================================
+     OBSERVADOR DE TEMA & ADAPTADOR DE CORES AUTOMÁTICO PARA <canvas>
+     ======================================================================= */
+  var _temaCallbacks = [];
+  var _temaObserver = null;
+
+  function aoMudarTema(fn) {
+    if (typeof fn !== 'function') return;
+    _temaCallbacks.push(fn);
+    if (!_temaObserver && typeof MutationObserver === 'function') {
+      _temaObserver = new MutationObserver(function () {
+        limparCacheLabEq();
+        _temaCallbacks.forEach(function (cb) { try { cb(); } catch (e) {} });
+      });
+      _temaObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+  }
+
+  var _MAPA_CORES_DARK = {
+    '#ffffff': '#131E33', '#fff': '#131E33',
+    '#fcfeff': '#131E33', '#f8fafc': '#18253D', '#f1f5f9': '#1E293B',
+    '#e2e8f0': '#334155', '#cbd5e1': '#475569', '#eef2f6': '#1E293B',
+    '#e0f2fe': '#1E3A5F', '#f0f9ff': '#172554', '#ecfdf5': '#064E3B',
+    '#fef3c7': '#451A03', '#fffbeb': '#422006', '#fee2e2': '#450A0A',
+    '#0f172a': '#F1F5F9', '#1e293b': '#E2E8F0', '#334155': '#CBD5E1',
+    '#475569': '#94A3B8', '#64748B': '#94A3B8', '#64748b': '#94A3B8',
+    '#00526b': '#38BDF8', '#003e52': '#7DD3FC', '#0b5c77': '#38BDF8',
+    '#243e6e': '#60A5FA', '#1a2f55': '#93C5FD', '#b8dce6': '#3B4F70'
+  };
+
+  function mapearCorCanvas(val) {
+    if (typeof val !== 'string') return val;
+    var k = val.trim().toLowerCase();
+    if (_MAPA_CORES_DARK[k]) return _MAPA_CORES_DARK[k];
+    if (k.indexOf('rgba(255, 255, 255') === 0 || k.indexOf('rgba(255,255,255') === 0) {
+      return val.replace(/rgba\(\s*255\s*,\s*255\s*,\s*255/i, 'rgba(19, 30, 51');
+    }
+    return val;
+  }
+
+  function aplicarTemaCanvasAuto(ctx) {
+    if (!ctx || ctx.__cfisTemaWrapped) return ctx;
+    var origFill = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'fillStyle');
+    var origStroke = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'strokeStyle');
+    if (!origFill || !origStroke) return ctx;
+    try {
+      Object.defineProperty(ctx, 'fillStyle', {
+        configurable: true,
+        get: function () { return origFill.get.call(this); },
+        set: function (v) {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          origFill.set.call(this, isDark ? mapearCorCanvas(v) : v);
+        }
+      });
+      Object.defineProperty(ctx, 'strokeStyle', {
+        configurable: true,
+        get: function () { return origStroke.get.call(this); },
+        set: function (v) {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          origStroke.set.call(this, isDark ? mapearCorCanvas(v) : v);
+        }
+      });
+      ctx.__cfisTemaWrapped = true;
+    } catch (e) {}
+    return ctx;
+  }
+
+  var LAB_EQ_CFIS = {
+    'canvas-m0-paq': 'L = L_{\\text{principal}} + n_{\\text{nônio}}\\cdot R \\qquad (R_{\\text{paq}} = 0{,}05\\;\\text{mm},\\; R_{\\text{mic}} = 0{,}01\\;\\text{mm})',
+    'canvas-m0-og': '\\text{OG} = 10^n \\quad (n \\in \\mathbb{Z}:\\; m < \\sqrt{10} \\Rightarrow 10^n,\\; m \\ge \\sqrt{10} \\Rightarrow 10^{n+1})',
+    'canvas-m0-cub': 'V = L^3, \\qquad \\dfrac{\\Delta V}{V} = 3\\,\\dfrac{\\Delta L}{L} \\qquad (\\text{escala e unidades SI})',
+    'canvas-m0-alv': '\\bar{x} = \\dfrac{1}{n}\\sum x_i, \\qquad \\sigma = \\sqrt{\\dfrac{\\sum (x_i - \\bar{x})^2}{n-1}}, \\qquad E_{\\%} = \\dfrac{|x - x_{\\text{ref}}|}{x_{\\text{ref}}}\\cdot 100\\%',
+    'canvas-m1-lego': '[v] = LT^{-1}, \\qquad [a] = LT^{-2}, \\qquad [F] = MLT^{-2}, \\qquad [E] = ML^2T^{-2}',
+    'canvas-m1-eq': '[\\text{LHS}] = [\\text{RHS}] \\quad\\Longleftrightarrow\\quad M^{\\alpha_1}L^{\\beta_1}T^{\\gamma_1} = M^{\\alpha_2}L^{\\beta_2}T^{\\gamma_2}',
+    'canvas-m1-pend': 'T = C\\,L^{1/2}\\,g^{-1/2} = 2\\pi\\sqrt{\\dfrac{L}{g}}',
+    'canvas-m2-ref': 's(t) = s_0 + v\\,t, \\qquad \\Delta s = s_f - s_i \\quad (\\text{depende do referencial e do sentido } (+))',
+    'canvas-m2-vm': 'v_m = \\dfrac{\\Delta s}{\\Delta t}, \\qquad d_{\\text{total}} = \\sum |\\Delta s_i| \\ge |\\Delta s|',
+    'canvas-m2-ext': 's_1(t) = s_{01} + v_1 t, \\qquad s_2(t) = s_{02} + v_2 t \\implies s_1(t_e) = s_2(t_e)',
+    'canvas-m2-ana': 's(t) = s_0 + v\\,t \\quad\\Longrightarrow\\quad v = \\dfrac{\\Delta s}{\\Delta t} = \\text{inclinação}, \\qquad \\Delta s = \\text{Área}_{v\\times t}',
+    'canvas-m2-mru': 'v_{\\text{rel}} = v_A - v_B \\qquad (\\text{mesmo sentido: subtrai; oposto: soma})',
+    'canvas-m3-ana': 'v(t) = v_0 + a\\,t, \\qquad s(t) = s_0 + v_0 t + \\tfrac{1}{2}a t^2, \\qquad v^2 = v_0^2 + 2a\\,\\Delta s',
+    'canvas-m3-inv': 'v(t^*) = v_0 + a t^* = 0 \\implies t^* = -\\dfrac{v_0}{a}, \\qquad d = |\\Delta s_1| + |\\Delta s_2|',
+    'canvas-m3-fre': '\\Delta s_{\\text{total}} = v_0 t_r + \\dfrac{v_0^2}{2|a|} \\qquad (\\text{converta km/h} \\div 3{,}6 \\to \\text{m/s})',
+    'canvas-m3-reb': 's_A(t_e) = s_B(t_e) \\quad\\Longrightarrow\\quad s_{0A} + v_{0A}t + \\tfrac{1}{2}a_A t^2 = s_{0B} + v_{0B}t + \\tfrac{1}{2}a_B t^2',
+    'canvas-m4-tan': 'v(t_0) = \\lim_{\\Delta t \\to 0} \\dfrac{s(t_0 + \\Delta t) - s(t_0)}{\\Delta t} = \\left.\\dfrac{ds}{dt}\\right|_{t_0}',
+    'canvas-m4-poli': 'v(t) = \\dfrac{ds}{dt} = s\'(t), \\qquad a(t) = \\dfrac{dv}{dt} = \\dfrac{d^2 s}{dt^2} = s\'\'(t)',
+    'canvas-m4-otm': '\\dfrac{dC}{dv} = 0 \\quad\\Longrightarrow\\quad v^* = \\text{ponto crítico de mínimo consumo}',
+    'canvas-m5-q': 'y(t) = y_0 + v_0 t - \\tfrac{1}{2}g t^2, \\qquad v(t) = v_0 - g t, \\qquad g \\approx 9{,}81\\;\\text{m/s}^2',
+    'canvas-m5-hz': 't_{\\text{queda}} = \\sqrt{\\dfrac{2H}{g}}, \\qquad x = v_0\\,t_{\\text{queda}}, \\qquad v = \\sqrt{v_0^2 + (gt)^2}',
+    'canvas-m5-reg': 'H = \\tfrac{1}{2}g t^2 \\quad\\Longrightarrow\\quad t_r = \\sqrt{\\dfrac{2H}{g}}',
+    'canvas-m6-vet': 'v_{0x} = v_0\\cos\\theta, \\qquad v_{0y} = v_0\\sin\\theta, \\qquad |\\vec{v}| = \\sqrt{v_x^2 + v_y^2}',
+    'canvas-m6-can': 'H = \\dfrac{v_0^2\\sin^2\\theta}{2g}, \\qquad R = \\dfrac{v_0^2\\sin(2\\theta)}{g}, \\qquad t_{\\text{voo}} = \\dfrac{2v_0\\sin\\theta}{g}',
+    'canvas-m6-obs': 'y(x) = x\\tan\\theta - \\dfrac{g\\,x^2}{2 v_0^2 \\cos^2\\theta} \\qquad (\\text{equação da trajetória})',
+    'cv-blocos': '\\sum F = m_{\\text{total}}\\,a \\implies a = \\dfrac{F}{m_1 + m_2}, \\qquad T = m_2\\,a',
+    'cv-atwood': 'a = \\dfrac{(m_2 - m_1)\\,g}{m_1 + m_2}, \\qquad T = \\dfrac{2 m_1 m_2\\,g}{m_1 + m_2}',
+    'cv-hooke': 'F_{\\text{el}} = k\\,\\Delta x \\implies \\Delta x_{\\text{eq}} = \\dfrac{m g}{k}',
+    'cv-atrito': 'f_e \\le \\mu_e N, \\qquad f_c = \\mu_c N \\implies a = \\dfrac{F - \\mu_c m g}{m}',
+    'cv-rampa': 'P_x = m g\\sin\\theta, \\qquad N = m g\\cos\\theta, \\qquad a = g(\\sin\\theta - \\mu\\cos\\theta)',
+    'cv-acoplado': 'a = \\dfrac{m_B g - \\mu m_A g}{m_A + m_B} \\quad (\\text{limiar: } m_B > \\mu_e m_A)',
+    'cv-disco': '\\omega = 2\\pi f = \\dfrac{2\\pi}{T}, \\qquad v = \\omega r, \\qquad a_c = \\omega^2 r = \\dfrac{v^2}{r}',
+    'cv-polias': 'v_1 = v_2 \\implies \\omega_1 R_1 = \\omega_2 R_2 \\qquad (\\text{mesma correia, sem escorregamento})',
+    'cv-pneu': 'F_c = \\dfrac{m v^2}{R} \\le \\mu_e m g \\implies v_{\\max} = \\sqrt{\\mu_e\\,g\\,R}'
+  };
+
+  function iniciarFaixasEqLabs() {
+    var pag = getPaginaAtual();
+    if (pag.indexOf('modulos/') !== 0) return;
+    Object.keys(LAB_EQ_CFIS).forEach(function (cid) {
+      if (byId(cid)) setLabEq(cid, LAB_EQ_CFIS[cid]);
+    });
+    aoMudarTema(function () {
+      Object.keys(LAB_EQ_CFIS).forEach(function (cid) {
+        if (byId(cid)) setLabEq(cid, LAB_EQ_CFIS[cid]);
+      });
+    });
+  }
+
+  /* =======================================================================
      API PÚBLICA E BOOT
      ======================================================================= */
   window.CFIS = {
@@ -2671,6 +3176,11 @@
     prepararCanvasHiDPI: prepararCanvasHiDPI,
     temaCanvas: temaCanvas,
     alternarTema: alternarTema,
+    aoMudarTema: aoMudarTema,
+    aplicarTemaCanvasAuto: aplicarTemaCanvasAuto,
+    setLabEq: setLabEq,
+    registrarDesafioLab: registrarDesafioLab,
+    obterDiagnosticoEstudo: obterDiagnosticoEstudo,
     exportarCanvasPNG: exportarCanvasSimuladorPNG,
     iniciarAmpliarFiguras: iniciarAmpliarFiguras
   };
@@ -3180,6 +3690,7 @@
     if (btnFechar) btnFechar.addEventListener('click', fecharGaveta);
     if (gavetaFundo) gavetaFundo.addEventListener('click', fecharGaveta);
     if (btnProj) btnProj.addEventListener('click', function () { alternarModoProjetor(); });
+    iniciarFaixasEqLabs();
 
     // Boxes "Exemplo Resolvido" reveláveis ao clique em Conceito & Síntese
     document.addEventListener('click', function (ev) {
@@ -3244,4 +3755,196 @@
       }
     });
   });
+
+  /* Renderizador matemático nativo em Canvas (subscritos, sobrescritos e √) */
+  (function installCanvasRichMath() {
+    if (typeof window === 'undefined' || !window.HTMLCanvasElement || !HTMLCanvasElement.prototype.getContext) return;
+    if (HTMLCanvasElement.prototype.__cfisRichMathInstalled) return;
+
+    function hasRich(s) {
+      return typeof s === 'string' && (s.indexOf('_') >= 0 || s.indexOf('^') >= 0 || s.indexOf('√(') >= 0);
+    }
+    function parseFs(f) {
+      var m = /(\d+(?:\.\d+)?)px/.exec(f || '');
+      return m ? parseFloat(m[1]) : 12;
+    }
+    function scaledFont(f, sc) {
+      return String(f || '12px sans-serif').replace(/(\d+(?:\.\d+)?)px/, function (_, n) {
+        return Math.max(6.5, parseFloat(n) * sc).toFixed(1) + 'px';
+      });
+    }
+    function tokenize(str) {
+      var s = String(str || ''), tokens = [], i = 0, buf = '';
+      function flush() { if (buf) { tokens.push({ t: 'txt', v: buf }); buf = ''; } }
+      while (i < s.length) {
+        var ch = s[i];
+        if (ch === '√' && s[i + 1] === '(') {
+          flush();
+          var depth = 0, j = i + 1;
+          while (j < s.length) {
+            if (s[j] === '(') depth++;
+            else if (s[j] === ')') { depth--; if (depth === 0) break; }
+            j++;
+          }
+          if (depth === 0) {
+            tokens.push({ t: 'sqrt', inner: tokenize(s.slice(i + 2, j)) });
+            i = j + 1;
+            continue;
+          }
+        }
+        if (ch === '_' && i > 0 && /[^\s=+\-*/·•(,_\[]/.test(s[i - 1]) && i + 1 < s.length) {
+          var subStr = '', end = i + 1;
+          if (s[i + 1] === '{') {
+            var cb = s.indexOf('}', i + 2);
+            if (cb > i + 1) { subStr = s.slice(i + 2, cb); end = cb + 1; }
+          } else if (/[A-Za-zÀ-ÿ0-9τθαβγδεζηλμνξρσπωΔ⊥∥]/.test(s[end])) {
+            while (end < s.length && /[A-Za-zÀ-ÿ0-9τθαβγδεζηλμνξρσπωΔ⊥∥,'′]/.test(s[end])) {
+              if (s[end] === ',' && (end + 1 >= s.length || !/[A-Za-zÀ-ÿ0-9]/.test(s[end + 1]))) break;
+              end++;
+            }
+            subStr = s.slice(i + 1, end);
+          }
+          if (subStr && !(end < s.length && s[end] === '_')) {
+            flush();
+            tokens.push({ t: 'sub', v: subStr });
+            i = end;
+            continue;
+          }
+        }
+        if (ch === '^' && i > 0 && /[^\s(,]/.test(s[i - 1]) && i + 1 < s.length) {
+          var supStr = '', endS = i + 1;
+          if (s[i + 1] === '{') {
+            var cbS = s.indexOf('}', i + 2);
+            if (cbS > i + 1) { supStr = s.slice(i + 2, cbS); endS = cbS + 1; }
+          } else {
+            while (endS < s.length && /[A-Za-z0-9+\-−']/.test(s[endS])) endS++;
+            supStr = s.slice(i + 1, endS);
+          }
+          if (supStr) {
+            flush();
+            tokens.push({ t: 'sup', v: supStr });
+            i = endS;
+            continue;
+          }
+        }
+        buf += ch;
+        i++;
+      }
+      flush();
+      return tokens;
+    }
+    function measureToks(ctx, toks, bf, origM) {
+      var fs = parseFs(bf), sf = scaledFont(bf, 0.72), tot = 0;
+      for (var i = 0; i < toks.length; i++) {
+        var tk = toks[i];
+        if (tk.t === 'txt') { ctx.font = bf; tot += origM.call(ctx, tk.v).width; }
+        else if (tk.t === 'sub' || tk.t === 'sup') { ctx.font = sf; tot += origM.call(ctx, tk.v).width + 0.5; }
+        else if (tk.t === 'sqrt') { tot += fs * 0.68 + measureToks(ctx, tk.inner, bf, origM) + 3; }
+      }
+      ctx.font = bf;
+      return tot;
+    }
+    function drawToks(ctx, toks, x, baseY, bf, origF, origS, origM, isStroke) {
+      var fs = parseFs(bf), sf = scaledFont(bf, 0.72), cx = x;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      for (var i = 0; i < toks.length; i++) {
+        var tk = toks[i];
+        if (tk.t === 'txt') {
+          ctx.font = bf;
+          if (isStroke) origS.call(ctx, tk.v, cx, baseY); else origF.call(ctx, tk.v, cx, baseY);
+          cx += origM.call(ctx, tk.v).width;
+        } else if (tk.t === 'sub') {
+          ctx.font = sf;
+          var sy = baseY + fs * 0.24;
+          if (isStroke) origS.call(ctx, tk.v, cx, sy); else origF.call(ctx, tk.v, cx, sy);
+          cx += origM.call(ctx, tk.v).width + 0.5;
+        } else if (tk.t === 'sup') {
+          ctx.font = sf;
+          var uy = baseY - fs * 0.36;
+          if (isStroke) origS.call(ctx, tk.v, cx, uy); else origF.call(ctx, tk.v, cx, uy);
+          cx += origM.call(ctx, tk.v).width + 0.5;
+        } else if (tk.t === 'sqrt') {
+          var radW = fs * 0.68;
+          var iw = measureToks(ctx, tk.inner, bf, origM);
+          var topY = baseY - fs * 0.92, botY = baseY + fs * 0.14;
+          if (!isStroke) {
+            ctx.save();
+            ctx.strokeStyle = ctx.fillStyle;
+            ctx.lineWidth = Math.max(1.2, fs * 0.095);
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx + fs * 0.05, baseY - fs * 0.32);
+            ctx.lineTo(cx + fs * 0.22, baseY - fs * 0.38);
+            ctx.lineTo(cx + fs * 0.38, botY);
+            ctx.lineTo(cx + radW * 0.88, topY);
+            ctx.lineTo(cx + radW + iw + 2, topY);
+            ctx.stroke();
+            ctx.restore();
+          }
+          cx += radW;
+          cx = drawToks(ctx, tk.inner, cx, baseY, bf, origF, origS, origM, isStroke);
+          cx += 3;
+        }
+      }
+      ctx.font = bf;
+      return cx;
+    }
+    function wrapCtx(ctx) {
+      if (!ctx || ctx.__cfisMathWrapped || ctx.__cdinMathWrapped) return ctx;
+      var proto = Object.getPrototypeOf(ctx);
+      var origF = proto && proto.fillText ? proto.fillText : ctx.fillText;
+      var origS = proto && proto.strokeText ? proto.strokeText : ctx.strokeText;
+      var origM = proto && proto.measureText ? proto.measureText : ctx.measureText;
+      if (typeof origF !== 'function' || typeof origM !== 'function') return ctx;
+      var guard = false;
+      ctx.measureText = function (text) {
+        var s = String(text == null ? '' : text);
+        if (guard || !hasRich(s)) return origM.call(this, s);
+        guard = true;
+        try {
+          var bf = this.font;
+          var w = measureToks(this, tokenize(s), bf, origM);
+          this.font = bf;
+          return { width: w };
+        } finally { guard = false; }
+      };
+      function drawRich(target, text, x, y, maxW, isStroke) {
+        var s = String(text == null ? '' : text);
+        if (guard || !hasRich(s)) {
+          if (maxW != null) return isStroke ? origS.call(target, s, x, y, maxW) : origF.call(target, s, x, y, maxW);
+          return isStroke ? origS.call(target, s, x, y) : origF.call(target, s, x, y);
+        }
+        guard = true;
+        try {
+          var bf = target.font, al = target.textAlign, bl = target.textBaseline;
+          var toks = tokenize(s);
+          var w = measureToks(target, toks, bf, origM);
+          var useFont = bf;
+          if (maxW != null && maxW > 0 && w > maxW) {
+            useFont = scaledFont(bf, maxW / w);
+            w = measureToks(target, toks, useFont, origM);
+          }
+          var fs = parseFs(useFont);
+          var xStart = al === 'center' ? x - w / 2 : ((al === 'right' || al === 'end') ? x - w : x);
+          var baseY = bl === 'middle' ? y + fs * 0.34 : (bl === 'top' ? y + fs * 0.84 : (bl === 'bottom' ? y - fs * 0.14 : y));
+          drawToks(target, toks, xStart, baseY, useFont, origF, origS, origM, isStroke);
+          target.font = bf; target.textAlign = al; target.textBaseline = bl;
+        } finally { guard = false; }
+      }
+      ctx.fillText = function (text, x, y, maxW) { return drawRich(this, text, x, y, maxW, false); };
+      ctx.strokeText = function (text, x, y, maxW) { return drawRich(this, text, x, y, maxW, true); };
+      ctx.__cfisMathWrapped = true;
+      return ctx;
+    }
+
+    var origGetCtx = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type) {
+      var ctx = origGetCtx.apply(this, arguments);
+      if (type === '2d' && ctx) wrapCtx(ctx);
+      return ctx;
+    };
+    HTMLCanvasElement.prototype.__cfisRichMathInstalled = true;
+  })();
 })();

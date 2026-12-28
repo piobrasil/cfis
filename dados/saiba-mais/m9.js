@@ -1,3 +1,4 @@
+/* Reforço Engenharia (M4–M9) */
 /* =========================================================================
    CFIS — Saiba Mais • Módulo M9: Movimento Circular (MCU), Polias & Engrenagens
    Guia expandido, Ponte Matemática, deduções passo a passo e SVGs autorais
@@ -78,7 +79,7 @@
         id: 't2',
         kicker: 'Tópico 2 de 4 • Curvatura da Trajetória',
         tituloCurto: 'Aceleração Centrípeta',
-        titulo: 'Aceleração Centrípeta (a_cp)',
+        titulo: 'Aceleração Centrípeta ($a_{\\text{cp}}$)',
         resumoExpandido:
           'Mesmo com rapidez constante no velocímetro, um carro fazendo curva está <strong>acelerando</strong> — porque a <em>direção</em> do vetor velocidade muda continuamente! A <strong>aceleração centrípeta</strong> aponta sempre para o centro da curva ($\\vec{a}_{cp} \\perp \\vec{v}$) e vale <strong>$a_{cp} = \\dfrac{v^2}{R} = \\omega^2 R$</strong>.',
         introducao:
@@ -95,10 +96,10 @@
             '<line x1="294" y1="98" x2="294" y2="38" stroke="#15803D" stroke-width="3.2"/><polygon points="294,32 289,42 299,42" fill="#15803D"/>' +
             '<text x="304" y="48" font-size="11" font-weight="800" fill="#15803D">v (tangente)</text>' +
             '<line x1="294" y1="98" x2="246" y2="98" stroke="#B91C1C" stroke-width="3.2"/><polygon points="240,98 250,93 250,103" fill="#B91C1C"/>' +
-            '<text x="266" y="116" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">a_cp</text>' +
+            '<text x="266" y="116" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">a<tspan dy="2.4" font-size="74%">cp</tspan></text>' +
             '<rect x="392" y="44" width="256" height="106" rx="10" fill="#FEF2F2" stroke="#FECACA"/>' +
             '<text x="520" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">Atenção ao quadrado de v!</text>' +
-            '<text x="520" y="100" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800" fill="#991B1B">a_cp = v² / R = ω² · R</text>' +
+            '<text x="520" y="100" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800" fill="#991B1B">a<tspan dy="2.4" font-size="74%">cp</tspan><tspan dy="-2.4"> = v² / R = ω² · R</tspan></text>' +
             '<text x="520" y="128" text-anchor="middle" font-size="10" fill="#7F1D1D">Dobrar a velocidade na curva exige<tspan font-weight="800"> 4× mais atrito</tspan>!</text>' +
           '</svg>',
         legendaSvg: 'Aceleração centrípeta é sempre perpendicular à velocidade ($\\vec{a}_{cp} \\perp \\vec{v}$): muda a <em>direção</em>, não o módulo.',
@@ -146,12 +147,12 @@
             '<circle cx="195" cy="94" r="62" fill="#EBF5F8" stroke="#00526B" stroke-width="2.5"/>' +
             '<circle cx="195" cy="94" r="28" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>' +
             '<circle cx="195" cy="94" r="6" fill="#0F172A"/>' +
-            '<text x="195" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00526B">A (R_A maior)</text>' +
+            '<text x="195" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00526B">A (R<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> maior)</tspan></text>' +
             '<text x="195" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">B</text>' +
             '<rect x="316" y="42" width="320" height="104" rx="10" fill="#EBF5F8" stroke="#B8DCE6"/>' +
             '<text x="476" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#00526B">Mesmo eixo ⇒ gira junto!</text>' +
-            '<text x="476" y="100" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="800" fill="#1E293B">ω_A = ω_B   |   f_A = f_B</text>' +
-            '<text x="476" y="126" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#B45309">v_A / R_A = v_B / R_B</text>' +
+            '<text x="476" y="100" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="800" fill="#1E293B">ω<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = ω</tspan><tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4">   |   f</tspan><tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = f</tspan><tspan dy="2.4" font-size="74%">B</tspan></text>' +
+            '<text x="476" y="126" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#B45309">v<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> / R</tspan><tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = v</tspan><tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4"> / R</tspan><tspan dy="2.4" font-size="74%">B</tspan></text>' +
           '</svg>',
         legendaSvg: 'No acoplamento coaxial, o mesmo eixo impõe a mesma rotação ($\\omega$ e $f$) e sentido de giro.',
         deducao: {
@@ -194,17 +195,17 @@
             '<rect x="6" y="6" width="668" height="173" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
             '<!-- Polia maior -->' +
             '<circle cx="150" cy="96" r="54" fill="#EBF5F8" stroke="#00526B" stroke-width="2.6"/>' +
-            '<text x="150" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#00526B">R_A = 2R</text>' +
+            '<text x="150" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#00526B">R<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = 2R</tspan></text>' +
             '<!-- Polia menor -->' +
             '<circle cx="340" cy="96" r="27" fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>' +
-            '<text x="340" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">R_B=R</text>' +
+            '<text x="340" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">R<tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4">=R</tspan></text>' +
             '<!-- Correia -->' +
             '<line x1="150" y1="42" x2="340" y2="69" stroke="#334155" stroke-width="3"/>' +
             '<line x1="150" y1="150" x2="340" y2="123" stroke="#334155" stroke-width="3"/>' +
             '<rect x="404" y="42" width="246" height="106" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>' +
-            '<text x="527" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">Sem escorregar: v_A = v_B</text>' +
-            '<text x="527" y="96" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="800" fill="#14532D">f_A · R_A = f_B · R_B</text>' +
-            '<text x="527" y="122" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#166534">f_A · Z_A = f_B · Z_B</text>' +
+            '<text x="527" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">Sem escorregar: v<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = v</tspan><tspan dy="2.4" font-size="74%">B</tspan></text>' +
+            '<text x="527" y="96" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="800" fill="#14532D">f<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> · R</tspan><tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = f</tspan><tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4"> · R</tspan><tspan dy="2.4" font-size="74%">B</tspan></text>' +
+            '<text x="527" y="122" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#166534">f<tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> · Z</tspan><tspan dy="2.4" font-size="74%">A</tspan><tspan dy="-2.4"> = f</tspan><tspan dy="2.4" font-size="74%">B</tspan><tspan dy="-2.4"> · Z</tspan><tspan dy="2.4" font-size="74%">B</tspan></text>' +
             '<text x="527" y="140" text-anchor="middle" font-size="9.3" fill="#14532D">Menor gira 2× mais rápido!</text>' +
           '</svg>',
         legendaSvg: 'A correia (ou o dente da engrenagem) impõe velocidade linear igual nas bordas: quem tem menor raio gira mais rápido.',
@@ -225,12 +226,17 @@
           { simbolo: '$v_A = v_B$', nome: 'Vínculo cinemático', detalhe: 'Sem escorregamento' }
         ],
         aplicacoes: [
-          { titulo: 'Câmbios automotivos e redutores industriais', texto: 'As marchas de um carro trocam pares de engrenagens ($Z_A / Z_B$) para converter alta rotação do motor em alto torque nas rodas.' }
+          { titulo: 'Câmbios automotivos e redutores industriais', texto: 'As marchas de um carro trocam pares de engrenagens ($Z_A / Z_B$) para converter alta rotação do motor em alto torque nas rodas.' },
+          { titulo: 'Transmissões industriais por correias e polias escalonadas', texto: 'Sem escorregamento, $v_1 = v_2 \\implies \\omega_1 R_1 = \\omega_2 R_2$: polia menor gira mais rápido e polia maior entrega maior torque.' },
+          { titulo: 'Dimensionamento de raios mínimos de curvas rodoviárias e ferroviárias', texto: 'Em curvas planas, $v_{\\max} = \\sqrt{\\mu_e g R}$; usar superelevação (curva inclinada) aumenta a margem de segurança usando a componente da Normal.' }
         ],
         historia:
           'Engrenagens de bronze já existiam na Antiguidade — como o célebre <strong>Mecanismo de Anticítera</strong> (c. 100 a.C.), um computador astronômico grego com dezenas de engrenagens precisas.',
         errosComuns: [
-          '<strong>Achar que engrenagens engatadas giram no mesmo sentido:</strong> duas engrenagens externas em contato direto sempre giram em sentidos <em>opostos</em>!'
+          '<strong>Achar que engrenagens engatadas giram no mesmo sentido:</strong> duas engrenagens externas em contato direto sempre giram em sentidos <em>opostos</em>!',
+          '<strong>Desenhar força centrípeta extra no DCL:</strong> $F_c = mv^2/R$ é a função exercida pela resultante radial (atrito, tração ou normal), jamais uma força independente.',
+          '<strong>Esquecer de converter RPM para rad/s:</strong> sempre faça $\\omega = 2\\pi\\cdot(\\mathrm{rpm}/60)$ antes de calcular $v = \\omega r$ ou $a_c = \\omega^2 r$.',
+          '<strong>Confundir correia com eixo coaxial:</strong> na correia igualamos velocidades lineares ($v_1=v_2$); no mesmo eixo igualamos velocidades angulares ($\\omega_1=\\omega_2$).'
         ]
       }
     ],

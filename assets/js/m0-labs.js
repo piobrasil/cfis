@@ -104,6 +104,7 @@
     c.height = lh * dpr;
     var ctx = c.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (window.CFIS && window.CFIS.aplicarTemaCanvasAuto) window.CFIS.aplicarTemaCanvasAuto(ctx);
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, lw, lh);
     return { ctx: ctx, w: lw, h: lh, canvas: c };
@@ -1072,7 +1073,7 @@
     var val = parseFloat(raw);
     var isMic = (state.paq.instrument === 'micrometro');
     if (!isFinite(val)) {
-      fb.className = 'lab-feedback erro';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "desafio", false);
       fb.textContent = isMic
         ? 'Digite um número válido em milímetros (ex.: 12,37).'
         : 'Digite um número válido em milímetros (ex.: 17,35).';
@@ -1094,10 +1095,10 @@
         fb.textContent = 'Exato! A medida é ' + fmt(state.paq.target, 2) + ' mm (escala fixa ' + Math.floor(state.paq.target) + ' mm + nônio ' + fmt(state.paq.target - Math.floor(state.paq.target), 2) + ' mm).';
       }
     } else if (diff <= (isMic ? 0.05 : 0.12)) {
-      fb.className = 'lab-feedback erro';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "desafio", false);
       fb.textContent = 'Muito perto! Erro de ' + fmt(diff, 2) + ' mm. Confira na lupa 3× o traço exatamente alinhado.';
     } else {
-      fb.className = 'lab-feedback erro';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "desafio", false);
       fb.textContent = isMic
         ? 'Ainda não. Você leu ' + fmt(val, 2) + ' mm. Confira se apareceu o traço de 0,5 mm na parte de baixo da bainha!'
         : 'Ainda não. Você leu ' + fmt(val, 2) + ' mm. Dica: observe primeiro quantos mm inteiros estão à esquerda do zero do nônio.';
@@ -1541,18 +1542,18 @@
     var kUser = parseInt(raw, 10);
     var fb = byId('og-feedback');
     if (isNaN(kUser)) {
-      fb.className = 'lab-feedback erro'; fb.textContent = 'Digite um número inteiro para o expoente k (ex.: 7 ou -27).'; fb.style.display = 'block';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "desafio", false); fb.textContent = 'Digite um número inteiro para o expoente k (ex.: 7 ou -27).'; fb.style.display = 'block';
       return;
     }
     var esperado = state.og.coef >= Math.sqrt(10) ? state.og.exp + 1 : state.og.exp;
     state.og.tentativas++;
     if (kUser === esperado) {
-      state.og.acertos++;
+      state.og.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "og", true);
       state.og.resolvido = true;
       fb.className = 'lab-feedback ok';
       fb.innerHTML = 'Correto! ' + fmt(state.og.coef, 2) + (state.og.coef >= Math.sqrt(10) ? ' ≥ 3,16 → sobe para ' : ' < 3,16 → mantém ') + pot10Html(esperado) + '.';
     } else {
-      fb.className = 'lab-feedback erro';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "desafio", false);
       fb.textContent = 'Ainda não. Compare a mantissa ' + fmt(state.og.coef, 2) + ' com √10 ≈ 3,16 e tente novamente!';
     }
     fb.style.display = 'block';
@@ -1866,18 +1867,18 @@
     else num = Number(raw);
     var fb = byId('cub-feedback');
     if (!isFinite(num)) {
-      fb.className = 'lab-feedback erro'; fb.textContent = 'Digite um número válido (ex.: 1000 ou 250000).'; fb.style.display = 'block'; return;
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "desafio", false); fb.textContent = 'Digite um número válido (ex.: 1000 ou 250000).'; fb.style.display = 'block'; return;
     }
     var base = ch.dim === '3d' ? Math.pow(ch.L, 3) : Math.pow(ch.L, 2);
     var esperado = base * ch.mult;
     state.cub.tentativas++;
     if (Math.abs(num - esperado) <= Math.max(0.5, esperado * 0.02)) {
-      state.cub.acertos++;
+      state.cub.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "cub", true);
       state.cub.resolvido = true;
       fb.className = 'lab-feedback ok';
       fb.textContent = 'Correto! Resultado exato: ' + esperado.toLocaleString('pt-BR') + ' ' + ch.ask + '.';
     } else {
-      fb.className = 'lab-feedback erro';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "desafio", false);
       fb.textContent = 'Quase! Confira a potência do fator de conversão (' + (ch.dim === '3d' ? '1 m³ = 1.000 L = 10⁶ cm³' : '1 m² = 10⁴ cm²') + ').';
     }
     fb.style.display = 'block';
@@ -2089,12 +2090,12 @@
     var fb = byId('alv-feedback');
     state.alv.tentativas++;
     if (parts[0] === state.alv.precisao && parts[1] === state.alv.exatidao) {
-      state.alv.acertos++;
+      state.alv.acertos++; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "alv", true);
       state.alv.resolvido = true;
       fb.className = 'lab-feedback ok';
       fb.textContent = 'Excelente diagnóstico! Observe como o histograma e a cruz verde confirmam a classificação.';
     } else {
-      fb.className = 'lab-feedback erro';
+      fb.className = 'lab-feedback erro'; if (window.CFIS && window.CFIS.registrarDesafioLab) window.CFIS.registrarDesafioLab("m0", "desafio", false);
       fb.textContent = 'Tente novamente! Dica: olhe se os pontos estão agrupados entre si (precisão) e se a cruz verde está no centro vermelho (exatidão).';
     }
     fb.style.display = 'block';
@@ -2588,5 +2589,6 @@
       if (ev.detail && ev.detail.aba === 'lab') redraw();
     });
     selectLab('paquimetro');
+    if (window.CFIS && window.CFIS.aoMudarTema) window.CFIS.aoMudarTema(function () { selectLab(activeLab); });
   });
 })();

@@ -33,7 +33,7 @@
         svg:
           '<svg viewBox="0 0 680 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo do método científico e anatomia de uma medida">' +
             '<defs>' +
-              '<marker id="m0s-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#00526B"/></marker>' +
+              '<marker id="m0s-arr" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.8 L10 5 L0 9.2 z" fill="#00526B"/></marker>' +
             '</defs>' +
             '<rect x="6" y="6" width="668" height="203" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
             '<text x="340" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#00526B">O ciclo da Física Experimental e da Engenharia</text>' +

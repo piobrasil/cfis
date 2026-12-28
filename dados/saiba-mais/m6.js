@@ -1,3 +1,4 @@
+/* Reforço Engenharia (M4–M9) */
 /* =========================================================================
    CFIS — Saiba Mais • Módulo M6: Vetores & Lançamento Oblíquo
    Guia expandido, Ponte Matemática, deduções passo a passo e SVGs autorais
@@ -97,12 +98,12 @@
             '<circle cx="590" cy="170" r="6" fill="#B91C1C"/>' +
             '<!-- Vetor vx constante no topo -->' +
             '<line x1="340" y1="75" x2="420" y2="75" stroke="#15803D" stroke-width="3.5"/><polygon points="428,75 416,69 416,81" fill="#15803D"/>' +
-            '<text x="384" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">v_ápice = v₀ cos θ ≠ 0</text>' +
-            '<text x="340" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">(v_y = 0 neste ponto)</text>' +
+            '<text x="384" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">v<tspan dy="2.4" font-size="74%">ápice</tspan><tspan dy="-2.4"> = v₀ cos θ ≠ 0</tspan></text>' +
+            '<text x="340" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">(v<tspan dy="2.4" font-size="74%">y</tspan><tspan dy="-2.4"> = 0 neste ponto)</tspan></text>' +
             '<!-- g -->' +
             '<line x1="340" y1="108" x2="340" y2="144" stroke="#B91C1C" stroke-width="2.4"/><polygon points="340,150 335,140 345,140" fill="#B91C1C"/>' +
             '<text x="350" y="132" font-size="11" font-weight="800" fill="#B91C1C">g</text>' +
-            '<text x="340" y="188" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569">Alcance A (x_f) — a componente horizontal v_x é constante durante todo o voo!</text>' +
+            '<text x="340" y="188" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569">Alcance A (x<tspan dy="2.4" font-size="74%">f</tspan><tspan dy="-2.4">) — a componente horizontal v</tspan><tspan dy="2.4" font-size="74%">x</tspan><tspan dy="-2.4"> é constante durante todo o voo!</tspan></text>' +
           '</svg>',
         legendaSvg: 'A parábola nasce da junção de um MRU horizontal com um lançamento vertical para cima.',
         deducao: {
@@ -152,12 +153,12 @@
             '<text x="290" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00526B">60° (mais alto)</text>' +
             '<!-- 45 graus -->' +
             '<path d="M80 172 Q335 4 590 172" fill="none" stroke="#15803D" stroke-width="3.2"/>' +
-            '<text x="335" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">45° → A_máx = v₀²/g</text>' +
+            '<text x="335" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">45° → A<tspan dy="2.4" font-size="74%">máx</tspan><tspan dy="-2.4"> = v₀²/g</tspan></text>' +
             '<!-- 30 graus -->' +
             '<path d="M80 172 Q290 88 500 172" fill="none" stroke="#D97706" stroke-width="2.5" stroke-dasharray="6,4"/>' +
             '<text x="290" y="146" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">30° (mais baixo)</text>' +
             '<circle cx="500" cy="172" r="5.5" fill="#00526B"/><text x="500" y="189" text-anchor="middle" font-size="10" font-weight="800" fill="#00526B">Empate 30° = 60°</text>' +
-            '<circle cx="590" cy="172" r="5.5" fill="#15803D"/><text x="590" y="189" text-anchor="middle" font-size="10" font-weight="800" fill="#15803D">A_máx</text>' +
+            '<circle cx="590" cy="172" r="5.5" fill="#15803D"/><text x="590" y="189" text-anchor="middle" font-size="10" font-weight="800" fill="#15803D">A<tspan dy="2.4" font-size="74%">máx</tspan></text>' +
           '</svg>',
         legendaSvg: 'Ângulos complementares ($30^\\circ$ e $60^\\circ$) atingem o mesmo alcance, mas $60^\\circ$ fica mais tempo no ar.',
         deducao: {
@@ -206,8 +207,8 @@
             '<text x="359" y="174" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">x = D (muro)</text>' +
             '<path d="M90 158 Q330 2 570 158" fill="none" stroke="#00526B" stroke-width="3"/>' +
             '<circle cx="359" cy="82" r="6" fill="#15803D"/>' +
-            '<text x="380" y="80" font-size="10.5" font-weight="800" fill="#15803D">y(D) &gt; H_muro → Passa!</text>' +
-            '<text x="380" y="122" font-size="9.5" font-weight="700" fill="#475569">H_muro</text>' +
+            '<text x="380" y="80" font-size="10.5" font-weight="800" fill="#15803D">y(D) &gt; H<tspan dy="2.4" font-size="74%">muro</tspan><tspan dy="-2.4"> → Passa!</tspan></text>' +
+            '<text x="380" y="122" font-size="9.5" font-weight="700" fill="#475569">H<tspan dy="2.4" font-size="74%">muro</tspan></text>' +
           '</svg>',
         legendaSvg: 'A equação $y(x)$ substitui duas contas (achar $t$ e depois $y$) por um único cálculo direto.',
         deducao: {
@@ -228,12 +229,17 @@
           { simbolo: '$\\tan\\theta$', nome: 'Inclinação inicial', detalhe: 'Reta tangente na saída' }
         ],
         aplicacoes: [
-          { titulo: 'Robótica e sistemas de irrigação', texto: 'Garante que o jato ou projétil ultrapasse obstáculos com folga de segurança.' }
+          { titulo: 'Robótica e sistemas de irrigação', texto: 'Garante que o jato ou projétil ultrapasse obstáculos com folga de segurança.' },
+          { titulo: 'Irrigação agrícola por aspersores e combate a incêndios', texto: 'Engenheiros ajustam o ângulo $\\theta$ e a pressão ($v_0$) dos bicos considerando alcance $R$, altura máxima $H$ e desnível do terreno via equação da trajetória $y(x)$.' },
+          { titulo: 'Balística de drones de resgate e lançamentos sobre obstáculos', texto: 'No lançamento de boias ou cabos sobre muros, ângulos acima de $45^\\circ$ maximizam a folga vertical sacrificando pouco alcance horizontal.' }
         ],
         historia:
           'A equação cartesiana da trajetória une a Mecânica de Galileu com a Geometria Analítica de Descartes — uma das sínteses mais elegantes da Física Clássica.',
         errosComuns: [
-          '<strong>Esquecer de elevar o denominador inteiro ao quadrado em $t^2$:</strong> $(v_0\\cos\\theta)^2 = v_0^2 \\cos^2\\theta$.'
+          '<strong>Esquecer de elevar o denominador inteiro ao quadrado em $t^2$:</strong> $(v_0\\cos\\theta)^2 = v_0^2 \\cos^2\\theta$.',
+          '<strong>Aplicar $R = v_0^2\\sin(2\\theta)/g$ com desnível:</strong> essa fórmula só vale quando $\\Delta y = 0$! Com muro ou degrau, use sempre $y(x)$.',
+          '<strong>Zerar a velocidade inteira no topo:</strong> no vértice da parábola $v_y = 0$, mas $v_x = v_0\\cos\\theta$ permanece constante!',
+          '<strong>Trocar $\\sin\\theta$ por $\\cos\\theta$:</strong> com $\\theta$ medido em relação à horizontal, $x$ leva cosseno e $y$ leva seno (teste mental em $\\theta = 0^\\circ$).'
         ]
       }
     ],

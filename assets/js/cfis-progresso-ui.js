@@ -112,6 +112,39 @@
       }
     } catch (e) {}
 
+    var diagHtml = '';
+    if (window.CFIS && typeof window.CFIS.obterDiagnosticoEstudo === 'function') {
+      var d = window.CFIS.obterDiagnosticoEstudo();
+      var labTot = 0, labOk = 0, chips = '';
+      (d.modulos || []).forEach(function (mm) {
+        if (mm.labTent > 0) {
+          labTot += mm.labTent;
+          labOk += mm.labAcertos;
+          var cls = mm.labTaxa >= 70 ? 'ok' : 'warn';
+          chips += '<span class="prog-diag-chip ' + cls + '">' + esc(mm.codigo) + ': ' + mm.labAcertos + '/' + mm.labTent + ' (' + mm.labTaxa + '%)</span>';
+        }
+      });
+      var labGeral = labTot > 0 ? Math.round((labOk / labTot) * 100) + '%' : '—';
+      var weakMod = (d.modulos || []).slice().sort(function (a, b) {
+        var va = a.labTaxa != null ? a.labTaxa : a.percentual;
+        var vb = b.labTaxa != null ? b.labTaxa : b.percentual;
+        return va - vb;
+      })[0];
+      diagHtml =
+        '<div class="prog-diag-card">' +
+          '<div class="prog-diag-head">' +
+            '<strong style="font-size:0.86rem;color:var(--primary);">Diagnóstico Rápido (Simulado &amp; Desafios)</strong>' +
+            (d.totalErrosSimulado > 0 ? '<a class="btn btn-amber btn-sm" href="' + esc(base + 'simulado.html') + '">Revisar ' + d.totalErrosSimulado + ' erro(s) →</a>' : '') +
+          '</div>' +
+          '<div class="prog-diag-grid">' +
+            '<div class="prog-diag-stat"><div class="prog-diag-num">' + labGeral + '</div><div class="prog-diag-lbl">Acerto nos Desafios (' + labOk + '/' + labTot + ')</div></div>' +
+            '<div class="prog-diag-stat"><div class="prog-diag-num">' + d.totalErrosSimulado + '</div><div class="prog-diag-lbl">Questões p/ reforçar no Simulado</div></div>' +
+            '<div class="prog-diag-stat"><div class="prog-diag-num">' + (weakMod ? esc(weakMod.codigo) : '—') + '</div><div class="prog-diag-lbl">Prioridade sugerida</div></div>' +
+          '</div>' +
+          (chips ? '<div class="prog-diag-chips">' + chips + '</div>' : '<div class="text-sec" style="font-size:0.75rem;">Resolva desafios nos laboratórios para acompanhar sua taxa de acerto por módulo.</div>') +
+        '</div>';
+    }
+
     corpo.innerHTML =
       '<div class="prog-resumo-topo">' +
         '<div>' +
@@ -120,6 +153,7 @@
         '</div>' +
         '<div class="btn-row">' + ultimoHtml + '</div>' +
       '</div>' +
+      diagHtml +
       '<div class="prog-lista">' + blocos + '</div>' +
       '<div id="prog-offline-linha" class="prog-offline-linha">' +
         '<span class="prog-dot" aria-hidden="true"></span><span>Verificando cache offline…</span>' +

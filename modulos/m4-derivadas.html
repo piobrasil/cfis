@@ -245,6 +245,10 @@
                 <button type="button" class="lab-chip" data-tan-dt="0.5">0,5 s (perto)</button>
                 <button type="button" class="lab-chip" data-tan-dt="0.05">0,05 s (limite!)</button>
               </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-tan-play">▶ Animar Δt → 0</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-tan-reset">Reset</button>
+              </div>
               <button type="button" class="lab-btn-sobre" data-lab-guia="tangente" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
             </div>
             <div class="lab-canvas-interactive"><canvas id="canvas-m4-tan" width="960" height="400" aria-label="Limite da secante para a tangente em s por t"></canvas></div>
@@ -288,13 +292,20 @@
                 <button type="button" class="lab-chip" data-poli-preset="12,-3,0">Parábola (v=0 em 2s)</button>
                 <button type="button" class="lab-chip" data-poli-preset="0,6,-1">Inversão Dupla</button>
               </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-poli-play">▶ Animar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-poli-f1" title="Varredura da tangente em s(t) → v(t)">Fase 1: s→v</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-poli-f2" title="Varredura da tangente em v(t) → a(t)">Fase 2: v→a</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-poli-reset">Reset</button>
+              </div>
               <button type="button" class="lab-btn-sobre" data-lab-guia="poli" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
             </div>
-            <div class="lab-canvas-interactive"><canvas id="canvas-m4-poli" width="960" height="420" aria-label="Gráficos s, v e a de polinômio cinemático"></canvas></div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m4-poli" width="960" height="440" aria-label="Gráficos s, v e a de polinômio cinemático"></canvas></div>
             <div class="lab-slider-bar" id="poli-slider-bar" style="flex-wrap:wrap;gap:0.75rem;">
-              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$c_1$ ($t$):</span><input id="poli-c1" type="range" min="-15" max="15" step="1" value="6" /><span class="mono" id="val-poli-c1" style="font-size:0.82rem;font-weight:800;min-width:40px;">6,0</span></div>
-              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$c_2$ ($t^2$):</span><input id="poli-c2" type="range" min="-6" max="6" step="0.5" value="-3" /><span class="mono" id="val-poli-c2" style="font-size:0.82rem;font-weight:800;min-width:40px;">−3,0</span></div>
-              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:190px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#15803D;">$c_3$ ($t^3$):</span><input id="poli-c3" type="range" min="-1" max="1" step="0.1" value="0.4" /><span class="mono" id="val-poli-c3" style="font-size:0.82rem;font-weight:800;min-width:40px;">0,4</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">$c_1$ ($t$):</span><input id="poli-c1" type="range" min="-15" max="15" step="1" value="6" /><span class="mono" id="val-poli-c1" style="font-size:0.82rem;font-weight:800;min-width:38px;">6,0</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B45309;">$c_2$ ($t^2$):</span><input id="poli-c2" type="range" min="-6" max="6" step="0.5" value="-3" /><span class="mono" id="val-poli-c2" style="font-size:0.82rem;font-weight:800;min-width:40px;">−3,0</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:170px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#15803D;">$c_3$ ($t^3$):</span><input id="poli-c3" type="range" min="-1" max="1" step="0.1" value="0.4" /><span class="mono" id="val-poli-c3" style="font-size:0.82rem;font-weight:800;min-width:36px;">0,4</span></div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:180px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:#B91C1C;">Tempo $t$:</span><input id="poli-t" type="range" min="0" max="6" step="0.02" value="0" /><span class="mono" id="val-poli-t" style="font-size:0.82rem;font-weight:800;min-width:46px;">0,00 s</span></div>
             </div>
             <div class="lab-kpi-strip">
               <div class="lab-kpi"><span class="lab-kpi-lbl">$s(t)$</span><span class="lab-kpi-val" id="tel-poli-s" style="font-size:0.82rem;">$6t-3t^2+0{,}4t^3$</span><span class="lab-kpi-sub">posição</span></div>
@@ -332,9 +343,14 @@
                 <button type="button" class="lab-chip" data-otm-preset="2000,0.004">SUV Pesado</button>
                 <button type="button" class="lab-chip" data-otm-preset="1000,0.001">Aerodinâmico</button>
               </div>
+              <div class="lab-mode-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-otm-play">▶ Varrer Velocidades</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-otm-opt">Ir p/ Ótimo</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-otm-reset">Reset</button>
+              </div>
               <button type="button" class="lab-btn-sobre" data-lab-guia="otm" title="Como usar esta bancada e revisão dos conceitos">ⓘ Sobre</button>
             </div>
-            <div class="lab-canvas-interactive"><canvas id="canvas-m4-otm" width="960" height="400" aria-label="Curva de consumo energético por velocidade"></canvas></div>
+            <div class="lab-canvas-interactive"><canvas id="canvas-m4-otm" width="960" height="440" aria-label="Curva de consumo energético por velocidade"></canvas></div>
             <div class="lab-slider-bar" id="otm-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
               <div style="display:flex;align-items:center;gap:0.45rem;flex:1;min-width:240px;"><span class="mono" style="font-size:0.8rem;font-weight:800;color:var(--primary);">Velocidade $v$:</span><input id="otm-v" type="range" min="25" max="135" step="1" value="60" /><span class="mono" id="val-otm-v" style="font-size:0.82rem;font-weight:800;min-width:74px;">60 km/h</span></div>
             </div>
@@ -498,6 +514,7 @@
   <script src="../assets/js/cfis-qrcode.js"></script>
   <script src="../assets/js/cfis-turmas.js"></script>
   <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script src="../dados/lab-saibamais/m4.js"></script>
   <script src="../assets/js/m4-labs.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
