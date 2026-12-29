@@ -42,7 +42,7 @@
         base = new URL(dataBase, window.location.href).href;
       } catch (e) {}
     }
-    return base + 'arena.html?pin=' + encodeURIComponent(pin) + '&v=2026-12-28p';
+    return base + 'arena.html?pin=' + encodeURIComponent(pin) + '&v=2026-12-28q';
   }
 
   function fmtPin(pin) {
@@ -863,12 +863,6 @@
             '</div>' +
           '</div>' +
           '<div class="arena-config-row">' +
-            '<span class="arena-cfg-item" style="flex-wrap:wrap;gap:0.35rem;">Tempo por nível: ' +
-              '<span class="arena-time-chip" style="background:#DCFCE7;color:#166534;">Fácil 30 s</span>' +
-              '<span class="arena-time-chip" style="background:#FEF3C7;color:#92400E;">Média 60 s</span>' +
-              '<span class="arena-time-chip" style="background:#FEE2E2;color:#991B1B;">Difícil 120 s</span>' +
-              '<span style="font-size:0.78rem;font-weight:600;color:var(--text-sec);">• +30 s livre ao vivo</span>' +
-            '</span>' +
             '<label class="arena-cfg-item"><input type="checkbox" id="arena-cfg-shuf" checked /> Embaralhar alternativas</label>' +
             '<label class="arena-cfg-item"><input type="checkbox" id="arena-cfg-som" checked /> Efeitos sonoros</label>' +
           '</div>' +

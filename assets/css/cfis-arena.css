@@ -1025,14 +1025,3 @@ body.arena-mobile-body {
   background: rgba(34, 197, 94, 0.42);
   border-color: #86EFAC;
 }
-
-.arena-time-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  padding: 0.22rem 0.62rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-}
