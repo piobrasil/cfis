@@ -240,6 +240,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Aceleração Total, Referenciais Girantes & Coriolis",
+      "subtitulo": "Quando a velocidade angular muda no tempo e o próprio planeta (ou máquina) está girando.",
+      "ondeQuebra": {
+        "resumo": "No MCU ideal, só existe aceleração centrípeta ($a_c = \\omega^2 R$). Se o módulo de $\\vec{v}$ também muda ou se observamos o movimento de dentro de um referencial girante, surgem componentes extras:",
+        "eq": "$$\\vec{a}_{\\text{total}} = a_t\\,\\hat{e}_t + a_c\\,\\hat{e}_n \\qquad \\vec{a}_{\\text{Coriolis}} = -2\\,\\vec{\\Omega} \\times \\vec{v}_{\\text{rel}}$$",
+        "pontos": [
+          "<strong>Curva variável (MCUV):</strong> $a_t = \\alpha R$ altera o módulo da velocidade; o vetor aceleração resultante aponta obliquamente para o interior da curva.",
+          "<strong>Efeito Coriolis:</strong> responsável pela rotação de ciclones, desvio de projéteis de longo alcance e calibração de medidores de vazão mássica Coriolis na indústria!",
+          "<strong>Ressonância e balanceamento dinâmico:</strong> um rotor desalinhado em $\\Delta r$ gera força centrífuga $\\propto \\omega^2$ — dobrar a rotação quadruplica a vibração nos rolamentos."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Dinâmica (CDIN)",
+          "texto": "Rotação de corpos rígidos, momento de inércia, torque ($\\tau = I\\alpha$), momento angular e efeito giroscópico."
+        },
+        {
+          "disciplina": "Engenharia Civil & Rodoviária",
+          "texto": "Projeto de superelevação (curva inclinada) e curvas de transição (clotóide) para não jogar veículos para fora."
+        },
+        {
+          "disciplina": "Instrumentação Industrial",
+          "texto": "Giroscópios MEMS no smartphone e medidores de vazão Coriolis em plantas químicas e de petróleo."
+        }
+      ],
+      "desafio": {
+        "titulo": "Por que uma curva de rodovia não vira bruscamente de reta para círculo?",
+        "enunciado": "Se uma estrada conectasse uma reta ($R = \\infty$, $a_c = 0$) diretamente a um arco de círculo ($R = 200\\,\\mathrm{m}$), um carro a $90\\,\\mathrm{km/h}$ sofreria um salto instantâneo de aceleração centrípeta. <strong>Qual seria o valor desse salto em $\\mathrm{m/s}^2$</strong> — e como a Engenharia projeta a curva para que o motorista entre suavemente?",
+        "criterios": [
+          "Converter $90\\,\\mathrm{km/h} = 25\\,\\mathrm{m/s}$ e calcular $a_c = v^2/R = 3{,}125\\,\\mathrm{m/s}^2$ (~0,32g instantâneo!).",
+          "Relacionar ao conceito de <em>jerk lateral</em> e explicar a função da curva espiral/clotóide (curvatura $1/R$ crescendo linearmente com $s$).",
+          "Conectar com a inclinação gradual da pista (superelevação) para ajudar com a componente horizontal da normal."
+        ],
+        "promptGuru": "Quero debater o desafio aberto 'Para ir Além' de Movimento Circular (M9): por que estradas e ferrovias usam curvas de transição (clotóide) em vez de ligar uma reta direto num círculo de R = 200 m a 90 km/h? Me faça perguntas socráticas sem entregar a resposta pronta!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 1 — Cap. 10 (Rotação)",
+          "texto": "Ponte natural do MCU para MCUV, variáveis angulares e energia rotacional."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Feynman Lectures Vol. 1 — Cap. 19–20",
+          "texto": "Centro de massa, rotação e visualização intuitiva dos efeitos giroscópicos."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Medir aceleração centrípeta no bolso",
+          "texto": "Com o Phyphox (acelerômetro/giroscópio), gire cuidadosamente em velocidade controlada e teste a relação $a_c$ vs. $\\omega^2$ no Lab de Dados.",
+          "href": "lab-dados.html",
+          "linkLabel": "Abrir Lab de Dados →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'HALLIDAY, D.; RESNICK, R.; WALKER, J.', obra: 'Fundamentos de Física — Vol. 1: Mecânica (LTC).', onde: 'Capítulo 4 (Movimento Circular Uniforme) e Capítulo 10 (Rotação).' },

@@ -242,6 +242,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Derivadas com Ruído, Taylor & Otimização Real",
+      "subtitulo": "Por que derivar dados experimentais diretamente explode o ruído — e como otimizar projetos com restrições.",
+      "ondeQuebra": {
+        "resumo": "No papel, derivar $s(t)$ é limpo e exato. Com dados reais medidos a cada $\\Delta t$, pequenas flutuações de ruído $\\varepsilon$ são amplificadas em $\\Delta t^{-1}$ ao calcular diferenças finitas:",
+        "eq": "$$v_i \\approx \\frac{s_{i+1} - s_{i-1}}{2\\Delta t} \\qquad \\delta v \\sim \\frac{\\sqrt{2}\\,\\varepsilon}{2\\Delta t}$$",
+        "pontos": [
+          "<strong>Amplificação de ruído:</strong> diminuir $\\Delta t$ reduz o erro de truncamento, mas faz o erro de medição explodir (dilema clássico de Engenharia!).",
+          "<strong>Extremos globais vs. locais:</strong> zerar $f'(x)=0$ pode encontrar apenas um mínimo local ou ponto de sela — e o ótimo real às vezes mora na <em>fronteira</em> do domínio.",
+          "<strong>Múltiplas variáveis:</strong> otimizar custo + massa + eficiência exige derivadas parciais e multiplicadores de Lagrange."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Cálculo Numérico",
+          "texto": "Diferenças finitas (centradas), suavização por ajuste polinomial (Savitzky-Golay), método de Newton-Raphson e séries de Taylor."
+        },
+        {
+          "disciplina": "Ciência de Dados & IA",
+          "texto": "Gradiente descendente usa derivadas parciais para minimizar funções de custo em milhões de parâmetros."
+        },
+        {
+          "disciplina": "Pesquisa Operacional & Projeto",
+          "texto": "Otimização multiobjetivo (fronteira de Pareto): eficiência máxima quase nunca coincide com custo mínimo."
+        }
+      ],
+      "desafio": {
+        "titulo": "Como obter a aceleração real sem enlouquecer com o ruído?",
+        "enunciado": "Um sensor óptico mede a posição $s(t)$ de um carrinho a cada $10\\,\\mathrm{ms}$ com ruído de apenas $\\pm 0{,}5\\,\\mathrm{mm}$. Ao calcular $a(t) = (s_{i+1} - 2s_i + s_{i-1})/\\Delta t^2$, <strong>qual é a ordem de grandeza do ruído que explode em $a(t)$</strong> — e que estratégia você usaria antes de derivar duas vezes?",
+        "criterios": [
+          "Estimar a escala $\\varepsilon / \\Delta t^2 = 5\\times 10^{-4} / (10^{-2})^2 = 5\\,\\mathrm{m/s}^2$ (metade da gravidade de puro ruído!).",
+          "Propor soluções reais: ajustar primeiro uma curva suave (regressão/spline) e derivar o modelo, ou aumentar o passo/aplicar filtro passa-baixa.",
+          "Discutir o compromisso entre suavizar demais (perder picos rápidos reais) e suavizar de menos (enxergar só ruído)."
+        ],
+        "promptGuru": "Quero debater o desafio aberto 'Para ir Além' de Derivadas (M4): medir posição a cada 10 ms com ruído de 0,5 mm e derivar duas vezes para obter aceleração. Me guie com perguntas socráticas sobre o ruído e como contorná-lo!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Stewart — Cálculo Vol. 1 (Otimização)",
+          "texto": "Seção de problemas de otimização com fronteira fechada e testes de segunda derivada."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Chapra & Canale — Métodos Numéricos",
+          "texto": "Cap. 23 (Diferenciação Numérica): mostra exatamente o compromisso entre erro de truncamento e ruído de arredondamento."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Compare derivada analítica vs. numérica",
+          "texto": "Ajuste $s(t) = s_0 + v_0 t + \\frac{1}{2}at^2$ no Lab de Dados e compare $a$ do ajuste com a diferença segunda ponto a ponto.",
+          "href": "lab-dados.html",
+          "linkLabel": "Abrir Lab de Dados →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'HALLIDAY, D.; RESNICK, R.; WALKER, J.', obra: 'Fundamentos de Física — Vol. 1: Mecânica (LTC).', onde: 'Capítulo 2: velocidade e aceleração instantâneas como derivadas.' },

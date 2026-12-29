@@ -582,6 +582,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Jerk (d³x/dt³), Frenagem Real & Perfis de Movimento",
+      "subtitulo": "Por que elevadores, trens e robôs industriais não podem saltar instantaneamente de a = 0 para a = a_max.",
+      "ondeQuebra": {
+        "resumo": "No MUV ideal, a aceleração é uma constante que liga e desliga em degrau instantâneo. Em máquinas e no conforto humano, o que sentimos como \"tranco\" é a <strong>taxa de variação da aceleração (jerk)</strong>:",
+        "eq": "$$j(t) = \\frac{da}{dt} = \\frac{d^3 x}{dt^3} \\qquad a(t) = \\text{perfil S-curve}$$",
+        "pontos": [
+          "<strong>Conforto e desgaste mecânico:</strong> degraus bruscos em $a(t)$ excitam vibrações estruturais e aumentam fadiga em cabos, engrenagens e eixos.",
+          "<strong>Frenagem real (ABS e reação):</strong> a distância de parada combina $d_{\\text{reação}} = v_0 t_r$ + frenagem limitada por atrito variável ($\\mu(v)$, pista molhada, aquecimento do disco).",
+          "<strong>Aceleração não uniforme:</strong> carros reais aceleram com torque/potência limitados — em alta velocidade, $a(v) \\approx P/(mv)$ cai hiperbolicamente!"
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Cálculo Integral",
+          "texto": "A área sob o gráfico $a(t)$ é $\\Delta v$, e a área sob $v(t)$ é $\\Delta s$ — funciona para qualquer curva suave, não só retas e trapézios."
+        },
+        {
+          "disciplina": "Automação & Robótica (CNC)",
+          "texto": "Controladores de motores planejam trajetórias <em>S-curve</em> (jerk limitado) para ganhar velocidade sem vibrar a ferramenta."
+        },
+        {
+          "disciplina": "Engenharia de Tráfego",
+          "texto": "Projeto de tempo de sinal amarelo, raios de curva e distâncias mínimas de visibilidade usam frenagem + tempo de percepção-reação."
+        }
+      ],
+      "desafio": {
+        "titulo": "Por que dobrar a velocidade quadruplica (ou mais) o risco de colisão?",
+        "enunciado": "Um motorista urbano passa de $40\\,\\mathrm{km/h}$ para $80\\,\\mathrm{km/h}$ na mesma via seca, com tempo de reação de $1{,}0\\,\\mathrm{s}$ e mesma desaceleração máxima. <strong>Compare o peso do termo de reação vs. frenagem</strong> — e explique o que aconteceria se o engenheiro ignorasse o limite de jerk em um elevador hospitalar.",
+        "criterios": [
+          "Separar $d_{\\text{total}} = v_0 t_r + v_0^2/(2a)$ e mostrar que um termo escala com $v_0$ e o outro com $v_0^2$.",
+          "Traduzir o resultado em impacto prático (ex.: energia cinética cresce $4\\times$ e a velocidade no ponto em que o carro de $40\\,\\mathrm{km/h}$ já parou ainda é assustadoramente alta!).",
+          "Explicar fisicamente por que limitar $j = da/dt$ evita quedas de pacientes e vibrações em cabos de elevador."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de MUV (M3): comparar distância de parada a 40 km/h vs 80 km/h com reação de 1 s e pensar no papel do jerk em um elevador hospitalar. Me faça perguntas socráticas sem entregar os cálculos prontos!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Beer & Johnston — Dinâmica (Cap. 11)",
+          "texto": "Apresenta cinemática retilínea com gráficos não lineares, aceleração variável $a(v)$ e $a(s)$."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Notas sobre S-Curve Motion Profiles",
+          "texto": "Padrão de indústria para entender por que servos, impressoras 3D e elevadores controlam jerk."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Perfil real de elevador com acelerômetro",
+          "texto": "Use o Phyphox dentro de um elevador, integre $a(t)$ numericamente e examine os resíduos de um ajuste MUV no Lab de Dados.",
+          "href": "lab-dados.html?preset=mruv",
+          "linkLabel": "Abrir preset MRUV →"
+        }
+      ]
+    },
+
 
     referencias: [
       {

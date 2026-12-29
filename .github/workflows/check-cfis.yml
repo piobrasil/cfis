@@ -24,3 +24,18 @@ jobs:
         run: python3 tools/check-cfis.py
       - name: Executar smoke test headless (labs, KaTeX, Guru e dark mode)
         run: node tools/lab-smoke.mjs
+
+  smoke-browser:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar Playwright e Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+      - name: Executar smoke test headless
+        run: python3 tools/smoke-cfis.py

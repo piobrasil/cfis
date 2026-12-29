@@ -342,6 +342,61 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Teorema Π de Buckingham & Modelos em Escala",
+      "subtitulo": "Como a análise dimensional vira ferramenta de projeto para aviões, navios e reatores antes mesmo de construir o protótipo.",
+      "ondeQuebra": {
+        "resumo": "A análise dimensional simples (\"Momento LEGO\") identifica a forma funcional de uma lei quando há até 3 grandezas independentes. Quando surgem mais variáveis (viscosidade, compressibilidade, tensão superficial), é preciso formar <strong>grupos adimensionais $\\Pi$</strong>:",
+        "eq": "$$k = n - r \\qquad \\Pi_1 = f(\\Pi_2, \\Pi_3, \\dots, \\Pi_k)$$",
+        "pontos": [
+          "<strong>Constantes adimensionais invisíveis:</strong> a análise dimensional nunca revela fatores como $1/2$, $2\\pi$ ou funções $C_d(\\mathrm{Re})$ — ela só organiza os agrupamentos.",
+          "<strong>Conflito de semelhança:</strong> num modelo reduzido de navio, é quase impossível igualar simultaneamente o número de Reynolds ($\\mathrm{Re}$, viscosidade) e o de Froude ($\\mathrm{Fr}$, ondas gravitacionais).",
+          "<strong>Grandezas dimensionalmente mudas:</strong> ângulos em radianos são adimensionais, mas mudam drasticamente a Física (ex.: $\\sin\\theta$ vs $\\theta$)."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Fenômenos de Transportes",
+          "texto": "Números de Reynolds ($\\mathrm{Re}$), Mach ($\\mathrm{Ma}$), Froude ($\\mathrm{Fr}$), Nusselt ($\\mathrm{Nu}$) e Prandtl ($\\mathrm{Pr}$)."
+        },
+        {
+          "disciplina": "Álgebra Linear",
+          "texto": "Encontrar grupos adimensionais $\\Pi$ equivale literalmente a calcular o <em>espaço nulo</em> (kernel) da matriz de expoentes dimensionais!"
+        },
+        {
+          "disciplina": "Engenharia Aeronáutica & Civil",
+          "texto": "Ensaios de carros, pontes e asas em túnel de vento só representam o protótipo real quando os grupos $\\Pi$ coincidem."
+        }
+      ],
+      "desafio": {
+        "titulo": "Testar um submarino em miniatura num tanque de laboratório",
+        "enunciado": "Você construiu uma maquete $1:10$ de um submarino para medir o arrasto em água. Para manter o mesmo número de Reynolds $\\mathrm{Re} = \\rho v L / \\mu$ do submarino real ($v_{\\text{real}} = 5\\,\\mathrm{m/s}$), <strong>qual velocidade seria necessária no tanque?</strong> Isso é viável na prática — e que truque os engenheiros usam?",
+        "criterios": [
+          "Aplicar $v_{\\text{mod}} L_{\\text{mod}} = v_{\\text{real}} L_{\\text{real}}$ e notar que $v_{\\text{mod}} = 50\\,\\mathrm{m/s}$ ($180\\,\\mathrm{km/h}$ em água!).",
+          "Identificar problemas físicos dessa velocidade (cavitação, potência gigantesca da bomba, vibração estrutural).",
+          "Propor alternativas reais: túnel de vento pressurizado, fluido de menor viscosidade cinemática ou extrapolação semi-empírica."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Análise Dimensional (M1): testar uma maquete 1:10 de submarino em água mantendo o mesmo Reynolds de v_real = 5 m/s. Me faça perguntas socráticas sobre o problema sem entregar a resposta pronta!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Barenblatt — Scaling",
+          "texto": "Clássico acessível sobre como a análise dimensional e as leis de potência revelam estrutura oculta em problemas complexos."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Fox & McDonald — Cap. 7 (Análise Dimensional)",
+          "texto": "Passo a passo prático do Teorema Π de Buckingham com exemplos de bombas, hélices e tubulações."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Estimativa de Fermi (ordem de grandeza)",
+          "texto": "Deduza a potência de uma onda sonora ou a frequência de oscilação de uma gota d'água apenas combinando $[M], [L], [T]$ e depois confira com literatura."
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'HALLIDAY, D.; RESNICK, R.; WALKER, J.', obra: 'Fundamentos de Física — Vol. 1: Mecânica (LTC).', onde: 'Capítulo 1 e Capítulo 15 (Oscilações — Pêndulo Simples).' },

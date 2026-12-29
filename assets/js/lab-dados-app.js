@@ -327,14 +327,42 @@
     }
 
     var presetUrl = (params.get('preset') || '').toLowerCase();
-    if (presetUrl && window.LAB_MATH.PRESETS[presetUrl]) {
-      aplicarPreset(presetUrl);
-    } else if (carregarLocal()) {
-      sincronizarCampos();
-      renderizarTabela();
-      recalcular();
-    } else {
-      aplicarPreset('mruv');
+    var importUrl = params.get('import') === '1';
+    var importadoOk = false;
+    if (importUrl) {
+      try {
+        var rawImp = window.sessionStorage.getItem('cfis_lab_dados_import_v1') || window.localStorage.getItem('cfis_lab_dados_import_v1');
+        if (rawImp) {
+          var imp = JSON.parse(rawImp);
+          if (imp && Array.isArray(imp.linhas) && imp.linhas.length >= 2) {
+            estado.titulo = imp.titulo || 'Dados importados da Bancada';
+            estado.rotuloX = imp.rotuloX || 'X';
+            estado.rotuloY = imp.rotuloY || 'Y';
+            estado.modelo = imp.modelo || imp.transformacao || 'linear';
+            estado.forcarOrigem = !!imp.forcarOrigem;
+            estado.linhas = imp.linhas;
+            if (byId('lab-preset-nota') && imp.nota) byId('lab-preset-nota').textContent = imp.nota;
+            sincronizarCampos();
+            renderizarTabela();
+            recalcular();
+            importadoOk = true;
+            if (window.CFIS) window.CFIS.mostrarAviso('Dados da bancada carregados no Lab de Dados!');
+          }
+          try { window.sessionStorage.removeItem('cfis_lab_dados_import_v1'); } catch (e) {}
+          try { window.localStorage.removeItem('cfis_lab_dados_import_v1'); } catch (e) {}
+        }
+      } catch (e) {}
+    }
+    if (!importadoOk) {
+      if (presetUrl && window.LAB_MATH.PRESETS[presetUrl]) {
+        aplicarPreset(presetUrl);
+      } else if (carregarLocal()) {
+        sincronizarCampos();
+        renderizarTabela();
+        recalcular();
+      } else {
+        aplicarPreset('mruv');
+      }
     }
 
     // 2. Presets

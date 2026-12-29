@@ -259,6 +259,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Massa Variável, Molas Não Lineares & Forças Virtuais",
+      "subtitulo": "Quando F = m·a não basta: foguetes queimando combustível, histerese em borrachas e formulação de Lagrange.",
+      "ondeQuebra": {
+        "resumo": "A forma popular $\\vec{F} = m\\vec{a}$ exige <strong>massa constante</strong>. Em foguetes, mangueiras de incêndio ou caminhões despejando areia, vale a forma mais geral ligada ao momento linear — e molas reais também fogem da Lei de Hooke fora da região elástica:",
+        "eq": "$$\\vec{F}_{\\text{ext}} = \\frac{d\\vec{p}}{dt} \\qquad F_{\\text{mola}}(x) \\approx -k x - \\alpha x^3$$",
+        "pontos": [
+          "<strong>Foguetes (equação de Tsiolkovsky):</strong> a velocidade final depende do logaritmo da razão de massas $\\Delta v = v_e\\ln(m_0/m_f)$ — um foguete típico é mais de $85\\%$ combustível!",
+          "<strong>Elasticidade não linear e histerese:</strong> elastômeros e tecidos biológicos não seguem reta em $F \\times \\Delta x$ e dissipam energia em cada ciclo de carga/descarga.",
+          "<strong>Atuadores com polias reais:</strong> quando a polia tem massa relevante, as trações dos dois lados <em>não são iguais</em> ($T_1 \\ne T_2$)."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Dinâmica (CDIN)",
+          "texto": "Momento linear, impulso, massa variável e polias com momento de inércia."
+        },
+        {
+          "disciplina": "Resistência dos Materiais",
+          "texto": "Curva tensão–deformação, módulo de Young ($E$), regime plástico e critério de escoamento."
+        },
+        {
+          "disciplina": "Mecânica Analítica",
+          "texto": "Equações de Euler–Lagrange substituem diagramas cheios de forças de vínculo ($N$, $T$) usando apenas energia cinética e potencial."
+        }
+      ],
+      "desafio": {
+        "titulo": "Um elástico real obedece à Lei de Hooke?",
+        "enunciado": "Ao esticar um elástico de borracha com pesos crescentes e depois retirar os pesos na ordem inversa, você percebe que a curva de <em>descarga</em> não coincide com a de <em>carga</em>. <strong>O que significa fisicamente a área entre essas duas curvas</strong> — e onde engenheiros aproveitam exatamente esse fenômeno de propósito?",
+        "criterios": [
+          "Associar a área sob $F \\times \\Delta x$ ao trabalho mecânico e a área do laço (histerese) à energia dissipada em calor.",
+          "Reconhecer onde isso é indesejado (perda de eficiência em molas/correias) e onde é desejado (amortecedores de vibração, pneus, sismógrafos, calçados esportivos).",
+          "Propor como testar a faixa linear no Lab de Dados olhando os <strong>resíduos</strong> do ajuste linear em vez de confiar só em $R^2$."
+        ],
+        "promptGuru": "Quero debater o desafio aberto 'Para ir Além' de Leis de Newton e Hooke (M7): diferenciar uma mola metálica de um elástico com histerese (carga ≠ descarga) e onde a Engenharia usa isso. Faça perguntas socráticas sem dar a resposta pronta!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 1 — Cap. 9 (Sistemas de Massa Variável)",
+          "texto": "Dedução clara da equação do foguete a partir de conservação de momento."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Beer & Johnston — Estática/Dinâmica",
+          "texto": "Cap. 12: sistemas acoplados avançados e polias com vínculos geométricos."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Detectar limite elástico via resíduos",
+          "texto": "Teste uma mola ou elástico no Lab de Dados (preset Hooke) e observe quando os resíduos passam a curvar sistematicamente.",
+          "href": "lab-dados.html?preset=hooke",
+          "linkLabel": "Abrir preset Hooke →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'HALLIDAY, D.; RESNICK, R.; WALKER, J.', obra: 'Fundamentos de Física — Vol. 1: Mecânica (LTC).', onde: 'Capítulo 5 (Força e Movimento I): Leis de Newton, DCL e aplicações.' },

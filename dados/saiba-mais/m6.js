@@ -244,6 +244,41 @@
       }
     ],
 
+    paraIrAlem: {
+      titulo: 'Para ir Além — Quando a Parábola Encontra o Ar Real',
+      subtitulo: 'Do lançamento ideal ao arrasto quadrático, ângulo ótimo abaixo de 45° e engenharia balística de resgate.',
+      ondeQuebra: {
+        resumo: 'No vácuo, a trajetória é uma parábola simétrica e o alcance máximo ocorre sempre em $\\theta = 45^\\circ$. No ar real, uma força de <strong>arrasto aerodinâmico</strong> proporcional a $v^2$ acopla as equações de $x(t)$ e $y(t)$ — elas deixam de ser independentes!',
+        eq: '$$\\vec{F}_d = -\\frac{1}{2}\\,\\rho\\,C_d\\,A\\,|\\vec{v}|\\,\\vec{v} \\implies m\\frac{d\\vec{v}}{dt} = m\\vec{g} + \\vec{F}_d$$',
+        pontos: [
+          '<strong>Assimetria da trajetória:</strong> a descida fica visivelmente mais íngreme que a subida e o alcance cai drasticamente para projéteis leves (ex.: bola de tênis, peteca ou jato d’água).',
+          '<strong>Ângulo ótimo menor que $45^\\circ$:</strong> quanto maior o arrasto (ou a velocidade inicial), menor o tempo de voo ideal — no beisebol/golfe, o alcance máximo cai para a faixa de $35^\\circ$ a $40^\\circ$ (ou até menos com efeito Magnus!).',
+          '<strong>Velocidade terminal e variação de $g$:</strong> em grandes altitudes ou lançamentos orbitais, $g$ deixa de ser constante e entra a curvatura da Terra.'
+        ]
+      },
+      conexoes: [
+        { disciplina: 'Cálculo & EDOs', texto: 'As equações com arrasto linear ($-bv$) têm solução analítica exponencial; já o arrasto quadrático ($-cv|\\vec{v}|$) exige integração numérica (Euler ou Runge-Kutta).' },
+        { disciplina: 'Fenômenos de Transportes', texto: 'O coeficiente de arrasto $C_d$ não é constante universal — ele depende do número de Reynolds ($\\mathrm{Re}$) e da rugosidade superficial.' },
+        { disciplina: 'Robótica & Sistemas de Controle', texto: 'Drone de entrega, irrigação inteligente e braços lançadores usam correção de trajetória em malha fechada contra rajadas de vento.' }
+      ],
+      desafio: {
+        titulo: 'Arremesso de cabo de resgate contra o vento',
+        enunciado: 'Uma equipe quer lançar uma boia ($m = 0{,}8\\,\\mathrm{kg}$, área frontal $A = 0{,}04\\,\\mathrm{m}^2$) até um barco a $35\\,\\mathrm{m}$ de distância, com vento contrário constante de $6\\,\\mathrm{m/s}$. Se você só tem o modelo ideal no papel, <strong>como adaptaria o ângulo e a velocidade inicial</strong> para compensar o arrasto — e qual dado faltaria medir antes de confiar na conta?',
+        criterios: [
+          'Reconhecer que o vento contrário aumenta a velocidade <em>relativa</em> ao ar ($v_{\\text{rel},x} = v_x + v_{\\text{vento}}$), reduzindo o alcance principalmente perto do topo.',
+          'Explicar qualitativamente por que um ângulo ligeiramente <strong>menor</strong> que $45^\\circ$ pode ajudar (menos tempo exposto ao vento contrário) — ou como testar isso numericamente.',
+          'Listar os parâmetros ausentes ($C_d$, densidade local do ar $\\rho$ e se há desnível $\\Delta y$ entre lançador e barco) e propor uma margem de segurança.',
+          'Sugerir um teste rápido de calibração (1–2 disparos em campo + ajuste no Lab de Dados).'
+        ],
+        promptGuru: 'Estou fazendo o desafio aberto "Para ir Além" de Lançamento Oblíquo (M6): preciso lançar uma boia de 0,8 kg a 35 m com vento contrário de 6 m/s. Quero debater minha abordagem fisicamente — me faça perguntas socráticas e não dê a resposta pronta. Primeiro: como você sugere começar a estimar o efeito do arrasto?'
+      },
+      leiturasEProjetos: [
+        { tipo: 'Leitura', titulo: 'Física Básica Vol. 1 — Moysés Nussenzveig', texto: 'Cap. 4–5: trata o arrasto no movimento de projéteis com elegância conceitual e mostra por que a simetria parabólica se quebra.' },
+        { tipo: 'Leitura', titulo: 'Taylor — Classical Mechanics', texto: 'Cap. 2 (Resistência do Ar): referência clássica para ver solução analítica com arrasto linear e comparação numérica com o quadrático.' },
+        { tipo: 'Projeto', titulo: 'Experimento rápido com vídeo (Tracker / Phyphox)', texto: 'Filme o lançamento oblíquo de uma bolinha de papel vs. uma bola densa, extraia $(x, y)$ e compare a assimetria da curva real com o modelo ideal.', href: 'lab-dados.html', linkLabel: 'Abrir Lab de Dados →' }
+      ]
+    },
+
     referencias: [
       { autor: 'HALLIDAY, D.; RESNICK, R.; WALKER, J.', obra: 'Fundamentos de Física — Vol. 1: Mecânica (LTC).', onde: 'Capítulo 3 (Vetores) e Capítulo 4 (Movimento em Duas Dimensões).' },
       { autor: 'TIPLER, P. A.; MOSCA, G.', obra: 'Física para Cientistas e Engenheiros — Vol. 1 (LTC).', onde: 'Capítulo 3: decomposição vetorial e lançamento oblíquo.' },

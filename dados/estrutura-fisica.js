@@ -254,104 +254,114 @@
   var REVISAO_POR_MODULO = {
     m0: {
       sintese: [
-        'Toda medida exige <strong>valor + unidade (SI)</strong> e incerteza coerente com o instrumento.',
-        'Notação científica: $N = a \\times 10^n$ ($1 \\le |a| < 10$); corte da ordem de grandeza em $\\sqrt{10} \\approx 3{,}16$.',
-        'Incerteza da média em $n$ repetições: $\\sigma_{\\bar{x}} = s/\\sqrt{n}$.'
+        '<strong>Notação científica:</strong> $x = a\\times 10^n$ ($1 \\le |a| < 10$). Ordem de grandeza: arredonde para $10^{n+1}$ se $a \\ge \\sqrt{10}\\approx 3{,}16$.',
+        '<strong>Prefixos SI:</strong> $\\text{n}\\,(10^{-9})$, $\\mu\\,(10^{-6})$, $\\text{m}\\,(10^{-3})$, $\\text{k}\\,(10^{3})$, $\\text{M}\\,(10^{6})$, $\\text{G}\\,(10^{9})$.',
+        '<strong>Unidades de base SI:</strong> $\\text{m}$, $\\text{kg}$, $\\text{s}$, $\\text{A}$, $\\text{K}$, $\\text{mol}$, $\\text{cd}$.',
+        '<strong>Incerteza relativa:</strong> $\\delta_r = \\frac{\\Delta x}{|\\bar{x}|}\\times 100\\%$; propagação independente (soma/sub.): $\\Delta z = \\sqrt{(\\Delta x)^2 + (\\Delta y)^2}$.'
       ],
       resgate: [
-        '<strong>Potências de 10:</strong> $10^a \\cdot 10^b = 10^{a+b}$ e $10^a / 10^b = 10^{a-b}$.',
-        '<strong>Área e volume:</strong> $1\\,\\text{m}^2 = 10^4\\,\\text{cm}^2$ e $1\\,\\text{m}^3 = 10^6\\,\\text{cm}^3 = 1.000\\,\\text{L}$.',
-        '<strong>Proporção:</strong> sempre confira se as duas grandezas estão na mesma unidade antes de dividir ou multiplicar.'
+        '<strong>Áreas e volumes:</strong> $1\\,\\text{m}^2 = 10^4\\,\\text{cm}^2$; $1\\,\\text{m}^3 = 10^3\\,\\text{L} = 10^6\\,\\text{cm}^3$; $1\\,\\text{g/cm}^3 = 1.000\\,\\text{kg/m}^3$.',
+        '<strong>Algarismos significativos:</strong> zeros à esquerda <em>não</em> contam; zeros finais após vírgula <em>contam</em>.',
+        '<strong>Exatidão vs. precisão:</strong> exatidão = proximidade do valor real; precisão = repetibilidade entre medidas.'
       ]
     },
     m1: {
       sintese: [
-        'As dimensões fundamentais da mecânica são $[M]$, $[L]$ e $[T]$.',
-        'Em toda equação física válida, os dois lados devem ter exatamente a <strong>mesma dimensão</strong>.'
+        '<strong>Base MLT:</strong> $[m]=M$, $[s]=L$, $[t]=T$. Velocidade $LT^{-1}$, aceleração $LT^{-2}$, força $MLT^{-2}$, energia/torque $ML^2T^{-2}$.',
+        '<strong>Outras úteis:</strong> potência $ML^2T^{-3}$, pressão $ML^{-1}T^{-2}$, densidade $ML^{-3}$, constante elástica $MT^{-2}$, vazão $L^3T^{-1}$.',
+        '<strong>Homogeneidade dimensional:</strong> todos os termos somados ou igualados numa equação física devem ter a <em>mesma</em> dimensão.'
       ],
       resgate: [
-        '<strong>Propriedades de expoentes:</strong> $(x^a)^b = x^{a\\cdot b}$ e $x^{-1} = 1/x$.',
-        '<strong>Constantes puras:</strong> números sem unidade (ex.: $\\tfrac{1}{2}$, $\\pi$) têm dimensão $[1]$.'
+        '<strong>Adimensionais:</strong> números puros ($\\pi, 1/2$), ângulos ($\\text{rad}$) e argumentos de $\\sin, \\cos, \\exp, \\ln$ têm dimensão $1$.',
+        '<strong>Método LEGO:</strong> converta cada grandeza em potências de $M, L, T$ e iguale os expoentes dos dois lados.'
       ]
     },
     m2: {
       sintese: [
-        'Velocidade média: $v_m = \\Delta s / \\Delta t$; conversão rápida $\\text{km/h} \\div 3{,}6 = \\text{m/s}$.',
-        'No MRU: $s(t) = s_0 + vt$, inclinação de $s \\times t$ é $v$ e área de $v \\times t$ é $\\Delta s$.'
+        '<strong>MRU ($a=0$):</strong> $s(t) = s_0 + vt$, $\\;v = \\frac{\\Delta s}{\\Delta t}$ (constante).',
+        '<strong>Velocidade relativa:</strong> mesmo sentido $|v_A - v_B|$; sentidos opostos $|v_A + v_B|$.',
+        '<strong>Gráfico $s\\text{–}t$:</strong> reta inclinada (inclinação $= v$); <strong>gráfico $v\\text{–}t$:</strong> reta horizontal (área $= \\Delta s$).'
       ],
       resgate: [
-        '<strong>Isolar incógnita:</strong> em $v = \\Delta s/\\Delta t$, temos $\\Delta s = v\\,\\Delta t$ e $\\Delta t = \\Delta s/v$.',
-        '<strong>Equação da reta:</strong> $y = ax + b$, onde $a$ é a inclinação (coeficiente angular) e $b$ é o corte no eixo vertical.'
+        '<strong>Conversão:</strong> $\\text{km/h} \\xrightarrow{\\div 3{,}6} \\text{m/s}$ e $\\text{m/s} \\xrightarrow{\\times 3{,}6} \\text{km/h}$.',
+        '<strong>Deslocamento vs. distância:</strong> $\\Delta s = s_f - s_i$ tem sinal; distância percorrida soma os módulos.',
+        '<strong>Média harmônica:</strong> em metades de mesma <em>distância</em>, $v_m = \\frac{2v_1v_2}{v_1+v_2}$ (não é média simples!).'
       ]
     },
     m3: {
       sintese: [
-        'No MUV ($a$ constante): $v(t) = v_0 + at$, $s(t) = s_0 + v_0t + \\tfrac{1}{2}at^2$ e $v^2 = v_0^2 + 2a\\Delta s$.',
-        'Inclinação de $v \\times t$ é $a$; área de $v \\times t$ é $\\Delta s$.'
+        '<strong>MUV ($a=\\text{cte}$):</strong> $v = v_0 + at$; $\\;s = s_0 + v_0t + \\frac{1}{2}at^2$; $\\;v^2 = v_0^2 + 2a\\Delta s$.',
+        '<strong>Velocidade média no MUV:</strong> $v_m = \\frac{v_0 + v_f}{2} = \\frac{\\Delta s}{\\Delta t}$.',
+        '<strong>Leitura gráfica:</strong> inclinação $v\\text{–}t \\to a$; área $v\\text{–}t \\to \\Delta s$; área $a\\text{–}t \\to \\Delta v$.'
       ],
       resgate: [
-        '<strong>Diferença entre $\\text{m/s}$ e $\\text{m/s}^2$:</strong> aceleração mede quanto a velocidade muda por segundo.',
-        '<strong>Área de figuras:</strong> retângulo ($b\\cdot h$), triângulo ($\\frac{b\\cdot h}{2}$) e trapézio ($\\frac{(B+b)\\cdot h}{2}$).'
+        '<strong>Acelerado vs. retardado:</strong> $v$ e $a$ com <em>mesmo sinal</em> $\\to$ acelerado; <em>sinais opostos</em> $\\to$ retardado (não depende só de $a<0$!).',
+        '<strong>Na função $s(t) = A + Bt + Ct^2$:</strong> lembre que $a = 2C$ (erro clássico: esquecer o fator $2$!).'
       ]
     },
     m4: {
       sintese: [
-        'Derivada é a inclinação instantânea da tangente: $v(t) = ds/dt$ e $a(t) = dv/dt$.',
-        'Pontos de máximo/mínimo ocorrem onde a derivada primeira se anula ($df/dt = 0$).'
+        '<strong>Derivação:</strong> $v(t) = \\frac{ds}{dt}$ e $a(t) = \\frac{dv}{dt} = \\frac{d^2s}{dt^2}$.',
+        '<strong>Regras essenciais:</strong> $\\frac{d}{dt}(ct^n) = cnt^{n-1}$; $\\;\\frac{d}{dt}(\\sin\\omega t) = \\omega\\cos\\omega t$; $\\;\\frac{d}{dt}(e^{kt}) = ke^{kt}$.',
+        '<strong>Otimização:</strong> candidatos a extremo satisfazem $f\'(x)=0$ ($f\'\'<0$ máximo; $f\'\'>0$ mínimo); inflexão onde $f\'\'=0$.'
       ],
       resgate: [
-        '<strong>Regra da potência:</strong> $\\frac{d}{dt}(t^n) = n\\,t^{n-1}$ e derivada de constante é $0$.',
-        '<strong>Inclinação e sinal:</strong> derivada positiva = função crescente; negativa = decrescente.'
+        '<strong>Secante vs. tangente:</strong> inclinação da secante = velocidade média; inclinação da tangente = velocidade instantânea.',
+        '<strong>Inversão de sentido:</strong> ocorre onde $v(t)=0$ com troca de sinal.'
       ]
     },
     m5: {
       sintese: [
-        'Na queda livre: $h = \\tfrac{1}{2}gt^2$ e $t = \\sqrt{2h/g}$ (tempo de queda depende da altura, não da massa).',
-        'No lançamento horizontal, os movimentos em $x$ (MRU) e em $y$ (queda livre) são <strong>independentes</strong>.'
+        '<strong>Queda livre ($v_0=0$):</strong> $v = gt$, $\\;h = \\frac{1}{2}gt^2$, $\\;t_{\\text{queda}} = \\sqrt{\\frac{2h}{g}}$, $\\;v = \\sqrt{2gh}$.',
+        '<strong>Lançamento vertical:</strong> $t_{\\text{sub}} = \\frac{v_0}{g}$, $\\;t_{\\text{tot}} = 2t_{\\text{sub}}$, $\\;h_{\\max} = \\frac{v_0^2}{2g}$.',
+        '<strong>Lançamento horizontal:</strong> $x = v_0 t$ (MRU) e $y = \\frac{1}{2}gt^2$ (MUV); alcance $A = v_0\\sqrt{\\frac{2h}{g}}$.'
       ],
       resgate: [
-        '<strong>Raiz quadrada:</strong> para isolar $t$ em $h = \\tfrac{1}{2}gt^2$, primeiro multiplique por $2$, divida por $g$ e só depois tire a raiz.',
-        '<strong>Convenção de sinal:</strong> escolha um sentido positivo (ex.: para baixo ou para cima) e mantenha-o em toda a conta.'
+        '<strong>Ápice:</strong> $v_y = 0$, mas a aceleração <em>continua</em> sendo $g \\approx 9{,}81\\,\\text{m/s}^2$ para baixo!',
+        '<strong>Independência de massa:</strong> no vácuo, corpos de massas diferentes caem juntos.'
       ]
     },
     m6: {
       sintese: [
-        'Decomposição vetorial: $v_{0x} = v_0\\cos\\theta$ (MRU) e $v_{0y} = v_0\\sin\\theta$ (MUV).',
-        'Mesmo nível: $A = \\frac{v_0^2}{g}\\sin(2\\theta)$ (máximo em $45^\\circ$ sem arrasto; simetria em $30^\\circ/60^\\circ$).'
+        '<strong>Vetores:</strong> $v_x = v\\cos\\theta$, $\\;v_y = v\\sin\\theta$, $\\;|\\vec{v}| = \\sqrt{v_x^2 + v_y^2}$, $\\;\\vec{A}\\cdot\\vec{B} = A_xB_x + A_yB_y$.',
+        '<strong>Lançamento oblíquo:</strong> $t_{\\text{voo}} = \\frac{2v_0\\sin\\theta}{g}$, $\\;h_{\\max} = \\frac{(v_0\\sin\\theta)^2}{2g}$, $\\;A = \\frac{v_0^2\\sin(2\\theta)}{g}$.'
       ],
       resgate: [
-        '<strong>Triângulo retângulo:</strong> $\\sin\\theta = \\frac{\\text{cat. op.}}{\\text{hip.}}$, $\\cos\\theta = \\frac{\\text{cat. adj.}}{\\text{hip.}}$ e Pitágoras $v^2 = v_x^2 + v_y^2$.',
-        '<strong>Ângulos notáveis:</strong> $\\sin 30^\\circ = \\cos 60^\\circ = 0{,}5$; $\\sin 45^\\circ = \\cos 45^\\circ \\approx 0{,}71$; $\\sin 60^\\circ = \\cos 30^\\circ \\approx 0{,}87$.'
+        '<strong>Alcance máximo:</strong> $\\theta = 45^\\circ$ ($A_{\\max} = v_0^2/g$); ângulos complementares ($\\theta_1 + \\theta_2 = 90^\\circ$) têm mesmo alcance.',
+        '<strong>No ápice:</strong> $v_y = 0$, mas $v_x = v_0\\cos\\theta \\neq 0$.'
       ]
     },
     m7: {
       sintese: [
-        'Segunda Lei de Newton: $\\vec{F}_R = m\\vec{a}$; peso $P = mg$; força elástica (Hooke) $F = k\\Delta x$.',
-        'Em sistemas acoplados, desenhe o <strong>Diagrama de Corpo Livre (DCL)</strong> de cada corpo antes de somar as equações.'
+        '<strong>Leis de Newton:</strong> (1ª) Inércia ($\\vec{F}_R=0 \\implies \\vec{v}=\\text{cte}$); (2ª) $\\vec{F}_R = m\\vec{a}$; (3ª) $\\vec{F}_{AB} = -\\vec{F}_{BA}$.',
+        '<strong>Peso e Hooke:</strong> $P = mg$ ($g\\approx 9{,}81\\,\\text{m/s}^2$); $\\;F_{\\text{el}} = kx$ ($k$ em $\\text{N/m}$).',
+        '<strong>Molas:</strong> paralelo $k_{\\text{eq}} = k_1+k_2$; série $\\frac{1}{k_{\\text{eq}}} = \\frac{1}{k_1}+\\frac{1}{k_2}$.',
+        '<strong>Atwood ideal:</strong> $a = \\frac{(m_2-m_1)g}{m_1+m_2}$ e $T = m_1(g+a)$.'
       ],
       resgate: [
-        '<strong>Unidade de força:</strong> $1\\,\\text{N} = 1\\,\\text{kg}\\cdot\\text{m/s}^2$ (sempre use massa em $\\text{kg}$ e aceleração em $\\text{m/s}^2$).',
-        '<strong>Sistemas lineares:</strong> somar as equações dos blocos cancela a tração interna $T$ e facilita achar $a$.'
+        '<strong>Balança no elevador:</strong> mede a <em>Normal</em> $N = m(g\\pm a)$, não o peso verdadeiro.',
+        '<strong>Ação e reação:</strong> atuam sempre em <em>corpos distintos</em>, nunca se anulam no mesmo corpo.'
       ]
     },
     m8: {
       sintese: [
-        'Atrito estático máximo $f_{at,e,\\max} = \\mu_e N$ e cinético $f_{at,c} = \\mu_c N$.',
-        'Plano inclinado: $P_x = mg\\sin\\theta$, $N = mg\\cos\\theta$ e no ângulo limite $\\mu_e = \\tan\\theta_{\\lim}$.'
+        '<strong>Atrito:</strong> estático $0 \\le f_e \\le \\mu_e N$; cinético $f_c = \\mu_c N$ (com $\\mu_e > \\mu_c$, adimensionais).',
+        '<strong>Plano inclinado:</strong> $P_x = mg\\sin\\theta$, $\\;N = mg\\cos\\theta$. Descendo: $a = g(\\sin\\theta - \\mu_c\\cos\\theta)$; subindo: $a = -g(\\sin\\theta + \\mu_c\\cos\\theta)$.',
+        '<strong>Ângulo limite:</strong> $\\mu_e = \\tan\\theta_{\\lim}$ (inclinação NBR 9050: máx. $8{,}33\\% = 1:12$).'
       ],
       resgate: [
-        '<strong>Normal em rampas:</strong> na rampa, $N \\neq mg$; vale $N = mg\\cos\\theta$ (quando não há outras forças verticais).',
-        '<strong>Tangente:</strong> $\\tan\\theta = \\sin\\theta / \\cos\\theta$ (útil para achar $\\mu_e$ a partir de $\\theta_{\\lim}$).'
+        '<strong>Erro clássico:</strong> usar $f_e = \\mu_e N$ quando o corpo ainda está parado sob força $F < \\mu_e N$ (o valor real é $f_e = F$!).',
+        '<strong>No plano inclinado:</strong> $N = mg\\cos\\theta$, e não $mg$.'
       ]
     },
     m9: {
       sintese: [
-        'Relações no MCU: $\\omega = 2\\pi f = 2\\pi/T$, $v = \\omega R$ e aceleração centrípeta $a_c = v^2/R = \\omega^2 R$.',
-        'Polias acopladas por correia compartilham $v$; engrenagens/eixos coaxiais compartilham $\\omega$.'
+        '<strong>MCU:</strong> $T = \\frac{1}{f}$, $\\;\\omega = 2\\pi f = \\frac{2\\pi N}{60}$, $\\;v = \\omega R$, $\\;a_c = \\omega^2 R = \\frac{v^2}{R}$, $\\;F_c = m\\omega^2 R$.',
+        '<strong>Transmissões:</strong> coaxial $\\to \\omega_1 = \\omega_2$; correia/engrenagem $\\to v_1 = v_2$ ($\\omega_1 R_1 = \\omega_2 R_2$ e $\\frac{\\omega_1}{\\omega_2}=\\frac{Z_2}{Z_1}$).'
       ],
       resgate: [
-        '<strong>Período e frequência:</strong> $f = 1/T$; converta $\\text{rpm}$ para $\\text{Hz}$ dividindo por $60$.',
-        '<strong>Radianos:</strong> $1\\,\\text{volta} = 360^\\circ = 2\\pi\\,\\text{rad}$.'
+        '<strong>Sentido de giro:</strong> correia aberta mantém; correia cruzada e engrenagens externas <em>invertem</em>.',
+        '<strong>Curva plana sem derrapar:</strong> $v_{\\max} = \\sqrt{\\mu_e g R}$.'
       ]
     }
   };

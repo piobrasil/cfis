@@ -5,11 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Votação • Representante de Sala — CFIS — Portal digital interativo de Física Teórica e Experimental para Engenharia" />
   <meta name="theme-color" content="#00526B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="CFIS — Central de Física" />
+  <meta property="og:title" content="Votação • Representante de Sala — CFIS" />
+  <meta property="og:description" content="Votação • Representante de Sala — CFIS — Portal digital interativo de Física Teórica e Experimental para Engenharia" />
+  <meta property="og:image" content="https://piobrasil.github.io/cfis/assets/img/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <title>Votação • Representante de Sala — CFIS</title>
   <link rel="stylesheet" href="assets/css/cfis.css" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem('cfis_tema_v1');
+        var dark = t === 'escuro' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.setAttribute('data-tema', 'escuro');
+      } catch (e) {}
+    })();
+  </script>
   <style>
     body {
       background: var(--bg-page);
@@ -22,7 +38,7 @@
     .votar-wrap {
       width: 100%;
       max-width: 440px;
-      background: #FFFFFF;
+      background: var(--bg-card, #FFFFFF);
       border: 1.5px solid var(--primary-border);
       border-top: 6px solid var(--primary);
       border-radius: 18px;
@@ -96,7 +112,7 @@
     .confirma-caixa {
       width: 100%;
       max-width: 320px;
-      background: #FFFFFF;
+      background: var(--bg-card, #FFFFFF);
       border-radius: 14px;
       border-top: 5px solid var(--amber);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);

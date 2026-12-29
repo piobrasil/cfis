@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="5 Pontos de Partida na CFIS — Guia interativo de como usar a Central de Física de acordo com seu nível e momento: do resgate da base ao modo avançado." />
+  <meta name="theme-color" content="#00526B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="5 Pontos de Partida • Como Usar a CFIS no Seu Ritmo" />
+  <meta property="og:description" content="Do resgate matemático à expansão teórica e experimental: descubra qual trilha da CFIS faz mais sentido para você hoje." />
+  <meta property="og:image" content="https://piobrasil.github.io/cfis/assets/img/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <title>5 Pontos de Partida • CFIS — Central de Física</title>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body data-base="./" data-pagina="pitch-trilhas.html">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" title="Início — CFIS" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <a href="pitch.html" style="color:inherit;text-decoration:none;">Apresentação</a><span>›</span><strong>5 Pontos de Partida</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html" class="topbar-link"><span class="topbar-link-lbl">Módulos</span></a>
+      <button type="button" class="topbar-link" onclick="window.print()" style="cursor:pointer;" title="Imprimir / Salvar PDF">
+        <svg class="topbar-link-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        <span class="topbar-link-lbl">Imprimir / PDF</span>
+      </button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor / Apresentação em slides (tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CFIS">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CFIS — Central de Física</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tab-panel ativo pitch-deck" data-panel="conceito" aria-label="5 Pontos de Partida — Como usar a CFIS no seu nível">
+
+        <!-- SLIDE 1: CAPA -->
+        <article class="conceito-slide pitch-hero ptr-hero-lg papel-milimetrado">
+          <div class="pitch-hero-topo-acoes form-no-print">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.CFIS && window.CFIS.alternarModoProjetor(true)">Apresentar em slides →</button>
+          </div>
+          <div class="pitch-hero-logo" data-cfis-logo data-logo-h="96"></div>
+          <span class="kicker" style="margin-bottom:0.2rem;">Guia por Perfil • Física I (CFIS)</span>
+          <h1>Uma CFIS, 5 pontos de partida</h1>
+          <p class="text-sec ptr-hero-lead">
+            Nenhuma turma chega igual — e tudo bem. Seja para resgatar a matemática básica sem vergonha, largar a mania de jogar número em fórmula aleatória ou ir muito além do mínimo, existe um <strong>jeito certo de usar a CFIS para o seu momento hoje</strong>.
+          </p>
+          <div class="pitch-num-strip">
+            <div class="pitch-num-item"><div class="pitch-num-val">5</div><div class="pitch-num-lbl">Perfis de uso</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">0</div><div class="pitch-num-lbl">Rótulos fixos</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">10</div><div class="pitch-num-lbl">Módulos (M0–M9)</div></div>
+            <div class="pitch-num-item"><div class="pitch-num-val">100%</div><div class="pitch-num-lbl">No seu ritmo</div></div>
+          </div>
+          <div class="btn-row form-no-print">
+            <button type="button" class="btn btn-primary" data-pitch-goto="1">Descobrir meu ponto de partida →</button>
+            <a class="btn btn-outline" href="pitch.html">Voltar ao Pitch Geral</a>
+          </div>
+          <div class="pitch-toc form-no-print" aria-label="Atalhos rápidos dos 5 perfis">
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="2">① Resgate</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="3">② Destravar</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="4">③ Vacina</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="5">④ Evolução</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="6">⑤ Expansão</button>
+            <button type="button" class="pitch-toc-btn" data-pitch-goto="7">Sua trilha muda</button>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: MINI-DIAGNÓSTICO (30 s) -->
+        <article class="conceito-slide card pitch-slide-card">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <span class="kicker">Auto-diagnóstico honesto • 30 segundos</span>
+          <h2 class="card-title">Qual destas frases mais parece com você hoje?</h2>
+          <p class="text-sec" style="font-size:0.93rem;margin-top:0.2rem;">
+            Sem julgamento (ninguém vai ver seu clique!). E detalhe importante: vale mudar de resposta de um módulo para outro — você pode estar no <strong>④</strong> em MRU e no <strong>①</strong> em Derivadas.
+          </p>
+
+          <div class="ptr-diag-grid" role="group" aria-label="Escolha seu ponto de partida">
+            <button type="button" class="ptr-diag-card" data-ptr-diag="1" data-accent="green">
+              <span class="ptr-diag-num">① Modo Resgate</span>
+              <span class="ptr-diag-quote">“Faz anos que não vejo trigonometria ou potência de 10… tenho até vergonha de perguntar.”</span>
+              <span class="ptr-diag-hint">Pouca ou pouquíssima base</span>
+            </button>
+            <button type="button" class="ptr-diag-card" data-ptr-diag="2" data-accent="amber">
+              <span class="ptr-diag-num">② Modo Destravar</span>
+              <span class="ptr-diag-quote">“Entendo tudinho quando o professor faz na lousa, mas na minha vez dá branco.”</span>
+              <span class="ptr-diag-hint">Já viu, mas trava pra começar</span>
+            </button>
+            <button type="button" class="ptr-diag-card" data-ptr-diag="3" data-accent="red">
+              <span class="ptr-diag-num">③ Modo Vacina</span>
+              <span class="ptr-diag-quote">“Me dá os números que eu caço uma fórmula com as mesmas letras e torço pra dar certo!”</span>
+              <span class="ptr-diag-hint">Fórmula mecânica, zero interpretação</span>
+            </button>
+            <button type="button" class="ptr-diag-card" data-ptr-diag="4" data-accent="blue">
+              <span class="ptr-diag-num">④ Modo Evolução</span>
+              <span class="ptr-diag-quote">“Acerto o básico numa boa, mas quero firmeza, velocidade e rigor nas questões mistas.”</span>
+              <span class="ptr-diag-hint">Boa base, quer subir de nível</span>
+            </button>
+            <button type="button" class="ptr-diag-card" data-ptr-diag="5" data-accent="primary">
+              <span class="ptr-diag-num">⑤ Modo Expansão</span>
+              <span class="ptr-diag-quote">“Entendi o caso ideal. E quando o modelo falha? Onde a engenharia usa isso de verdade?”</span>
+              <span class="ptr-diag-hint">Avançado, quer ir além do mínimo</span>
+            </button>
+          </div>
+
+          <div id="ptr-diag-feedback" class="ptr-diag-feedback" role="status" aria-live="polite">
+            <span>Clique em uma das 5 frases acima para receber seu atalho direto — ou avance pelos slides para conhecer todas.</span>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: PERFIL ① — MODO RESGATE -->
+        <article class="conceito-slide card pitch-slide-card ptr-slide-green">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <div class="conceito-slide-topo">
+            <span class="kicker" style="color:var(--green);">Perfil ① • Pouca ou pouquíssima base</span>
+            <a class="btn btn-outline btn-sm form-no-print" href="saiba-mais.html?mod=m0" data-overlay-titulo="Saiba Mais — M0 (Fundamentos)">Abrir M0 Saiba Mais →</a>
+          </div>
+          <h2 class="card-title">Modo Resgate: reconstrua a base sem vergonha e sem pressa</h2>
+          <p class="ptr-quote">“Faz anos que não vejo trigonometria ou potência de 10… tenho vergonha de perguntar na frente de todo mundo.”</p>
+
+          <div class="ptr-perfil-layout">
+            <div class="ptr-col-main">
+              <h3 class="ptr-sub">Seu passo a passo na CFIS</h3>
+              <ol class="ptr-steps green">
+                <li><strong>Comece pelo alicerce:</strong> abra <strong>M0 (SI, Ordem de Grandeza &amp; Metrologia)</strong> e <strong>M1 (Análise Dimensional)</strong> antes de pular para equações maiores.</li>
+                <li><strong>Dose certa, não overdose:</strong> leia apenas <strong>1 ou 2 slides</strong> por vez em <em>Conceito &amp; Síntese</em> e ative o <strong>Modo Escuro</strong> se estiver lendo à noite ou no trajeto.</li>
+                <li><strong>Use a Ponte Matemática:</strong> travou num passo algébrico? Clique em <strong>Saiba Mais</strong> e leia a caixa <em>Ponte Matemática</em> — ela explica cada conta sem pular etapa.</li>
+                <li><strong>Pergunte sem filtro ao Guru:</strong> o botão <strong>Guru</strong> não suspira, não julga e te explica em passos curtos (sem entregar a resposta pronta).</li>
+                <li><strong>Vitórias rápidas no Banco:</strong> na aba <em>Exercícios &amp; Prática</em>, filtre apenas <strong>Básico (11 questões)</strong> e marque cada conquista em <em>Meu Progresso</em>.</li>
+              </ol>
+            </div>
+            <div class="ptr-col-side">
+              <div class="ptr-trap-box ptr-box-muted" data-ptr-seq-box>
+                <strong>⚠ Armadilha clássica</strong>
+                Tentar ir direto para o nível <em>Desafiador</em> ou copiar a resolução pronta para “se sentir adiantado”. Isso só aumenta a frustração — base firme é o que faz você acelerar depois.
+              </div>
+              <div class="ptr-win-box green ptr-box-muted" data-ptr-seq-box>
+                <strong>Meta da primeira quinzena</strong>
+                Concluir os tópicos de <em>Saiba Mais</em> de M0/M1 e fechar pelo menos 6–8 questões <em>Básicas</em> de cada módulo sem espiar o gabarito antes de tentar.
+              </div>
+              <div class="btn-row form-no-print">
+                <a class="btn btn-primary btn-sm" href="modulos/m0-metrologia.html" data-overlay-titulo="M0 — SI & Metrologia">Começar em M0 →</a>
+                <button type="button" class="btn btn-outline btn-sm" id="ptr-btn-guru-1">Testar o Guru</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: PERFIL ② — MODO DESTRAVAR -->
+        <article class="conceito-slide card pitch-slide-card ptr-slide-amber">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <div class="conceito-slide-topo">
+            <span class="kicker kicker-amber">Perfil ② • Já viu, mas trava na execução</span>
+            <a class="btn btn-outline btn-sm form-no-print" href="simulado.html" data-overlay-titulo="Simulado Cronometrado">Abrir Simulado →</a>
+          </div>
+          <h2 class="card-title">Modo Destravar: do “entendi na lousa” ao “eu começo sozinho”</h2>
+          <p class="ptr-quote">“Quando você explica parece fácil. Mas chega em casa, olho o enunciado e… silêncio absoluto na minha cabeça.”</p>
+
+          <div class="ptr-perfil-layout">
+            <div class="ptr-col-main">
+              <h3 class="ptr-sub">Seu passo a passo na CFIS</h3>
+              <ol class="ptr-steps amber">
+                <li><strong>Preveja antes de calcular:</strong> abra o <strong>Laboratório Interativo</strong> do módulo e ative o <strong>Modo Desafio</strong>. Isso treina o seu olho físico antes da álgebra entrar.</li>
+                <li><strong>Leia as armadilhas prontas:</strong> no <strong>Saiba Mais</strong>, vá direto em <em>Exemplo Resolvido</em> (para ver a estrutura mental) e <em>Erros Comuns</em> (para reconhecer o que te trava).</li>
+                <li><strong>Raciocínio antes da conta:</strong> no <strong>Simulado Cronometrado</strong>, escolha o modo <strong>Treino Dirigido</strong> (progressivo: começa fácil e sobe devagar). Use a paleta de símbolos para escrever seu plano em português antes de calcular.</li>
+                <li><strong>Use as 5 etapas como espelho:</strong> clicou em <em>Revelar &amp; Comparar</em>? Compare <em>onde</em> seu raciocínio parou com as dicas do Guru e a <strong>resolução oficial em 5 etapas</strong>.</li>
+              </ol>
+            </div>
+            <div class="ptr-col-side">
+              <div class="ptr-trap-box ptr-box-muted" data-ptr-seq-box>
+                <strong>⚠ Armadilha clássica</strong>
+                Ler a resolução comentada e pensar <em>“ah, é só isso, já entendi!”</em>. Entender leitura ≠ conseguir começar uma folha em branco. Sempre tente escrever pelo menos os dados e o modelo antes de revelar.
+              </div>
+              <div class="ptr-win-box amber ptr-box-muted" data-ptr-seq-box>
+                <strong>Ritual de 3 passos pra começar qualquer questão</strong>
+                1) Desenhe/esboce o sistema. 2) Liste o que tem e o que pede (no SI). 3) Escreva qual hipótese vale — <em>só depois</em> escolha a equação.
+              </div>
+              <div class="btn-row form-no-print">
+                <a class="btn btn-primary btn-sm" href="simulado.html" data-overlay-titulo="Simulado — Treino Dirigido">Ir p/ Treino Dirigido →</a>
+                <a class="btn btn-outline btn-sm" href="modulos/m6-obliquo.html" data-overlay-titulo="M6 — Laboratório Interativo">Testar Modo Desafio</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 5: PERFIL ③ — MODO VACINA (COM MINI-DESAFIO LIVE!) -->
+        <article class="conceito-slide card pitch-slide-card ptr-slide-red">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <div class="conceito-slide-topo">
+            <span class="kicker" style="color:var(--red);">Perfil ③ • Caçador de fórmulas</span>
+            <a class="btn btn-outline btn-sm form-no-print" href="modulos/m1-dimensional.html" data-overlay-titulo="M1 — Análise Dimensional">Abrir M1 (Vacina) →</a>
+          </div>
+          <h2 class="card-title">Modo Vacina: pare de jogar número em fórmula e torcer</h2>
+          <p class="ptr-quote">“Deu 18 segundos, negativo, em quilograma… não sei se faz sentido, mas a calculadora não erra, né?”</p>
+
+          <div class="ptr-perfil-layout">
+            <div class="ptr-col-main">
+              <h3 class="ptr-sub">Como curar a “fórmula cega” na CFIS</h3>
+              <ol class="ptr-steps red">
+                <li><strong>Vacina de unidade e escala:</strong> passe por <strong>M1 (Análise Dimensional — “Momento LEGO”)</strong> e <strong>M0 (Ordem de Grandeza)</strong> para checar se o resultado é sequer fisicamente possível.</li>
+                <li><strong>Mexa nos controles antes da equação:</strong> no <strong>Laboratório Interativo</strong>, observe as setas e os gráficos reagindo aos sliders para sentir <em>qual grandeza puxa qual</em>.</li>
+                <li><strong>Leia as letras miúdas:</strong> todo slide tem o quadro recolhível <em>Etapas e condições aplicadas</em> (ex.: <em>“só vale sem arrasto e no mesmo nível”</em>). Se a condição quebrar, a fórmula vira armadilha!</li>
+                <li><strong>Estime antes de conferir:</strong> no <strong>Simulado</strong>, antes de testar na auto-checagem (±2,5%), diga em voz baixa o <strong>sinal</strong>, a <strong>unidade</strong> e a <strong>ordem de grandeza</strong> esperados.</li>
+              </ol>
+            </div>
+            <div class="ptr-col-side">
+              <div class="ptr-trap-box ptr-box-muted" data-ptr-seq-box>
+                <strong>⚠ Armadilha clássica</strong>
+                Confiar no visor da calculadora como oráculo: se deu um número bonito, aceita sem checar unidade, sinal ou se a fórmula sequer vale ali.
+              </div>
+              <div class="ptr-vacina-box ptr-box-muted" data-ptr-seq-box>
+                <div class="ptr-vacina-head">
+                  <span class="badge badge-red">Teste da Fórmula Cega • LIVE</span>
+                  <div class="ptr-vacina-tabs" role="tablist" aria-label="Mini-desafios de fórmula cega">
+                    <button type="button" class="ptr-vacina-tab ativo" data-vacina-tab="0" role="tab">Caso 1</button>
+                    <button type="button" class="ptr-vacina-tab" data-vacina-tab="1" role="tab">Caso 2</button>
+                  </div>
+                </div>
+                <p id="ptr-vacina-enunciado" class="ptr-vacina-q"></p>
+                <div id="ptr-vacina-opts" class="ptr-vacina-opts"></div>
+                <div id="ptr-vacina-fb" class="ptr-vacina-fb" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 6: PERFIL ④ — MODO EVOLUÇÃO -->
+        <article class="conceito-slide card pitch-slide-card ptr-slide-blue">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <div class="conceito-slide-topo">
+            <span class="kicker" style="color:#2563EB;">Perfil ④ • Boa base, quer subir de nível</span>
+            <a class="btn btn-outline btn-sm form-no-print" href="lab-dados.html" data-overlay-titulo="Lab de Dados (MMQ)">Abrir Lab de Dados →</a>
+          </div>
+          <h2 class="card-title">Modo Evolução: transforme boa base em fluência de prova e lab</h2>
+          <p class="ptr-quote">“O básico eu tiro de letra. Quero não perder bobeira em questão mista, tempo de prova ou tratamento de dados.”</p>
+
+          <div class="ptr-perfil-layout">
+            <div class="ptr-col-main">
+              <h3 class="ptr-sub">Seu passo a passo na CFIS</h3>
+              <ol class="ptr-steps blue">
+                <li><strong>Pule direto para o desafio certo:</strong> na aba <em>Exercícios &amp; Prática</em>, foque no <strong>Intermediário (6)</strong>, no <strong>Desafiador (4)</strong> e na sub-aba <strong>Situações-Problema</strong>.</li>
+                <li><strong>Descubra os detalhes escondidos:</strong> além do <em>Saiba Mais</em> da teoria, clique no <strong>Saiba Mais dos Laboratórios</strong> — lá estão as minúcias físicas e experimentos extras que a maioria passa direto.</li>
+                <li><strong>Treino de prova de verdade:</strong> no <strong>Simulado Cronometrado</strong>, ative <strong>Simulado de Prova</strong> (12 q., 35 min, <em>sem Guru</em>) e depois rode a fila de <strong>reforço de erros acumulados</strong>.</li>
+                <li><strong>Suba o nível do relatório:</strong> no <strong>Lab de Dados (MMQ)</strong>, não olhe só o $R^2$: analise as barras de erro $\pm\Delta y$, teste linearizações e inspecione os <strong>resíduos ($\hat{y}$)</strong>.</li>
+              </ol>
+            </div>
+            <div class="ptr-col-side">
+              <div class="ptr-trap-box ptr-box-muted" data-ptr-seq-box>
+                <strong>⚠ Armadilha clássica</strong>
+                Ficar só resolvendo questões confortáveis no nível <em>Básico</em> com a Folha de Fórmulas aberta — passa a sensação de produtividade, mas não testa sua tomada de decisão sob pressão.
+              </div>
+              <div class="ptr-win-box blue ptr-box-muted" data-ptr-seq-box>
+                <strong>Diferencial de quem está aqui</strong>
+                Consegue passar do enunciado aberto à solução completa <em>sem dica</em> e ainda justificar fisicamente se o resultado está dentro da incerteza experimental.
+              </div>
+              <div class="btn-row form-no-print">
+                <a class="btn btn-primary btn-sm" href="simulado.html" data-overlay-titulo="Simulado de Prova">Rodar Simulado de Prova →</a>
+                <a class="btn btn-outline btn-sm" href="formulas.html" data-overlay-titulo="Folha de Fórmulas A4">Revisar Folha A4</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 7: PERFIL ⑤ — MODO EXPANSÃO -->
+        <article class="conceito-slide card pitch-slide-card ptr-slide-primary">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="22" aria-hidden="true"></span>
+          <div class="conceito-slide-topo">
+            <span class="kicker">Perfil ⑤ • Avançado • Além do mínimo</span>
+            <a class="btn btn-outline btn-sm form-no-print" href="modulos/m4-derivadas.html" data-overlay-titulo="M4 — Derivadas & Otimização">Abrir M4 (Cálculo) →</a>
+          </div>
+          <h2 class="card-title">Modo Expansão: questione o modelo, derive tudo e vá pro mundo real</h2>
+          <p class="ptr-quote">“Tudo bem que sem atrito funciona bonitinho… mas e quando o modelo ideal falha? Onde isso vira projeto de Engenharia?”</p>
+
+          <div class="ptr-perfil-layout">
+            <div class="ptr-col-main">
+              <h3 class="ptr-sub">Como esticar a CFIS ao máximo</h3>
+              <ol class="ptr-steps primary">
+                <li><strong>Não decore — demonstre:</strong> nos guias <strong>Saiba Mais</strong>, abra todas as <em>deduções passo a passo</em> (tente fazer no papel antes de expandir e copie o LaTeX para suas notas).</li>
+                <li><strong>Ative a seção ★ Para ir Além:</strong> ao fim de cada guia <em>Saiba Mais</em> (na seção de <em>Conceito &amp; Síntese</em>), abra os 4 blocos — <em>onde o modelo quebra</em>, <em>conexões</em>, <em>desafio aberto</em> e <em>leituras/mini-projetos</em>.</li>
+                <li><strong>Aprofunde a matemática da Física:</strong> explore <strong>M4 (Derivadas &amp; Otimização)</strong> e a modelagem por escalas em <strong>M1</strong> — conecte cinemática/dinâmica com Cálculo I.</li>
+                <li><strong>Debata como engenheiro:</strong> resolva as <strong>Situações-Problema</strong> e use o <strong>Guru</strong> nos desafios abertos (com perguntas socráticas sobre arrasto, variação de $g$ e casos-limite).</li>
+                <li><strong>Treino sem rodinhas &amp; dados reais:</strong> rode o <strong>Simulado Personalizado</strong> (só <em>Desafiadoras</em> + <em>Sem consulta</em>) e investigue erros sistemáticos no <strong>Lab de Dados</strong> ($a \pm \sigma_a$, $b \pm \sigma_b$, $\sigma_y$).</li>
+              </ol>
+            </div>
+            <div class="ptr-col-side">
+              <div class="ptr-trap-box ptr-box-muted" data-ptr-seq-box>
+                <strong>⚠ Armadilha clássica</strong>
+                Achar que “se eu gabarito a lista básica, acabou a disciplina”. A Engenharia de verdade começa justamente onde as hipóteses do enunciado ideal deixam de valer.
+              </div>
+              <div class="ptr-win-box primary ptr-box-muted" data-ptr-seq-box>
+                <strong>No ar em todos os módulos (M0–M9)</strong>
+                Cada guia <em>Saiba Mais</em> agora traz a seção opcional <em>Para ir Além</em> — onde o modelo quebra, conexões com outras disciplinas, desafio aberto com o Guru e leituras comentadas.
+              </div>
+              <div class="btn-row form-no-print">
+                <a class="btn btn-primary btn-sm" href="saiba-mais.html?mod=m6#para-ir-alem" data-overlay-titulo="Para ir Além — M6">Explorar em M6 →</a>
+                <a class="btn btn-outline btn-sm" href="saiba-mais.html?mod=m4#para-ir-alem" data-overlay-titulo="Para ir Além — M4">Explorar em M4 →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 8: ENCERRAMENTO — SUA TRILHA MUDA COM VOCÊ -->
+        <article class="conceito-slide card pitch-slide-card pitch-hero ptr-hero-lg papel-milimetrado">
+          <span class="pitch-slide-logo" data-cfis-logo data-logo-h="24" aria-hidden="true"></span>
+          <span class="kicker">Mapa Vivo • 8 / 8</span>
+          <h2 class="card-title ptr-end-title">Sua trilha não é um rótulo — ela evolui com você</h2>
+          <p class="text-sec ptr-hero-lead">
+            Quase ninguém entra no ⑤ e ninguém precisa morar no ①. Clique em qualquer etapa abaixo se quiser revisar o roteiro dela — ou comece agora pelo módulo da semana:
+          </p>
+
+          <div class="ptr-flow" role="group" aria-label="Evolução entre os 5 perfis">
+            <button type="button" class="ptr-flow-node green" data-pitch-goto="2"><strong>① Resgate</strong><span>Base &amp; confiança</span></button>
+            <span class="ptr-flow-arr" aria-hidden="true">→</span>
+            <div class="ptr-flow-split">
+              <button type="button" class="ptr-flow-node amber" data-pitch-goto="3"><strong>② Destravar</strong><span>Interpretar</span></button>
+              <button type="button" class="ptr-flow-node red" data-pitch-goto="4"><strong>③ Vacina</strong><span>Sentido físico</span></button>
+            </div>
+            <span class="ptr-flow-arr" aria-hidden="true">→</span>
+            <button type="button" class="ptr-flow-node blue" data-pitch-goto="5"><strong>④ Evolução</strong><span>Fluência &amp; rigor</span></button>
+            <span class="ptr-flow-arr" aria-hidden="true">→</span>
+            <button type="button" class="ptr-flow-node primary" data-pitch-goto="6"><strong>⑤ Expansão</strong><span>Além do óbvio</span></button>
+          </div>
+
+          <p class="text-sec" style="font-size:0.86rem;max-width:62ch;margin-top:0.25rem;">
+            <strong>Dica de ouro:</strong> no meio do semestre, volte a este slide depois da P1. Você vai se surpreender vendo o quanto andou!
+          </p>
+
+          <div class="btn-row form-no-print" style="margin-top:0.75rem;">
+            <a class="btn btn-primary" href="index.html">Começar pelos Módulos →</a>
+            <a class="btn btn-outline" href="simulado.html">Fazer 1º Simulado</a>
+            <a class="btn btn-outline" href="formulas.html">Folha de Fórmulas A4</a>
+            <a class="btn btn-outline" href="pitch.html">Pitch Geral da CFIS</a>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Salvar Guia em PDF</button>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CFIS — Central de Física • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
+  <script src="dados/config-cfis.js"></script>
+  <script src="dados/estrutura-fisica.js"></script>
+  <script src="assets/js/cfis-core.js"></script>
+  <script src="assets/js/cfis-guru.js"></script>
+  <script src="assets/js/cfis-pitch-trilhas.js"></script>
+</body>
+</html>

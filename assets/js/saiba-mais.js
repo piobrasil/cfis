@@ -218,6 +218,147 @@
     );
   }
 
+  function chaveAlemStorage() {
+    var cfg = window.CFIS_CONFIG || {};
+    var sig = String(cfg.siglaCurta || cfg.sigla || 'CFIS').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    if (sig === 'cfisii') sig = 'cfis2';
+    return (sig || 'cfis') + '_alem_explorado_v1';
+  }
+
+  function lerAlemExplorado(codLow) {
+    try {
+      var obj = JSON.parse(localStorage.getItem(chaveAlemStorage()) || '{}') || {};
+      return !!obj[codLow];
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function salvarAlemExplorado(codLow, val) {
+    try {
+      var k = chaveAlemStorage();
+      var obj = JSON.parse(localStorage.getItem(k) || '{}') || {};
+      if (val) obj[codLow] = true;
+      else delete obj[codLow];
+      localStorage.setItem(k, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  function renderParaIrAlem(alem, codLow, modData) {
+    if (!alem) return '';
+    var explorado = lerAlemExplorado(codLow);
+    var aberta = alem.abertaPorPadrao === true ? ' open' : '';
+    var titulo = alem.titulo || 'Para ir Além — Expansão & Engenharia Real';
+    var subtitulo = alem.subtitulo || 'Opcional: onde o modelo ideal quebra, como isso se conecta com disciplinas futuras e um desafio aberto.';
+
+    var quebraHtml = '';
+    if (alem.ondeQuebra) {
+      quebraHtml =
+        '<div class="sm-bloco">' +
+          '<h3 class="sm-bloco-titulo"><span class="sm-ico" style="background:var(--amber-soft);color:var(--amber-hover);">∆</span>Onde o modelo ideal quebra</h3>' +
+          '<div class="sm-alem-quebra">' +
+            (alem.ondeQuebra.resumo ? '<div>' + alem.ondeQuebra.resumo + '</div>' : '') +
+            (alem.ondeQuebra.eq ? (
+              '<div class="sm-eq-wrap">' +
+                '<div class="sm-passo-eq">' + alem.ondeQuebra.eq + '</div>' +
+                '<button type="button" class="btn-copiar-latex" data-copy-latex="' + escHtml(limparLatex(alem.ondeQuebra.eq)) + '" title="Copiar equação em LaTeX" aria-label="Copiar equação em LaTeX">LaTeX</button>' +
+              '</div>'
+            ) : '') +
+            (alem.ondeQuebra.pontos && alem.ondeQuebra.pontos.length ? (
+              '<ul>' + alem.ondeQuebra.pontos.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') + '</ul>'
+            ) : '') +
+          '</div>' +
+        '</div>';
+    }
+
+    var conexoesHtml = '';
+    if (alem.conexoes && alem.conexoes.length) {
+      conexoesHtml =
+        '<div class="sm-bloco">' +
+          '<h3 class="sm-bloco-titulo"><span class="sm-ico" style="background:var(--primary-soft);color:var(--primary);">↗</span>Onde isso reaparece na Engenharia</h3>' +
+          '<div class="sm-alem-conexoes">' +
+            alem.conexoes.map(function (c) {
+              return '<div class="sm-alem-conexao-card"><strong>' + escHtml(c.disciplina) + '</strong><span>' + c.texto + '</span></div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+    }
+
+    var desafioHtml = '';
+    if (alem.desafio) {
+      desafioHtml =
+        '<div class="sm-bloco">' +
+          '<h3 class="sm-bloco-titulo"><span class="sm-ico" style="background:var(--primary-soft);color:var(--primary);">★</span>Desafio aberto de Engenharia</h3>' +
+          '<div class="sm-alem-desafio">' +
+            (alem.desafio.titulo ? '<h4 class="sm-alem-desafio-tit">' + escHtml(alem.desafio.titulo) + '</h4>' : '') +
+            (alem.desafio.enunciado ? '<p>' + alem.desafio.enunciado + '</p>' : '') +
+            (alem.desafio.criterios && alem.desafio.criterios.length ? (
+              '<details class="sm-alem-criterios">' +
+                '<summary>Ver critérios de uma boa abordagem (sem gabarito único)</summary>' +
+                '<ul>' + alem.desafio.criterios.map(function (cr) { return '<li>' + cr + '</li>'; }).join('') + '</ul>' +
+              '</details>'
+            ) : '') +
+            (alem.desafio.promptGuru ? (
+              '<div class="sm-alem-desafio-acoes">' +
+                '<button type="button" class="btn btn-primary btn-sm" id="btn-sm-alem-guru">✨ Debater minha abordagem com o Guru</button>' +
+              '</div>'
+            ) : '') +
+          '</div>' +
+        '</div>';
+    }
+
+    var extrasHtml = '';
+    if (alem.leiturasEProjetos && alem.leiturasEProjetos.length) {
+      extrasHtml =
+        '<div class="sm-bloco">' +
+          '<h3 class="sm-bloco-titulo"><span class="sm-ico" style="background:var(--green-soft);color:var(--green-hover);">◎</span>Leituras comentadas &amp; mini-projetos</h3>' +
+          '<div class="sm-alem-extras-grid">' +
+            alem.leiturasEProjetos.map(function (item) {
+              var safeHref = item.href && !/^\s*javascript:/i.test(item.href) ? item.href : '';
+              var extAttr = /^https?:\/\//i.test(safeHref) ? ' target="_blank" rel="noopener noreferrer"' : '';
+              return (
+                '<div class="sm-alem-extra-card">' +
+                  '<span class="sm-alem-extra-tipo">' + escHtml(item.tipo || 'Extra') + '</span>' +
+                  '<strong>' + escHtml(item.titulo) + '</strong>' +
+                  '<span>' + item.texto + '</span>' +
+                  (safeHref ? '<a href="' + escHtml(safeHref) + '"' + extAttr + '>' + escHtml(item.linkLabel || 'Abrir →') + '</a>' : '') +
+                '</div>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>';
+    }
+
+    return (
+      '<section class="sm-alem" id="para-ir-alem">' +
+        '<details class="sm-alem-details" id="para-ir-alem-det"' + aberta + '>' +
+          '<summary>' +
+            '<div class="sm-alem-summary-txt">' +
+              '<span class="sm-alem-kicker">★ Opcional • Expansão • ' + escHtml(modData.codigo) + '</span>' +
+              '<h2 class="sm-alem-titulo">' + escHtml(titulo) + '</h2>' +
+              '<p class="sm-alem-sub">' + escHtml(subtitulo) + '</p>' +
+            '</div>' +
+            '<div class="sm-alem-summary-right">' +
+              '<span class="sm-alem-toggle-lbl" aria-hidden="true"></span>' +
+            '</div>' +
+          '</summary>' +
+          '<div class="sm-alem-corpo">' +
+            '<div class="sm-alem-topo-acoes">' +
+              '<span class="text-sec" style="font-size:0.84rem;">Não cai na prova básica — é para quem quer enxergar mais longe.</span>' +
+              '<button type="button" class="sm-btn-revisado' + (explorado ? ' ativo' : '') + '" data-marcar-alem="' + escHtml(codLow) + '" title="Marcar seção Para ir Além como explorada">' +
+                (explorado ? '✓ Explorado' : 'Marcar explorado') +
+              '</button>' +
+            '</div>' +
+            quebraHtml +
+            conexoesHtml +
+            desafioHtml +
+            extrasHtml +
+          '</div>' +
+        '</details>' +
+      '</section>'
+    );
+  }
+
   function renderGuia(modData) {
     var app = document.getElementById('sm-app');
     if (!app) return;
@@ -269,6 +410,14 @@
       );
     }).join('');
 
+    var temAlem = !!(modData.paraIrAlem);
+    var alemExplorado = temAlem && lerAlemExplorado(codLow);
+    var alemTocHtml = temAlem
+      ? '<li><a class="sm-toc-link sm-toc-alem' + (alemExplorado ? ' revisado' : '') + '" href="#para-ir-alem" data-toc-target="para-ir-alem">' +
+          '<span class="sm-toc-num">' + (alemExplorado ? '✓' : '★') + '</span><span>Para ir Além</span>' +
+        '</a></li>'
+      : '';
+
     var refsHtml = '';
     if (modData.referencias && modData.referencias.length) {
       refsHtml =
@@ -314,6 +463,7 @@
           '<div class="sm-toc-titulo">Neste guia</div>' +
           '<ul class="sm-toc-lista">' +
             tocLinks +
+            alemTocHtml +
             '<li><a class="sm-toc-link" href="#referencias" data-toc-target="referencias">' +
               '<span class="sm-toc-num">R</span><span>Referências</span>' +
             '</a></li>' +
@@ -326,6 +476,7 @@
 
         '<div class="sm-conteudo">' +
           modData.topicos.map(function (t, i) { return renderTopico(t, i, modData, revisados); }).join('') +
+          renderParaIrAlem(modData.paraIrAlem, codLow, modData) +
           refsHtml +
         '</div>' +
       '</div>';
@@ -390,6 +541,33 @@
           if (numEl) numEl.textContent = ativoAgora ? '✓' : String(idxNum + 1);
         }
         atualizarContadorRevisados();
+        return;
+      }
+
+      var btnAlem = ev.target && ev.target.closest ? ev.target.closest('[data-marcar-alem]') : null;
+      if (btnAlem) {
+        var modAlem = btnAlem.getAttribute('data-marcar-alem');
+        var ativoAlem = !btnAlem.classList.contains('ativo');
+        btnAlem.classList.toggle('ativo', ativoAlem);
+        btnAlem.textContent = ativoAlem ? '✓ Explorado' : 'Marcar explorado';
+        salvarAlemExplorado(modAlem, ativoAlem);
+        var tocAlem = app.querySelector('[data-toc-target="para-ir-alem"]');
+        if (tocAlem) {
+          tocAlem.classList.toggle('revisado', ativoAlem);
+          var nAlem = tocAlem.querySelector('.sm-toc-num');
+          if (nAlem) nAlem.textContent = ativoAlem ? '✓' : '★';
+        }
+        return;
+      }
+
+      var btnAlemGuru = ev.target && ev.target.closest ? ev.target.closest('#btn-sm-alem-guru') : null;
+      if (btnAlemGuru && modData.paraIrAlem && modData.paraIrAlem.desafio && modData.paraIrAlem.desafio.promptGuru) {
+        if (window.CFIS_GURU && typeof window.CFIS_GURU.perguntarSobre === 'function') {
+          window.CFIS_GURU.perguntarSobre(modData.paraIrAlem.desafio.promptGuru);
+        } else {
+          var fabG = document.querySelector('#cfis-guru-fab, .guru-fab');
+          if (fabG) fabG.click();
+        }
       }
     });
 
@@ -431,6 +609,8 @@
 
     if (window.IntersectionObserver) {
       var secoes = modData.topicos.map(function (t) { return document.getElementById(t.id); }).filter(Boolean);
+      var alemEl = document.getElementById('para-ir-alem');
+      if (alemEl) secoes.push(alemEl);
       var refEl = document.getElementById('referencias');
       if (refEl) secoes.push(refEl);
 
@@ -448,6 +628,10 @@
     // Rola para o hash (ex.: #t3) depois que o HTML foi injetado
     var hash = (window.location.hash || '').replace('#', '');
     if (hash) {
+      if (hash === 'para-ir-alem') {
+        var detAlem = document.getElementById('para-ir-alem-det');
+        if (detAlem) detAlem.open = true;
+      }
       var alvo = document.getElementById(hash);
       if (alvo) {
         marcarAtivo(hash);

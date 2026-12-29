@@ -82,9 +82,20 @@
         ) : '') +
       '</div>';
 
+    var LETRAS = ['A', 'B', 'C', 'D'];
     var corpoHtml = ultimaLista.map(function (q, i) {
+      var isObj = Array.isArray(q.alternativas) && q.alternativas.length === 4 && typeof q.correta === 'number';
+      var diagHtml = q.diagrama ? '<div class="ex-diagrama" style="margin:0.4rem 0;">' + q.diagrama + '</div>' : '';
+      var altsHtml = isObj
+        ? '<ol class="lst-alts" style="list-style:none;padding:0.35rem 0 0 0.4rem;margin:0;display:grid;gap:0.2rem;font-size:0.88rem;">' +
+            q.alternativas.map(function (alt, ai) {
+              var mark = (isGab && ai === q.correta) ? ' style="font-weight:700;color:var(--green,#15803D);"' : '';
+              return '<li' + mark + '><strong>' + LETRAS[ai] + ')</strong> ' + fmtMD(alt) + (isGab && ai === q.correta ? ' ✓' : '') + '</li>';
+            }).join('') +
+          '</ol>'
+        : '';
       var resHtml = isGab
-        ? '<div class="lst-gab-box"><strong>Gabarito:</strong> ' + fmtMD(q.gab || '') + (q.res ? '<br><span>' + fmtMD(q.res) + '</span>' : '') + '</div>'
+        ? '<div class="lst-gab-box"><strong>Gabarito:</strong> ' + (isObj ? (LETRAS[q.correta] + ') ') : '') + fmtMD(q.gab || '') + (q.res ? '<br><span>' + fmtMD(q.res) + '</span>' : '') + '</div>'
         : (comEspaco ? '<div class="lst-espaco-resp"></div>' : '');
 
       return (
@@ -93,8 +104,11 @@
             '<strong>' + (i + 1) + '.</strong>' +
             '<span class="badge badge-primary">' + esc(q.modulo) + '</span>' +
             '<span class="badge ' + esc(q.badgeCls) + '">' + esc(q.nivelLbl) + '</span>' +
+            (isObj ? '<span class="badge" style="border:1px solid var(--border-strong);font-size:0.7rem;">Objetiva</span>' : '') +
           '</div>' +
           '<div class="lst-item-enun">' + fmtMD(q.texto) + '</div>' +
+          diagHtml +
+          altsHtml +
           resHtml +
         '</article>'
       );
@@ -133,7 +147,7 @@
           var sub = lista.filter(function (b) { return b.nivel === nivel; });
           if (embaralhar) sub = shuffle(sub);
           sub.slice(0, n).forEach(function (item) {
-            coletadas.push({ modulo: cod, nivelLbl: lbl, badgeCls: cls, texto: item.q, gab: item.gab, res: item.res });
+            coletadas.push({ modulo: cod, nivelLbl: lbl, badgeCls: cls, texto: item.q, gab: item.gab, res: item.res, diagrama: item.diagrama || '', alternativas: item.alternativas || null, correta: (typeof item.correta === 'number') ? item.correta : null });
           });
         };
         pick('basico', nBas, 'Básico', 'badge-green');
@@ -148,6 +162,7 @@
               nivelLbl: 'SP • ' + (sp.bloom || 'Análise'),
               badgeCls: 'badge-amber',
               texto: '<strong>' + esc(sp.titulo) + ':</strong> ' + sp.texto,
+              diagrama: sp.diagrama || '',
               gab: sp.tag || 'Parecer técnico',
               res: sp.parecer || ''
             });

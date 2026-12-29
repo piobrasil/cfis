@@ -52,6 +52,10 @@
       q: base.q,
       gab: base.gab,
       res: base.res,
+      diagrama: base.diagrama || '',
+      alternativas: Array.isArray(base.alternativas) ? base.alternativas.slice() : null,
+      correta: (typeof base.correta === 'number') ? base.correta : null,
+      escolha: null,
       avaliando: false,
       avaliou: false,
       revelouOficial: false,
@@ -942,7 +946,25 @@
       (estado.pausado
         ? '<div class="simq-pausa-overlay"><strong>Simulado pausado</strong><p class="text-sec">O cronômetro está parado. Clique em <em>Retomar</em> (ou pressione <kbd>P</kbd>) para continuar.</p><button type="button" class="btn btn-primary" id="btn-simq-retomar-ov">▶ Retomar Simulado</button></div>'
         : (
-          '<div class="simq-card-enun">' + fmtMD(q.q) + '</div>' +
+          '<div class="simq-card-enun">' + fmtMD(q.q) + (q.diagrama ? '<div class="ex-diagrama" style="margin-top:0.65rem;">' + q.diagrama + '</div>' : '') + '</div>' +
+          (Array.isArray(q.alternativas) && q.alternativas.length === 4 && typeof q.correta === 'number'
+            ? (
+              '<div class="simq-mc-box" style="display:grid;gap:0.45rem;margin:0.75rem 0;">' +
+                '<div class="text-sec" style="font-size:0.78rem;font-weight:700;">Questão objetiva — clique na alternativa correta para correção instantânea:</div>' +
+                q.alternativas.map(function (alt, ai) {
+                  var L = ['A', 'B', 'C', 'D'][ai];
+                  var estilo = 'justify-content:flex-start;text-align:left;white-space:normal;line-height:1.38;padding:0.62rem 0.85rem;';
+                  if (q.escolha !== null) {
+                    if (ai === q.correta) estilo += 'border-color:var(--green,#15803D);background:rgba(21,128,61,0.13);';
+                    else if (ai === q.escolha) estilo += 'border-color:var(--red,#B91C1C);background:rgba(185,28,28,0.13);';
+                  }
+                  return '<button type="button" class="btn btn-outline btn-sm simq-mc-btn" data-simq-mc="' + ai + '" style="' + estilo + '">' +
+                    '<strong style="min-width:1.4rem;color:var(--primary);">' + L + ')</strong><span>' + fmtMD(alt) + '</span></button>';
+                }).join('') +
+              '</div>'
+            )
+            : ''
+          ) +
 
           '<div class="simq-resposta-box">' +
             '<div class="simq-resp-header">' +
@@ -1029,6 +1051,29 @@
 
     box.querySelectorAll('[data-simq-sym]').forEach(function (sb) {
       sb.addEventListener('click', function () { inserirSimbolo(sb.getAttribute('data-simq-sym')); });
+    });
+
+    box.querySelectorAll('[data-simq-mc]').forEach(function (mb) {
+      mb.addEventListener('click', function () {
+        var ai = parseInt(mb.getAttribute('data-simq-mc'), 10);
+        var letras = ['A', 'B', 'C', 'D'];
+        q.escolha = ai;
+        q.respFinal = letras[ai] + ') ' + String(q.alternativas[ai] || '').replace(/<[^>]+>/g, '');
+        q.avaliou = true;
+        q.tentativas = (q.tentativas || 0) + 1;
+        q.revelouOficial = true;
+        if (ai === q.correta) {
+          q.veredicto = 'ok';
+          q.resultado = 'ok';
+          q.avaliacaoGuru = '**Acertou!** Alternativa **' + letras[q.correta] + '** — ' + (q.res || 'Confira o gabarito verificado abaixo.');
+        } else {
+          q.veredicto = 'err';
+          q.resultado = 'rev';
+          q.avaliacaoGuru = '**Você marcou ' + letras[ai] + '**, mas a correta é **' + letras[q.correta] + '**. Revise a resolução oficial abaixo!';
+        }
+        agendarSalvarSessao();
+        renderQuestao();
+      });
     });
 
     var bFlag = document.getElementById('btn-simq-flag');
@@ -1295,7 +1340,7 @@
         if (!D) return;
         var cod = mods[i].toUpperCase();
         (D.banco || []).forEach(function (b) {
-          var item = novoItemQuestao({ id: cod + ':' + (b.id || String(b.q || '').slice(0, 36)), modulo: cod, nivel: b.nivel, q: b.q, gab: b.gab, res: b.res });
+          var item = novoItemQuestao({ id: cod + ':' + (b.id || String(b.q || '').slice(0, 36)), modulo: cod, nivel: b.nivel, q: b.q, gab: b.gab, res: b.res, diagrama: b.diagrama || '', alternativas: b.alternativas || null, correta: (typeof b.correta === 'number') ? b.correta : null });
           if (b.nivel === 'basico') pBas.push(item);
           else if (b.nivel === 'intermediario') pInt.push(item);
           else pDes.push(item);
@@ -1305,6 +1350,7 @@
             pSp.push(novoItemQuestao({
               id: cod + ':' + (sp.id || sp.titulo),
               modulo: cod, nivel: 'sp', q: '<strong>' + esc(sp.titulo) + ':</strong> ' + sp.texto,
+              diagrama: sp.diagrama || '',
               gab: sp.tag || 'Parecer técnico', res: sp.parecer || ''
             }));
           });

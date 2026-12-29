@@ -347,6 +347,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Referenciais Não Inerciais, GPS & Limite Clássico",
+      "subtitulo": "Quando velocidade constante depende do observador — e até do relógio (GPS e Relatividade Restrita).",
+      "ondeQuebra": {
+        "resumo": "No MRU clássico, o tempo é universal e velocidades se somam linearmente ($v_{AC} = v_{AB} + v_{BC}$). Quando a velocidade se aproxima da luz $c$ ou o referencial acelera/gira, a cinemática simples precisa de correções:",
+        "eq": "$$v_{AC} = \\frac{v_{AB} + v_{BC}}{1 + \\frac{v_{AB}v_{BC}}{c^2}} \\qquad \\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}$$",
+        "pontos": [
+          "<strong>Relatividade na vida real (GPS):</strong> satélites orbitam a $\\sim 3{,}9\\,\\mathrm{km/s}$ e sentem gravidade menor — sem correções relativísticas, o erro de posição acumularia $\\sim 10\\,\\mathrm{km/dia}$!",
+          "<strong>Atraso de sinal (tempo de trânsito):</strong> radares, sonares e LiDAR não medem $s(t)$ instantâneo; medem o eco que voltou após $\\Delta t = 2d/v_{\\text{onda}}$.",
+          "<strong>Referenciais acelerados:</strong> num carro em curva ou elevador, a descrição mais simples introduz forças inerciais (centrífuga/Coriolis)."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Física Moderna & Telecom",
+          "texto": "Sincronização de relógios, navegação por satélite (GNSS), radar Doppler e fibra óptica."
+        },
+        {
+          "disciplina": "Robótica & Veículos Autônomos",
+          "texto": "Fusão de odometria ($v\\,\\Delta t$), IMU e LiDAR (filtros de Kalman) para compensar deriva em movimento."
+        },
+        {
+          "disciplina": "Geometria Analítica / Álgebra Linear",
+          "texto": "Mudança de referencial equivale a translação/rotação de coordenadas e soma vetorial."
+        }
+      ],
+      "desafio": {
+        "titulo": "Rastrear um veículo em túnel sem sinal de GPS",
+        "enunciado": "Um carro autônomo entra num túnel de $1{,}2\\,\\mathrm{km}$ a $20\\,\\mathrm{m/s}$ e perde o GPS por $60\\,\\mathrm{s}$. Se o velocímetro tiver apenas um erro sistemático de $+1{,}5\\%$ (ex.: pneu murcho!), <strong>qual será o erro acumulado de posição ao sair do túnel</strong> — e como você reduziria isso sem satélite?",
+        "criterios": [
+          "Calcular o erro espacial acumulado ($\\Delta s = 0{,}015 \\times 1200 = 18\\,\\mathrm{m}$) — maior que o comprimento de 3 carros!",
+          "Propor sensores complementares (radar/LiDAR lendo paredes e placas, marcadores fixos, visão computacional ou correção com IMU).",
+          "Explicar a diferença entre erro aleatório (média tende a zero) e viés sistemático (acumula linearmente com o tempo)."
+        ],
+        "promptGuru": "Quero debater o desafio aberto 'Para ir Além' de MRU (M2): um carro perde GPS por 60 s em um túnel de 1,2 km com erro sistemático de +1,5% no velocímetro. Me guie com perguntas socráticas sem dar a resposta pronta!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 1 — Cap. 4 (Movimento Relativo)",
+          "texto": "Conecta movimento relativo 1D/2D com navegação aérea/marítima e vento lateral."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Feynman Lectures Vol. 1 — Cap. 15–16",
+          "texto": "Ponte inspiradora da relatividade galileana até as transformações de Lorentz."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Ajuste de MRU com erro sistemático",
+          "texto": "Grave um carrinho/ciclista passando por marcas conhecidas e verifique no Lab de Dados se o intercepto $b$ e a inclinação $v$ mostram tendência linear real.",
+          "href": "lab-dados.html?preset=mru",
+          "linkLabel": "Abrir preset MRU →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'HALLIDAY, D.; RESNICK, R.; WALKER, J.', obra: 'Fundamentos de Física — Vol. 1: Mecânica (LTC).', onde: 'Capítulo 2: posição, deslocamento, velocidade média e leitura gráfica.' },

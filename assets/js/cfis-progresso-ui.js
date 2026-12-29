@@ -100,9 +100,36 @@
     });
 
     var media = nMods ? Math.round(somaPct / nMods) : 0;
+    var ns = getPrefixoNs();
+
+    var diagHtml = '';
+    try {
+      var errosArr = JSON.parse(window.localStorage.getItem(ns + '_simulado_erros_v1') || '[]') || [];
+      if (errosArr.length > 0) {
+        var porMod = {};
+        errosArr.forEach(function (er) {
+          var mCod = String(er.modulo || er.mod || '').toLowerCase();
+          if (!/^m\d+$/.test(mCod)) return;
+          porMod[mCod] = (porMod[mCod] || 0) + 1;
+        });
+        var ranking = Object.keys(porMod).sort(function (a, b) { return porMod[b] - porMod[a]; }).slice(0, 4);
+        if (ranking.length) {
+          var chips = ranking.map(function (mc) {
+            var nE = porMod[mc];
+            return '<a class="badge badge-amber" style="text-decoration:none;padding:0.28rem 0.55rem;" href="' + esc(base + 'saiba-mais.html?mod=' + mc + '#t1') + '">' +
+              esc(mc.toUpperCase()) + ' • ' + nE + (nE === 1 ? ' revisão' : ' revisões') + ' → Saiba Mais</a>';
+          }).join('');
+          diagHtml =
+            '<div style="margin:0.8rem 0;padding:0.7rem 0.85rem;border:1px solid var(--amber-border, #FDE68A);background:var(--amber-soft, #FFFBEB);border-radius:10px;">' +
+              '<div style="font-size:0.78rem;font-weight:800;color:var(--text-main);margin-bottom:0.4rem;">🎯 Diagnóstico do Simulado — tópicos recomendados para revisar (' + errosArr.length + ' itens):</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:0.4rem;">' + chips + '</div>' +
+            '</div>';
+        }
+      }
+    } catch (e) {}
+
     var ultimoHtml = '';
     try {
-      var ns = getPrefixoNs();
       var rawU = window.sessionStorage.getItem(ns + '_ultimo_modulo');
       if (rawU) {
         var uo = JSON.parse(rawU);
@@ -153,6 +180,7 @@
         '</div>' +
         '<div class="btn-row">' + ultimoHtml + '</div>' +
       '</div>' +
+      diagHtml +
       diagHtml +
       '<div class="prog-lista">' + blocos + '</div>' +
       '<div id="prog-offline-linha" class="prog-offline-linha">' +

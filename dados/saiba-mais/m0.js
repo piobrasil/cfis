@@ -418,6 +418,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Propagação de Incertezas & Metrologia Industrial",
+      "subtitulo": "Como engenheiros combinam incertezas correlacionadas, amostras pequenas (t de Student) e tolerâncias geométricas.",
+      "ondeQuebra": {
+        "resumo": "A regra simples de somar desvios ou usar apenas $\\sigma_{\\bar{x}} = s/\\sqrt{n}$ falha quando há poucas repetições ($n < 10$), erros sistemáticos (calibração) ou grandezas medidas de forma dependente na mesma fórmula:",
+        "eq": "$$u_c(y) = \\sqrt{\\sum_{i=1}^{N}\\left(\\frac{\\partial f}{\\partial x_i}\\,u(x_i)\\right)^2}$$",
+        "pontos": [
+          "<strong>Incerteza do Tipo A vs. Tipo B (GUM/ISO):</strong> além da dispersão estatística ($s/\\sqrt{n}$), todo instrumento carrega resolução, histerese, deriva térmica e erro de calibração.",
+          "<strong>Amostras pequenas:</strong> para $n = 3$ ou $5$ repetições, o fator de abrangência $t$ de Student (para 95% de confiança) é bem maior que $2$ ($t_{95\\%,\\,\\nu=2} = 4{,}30$!).",
+          "<strong>Correlação e algarismos significativos:</strong> arredondar resultados intermediários destrói a propagação — mantenha dígitos extras até o resultado final."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Probabilidade & Estatística",
+          "texto": "Distribuição t de Student, intervalos de confiança, propagação de variância e testes de hipótese para controle de qualidade."
+        },
+        {
+          "disciplina": "Metrologia & Fabricação",
+          "texto": "Tolerâncias GD&T, ajuste eixo-furo, incerteza expandida $U = k\\,u_c$ e certificação RBC/INMETRO."
+        },
+        {
+          "disciplina": "Cálculo Diferencial",
+          "texto": "As derivadas parciais $\\partial f/\\partial x_i$ atuam como coeficientes de sensibilidade: mostram qual sensor mais polui seu resultado."
+        }
+      ],
+      "desafio": {
+        "titulo": "Onde investir: numa balança melhor ou numa trena melhor?",
+        "enunciado": "Para medir a densidade $\\rho = m / (\\pi r^2 h)$ de um cilindro metálico, você dispõe de verba para melhorar <strong>apenas um</strong> instrumento: a balança ($m$), o paquímetro ($r$) ou a régua ($h$). Todas as grandezas têm hoje incerteza relativa de $1\\%$. <strong>Qual você escolhe e por quê?</strong>",
+        "criterios": [
+          "Aplicar propagação relativa e perceber que o expoente $2$ em $r^2$ multiplica a sensibilidade do raio por $2$ (logo, $4\\times$ na variância!).",
+          "Argumentar que reduzir $u(r)/r$ entrega o maior ganho global na incerteza combinada $u_c(\\rho)/\\rho$.",
+          "Considerar erros sistemáticos práticos (ex.: cilindro ligeiramente ovalado ou temperatura da peça)."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Metrologia (M0): medir densidade rho = m/(pi*r^2*h) com 1% de incerteza relativa em m, r e h, podendo melhorar só um instrumento. Conduza com perguntas socráticas sem entregar a resposta pronta!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Vuolo — Fundamentos da Teoria de Erros",
+          "texto": "Referência brasileira clássica e enxuta para entender GUM, derivadas parciais na incerteza e ajuste por MMQ."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Taylor — Introdução à Análise de Erros",
+          "texto": "Explicação cristalina de incerteza relativa, propagação e diferença entre erro aleatório e sistemático."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Auditoria de incerteza no Lab de Dados",
+          "texto": "Compare a média e a incerteza de $n=3$ versus $n=10$ medidas do mesmo objeto usando a sub-aba Medidas Repetidas.",
+          "href": "lab-dados.html",
+          "linkLabel": "Abrir Lab de Dados →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'HALLIDAY, D.; RESNICK, R.; WALKER, J.', obra: 'Fundamentos de Física — Vol. 1: Mecânica (LTC).', onde: 'Capítulo 1 (Medição): SI, mudança de unidades, padrões e algarismos significativos.' },

@@ -243,6 +243,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Velocidade Terminal, Atmosfera & Gravidade Variável",
+      "subtitulo": "Por que uma gota de chuva não perfura o capacete — e como salta quem cai da estratosfera.",
+      "ondeQuebra": {
+        "resumo": "No vácuo com $g$ constante, $v(t) = gt$ cresce para sempre. Na atmosfera real, o arrasto do ar equilibra o peso e o corpo atinge uma <strong>velocidade terminal</strong> constante $v_t$:",
+        "eq": "$$v_t = \\sqrt{\\frac{2mg}{\\rho\\,C_d\\,A}} \\qquad v(t) = v_t\\,\\tanh\\!\\left(\\frac{gt}{v_t}\\right)$$",
+        "pontos": [
+          "<strong>Por que a área relativa importa tanto:</strong> objetos pequenos têm razão área/massa enorme — uma formiga cai de qualquer altura sem se machucar, enquanto um humano em queda livre atinge $\\sim 55\\,\\mathrm{m/s}$ ($200\\,\\mathrm{km/h}$).",
+          "<strong>Estratosfera (salto Red Bull Stratos):</strong> a $39\\,\\mathrm{km}$ de altitude a densidade $\\rho$ é $\\sim 100\\times$ menor — permitindo ultrapassar a velocidade do som antes do ar frear o corpo!",
+          "<strong>Variação de $g(h)$:</strong> $g(h) = g_0/(1 + h/R_T)^2$ cai cerca de $1\\%$ a cada $32\\,\\mathrm{km}$ de subida."
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Cálculo & EDOs",
+          "texto": "Resolver $m\\,dv/dt = mg - cv^2$ por separação de variáveis gera a função $\\tanh$ naturalmente!"
+        },
+        {
+          "disciplina": "Engenharia Aeroespacial",
+          "texto": "Projeto de paraquedas, reentrada de cápsulas e pouso de estágios reutilizáveis combinam $v_t$ e aquecimento aerodinâmico."
+        },
+        {
+          "disciplina": "Bioengenharia & Meteorologia",
+          "texto": "Sedimentação em centrífugas (Lei de Stokes), gotículas de espirro/aerossóis e queda de granizo."
+        }
+      ],
+      "desafio": {
+        "titulo": "Queda de um drone com falha de motor: quanto precisa o paraquedas?",
+        "enunciado": "Um drone comercial de $3\\,\\mathrm{kg}$ perde os motores a $60\\,\\mathrm{m}$ do chão e precisa tocar o solo abaixo de $v_t = 5\\,\\mathrm{m/s}$ para não quebrar a carga. <strong>Como você estimaria o raio do paraquedas</strong> (usando $C_d \\approx 1{,}4$, $\\rho \\approx 1{,}2\\,\\mathrm{kg/m}^3$) e qual outro risco surge ao abrir o paraquedas perto do solo?",
+        "criterios": [
+          "Usar $v_t = \\sqrt{2mg/(\\rho C_d A)}$ para estimar a área necessária ($A \\approx 1{,}4\\,\\mathrm{m}^2$, raio $\\approx 0{,}67\\,\\mathrm{m}$).",
+          "Lembrar do <em>tempo de abertura/inflação</em> e da distância percorrida antes de atingir $v_t$ (se abrir tarde demais, o drone não desacelera a tempo!).",
+          "Citar a deriva lateral provocada pelo vento após aumentar tanto a área frontal $A$."
+        ],
+        "promptGuru": "Estou no desafio aberto 'Para ir Além' de Queda Livre (M5): dimensionar um paraquedas para um drone de 3 kg cair a no máximo 5 m/s a partir de 60 m de altura. Me conduza com perguntas socráticas sem entregar os cálculos prontos!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Halliday Vol. 1 — Cap. 6 (Força de Arrasto)",
+          "texto": "Dedução compacta da velocidade terminal e tabela de valores típicos ($v_t$ de gota, bola e paraquedista)."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Feynman Lectures Vol. 1 — Cap. 9",
+          "texto": "Mostra passo a passo como resolver numericamente uma queda com resistência do ar sem truques complicados."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Forminhas de papel (queda em regime terminal)",
+          "texto": "Empilhe 1, 2, 4 e 8 forminhas de brigadeiro (mesma área $A$, massas $m$ diferentes), filme e verifique se $v_t \\propto \\sqrt{m}$ no Lab de Dados!",
+          "href": "lab-dados.html?preset=queda",
+          "linkLabel": "Abrir preset Queda →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'HALLIDAY, D.; RESNICK, R.; WALKER, J.', obra: 'Fundamentos de Física — Vol. 1: Mecânica (LTC).', onde: 'Capítulo 2 (Queda Livre) e Capítulo 4 (Movimento de Projéteis).' },

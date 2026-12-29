@@ -238,6 +238,63 @@
         ]
       }
     ],
+    paraIrAlem: {
+      "titulo": "Para ir Além — Tribologia, Modelo Stribeck & Frenagem ABS",
+      "subtitulo": "Por que μ não é bem uma constante: lubrificação, pneus viscoelásticos e o segredo eletrônico do freio ABS.",
+      "ondeQuebra": {
+        "resumo": "O modelo de Coulomb ($f_c = \\mu_c N$) ignora área de contato real, temperatura, desgaste e velocidade relativa. Na Tribologia moderna, o atrito lubrificado segue a <strong>curva de Stribeck</strong> e, em pneus, depende do <em>escorregamento relativo</em>:",
+        "eq": "$$f_{\\text{real}}(v) = f_c + (f_s - f_c)\\,e^{-(v/v_s)^2} + b\\,v$$",
+        "pontos": [
+          "<strong>Stick-slip (gruda e desliza):</strong> quando $f_s > f_c$, a transição brusca gera vibrações e sons — do arco de violino ao rangido de portas e freios!",
+          "<strong>Pneus reais não seguem $\\mu$ independente da área:</strong> aderência depende da temperatura da borracha, do filme de água (aquaplanagem) e da taxa de escorregamento (slip ratio ~10–20% é o pico).",
+          "<strong>Por que o ABS existe:</strong> impedir o travamento das rodas mantém o contato próximo ao pico de atrito estático ($\\mu_e > \\mu_c$) e preserva a capacidade de esterçar!"
+        ]
+      },
+      "conexoes": [
+        {
+          "disciplina": "Tribologia & Lubrificação",
+          "texto": "Regimes de lubrificação limite, mista e hidrodinâmica (mancais de deslizamento em motores e turbinas)."
+        },
+        {
+          "disciplina": "Engenharia Automotiva",
+          "texto": "Controle eletrônico de tração (TCS), estabilidade (ESC), frenagem ABS e aerodinâmica de <em>downforce</em> ($N = mg + F_{\\text{down}}$)."
+        },
+        {
+          "disciplina": "Ciência dos Materiais",
+          "texto": "Micro-rugosidade real de superfícies, desgaste abrasivo e revestimentos de baixo atrito (DLC, PTFE)."
+        }
+      ],
+      "desafio": {
+        "titulo": "Um carro de F1 consegue frear com desaceleração de 5g?",
+        "enunciado": "Com pneus de rua ($\\mu \\approx 0{,}8$), a desaceleração máxima em pista plana é cerca de $0{,}8g$. Carros de F1 passam de $5g$! Se o limite teórico no plano horizontal é $a_{\\max} = \\mu g$, <strong>como a física permite quebrar essa barreira</strong> — e por que o piloto precisa tirar o pé do freio devagar conforme o carro desacelera?",
+        "criterios": [
+          "Identificar a força normal extra gerada pelas asas aerodinâmicas (<em>downforce</em> $\\propto v^2$), dando $a_{\\max} = \\mu(g + F_{\\text{down}}/m)$.",
+          "Associar ao composto de borracha macia ($\\mu > 1{,}5$ em temperatura de trabalho).",
+          "Explicar por que, ao cair a velocidade, o <em>downforce</em> cai com $v^2$: manter a mesma pressão no pedal travaria as rodas imediatamente!"
+        ],
+        "promptGuru": "Quero debater o desafio aberto 'Para ir Além' de Atrito (M8): como um carro de F1 consegue frear com 5g sendo que no modelo simples a_max = mu*g? Faça perguntas socráticas sem entregar a resposta pronta!"
+      },
+      "leiturasEProjetos": [
+        {
+          "tipo": "Leitura",
+          "titulo": "Feynman Lectures Vol. 1 — Cap. 12 (Atrito)",
+          "texto": "Discussão soberba sobre por que as leis empíricas de atrito funcionam apesar da microfísica complexa."
+        },
+        {
+          "tipo": "Leitura",
+          "titulo": "Popov — Contact Mechanics and Friction",
+          "texto": "Referência moderna para Tribologia, stick-slip e contato entre superfícies reais."
+        },
+        {
+          "tipo": "Projeto",
+          "titulo": "Comparar ângulo limite em diferentes superfícies",
+          "texto": "Meça $\\mu_e = \\tan\\theta$ no mesmo bloco em madeira, papelão e lixa com $n=5$ repetições e analise a dispersão no Lab de Dados.",
+          "href": "lab-dados.html",
+          "linkLabel": "Abrir Lab de Dados →"
+        }
+      ]
+    },
+
 
     referencias: [
       { autor: 'HALLIDAY, D.; RESNICK, R.; WALKER, J.', obra: 'Fundamentos de Física — Vol. 1: Mecânica (LTC).', onde: 'Capítulo 6 (Força e Movimento II): atrito estático, cinético e aplicações.' },

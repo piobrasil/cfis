@@ -509,7 +509,7 @@
     var svgLockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
     var svgUnlockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>';
     var profAuth = professorAutenticado();
-    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'pitch-lab-dados.html' || pagina === 'aula-inaugural.html');
+    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'pitch-lab-dados.html' || pagina === 'pitch-trilhas.html' || pagina === 'aula-inaugural.html');
     var profAberto = (profAuth && profPagAtiva) ? ' open' : '';
 
     html +=
@@ -536,6 +536,10 @@
           '<a class="nav-item' + (pagina === 'pitch-lab-dados.html' ? ' ativo' : '') + '" href="' + base + 'pitch-lab-dados.html">' +
             '<span class="nav-item-top">Pitch: Lab de Dados</span>' +
             '<span class="nav-item-sub">Slides &amp; exemplos completos MMQ</span>' +
+          '</a>' +
+          '<a class="nav-item' + (pagina === 'pitch-trilhas.html' ? ' ativo' : '') + '" href="' + base + 'pitch-trilhas.html">' +
+            '<span class="nav-item-top">Pitch: 5 Pontos de Partida</span>' +
+            '<span class="nav-item-sub">Como usar por perfil e nível</span>' +
           '</a>' +
           '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
             '<span class="nav-item-top">Forms &amp; Votação Rápida</span>' +
@@ -1109,6 +1113,7 @@
       { tipo: 'Ferramenta', titulo: 'Simulado Cronometrado (Quiz)', desc: 'Quiz interativo com timer, autocorreção e revisão no Saiba Mais', href: base + 'simulado.html', tags: 'simulado quiz cronometrado treino prova revisao' },
       { tipo: 'Apresentação', titulo: 'Pitch / Apresentação da CFIS', desc: 'Recursos, diferenciais e guia completo para instalar como app (PWA)', href: base + 'pitch.html', tags: 'pitch apresentacao instalar app pwa offline android ios' },
       { tipo: 'Apresentação', titulo: 'Pitch: Laboratório de Dados', desc: 'Guia em slides do Lab de Dados com 2 exemplos completos (MRUV e Pêndulo)', href: base + 'pitch-lab-dados.html', tags: 'pitch lab dados slides mruv pendulo linearizacao mmq exemplos' },
+      { tipo: 'Apresentação', titulo: 'Pitch: 5 Pontos de Partida', desc: 'Como usar a CFIS por perfil — do resgate da base ao modo avançado', href: base + 'pitch-trilhas.html', tags: 'pitch trilhas perfis nivel base resgate formula cega avancado expansao como usar' },
       { tipo: 'Guia', titulo: 'Como Usar a CFIS', desc: 'Tutorial de abas, projetor, Guru, Forms e bancada', href: base + 'como-usar.html', tags: 'como usar ajuda tutorial guia projetor guru' },
       { tipo: 'Ferramenta', titulo: 'Votação Rápida (QR-Code)', desc: 'Enquetes e eleições ao vivo em sala', href: base + 'votar.html', tags: 'votacao rapida eleicao qr code enquete' }
     ];
@@ -1371,6 +1376,44 @@
         exportarCanvasSimuladorPNG(cv, titulo);
       });
       bar.appendChild(btn);
+      var btnMmq = document.createElement('button');
+      btnMmq.type = 'button';
+      btnMmq.className = 'btn btn-outline btn-sm';
+      btnMmq.setAttribute('data-open-mmq', 'true');
+      btnMmq.style.marginLeft = '0.45rem';
+      btnMmq.title = 'Enviar série experimental desta bancada para regressão linear no Lab de Dados (MMQ)';
+      btnMmq.innerHTML = '↗ Lab de Dados (MMQ)';
+      btnMmq.addEventListener('click', function () {
+        var modLow = (cod || 'M0').toLowerCase();
+        var ru = function (amp, i) { return amp * Math.sin((i + 1) * 2.31 + 0.5); };
+        var pt = function (x, y, dy) { return { x: Number(x.toFixed(3)), y: Number(y.toFixed(3)), dy: Number(dy.toFixed(3)) }; };
+        var tit = cod + ' — Série Experimental', rx = 'x', ry = 'y', nota = 'Dados gerados a partir da bancada ' + cod + '.', lin = [];
+        if (modLow === 'm2') {
+          tit = 'M2 — MRU (s × t)'; rx = 't (s)'; ry = 's (m)'; nota = 'Inclinação esperada = velocidade constante v.';
+          for (var i2 = 0; i2 < 7; i2++) lin.push(pt(i2 * 1.5, 4.0 * (i2 * 1.5) + 2.0 + ru(0.4, i2), 0.5));
+        } else if (modLow === 'm3' || modLow === 'm5') {
+          tit = cod + ' — MUV / Queda (s × t²/2)'; rx = 't²/2 (s²)'; ry = 's (m)'; nota = 'Inclinação esperada = aceleração a.';
+          for (var i3 = 1; i3 <= 7; i3++) { var x3 = 0.5 * i3 * i3 * 0.64; lin.push(pt(x3, 9.8 * x3 + ru(0.35, i3), 0.45)); }
+        } else if (modLow === 'm7') {
+          tit = 'M7 — Hooke / Newton (F × x)'; rx = 'x (m)'; ry = 'F (N)'; nota = 'Inclinação esperada = constante elástica k (N/m).';
+          for (var i7 = 1; i7 <= 7; i7++) lin.push(pt(i7 * 0.04, 120 * (i7 * 0.04) + ru(0.3, i7), 0.4));
+        } else if (modLow === 'm8') {
+          tit = 'M8 — Atrito (f_at × N)'; rx = 'N (N)'; ry = 'f_c (N)'; nota = 'Inclinação esperada = coeficiente de atrito μ_c.';
+          for (var i8 = 1; i8 <= 7; i8++) lin.push(pt(i8 * 10, 0.35 * (i8 * 10) + ru(0.4, i8), 0.5));
+        } else if (modLow === 'm9') {
+          tit = 'M9 — MCU (a_c × ω²)'; rx = 'ω² (rad²/s²)'; ry = 'a_c (m/s²)'; nota = 'Inclinação esperada = raio R (m).';
+          for (var i9 = 1; i9 <= 7; i9++) lin.push(pt(i9 * 10, 0.4 * (i9 * 10) + ru(0.2, i9), 0.3));
+        } else {
+          tit = cod + ' — Regressão Linear (y × x)'; rx = 't (s)'; ry = 'v (m/s)'; nota = 'Ajuste linear por MMQ a partir de ' + cod + '.';
+          for (var ik = 0; ik < 7; ik++) lin.push(pt(ik, 2.5 * ik + 1.0 + ru(0.25, ik), 0.3));
+        }
+        var payload = { titulo: tit, rotuloX: rx, rotuloY: ry, modelo: 'linear', forcarOrigem: false, nota: nota, linhas: lin };
+        try { window.sessionStorage.setItem('cfis_lab_dados_import_v1', JSON.stringify(payload)); } catch (e) {}
+        try { window.localStorage.setItem('cfis_lab_dados_import_v1', JSON.stringify(payload)); } catch (e) {}
+        window.location.href = getBase() + 'lab-dados.html?import=1';
+      });
+      bar.appendChild(btnMmq);
+
 
       if (cv.nextSibling) cv.parentNode.insertBefore(bar, cv.nextSibling);
       else cv.parentNode.appendChild(bar);
@@ -1391,7 +1434,18 @@
     if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
     if (!('serviceWorker' in navigator)) return;
     try {
-      navigator.serviceWorker.register(base + 'sw.js').catch(function () {});
+      navigator.serviceWorker.register(base + 'sw.js').then(function (reg) {
+        if (!reg) return;
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              mostrarAviso('Nova versão da CFIS disponível! Recarregue a página para atualizar.');
+            }
+          });
+        });
+      }).catch(function () {});
     } catch (e) {}
   }
 
