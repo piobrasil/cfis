@@ -17,6 +17,7 @@
   <title>M3 — MUV &amp; Análise Gráfica • CFIS</title>
   <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="stylesheet" href="../assets/css/cfis-arena.css?v=2026-12-28o" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
 </head>
 <body data-base="../" data-pagina="modulos/m3-muv.html" data-aba-inicial="conceito">
@@ -565,11 +566,13 @@
       <section class="tab-panel" data-panel="pratica">
         <div class="ex-subtabs" role="tablist">
           <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="arena" data-requer-senha="true" data-auth-titulo="Arena ao Vivo (Estilo Kahoot) • M3">🔒 Kahoot CFIS</button>
           <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
           <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1–SP4)</button>
           <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
         </div>
         <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-arena" class="ex-subpanel"></div>
         <div id="ex-panel-aluno" class="ex-subpanel"></div>
         <div id="ex-panel-sp" class="ex-subpanel"></div>
         <div id="ex-panel-banco" class="ex-subpanel">
@@ -624,5 +627,7 @@
   <script src="../dados/bancada-atividades.js"></script>
   <script src="../assets/js/cfis-bancada-atividades.js"></script>
   <script src="../assets/js/cfis-eleicao.js"></script>
+  <script src="../assets/js/cfis-avatares.js?v=2026-12-28o"></script>
+  <script src="../assets/js/cfis-arena.js?v=2026-12-28o"></script>
 </body>
 </html>

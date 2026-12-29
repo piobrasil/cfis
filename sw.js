@@ -1,10 +1,11 @@
 /* =========================================================================
    CFIS — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cfis-offline-v2026-12-28n';
+const CACHE_NAME = 'cfis-offline-v2026-12-28o';
 
 const PRECACHE_URLS = [
   "./",
+  "./arena.html",
   "./index.html",
   "./formulas.html",
   "./listas.html",
@@ -21,8 +22,17 @@ const PRECACHE_URLS = [
   "./manifest.json",
   "./assets/img/icon-192.png",
   "./assets/img/icon-512.png",
+  "./assets/img/avatares/urso.jpg",
+  "./assets/img/avatares/sapo.jpg",
+  "./assets/img/avatares/raposa.jpg",
+  "./assets/img/avatares/panda.jpg",
+  "./assets/img/avatares/gato.jpg",
+  "./assets/img/avatares/coruja.jpg",
+  "./assets/img/avatares/coelho.jpg",
+  "./assets/img/avatares/cachorro.jpg",
   "./assets/img/apple-touch-icon.png",
   "./assets/css/cfis.css",
+  "./assets/css/cfis-arena.css",
   "./assets/css/cfis-extras.css",
   "./assets/css/cfis-pitch.css",
   "./assets/css/cfis-lightbox-guru.css",
@@ -45,6 +55,8 @@ const PRECACHE_URLS = [
   "./assets/js/cfis-core.js",
   "./assets/js/cfis-lightbox.js",
   "./assets/js/cfis-eleicao.js",
+  "./assets/js/cfis-arena.js",
+  "./assets/js/cfis-avatares.js",
   "./assets/js/cfis-formulas.js",
   "./assets/js/cfis-guru.js",
   "./assets/js/cfis-listas.js",

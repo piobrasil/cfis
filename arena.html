@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Arena CFIS — Quiz ao Vivo estilo Kahoot para Física I" />
+  <meta name="theme-color" content="#00526B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="CFIS — Central de Física" />
+  <meta property="og:title" content="Arena CFIS — Quiz ao Vivo" />
+  <meta property="og:description" content="Entre com o PIN da sala e responda pelo celular!" />
+  <meta property="og:image" content="https://piobrasil.github.io/cfis/assets/img/icon-512.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Arena CFIS — Quiz ao Vivo</title>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/cfis.css" />
+  <link rel="stylesheet" href="assets/css/cfis-arena.css?v=2026-12-28o" />
+</head>
+<body class="arena-mobile-body">
+  <div class="arena-host-top">
+    <div class="arena-brand">🎮 <span>Arena CFIS</span></div>
+    <span id="mob-hud-top" class="arena-pin-mini" style="display:none;"></span>
+  </div>
+  <main class="arena-mob-shell" id="mob-app"></main>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
+  <script src="dados/config-cfis.js"></script>
+  <script src="assets/js/cfis-avatares.js?v=2026-12-28o"></script>
+  <script>
+    (function () {
+      'use strict';
+      var SHAPES = ['▲', '◆', '●', '■'];
+      var NIVEL_LBL = { basico: 'Fácil', intermediario: 'Média', desafiador: 'Difícil' };
+      var app = document.getElementById('mob-app');
+      var hudTop = document.getElementById('mob-hud-top');
+      var params = new URLSearchParams(window.location.search || '');
+      var urlPin = (params.get('pin') || '').replace(/\D+/g, '').slice(0, 6);
+
+      function getWebAppUrl() {
+        return String((window.CFIS_CONFIG && window.CFIS_CONFIG.formsWebAppUrl) || '').trim();
+      }
+      function getToken() {
+        try {
+          var k = 'cfis_arena_token_v1';
+          var t = localStorage.getItem(k);
+          if (!t) {
+            t = 'j_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
+            localStorage.setItem(k, t);
+          }
+          return t;
+        } catch (e) {
+          return 'j_' + Math.random().toString(36).slice(2, 10);
+        }
+      }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function math(el) {
+        if (!el || typeof window.renderMathInElement !== 'function') return;
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+
+      function avSvg(code, sz) {
+        return (window.CDIN_AVATARES && typeof window.CDIN_AVATARES.svg === 'function')
+          ? window.CDIN_AVATARES.svg(code, sz || 48)
+          : '';
+      }
+      function lerAvatarSalvo() {
+        try {
+          var v = localStorage.getItem('cfis_arena_avatar_v1');
+          if (v && /^[a-z]+:[a-z]+$/.test(v)) return v;
+        } catch (e) {}
+        return 'raposa:capacete';
+      }
+      function salvarAvatar(code) {
+        try { localStorage.setItem('cfis_arena_avatar_v1', code); } catch (e) {}
+      }
+
+      var st = {
+        pin: urlPin,
+        token: getToken(),
+        nome: '',
+        avatar: lerAvatarSalvo(),
+        poll: null,
+        lastKey: '',
+        enviando: false,
+        respondeuQ: {}
+      };
+
+      function renderEntrar(erroMsg) {
+        hudTop.style.display = 'none';
+        if (st.poll) { clearInterval(st.poll); st.poll = null; }
+        var AV = window.CDIN_AVATARES;
+        var parsed = AV ? AV.parse(st.avatar) : { animal: 'raposa', acessorio: 'capacete' };
+        var animalSel = parsed.animal;
+        var acessSel = parsed.acessorio;
+
+        var animaisHtml = AV ? AV.ANIMAIS.map(function (a) {
+          return '<button type="button" class="arena-av-btn' + (a.id === animalSel ? ' ativo' : '') + '" data-av-animal="' + a.id + '" title="' + a.nome + '">' +
+            AV.svg(a.id + ':nenhum', 42) + '<span>' + a.nome + '</span></button>';
+        }).join('') : '';
+        var acessHtml = AV ? AV.ACESSORIOS.map(function (c) {
+          return '<button type="button" class="arena-av-btn acess' + (c.id === acessSel ? ' ativo' : '') + '" data-av-acess="' + c.id + '" title="' + c.nome + '">' +
+            AV.svgAcessorio(c.id, 30) + '<span>' + c.nome + '</span></button>';
+        }).join('') : '';
+
+        app.innerHTML =
+          '<form class="arena-mob-card" id="mob-form">' +
+            '<div class="arena-av-hero">' +
+              '<div id="mob-av-preview">' + avSvg(animalSel + ':' + acessSel, 86) + '</div>' +
+              '<div style="text-align:left;">' +
+                '<h1 style="margin:0;color:#00526B;font-size:1.45rem;font-weight:900;">Entrar na Arena</h1>' +
+                '<p style="margin:0.15rem 0 0;color:#64748B;font-size:0.84rem;">Monte seu avatar, digite o PIN e seu apelido.</p>' +
+              '</div>' +
+            '</div>' +
+            '<input class="arena-mob-input" id="mob-pin" type="tel" inputmode="numeric" maxlength="6" placeholder="PIN (ex: 482913)" value="' + esc(st.pin) + '" required />' +
+            '<input class="arena-mob-input" id="mob-nome" type="text" maxlength="18" placeholder="Seu apelido" value="' + esc(st.nome) + '" required />' +
+            '<div class="arena-av-sec">' +
+              '<div class="arena-av-lbl">Escolha seu animal (8)</div>' +
+              '<div class="arena-av-grid">' + animaisHtml + '</div>' +
+            '</div>' +
+            '<div class="arena-av-sec">' +
+              '<div class="arena-av-lbl">Escolha um acessório (8)</div>' +
+              '<div class="arena-av-grid acess">' + acessHtml + '</div>' +
+            '</div>' +
+            (erroMsg ? '<div style="color:#DC2626;font-weight:800;font-size:0.9rem;">' + esc(erroMsg) + '</div>' : '') +
+            '<button type="submit" class="arena-btn-launch" style="width:100%;font-size:1.08rem;padding:0.9rem;">Entrar →</button>' +
+          '</form>';
+
+        function atualizarPreview() {
+          st.avatar = animalSel + ':' + acessSel;
+          salvarAvatar(st.avatar);
+          var prev = app.querySelector('#mob-av-preview');
+          if (prev) prev.innerHTML = avSvg(st.avatar, 86);
+        }
+        app.querySelectorAll('[data-av-animal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            animalSel = btn.getAttribute('data-av-animal');
+            app.querySelectorAll('[data-av-animal]').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+            atualizarPreview();
+          });
+        });
+        app.querySelectorAll('[data-av-acess]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            acessSel = btn.getAttribute('data-av-acess');
+            app.querySelectorAll('[data-av-acess]').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+            atualizarPreview();
+          });
+        });
+
+        app.querySelector('#mob-form').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var pin = app.querySelector('#mob-pin').value.replace(/\D+/g, '').slice(0, 6);
+          var nome = app.querySelector('#mob-nome').value.trim().slice(0, 18);
+          if (pin.length !== 6) { renderEntrar('O PIN precisa ter 6 dígitos.'); return; }
+          if (!nome) { renderEntrar('Informe seu apelido.'); return; }
+          var btn = app.querySelector('button[type="submit"]');
+          btn.disabled = true; btn.textContent = 'Entrando…';
+          fetch(getWebAppUrl() + '?acao=quiz_entrar&pin=' + encodeURIComponent(pin) + '&token=' + encodeURIComponent(st.token) + '&apelido=' + encodeURIComponent(nome) + '&avatar=' + encodeURIComponent(st.avatar))
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (!res || !res.ok) {
+                renderEntrar((res && res.erro) || 'Não foi possível entrar na sala.');
+                return;
+              }
+              st.pin = pin;
+              st.nome = res.nome || nome;
+              st.avatar = res.avatar || st.avatar;
+              st.lastKey = '';
+              iniciarPolling();
+            })
+            .catch(function () { renderEntrar('Erro de rede. Verifique sua internet.'); });
+        });
+      }
+
+      function renderEstado(d) {
+        if (!d || !d.ok) {
+          if (d && d.naoEncontrada) renderEntrar('A sala foi encerrada ou expirou.');
+          return;
+        }
+        var eu = d.eu || { nome: st.nome, pts: 0, streak: 0, acertos: 0, pos: -1, jaRespondeu: false };
+        hudTop.style.display = 'inline-block';
+        hudTop.textContent = eu.nome + ' • ' + eu.pts + ' pts';
+
+        var viewKey = d.fase + '|' + d.qIdx + '|' + (eu.jaRespondeu || st.respondeuQ[d.qIdx] ? 'R' : 'N') + '|' + (d.contagemMs > 0 ? 'C' : 'G');
+        if (viewKey === st.lastKey && d.fase !== 'lobby') return;
+        st.lastKey = viewKey;
+
+        if (d.fase === 'lobby') {
+          app.innerHTML =
+            '<div class="arena-mob-fb wait">' +
+              avSvg(eu.avatar || st.avatar, 96) +
+              '<h2 style="margin:0;font-size:1.55rem;">Você está dentro!</h2>' +
+              '<div style="font-size:1.15rem;font-weight:800;color:#38BDF8;">' + esc(eu.nome) + '</div>' +
+              '<p style="margin:0;opacity:0.88;">Olhe para o projetor e aguarde o professor iniciar (' + d.totalJog + ' na sala).</p>' +
+            '</div>';
+        } else if (d.fase === 'pergunta') {
+          if (eu.jaRespondeu || st.respondeuQ[d.qIdx]) {
+            app.innerHTML =
+              '<div class="arena-mob-fb wait">' +
+                '<div style="font-size:2.8rem;">✅</div>' +
+                '<h2 style="margin:0;font-size:1.45rem;">Resposta enviada!</h2>' +
+                '<p style="margin:0;opacity:0.88;">Aguarde o encerramento do tempo…</p>' +
+              '</div>';
+          } else if (d.contagemMs > 400) {
+            app.innerHTML =
+              '<div class="arena-mob-fb wait">' +
+                '<div style="font-size:3rem;">⏳</div>' +
+                '<h2 style="margin:0;font-size:1.6rem;">Questão ' + (d.qIdx + 1) + ' / ' + d.total + '</h2>' +
+                '<p style="margin:0;opacity:0.9;">Prepare-se…</p>' +
+              '</div>';
+          } else {
+            var q = d.pergunta || { q: '', alts: ['', '', '', ''], nivel: 'basico' };
+            app.innerHTML =
+              '<div class="arena-mob-play">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:0.85rem;">' +
+                  '<span>Q ' + (d.qIdx + 1) + ' / ' + d.total + ' • ' + (NIVEL_LBL[q.nivel] || '') + '</span>' +
+                  '<span>' + d.tempoLim + ' s</span>' +
+                '</div>' +
+                '<div class="arena-mob-qbox">' + q.q + '</div>' +
+                '<div class="arena-mob-grid">' +
+                  q.alts.map(function (alt, i) {
+                    return '<button type="button" class="arena-mob-btn c' + i + '" data-alt="' + i + '">' +
+                      '<span class="arena-shape">' + SHAPES[i] + '</span><span>' + alt + '</span></button>';
+                  }).join('') +
+                '</div>' +
+              '</div>';
+            math(app);
+            app.querySelectorAll('[data-alt]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                if (st.enviando) return;
+                st.enviando = true;
+                var idx = parseInt(btn.getAttribute('data-alt'), 10);
+                try { if (navigator.vibrate) navigator.vibrate(35); } catch (e) {}
+                st.respondeuQ[d.qIdx] = true;
+                app.querySelectorAll('[data-alt]').forEach(function (b) { b.disabled = true; });
+                fetch(getWebAppUrl() + '?acao=quiz_responder&pin=' + encodeURIComponent(st.pin) + '&token=' + encodeURIComponent(st.token) + '&qIdx=' + d.qIdx + '&idx=' + idx)
+                  .then(function () {
+                    st.enviando = false;
+                    st.lastKey = '';
+                    pollOnce();
+                  })
+                  .catch(function () {
+                    st.enviando = false;
+                  });
+              });
+            });
+          }
+        } else if (d.fase === 'revelado') {
+          var ok = eu.ultOk === true;
+          app.innerHTML =
+            '<div class="arena-mob-fb ' + (ok ? 'ok' : 'err') + '">' +
+              '<div style="font-size:3rem;">' + (ok ? '🎉' : '✖') + '</div>' +
+              '<h2 style="margin:0;font-size:1.7rem;">' + (ok ? 'Correto!' : 'Não foi desta vez') + '</h2>' +
+              '<div style="font-size:1.3rem;font-weight:900;">' + (ok ? ('+' + eu.ultPts + ' pts') : '0 pts') + '</div>' +
+              (eu.streak >= 2 ? '<div style="background:rgba(0,0,0,0.22);padding:0.25rem 0.8rem;border-radius:999px;font-weight:800;">🔥 ' + eu.streak + ' seguidas!</div>' : '') +
+              (eu.pos > 0 ? '<div style="margin-top:0.4rem;font-weight:700;">Você está em <strong>' + eu.pos + 'º</strong> de ' + d.totalJog + '</div>' : '') +
+            '</div>';
+        } else if (d.fase === 'ranking') {
+          app.innerHTML =
+            '<div class="arena-mob-fb wait">' +
+              '<div style="font-size:2.4rem;">📊</div>' +
+              '<h2 style="margin:0;font-size:1.55rem;">' + (eu.pos > 0 ? (eu.pos + 'º lugar') : 'Ranking') + '</h2>' +
+              '<div style="font-size:1.35rem;font-weight:900;color:#38BDF8;">' + eu.pts + ' pts</div>' +
+              '<p style="margin:0;opacity:0.88;">Olhe para o projetor para ver o Top 5!</p>' +
+            '</div>';
+        } else if (d.fase === 'fim') {
+          var med = eu.pos === 1 ? '🥇' : (eu.pos === 2 ? '🥈' : (eu.pos === 3 ? '🥉' : '🏁'));
+          app.innerHTML =
+            '<div class="arena-mob-fb wait">' +
+              avSvg(eu.avatar || st.avatar, 94) +
+              '<div style="font-size:2.2rem;">' + med + '</div>' +
+              '<h2 style="margin:0;font-size:1.8rem;">' + (eu.pos > 0 ? (eu.pos + 'º lugar!') : 'Fim de jogo!') + '</h2>' +
+              '<div style="font-size:1.4rem;font-weight:900;color:#38BDF8;">' + eu.pts + ' pts</div>' +
+              '<div style="font-weight:700;">Acertos: ' + eu.acertos + ' / ' + d.total + '</div>' +
+              '<button type="button" class="arena-icon-btn" id="mob-nova" style="margin-top:0.75rem;padding:0.7rem 1.2rem;">Entrar em outra sala</button>' +
+            '</div>';
+          app.querySelector('#mob-nova').addEventListener('click', function () {
+            st.pin = ''; st.respondeuQ = {}; renderEntrar('');
+          });
+        }
+      }
+
+      function pollOnce() {
+        fetch(getWebAppUrl() + '?acao=quiz_estado&pin=' + encodeURIComponent(st.pin) + '&token=' + encodeURIComponent(st.token) + '&_=' + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(renderEstado)
+          .catch(function () {});
+      }
+
+      function iniciarPolling() {
+        if (st.poll) clearInterval(st.poll);
+        pollOnce();
+        st.poll = setInterval(function () {
+          if (!document.hidden) pollOnce();
+        }, 1400);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && st.pin && st.nome && st.poll) pollOnce();
+      });
+
+      renderEntrar('');
+    })();
+  </script>
+</body>
+</html>
