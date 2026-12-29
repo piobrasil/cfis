@@ -42,7 +42,7 @@
         base = new URL(dataBase, window.location.href).href;
       } catch (e) {}
     }
-    return base + 'arena.html?pin=' + encodeURIComponent(pin) + '&v=2026-12-28q';
+    return base + 'arena.html?pin=' + encodeURIComponent(pin) + '&v=2026-12-28r';
   }
 
   function fmtPin(pin) {
@@ -420,7 +420,7 @@
         '<div class="arena-players-card">' +
           '<div class="arena-players-head">' +
             '<div class="arena-players-count">👥 <span id="arena-jog-cnt">' + (host.online ? host.jogadores.length : 1) + '</span> ' + (host.online ? 'jogador(es) na sala' : 'jogador (Você)') + '</div>' +
-            '<button type="button" class="arena-cta-big" id="arena-btn-iniciar">▶ Iniciar Quiz (' + host.questoes.length + ' q.)</button>' +
+            '<button type="button" class="arena-cta-big" id="arena-btn-iniciar">▶ Iniciar Quiz</button>' +
           '</div>' +
           '<div class="arena-players-list" id="arena-jog-lista">' +
             (host.online ? '<span style="opacity:0.75;font-size:1rem;">Aguardando alunos escanearem o QR Code…</span>' : '<span class="arena-player-chip">' + avSvg('raposa:capacete', 32) + '<span>Prof. Teste</span></span>') +
