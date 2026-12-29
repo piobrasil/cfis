@@ -11,6 +11,8 @@
 
   var SHAPES = ['▲', '◆', '●', '■'];
   var NIVEL_LBL = { basico: 'Fácil', intermediario: 'Média', desafiador: 'Difícil' };
+  var TEMPO_POR_NIVEL = { basico: 30, intermediario: 60, desafiador: 120 };
+  function tempoDoNivel(niv) { return TEMPO_POR_NIVEL[niv] || 30; }
   var BASE_PUBLICA = 'https://piobrasil.github.io/cfis/';
 
   function esc(s) {
@@ -40,7 +42,7 @@
         base = new URL(dataBase, window.location.href).href;
       } catch (e) {}
     }
-    return base + 'arena.html?pin=' + encodeURIComponent(pin) + '&v=2026-12-28o';
+    return base + 'arena.html?pin=' + encodeURIComponent(pin) + '&v=2026-12-28p';
   }
 
   function fmtPin(pin) {
@@ -227,7 +229,7 @@
         alts = ordem.map(function (k) { return b.alternativas[k]; });
         correta = ordem.indexOf(b.correta);
       }
-      return { id: b.id, nivel: b.nivel, q: b.q, alts: alts, correta: correta, res: b.res || b.gab || '' };
+      return { id: b.id, nivel: b.nivel, tempo: tempoDoNivel(b.nivel), q: b.q, alts: alts, correta: correta, res: b.res || b.gab || '' };
     });
   }
 
@@ -235,7 +237,7 @@
   var host = {
     overlay: null, stage: null, topPin: null, confCv: null,
     modulo: 'M0', dados: null, questoes: [],
-    tempoLim: 25, embaralharAlts: true,
+    tempoLim: 30, embaralharAlts: true,
     online: false, pin: '', hostKey: '',
     fase: 'lobby', qIdx: 0,
     qInicioMs: 0,
@@ -424,7 +426,7 @@
             (host.online ? '<span style="opacity:0.75;font-size:1rem;">Aguardando alunos escanearem o QR Code…</span>' : '<span class="arena-player-chip">' + avSvg('raposa:capacete', 32) + '<span>Prof. Teste</span></span>') +
           '</div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;font-size:0.85rem;opacity:0.88;">' +
-            '<span>Mix: <strong>6 fáceis • 3 médias • 1 difícil</strong> • ' + host.tempoLim + ' s por questão</span>' +
+            '<span>Mix: <strong>6 fáceis (30 s) • 3 médias (60 s) • 1 difícil (120 s)</strong> • botão <strong>+30 s</strong> ao vivo</span>' +
             '<span>Fórmula: 500–1000 pts + bônus de sequência 🔥</span>' +
           '</div>' +
         '</div>' +
@@ -503,10 +505,11 @@
     host.soloResp = null;
     host.dist = [0, 0, 0, 0];
     host.totalResp = 0;
+    var q = host.questoes[host.qIdx];
+    host.tempoLim = (q && q.tempo) ? q.tempo : tempoDoNivel(q && q.nivel);
     host.qInicioMs = Date.now();
     host.ultSeg = host.tempoLim;
     tocarMusica('pergunta');
-    var q = host.questoes[host.qIdx];
 
     host.stage.innerHTML =
       '<div class="arena-q-shell">' +
@@ -519,7 +522,10 @@
           '<div class="arena-q-text">' + q.q + '</div>' +
         '</div>' +
         '<div class="arena-q-hud">' +
-          '<div class="arena-timer-orb" id="arena-timer-orb">' + host.tempoLim + '</div>' +
+          '<div class="arena-hud-left">' +
+            '<div class="arena-timer-orb" id="arena-timer-orb">' + host.tempoLim + '</div>' +
+            '<button type="button" class="arena-btn-extra-time" id="arena-btn-mais30" title="Acrescentar +30 s nesta questão">+30 s</button>' +
+          '</div>' +
           '<button type="button" class="arena-icon-btn" id="arena-btn-cortar" style="padding:0.65rem 1.15rem;font-size:0.95rem;">Revelar agora →</button>' +
           '<div class="arena-resp-pill"><strong id="arena-resp-num">' + (host.online ? ('0 / ' + host.jogadores.length) : 'Solo') + '</strong><span>' + (host.online ? 'respostas' : 'clique na cor') + '</span></div>' +
         '</div>' +
@@ -536,6 +542,33 @@
     renderMath(host.stage);
 
     host.stage.querySelector('#arena-btn-cortar').addEventListener('click', revelarQuestao);
+    var btnMais30 = host.stage.querySelector('#arena-btn-mais30');
+    if (btnMais30) {
+      btnMais30.addEventListener('click', function () {
+        if (host.fase !== 'pergunta') return;
+        host.tempoLim = Math.min(600, (host.tempoLim || 30) + 30);
+        var restAgora = Math.max(0, host.tempoLim * 1000 - (Date.now() - host.qInicioMs));
+        var segAgora = Math.ceil(restAgora / 1000);
+        if (segAgora > 5) {
+          host.ultSeg = segAgora;
+          tocarMusica('pergunta');
+        }
+        var orbE = host.stage.querySelector('#arena-timer-orb');
+        var barE = host.stage.querySelector('#arena-q-bar');
+        var fillE = host.stage.querySelector('#arena-q-bar-fill');
+        if (orbE) { orbE.textContent = segAgora; orbE.classList.toggle('urgente', segAgora <= 5); }
+        if (barE) barE.classList.toggle('urgente', segAgora <= 5);
+        if (fillE) fillE.style.width = Math.max(0, (restAgora / (host.tempoLim * 1000)) * 100) + '%';
+        btnMais30.classList.add('flash');
+        setTimeout(function () { btnMais30.classList.remove('flash'); }, 320);
+        if (host.online) {
+          var u = getWebAppUrl();
+          if (u && host.pin && host.hostKey) {
+            fetch(u + '?acao=quiz_avancar&pin=' + encodeURIComponent(host.pin) + '&hostKey=' + encodeURIComponent(host.hostKey) + '&sub=mais_tempo&extra=30').catch(function () {});
+          }
+        }
+      });
+    }
     if (!host.online) {
       host.stage.querySelectorAll('[data-solo-alt]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -830,16 +863,12 @@
             '</div>' +
           '</div>' +
           '<div class="arena-config-row">' +
-            '<label class="arena-cfg-item">Tempo por questão: ' +
-              '<select id="arena-cfg-tempo">' +
-                '<option value="15">15 s</option>' +
-                '<option value="20">20 s</option>' +
-                '<option value="25" selected>25 s</option>' +
-                '<option value="30">30 s</option>' +
-                '<option value="45">45 s</option>' +
-                '<option value="60">60 s</option>' +
-              '</select>' +
-            '</label>' +
+            '<span class="arena-cfg-item" style="flex-wrap:wrap;gap:0.35rem;">Tempo por nível: ' +
+              '<span class="arena-time-chip" style="background:#DCFCE7;color:#166534;">Fácil 30 s</span>' +
+              '<span class="arena-time-chip" style="background:#FEF3C7;color:#92400E;">Média 60 s</span>' +
+              '<span class="arena-time-chip" style="background:#FEE2E2;color:#991B1B;">Difícil 120 s</span>' +
+              '<span style="font-size:0.78rem;font-weight:600;color:var(--text-sec);">• +30 s livre ao vivo</span>' +
+            '</span>' +
             '<label class="arena-cfg-item"><input type="checkbox" id="arena-cfg-shuf" checked /> Embaralhar alternativas</label>' +
             '<label class="arena-cfg-item"><input type="checkbox" id="arena-cfg-som" checked /> Efeitos sonoros</label>' +
           '</div>' +
@@ -853,7 +882,7 @@
             '<div class="arena-preview-list" id="arena-preview-list">' +
               host.questoes.map(function (q, idx) {
                 var cls = q.nivel === 'basico' ? 'badge-green' : (q.nivel === 'intermediario' ? 'badge-amber' : 'badge-red');
-                return '<div class="arena-preview-item"><span class="badge ' + cls + '">' + (idx + 1) + ' • ' + NIVEL_LBL[q.nivel] + '</span><span>' + q.q + '</span></div>';
+                return '<div class="arena-preview-item"><span class="badge ' + cls + '">' + (idx + 1) + ' • ' + NIVEL_LBL[q.nivel] + ' • ' + (q.tempo || tempoDoNivel(q.nivel)) + ' s</span><span>' + q.q + '</span></div>';
               }).join('') +
             '</div>' +
           '</details>' +
@@ -861,11 +890,9 @@
 
       renderMath(painel);
 
-      painel.querySelector('#arena-cfg-tempo').value = String(host.tempoLim);
       painel.querySelector('#arena-cfg-shuf').checked = host.embaralharAlts;
       painel.querySelector('#arena-cfg-som').checked = somAtivo;
 
-      painel.querySelector('#arena-cfg-tempo').addEventListener('change', function () { host.tempoLim = parseInt(this.value, 10) || 25; });
       painel.querySelector('#arena-cfg-shuf').addEventListener('change', function () {
         host.embaralharAlts = this.checked;
         host.questoes = sortearPacote(host.dados, host.embaralharAlts);
