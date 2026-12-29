@@ -36,10 +36,10 @@
             '<text x="340" y="29" text-anchor="middle" font-size="12.5" font-weight="800" fill="#00526B">Aproximando Δt → 0: a secante (média) vira tangente (instantânea)</text>' +
             '<line x1="80" y1="168" x2="600" y2="168" stroke="#334155" stroke-width="2"/><line x1="80" y1="168" x2="80" y2="44" stroke="#334155" stroke-width="2"/>' +
             '<path d="M100 154 Q260 152 540 50" fill="none" stroke="#00526B" stroke-width="3.2"/>' +
-            '<line x1="230" y1="142" x2="496" y2="66" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/>' +
-            '<line x1="200" y1="160" x2="442" y2="82" stroke="#D97706" stroke-width="2.8"/>' +
-            '<circle cx="290" cy="131" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>' +
-            '<circle cx="496" cy="66" r="5" fill="#64748B"/>' +
+            '<line x1="230" y1="144.86" x2="496" y2="65.67" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/>' +
+            '<line x1="200" y1="148.27" x2="442" y2="91.07" stroke="#D97706" stroke-width="2.8" stroke-linecap="round"/>' +
+            '<circle cx="290" cy="127" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>' +
+            '<circle cx="496" cy="65.67" r="5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.4"/>' +
             '<text x="290" y="120" text-anchor="end" font-size="10.5" font-weight="800" fill="#B45309">t</text>' +
             '<text x="504" y="64" font-size="10.5" font-weight="700" fill="#475569">t + Δt</text>' +
             '<text x="415" y="124" font-size="10.5" font-weight="800" fill="#B45309">Tangente: v(t) = ds/dt</text>' +
@@ -149,12 +149,12 @@
           '<svg viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curva com ponto de máximo e ponto de mínimo com tangentes horizontais">' +
             '<rect x="6" y="6" width="668" height="178" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
             '<path d="M50 144 C130 28, 250 28, 340 100 C430 172, 550 172, 630 56" fill="none" stroke="#00526B" stroke-width="3.2"/>' +
-            '<line x1="138" y1="56" x2="258" y2="56" stroke="#15803D" stroke-width="2.5" stroke-dasharray="5,3"/>' +
-            '<circle cx="198" cy="56" r="6" fill="#15803D"/>' +
-            '<text x="198" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">MÁXIMO: f′ = 0 e f″ &lt; 0</text>' +
-            '<line x1="422" y1="144" x2="542" y2="144" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="5,3"/>' +
-            '<circle cx="482" cy="144" r="6" fill="#B91C1C"/>' +
-            '<text x="482" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">MÍNIMO: f′ = 0 e f″ &gt; 0</text>' +
+            '<line x1="150" y1="50.53" x2="269" y2="50.53" stroke="#15803D" stroke-width="2.5" stroke-dasharray="5,3"/>' +
+            '<circle cx="209.52" cy="50.53" r="6" fill="#15803D" stroke="#FFFFFF" stroke-width="1.6"/>' +
+            '<text x="209.52" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">MÁXIMO: f′ = 0 e f″ &lt; 0</text>' +
+            '<line x1="411" y1="149.47" x2="530" y2="149.47" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="5,3"/>' +
+            '<circle cx="470.48" cy="149.47" r="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.6"/>' +
+            '<text x="470.48" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">MÍNIMO: f′ = 0 e f″ &gt; 0</text>' +
           '</svg>',
         legendaSvg: 'Em ambos os extremos a inclinação é nula ($f\' = 0$), mas a curvatura ($f\'\'$) tem sinais opostos.',
         deducao: {
@@ -203,9 +203,9 @@
             '<text x="72" y="42" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">C(v)</text>' +
             '<text x="598" y="168" text-anchor="end" font-size="10.5" font-weight="800" fill="#1E293B">v</text>' +
             '<path d="M120 46 Q250 144 330 120 Q430 90 560 40" fill="none" stroke="#00526B" stroke-width="3.2"/>' +
-            '<circle cx="290" cy="126" r="6" fill="#15803D" stroke="#FFFFFF" stroke-width="2"/>' +
-            '<line x1="290" y1="126" x2="290" y2="150" stroke="#15803D" stroke-width="1.8" stroke-dasharray="4,3"/>' +
-            '<text x="290" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">v* (custo mínimo)</text>' +
+            '<line x1="296.59" y1="124.72" x2="296.59" y2="150" stroke="#15803D" stroke-width="1.8" stroke-dasharray="4,3"/>' +
+            '<circle cx="296.59" cy="124.72" r="6" fill="#15803D" stroke="#FFFFFF" stroke-width="2"/>' +
+            '<text x="296.59" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">v* (custo mínimo)</text>' +
             '<text x="155" y="72" font-size="9.5" font-weight="700" fill="#D97706">domina α/v (tempo)</text>' +
             '<text x="480" y="68" font-size="9.5" font-weight="700" fill="#B91C1C">domina β·v² (arrasto)</text>' +
           '</svg>',

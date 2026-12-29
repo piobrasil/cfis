@@ -202,6 +202,7 @@
 
 .arena-brand {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
   font-weight: 800;
@@ -1439,4 +1440,12 @@ body.arena-mobile-body {
 .arena-join-fallback {
   font-size: 0.74rem;
   color: #475569;
+}
+
+.arena-link-mini {
+  background: #EFF6FF;
+  color: #1E3A8A;
+  border: 1.5px solid #BFDBFE;
+  letter-spacing: 0.02em;
+  font-size: 0.9rem;
 }

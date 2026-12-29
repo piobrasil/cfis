@@ -43,7 +43,7 @@
       } catch (e) {}
     }
     var extra = (host.modo === 'checkin') ? '&modo=checkin' : '';
-    return base + 'arena.html?pin=' + encodeURIComponent(pin) + extra + '&v=2026-12-29a';
+    return base + 'arena.html?pin=' + encodeURIComponent(pin) + extra + '&v=2026-12-29b';
   }
 
   /* ==================== LINK ULTRA-CURTO (JSONP is.gd + fallback /j) ==================== */
@@ -391,7 +391,7 @@
 
   /* ==================== ESTADO DO HOST ==================== */
   var host = {
-    overlay: null, stage: null, topPin: null, topBrand: null, confCv: null,
+    overlay: null, stage: null, topPin: null, topLink: null, topBrand: null, shortUrl: '', confCv: null,
     modo: 'arena', // 'arena' | 'checkin'
     modulo: 'M0', dados: null, questoes: [],
     tempoLim: 30, embaralharAlts: true,
@@ -412,7 +412,7 @@
     if (!host.topBrand) return;
     if (host.modo === 'checkin') {
       var ant = (host.checkinOpts && host.checkinOpts.anteriorCodigo) ? (' • ← ' + host.checkinOpts.anteriorCodigo) : '';
-      host.topBrand.textContent = 'Check-in/Revisão • ' + host.modulo + ant;
+      host.topBrand.textContent = 'Revisão • ' + host.modulo + ant;
       var brandWrap = host.topBrand.parentNode;
       if (brandWrap && brandWrap.firstChild && brandWrap.firstChild.nodeType === 3) {
         brandWrap.firstChild.nodeValue = '⚡ ';
@@ -472,7 +472,7 @@
     ov.innerHTML =
       '<canvas class="arena-confetti-cv" id="arena-confetti-cv"></canvas>' +
       '<div class="arena-host-top">' +
-        '<div class="arena-brand">🎮 <span id="arena-top-brand">Arena CFIS • ' + esc(host.modulo) + '</span> <span class="arena-pin-mini" id="arena-top-pin" style="display:none;"></span></div>' +
+        '<div class="arena-brand">🎮 <span id="arena-top-brand">Arena CFIS • ' + esc(host.modulo) + '</span> <span class="arena-pin-mini" id="arena-top-pin" style="display:none;"></span><span class="arena-pin-mini arena-link-mini" id="arena-top-link" style="display:none;"></span></div>' +
         '<div class="arena-top-btns">' +
           '<button type="button" class="arena-icon-btn" id="arena-btn-full" title="Alternar tela cheia">⛶ Tela cheia</button>' +
           '<button type="button" class="arena-icon-btn" id="arena-btn-som" title="Alternar música e efeitos sonoros">🔊 Som</button>' +
@@ -485,6 +485,7 @@
     host.overlay = ov;
     host.stage = ov.querySelector('#arena-host-stage');
     host.topPin = ov.querySelector('#arena-top-pin');
+    host.topLink = ov.querySelector('#arena-top-link');
     host.topBrand = ov.querySelector('#arena-top-brand');
     host.confCv = ov.querySelector('#arena-confetti-cv');
 
@@ -538,7 +539,10 @@
         fetch(u + '?acao=quiz_encerrar&pin=' + encodeURIComponent(host.pin) + '&hostKey=' + encodeURIComponent(host.hostKey)).catch(function () {});
       }
     }
-    host.online = false; host.pin = ''; host.hostKey = '';
+    host.online = false; host.pin = ''; host.hostKey = ''; host.shortUrl = '';
+    if (host.topPin) host.topPin.style.display = 'none';
+    if (host.topLink) host.topLink.style.display = 'none';
+    if (host.topLink) { host.topLink.style.display = 'none'; host.topLink.textContent = ''; }
     if (host.arenaSnapshot) {
       host.modo = 'arena';
       host.tempoLim = host.arenaSnapshot.tempoLim;
@@ -596,6 +600,14 @@
     tocarMusica('lobby');
     host.topPin.style.display = host.online ? 'inline-block' : 'none';
     host.topPin.textContent = 'PIN: ' + fmtPin(host.pin);
+    if (host.topLink) {
+      if (host.online) {
+        host.topLink.style.display = 'inline-block';
+        host.topLink.textContent = host.shortUrl ? formatarSemProto(host.shortUrl) : 'piobrasil.github.io/cfis/j';
+      } else {
+        host.topLink.style.display = 'none';
+      }
+    }
 
     var urlAluno = host.online ? montarUrlAluno(host.pin) : '';
     var ehCheckin = (host.modo === 'checkin');
@@ -660,15 +672,21 @@
       }
       var pinLobby = host.pin;
       encurtarUrlSala(urlAluno, function (shortUrl) {
-        if (!host.online || host.pin !== pinLobby || host.fase !== 'lobby') return;
-        if (!linkEl) return;
+        if (!host.online || host.pin !== pinLobby) return;
+        host.shortUrl = shortUrl || '';
+        var displayTxt = shortUrl ? formatarSemProto(shortUrl) : 'piobrasil.github.io/cfis/j';
+        if (host.topLink) {
+          host.topLink.style.display = 'inline-block';
+          host.topLink.textContent = displayTxt;
+        }
+        if (host.fase !== 'lobby' || !linkEl) return;
         if (shortUrl) {
           urlAtiva = shortUrl;
-          linkEl.textContent = formatarSemProto(shortUrl);
+          linkEl.textContent = displayTxt;
           linkEl.classList.remove('fallback');
         } else {
           urlAtiva = urlAluno;
-          linkEl.textContent = 'piobrasil.github.io/cfis/j';
+          linkEl.textContent = displayTxt;
           linkEl.classList.add('fallback');
         }
       });

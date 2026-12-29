@@ -1,7 +1,7 @@
 /* =========================================================================
    CFIS — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cfis-offline-v2026-12-29a';
+const CACHE_NAME = 'cfis-offline-v2026-12-29b';
 
 const PRECACHE_URLS = [
   "./",
