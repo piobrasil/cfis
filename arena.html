@@ -17,11 +17,11 @@
   <title>Arena CFIS — Quiz ao Vivo</title>
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="assets/css/cfis.css" />
-  <link rel="stylesheet" href="assets/css/cfis-arena.css?v=2026-12-28r" />
+  <link rel="stylesheet" href="assets/css/cfis-arena.css?v=2026-12-29a" />
 </head>
 <body class="arena-mobile-body">
   <div class="arena-host-top">
-    <div class="arena-brand">🎮 <span>Arena CFIS</span></div>
+    <div class="arena-brand" id="mob-brand">🎮 <span>Arena CFIS</span></div>
     <span id="mob-hud-top" class="arena-pin-mini" style="display:none;"></span>
   </div>
   <main class="arena-mob-shell" id="mob-app"></main>
@@ -29,7 +29,7 @@
   <script src="assets/vendor/katex/katex.min.js"></script>
   <script src="assets/vendor/katex/auto-render.min.js"></script>
   <script src="dados/config-cfis.js"></script>
-  <script src="assets/js/cfis-avatares.js?v=2026-12-28r"></script>
+  <script src="assets/js/cfis-avatares.js?v=2026-12-29a"></script>
   <script>
     (function () {
       'use strict';
@@ -39,6 +39,8 @@
       var hudTop = document.getElementById('mob-hud-top');
       var params = new URLSearchParams(window.location.search || '');
       var urlPin = (params.get('pin') || '').replace(/\D+/g, '').slice(0, 6);
+      var urlModo = (params.get('modo') || '').toLowerCase();
+      var brandEl = document.getElementById('mob-brand');
 
       function getWebAppUrl() {
         return String((window.CFIS_CONFIG && window.CFIS_CONFIG.formsWebAppUrl) || '').trim();
@@ -92,85 +94,145 @@
 
       var st = {
         pin: urlPin,
+        modo: urlModo === 'checkin' ? 'checkin' : 'arena',
         token: getToken(),
         nome: '',
         avatar: lerAvatarSalvo(),
         poll: null,
         lastKey: '',
         enviando: false,
-        respondeuQ: {}
+        respondeuQ: {},
+        ultimoPinChecado: ''
       };
 
+      function checarModoPin(pin) {
+        var limpo = String(pin || '').replace(/\D+/g, '').slice(0, 6);
+        if (limpo.length !== 6 || limpo === st.ultimoPinChecado) return;
+        st.ultimoPinChecado = limpo;
+        var url = getWebAppUrl();
+        if (!url) return;
+        fetch(url + '?acao=quiz_estado&pin=' + encodeURIComponent(limpo) + '&_=' + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d || !d.ok) return;
+            var novoModo = (d.titulo && /^Check-in/i.test(d.titulo)) ? 'checkin' : 'arena';
+            var pinInp = app.querySelector('#mob-pin');
+            if (!pinInp) return; // já entrou na sala
+            if (novoModo !== st.modo) {
+              var nomeInp = app.querySelector('#mob-nome');
+              st.pin = limpo;
+              if (nomeInp) st.nome = nomeInp.value;
+              st.modo = novoModo;
+              renderEntrar('');
+            }
+          })
+          .catch(function () {});
+      }
+
+      function atualizarBrand() {
+        if (!brandEl) return;
+        brandEl.innerHTML = st.modo === 'checkin'
+          ? '⚡ <span>Check-in/Revisão</span>'
+          : '🎮 <span>Arena CFIS</span>';
+      }
+
       function renderEntrar(erroMsg) {
+        atualizarBrand();
         hudTop.style.display = 'none';
         if (st.poll) { clearInterval(st.poll); st.poll = null; }
-        var AV = window.CDIN_AVATARES;
-        var parsed = AV ? AV.parse(st.avatar) : { animal: 'raposa', acessorio: 'capacete' };
-        var animalSel = parsed.animal;
-        var acessSel = parsed.acessorio;
+        var ehCheckin = st.modo === 'checkin';
 
-        var animaisHtml = AV ? AV.ANIMAIS.map(function (a) {
-          return '<button type="button" class="arena-av-btn' + (a.id === animalSel ? ' ativo' : '') + '" data-av-animal="' + a.id + '" title="' + a.nome + '">' +
-            AV.svg(a.id + ':nenhum', 42) + '<span>' + a.nome + '</span></button>';
-        }).join('') : '';
-        var acessHtml = AV ? AV.ACESSORIOS.map(function (c) {
-          return '<button type="button" class="arena-av-btn acess' + (c.id === acessSel ? ' ativo' : '') + '" data-av-acess="' + c.id + '" title="' + c.nome + '">' +
-            AV.svgAcessorio(c.id, 30) + '<span>' + c.nome + '</span></button>';
-        }).join('') : '';
-
-        app.innerHTML =
-          '<form class="arena-mob-card" id="mob-form">' +
-            '<div class="arena-av-hero">' +
-              '<div id="mob-av-preview">' + avSvg(animalSel + ':' + acessSel, 86) + '</div>' +
+        if (ehCheckin) {
+          app.innerHTML =
+            '<form class="arena-mob-card" id="mob-form">' +
               '<div style="text-align:left;">' +
-                '<h1 style="margin:0;color:#00526B;font-size:1.45rem;font-weight:900;">Entrar na Arena</h1>' +
-                '<p style="margin:0.15rem 0 0;color:#64748B;font-size:0.84rem;">Monte seu avatar, digite o PIN e seu apelido.</p>' +
+                '<h1 style="margin:0;color:#00526B;font-size:1.5rem;font-weight:900;">⚡ Check-in/Revisão</h1>' +
+                '<p style="margin:0.2rem 0 0;color:#64748B;font-size:0.88rem;">Digite o PIN da sala e seu nome para participar.</p>' +
               '</div>' +
-            '</div>' +
-            '<input class="arena-mob-input" id="mob-pin" type="tel" inputmode="numeric" maxlength="6" placeholder="PIN (ex: 482913)" value="' + esc(st.pin) + '" required />' +
-            '<input class="arena-mob-input" id="mob-nome" type="text" maxlength="18" placeholder="Seu apelido" value="' + esc(st.nome) + '" required />' +
-            '<div class="arena-av-sec">' +
-              '<div class="arena-av-lbl">Escolha seu animal (8)</div>' +
-              '<div class="arena-av-grid">' + animaisHtml + '</div>' +
-            '</div>' +
-            '<div class="arena-av-sec">' +
-              '<div class="arena-av-lbl">Escolha um acessório (8)</div>' +
-              '<div class="arena-av-grid acess">' + acessHtml + '</div>' +
-            '</div>' +
-            (erroMsg ? '<div style="color:#DC2626;font-weight:800;font-size:0.9rem;">' + esc(erroMsg) + '</div>' : '') +
-            '<button type="submit" class="arena-btn-launch" style="width:100%;font-size:1.08rem;padding:0.9rem;">Entrar →</button>' +
-          '</form>';
+              '<input class="arena-mob-input" id="mob-pin" type="tel" inputmode="numeric" maxlength="6" placeholder="PIN (ex: 482913)" value="' + esc(st.pin) + '" required />' +
+              '<input class="arena-mob-input" id="mob-nome" type="text" maxlength="24" placeholder="Seu nome" value="' + esc(st.nome) + '" required />' +
+              (erroMsg ? '<div style="color:#DC2626;font-weight:800;font-size:0.9rem;">' + esc(erroMsg) + '</div>' : '') +
+              '<button type="submit" class="arena-btn-launch" style="width:100%;font-size:1.08rem;padding:0.9rem;">Entrar →</button>' +
+            '</form>';
+        } else {
+          var AV = window.CDIN_AVATARES;
+          var parsed = AV ? AV.parse(st.avatar) : { animal: 'raposa', acessorio: 'capacete' };
+          var animalSel = parsed.animal;
+          var acessSel = parsed.acessorio;
 
-        function atualizarPreview() {
-          st.avatar = animalSel + ':' + acessSel;
-          salvarAvatar(st.avatar);
-          var prev = app.querySelector('#mob-av-preview');
-          if (prev) prev.innerHTML = avSvg(st.avatar, 86);
+          var animaisHtml = AV ? AV.ANIMAIS.map(function (a) {
+            return '<button type="button" class="arena-av-btn' + (a.id === animalSel ? ' ativo' : '') + '" data-av-animal="' + a.id + '" title="' + a.nome + '">' +
+              AV.svg(a.id + ':nenhum', 42) + '<span>' + a.nome + '</span></button>';
+          }).join('') : '';
+          var acessHtml = AV ? AV.ACESSORIOS.map(function (c) {
+            return '<button type="button" class="arena-av-btn acess' + (c.id === acessSel ? ' ativo' : '') + '" data-av-acess="' + c.id + '" title="' + c.nome + '">' +
+              AV.svgAcessorio(c.id, 30) + '<span>' + c.nome + '</span></button>';
+          }).join('') : '';
+
+          app.innerHTML =
+            '<form class="arena-mob-card" id="mob-form">' +
+              '<div class="arena-av-hero">' +
+                '<div id="mob-av-preview">' + avSvg(animalSel + ':' + acessSel, 86) + '</div>' +
+                '<div style="text-align:left;">' +
+                  '<h1 style="margin:0;color:#00526B;font-size:1.45rem;font-weight:900;">Entrar na Arena</h1>' +
+                  '<p style="margin:0.15rem 0 0;color:#64748B;font-size:0.84rem;">Monte seu avatar, digite o PIN e seu apelido.</p>' +
+                '</div>' +
+              '</div>' +
+              '<input class="arena-mob-input" id="mob-pin" type="tel" inputmode="numeric" maxlength="6" placeholder="PIN (ex: 482913)" value="' + esc(st.pin) + '" required />' +
+              '<input class="arena-mob-input" id="mob-nome" type="text" maxlength="18" placeholder="Seu apelido" value="' + esc(st.nome) + '" required />' +
+              '<div class="arena-av-sec">' +
+                '<div class="arena-av-lbl">Escolha seu animal (8)</div>' +
+                '<div class="arena-av-grid">' + animaisHtml + '</div>' +
+              '</div>' +
+              '<div class="arena-av-sec">' +
+                '<div class="arena-av-lbl">Escolha um acessório (8)</div>' +
+                '<div class="arena-av-grid acess">' + acessHtml + '</div>' +
+              '</div>' +
+              (erroMsg ? '<div style="color:#DC2626;font-weight:800;font-size:0.9rem;">' + esc(erroMsg) + '</div>' : '') +
+              '<button type="submit" class="arena-btn-launch" style="width:100%;font-size:1.08rem;padding:0.9rem;">Entrar →</button>' +
+            '</form>';
+
+          function atualizarPreview() {
+            st.avatar = animalSel + ':' + acessSel;
+            salvarAvatar(st.avatar);
+            var prev = app.querySelector('#mob-av-preview');
+            if (prev) prev.innerHTML = avSvg(st.avatar, 86);
+          }
+          app.querySelectorAll('[data-av-animal]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              animalSel = btn.getAttribute('data-av-animal');
+              app.querySelectorAll('[data-av-animal]').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+              atualizarPreview();
+            });
+          });
+          app.querySelectorAll('[data-av-acess]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              acessSel = btn.getAttribute('data-av-acess');
+              app.querySelectorAll('[data-av-acess]').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+              atualizarPreview();
+            });
+          });
         }
-        app.querySelectorAll('[data-av-animal]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            animalSel = btn.getAttribute('data-av-animal');
-            app.querySelectorAll('[data-av-animal]').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
-            atualizarPreview();
+
+        var pinInputEl = app.querySelector('#mob-pin');
+        if (pinInputEl) {
+          pinInputEl.addEventListener('input', function () {
+            var v = this.value.replace(/\D+/g, '').slice(0, 6);
+            if (v.length === 6) checarModoPin(v);
           });
-        });
-        app.querySelectorAll('[data-av-acess]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            acessSel = btn.getAttribute('data-av-acess');
-            app.querySelectorAll('[data-av-acess]').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
-            atualizarPreview();
-          });
-        });
+        }
 
         app.querySelector('#mob-form').addEventListener('submit', function (ev) {
           ev.preventDefault();
           var pin = app.querySelector('#mob-pin').value.replace(/\D+/g, '').slice(0, 6);
-          var nome = app.querySelector('#mob-nome').value.trim().slice(0, 18);
+          var maxLen = ehCheckin ? 24 : 18;
+          var nome = app.querySelector('#mob-nome').value.trim().slice(0, maxLen);
           if (pin.length !== 6) { renderEntrar('O PIN precisa ter 6 dígitos.'); return; }
-          if (!nome) { renderEntrar('Informe seu apelido.'); return; }
+          if (!nome) { renderEntrar(ehCheckin ? 'Informe seu nome.' : 'Informe seu apelido.'); return; }
           var btn = app.querySelector('button[type="submit"]');
           btn.disabled = true; btn.textContent = 'Entrando…';
-          fetch(getWebAppUrl() + '?acao=quiz_entrar&pin=' + encodeURIComponent(pin) + '&token=' + encodeURIComponent(st.token) + '&apelido=' + encodeURIComponent(nome) + '&avatar=' + encodeURIComponent(st.avatar))
+          var avatarEnvio = ehCheckin ? 'raposa:nenhum' : st.avatar;
+          fetch(getWebAppUrl() + '?acao=quiz_entrar&pin=' + encodeURIComponent(pin) + '&token=' + encodeURIComponent(st.token) + '&apelido=' + encodeURIComponent(nome) + '&avatar=' + encodeURIComponent(avatarEnvio))
             .then(function (r) { return r.json(); })
             .then(function (res) {
               if (!res || !res.ok) {
@@ -179,7 +241,7 @@
               }
               st.pin = pin;
               st.nome = res.nome || nome;
-              st.avatar = res.avatar || st.avatar;
+              if (!ehCheckin) st.avatar = res.avatar || st.avatar;
               st.lastKey = '';
               iniciarPolling();
             })
@@ -192,9 +254,14 @@
           if (d && d.naoEncontrada) renderEntrar('A sala foi encerrada ou expirou.');
           return;
         }
+        if (d.titulo && /^Check-in/i.test(d.titulo)) {
+          st.modo = 'checkin';
+        }
+        atualizarBrand();
+        var ehCheckin = (st.modo === 'checkin');
         var eu = d.eu || { nome: st.nome, pts: 0, streak: 0, acertos: 0, pos: -1, jaRespondeu: false };
         hudTop.style.display = 'inline-block';
-        hudTop.textContent = eu.nome + ' • ' + eu.pts + ' pts';
+        hudTop.textContent = ehCheckin ? eu.nome : (eu.nome + ' • ' + eu.pts + ' pts');
 
         var viewKey = d.fase + '|' + d.qIdx + '|' + (eu.jaRespondeu || st.respondeuQ[d.qIdx] ? 'R' : 'N') + '|' + (d.contagemMs > 0 ? 'C' : 'G');
         if (viewKey === st.lastKey && d.fase !== 'lobby') {
@@ -207,9 +274,9 @@
         if (d.fase === 'lobby') {
           app.innerHTML =
             '<div class="arena-mob-fb wait">' +
-              avSvg(eu.avatar || st.avatar, 96) +
+              (ehCheckin ? '<div style="font-size:2.8rem;">⚡</div>' : avSvg(eu.avatar || st.avatar, 96)) +
               '<h2 style="margin:0;font-size:1.55rem;">Você está dentro!</h2>' +
-              '<div style="font-size:1.15rem;font-weight:800;color:#38BDF8;">' + esc(eu.nome) + '</div>' +
+              '<div style="font-size:1.15rem;font-weight:800;color:#FDBA74;">' + esc(eu.nome) + '</div>' +
               '<p style="margin:0;opacity:0.88;">Olhe para o projetor e aguarde o professor iniciar (' + d.totalJog + ' na sala).</p>' +
             '</div>';
         } else if (d.fase === 'pergunta') {
@@ -232,7 +299,7 @@
             app.innerHTML =
               '<div class="arena-mob-play">' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:0.85rem;">' +
-                  '<span>Q ' + (d.qIdx + 1) + ' / ' + d.total + ' • ' + (NIVEL_LBL[q.nivel] || '') + '</span>' +
+                  '<span>Q ' + (d.qIdx + 1) + ' / ' + d.total + (ehCheckin ? '' : (' • ' + (NIVEL_LBL[q.nivel] || ''))) + '</span>' +
                   '<span id="mob-q-tempo">' + d.tempoLim + ' s</span>' +
                 '</div>' +
                 '<div class="arena-mob-qbox">' + q.q + '</div>' +
@@ -266,33 +333,62 @@
           }
         } else if (d.fase === 'revelado') {
           var ok = eu.ultOk === true;
-          app.innerHTML =
-            '<div class="arena-mob-fb ' + (ok ? 'ok' : 'err') + '">' +
-              '<div style="font-size:3rem;">' + (ok ? '🎉' : '✖') + '</div>' +
-              '<h2 style="margin:0;font-size:1.7rem;">' + (ok ? 'Correto!' : 'Não foi desta vez') + '</h2>' +
-              '<div style="font-size:1.3rem;font-weight:900;">' + (ok ? ('+' + eu.ultPts + ' pts') : '0 pts') + '</div>' +
-              (eu.streak >= 2 ? '<div style="background:rgba(0,0,0,0.22);padding:0.25rem 0.8rem;border-radius:999px;font-weight:800;">🔥 ' + eu.streak + ' seguidas!</div>' : '') +
-              (eu.pos > 0 ? '<div style="margin-top:0.4rem;font-weight:700;">Você está em <strong>' + eu.pos + 'º</strong> de ' + d.totalJog + '</div>' : '') +
-            '</div>';
+          if (ehCheckin) {
+            app.innerHTML =
+              '<div class="arena-mob-fb ' + (ok ? 'ok' : 'err') + '">' +
+                '<div style="font-size:3rem;">' + (ok ? '✅' : '💡') + '</div>' +
+                '<h2 style="margin:0;font-size:1.7rem;">' + (ok ? 'Acertou!' : 'Boa tentativa!') + '</h2>' +
+                '<p style="margin:0;opacity:0.92;font-size:0.95rem;">Acompanhe a explicação e as estatísticas da turma no projetor.</p>' +
+              '</div>';
+          } else {
+            app.innerHTML =
+              '<div class="arena-mob-fb ' + (ok ? 'ok' : 'err') + '">' +
+                '<div style="font-size:3rem;">' + (ok ? '🎉' : '✖') + '</div>' +
+                '<h2 style="margin:0;font-size:1.7rem;">' + (ok ? 'Correto!' : 'Não foi desta vez') + '</h2>' +
+                '<div style="font-size:1.3rem;font-weight:900;">' + (ok ? ('+' + eu.ultPts + ' pts') : '0 pts') + '</div>' +
+                (eu.streak >= 2 ? '<div style="background:rgba(0,0,0,0.22);padding:0.25rem 0.8rem;border-radius:999px;font-weight:800;">🔥 ' + eu.streak + ' seguidas!</div>' : '') +
+                (eu.pos > 0 ? '<div style="margin-top:0.4rem;font-weight:700;">Você está em <strong>' + eu.pos + 'º</strong> de ' + d.totalJog + '</div>' : '') +
+              '</div>';
+          }
         } else if (d.fase === 'ranking') {
-          app.innerHTML =
-            '<div class="arena-mob-fb wait">' +
-              '<div style="font-size:2.4rem;">📊</div>' +
-              '<h2 style="margin:0;font-size:1.55rem;">' + (eu.pos > 0 ? (eu.pos + 'º lugar') : 'Ranking') + '</h2>' +
-              '<div style="font-size:1.35rem;font-weight:900;color:#38BDF8;">' + eu.pts + ' pts</div>' +
-              '<p style="margin:0;opacity:0.88;">Olhe para o projetor para ver o Top 5!</p>' +
-            '</div>';
+          if (ehCheckin) {
+            app.innerHTML =
+              '<div class="arena-mob-fb wait">' +
+                '<div style="font-size:2.4rem;">⏳</div>' +
+                '<h2 style="margin:0;font-size:1.45rem;">Aguarde a próxima questão</h2>' +
+                '<p style="margin:0;opacity:0.88;">Olhe para o projetor para acompanhar a revisão.</p>' +
+              '</div>';
+          } else {
+            app.innerHTML =
+              '<div class="arena-mob-fb wait">' +
+                '<div style="font-size:2.4rem;">📊</div>' +
+                '<h2 style="margin:0;font-size:1.55rem;">' + (eu.pos > 0 ? (eu.pos + 'º lugar') : 'Ranking') + '</h2>' +
+                '<div style="font-size:1.35rem;font-weight:900;color:#FDBA74;">' + eu.pts + ' pts</div>' +
+                '<p style="margin:0;opacity:0.88;">Olhe para o projetor para ver o Top 5!</p>' +
+              '</div>';
+          }
         } else if (d.fase === 'fim') {
-          var med = eu.pos === 1 ? '🥇' : (eu.pos === 2 ? '🥈' : (eu.pos === 3 ? '🥉' : '🏁'));
-          app.innerHTML =
-            '<div class="arena-mob-fb wait">' +
-              avSvg(eu.avatar || st.avatar, 94) +
-              '<div style="font-size:2.2rem;">' + med + '</div>' +
-              '<h2 style="margin:0;font-size:1.8rem;">' + (eu.pos > 0 ? (eu.pos + 'º lugar!') : 'Fim de jogo!') + '</h2>' +
-              '<div style="font-size:1.4rem;font-weight:900;color:#38BDF8;">' + eu.pts + ' pts</div>' +
-              '<div style="font-weight:700;">Acertos: ' + eu.acertos + ' / ' + d.total + '</div>' +
-              '<button type="button" class="arena-icon-btn" id="mob-nova" style="margin-top:0.75rem;padding:0.7rem 1.2rem;">Entrar em outra sala</button>' +
-            '</div>';
+          if (ehCheckin) {
+            app.innerHTML =
+              '<div class="arena-mob-fb wait">' +
+                '<div style="font-size:2.6rem;">' + (eu.acertos === d.total ? '🌟' : '✅') + '</div>' +
+                '<h2 style="margin:0;font-size:1.75rem;">Check-in concluído!</h2>' +
+                '<div style="font-size:1.35rem;font-weight:900;color:#FDBA74;">Acertos: ' + eu.acertos + ' / ' + d.total + '</div>' +
+                '<p style="margin:0;opacity:0.9;">Acompanhe o resumo geral da turma no projetor.</p>' +
+                '<button type="button" class="arena-icon-btn" id="mob-nova" style="margin-top:0.75rem;padding:0.7rem 1.2rem;">Entrar em outra sala</button>' +
+              '</div>';
+          } else {
+            var med = eu.pos === 1 ? '🥇' : (eu.pos === 2 ? '🥈' : (eu.pos === 3 ? '🥉' : '🏁'));
+            app.innerHTML =
+              '<div class="arena-mob-fb wait">' +
+                avSvg(eu.avatar || st.avatar, 94) +
+                '<div style="font-size:2.2rem;">' + med + '</div>' +
+                '<h2 style="margin:0;font-size:1.8rem;">' + (eu.pos > 0 ? (eu.pos + 'º lugar!') : 'Fim de jogo!') + '</h2>' +
+                '<div style="font-size:1.4rem;font-weight:900;color:#FDBA74;">' + eu.pts + ' pts</div>' +
+                '<div style="font-weight:700;">Acertos: ' + eu.acertos + ' / ' + d.total + '</div>' +
+                '<button type="button" class="arena-icon-btn" id="mob-nova" style="margin-top:0.75rem;padding:0.7rem 1.2rem;">Entrar em outra sala</button>' +
+              '</div>';
+          }
           app.querySelector('#mob-nova').addEventListener('click', function () {
             st.pin = ''; st.respondeuQ = {}; renderEntrar('');
           });
@@ -319,6 +415,7 @@
       });
 
       renderEntrar('');
+      if (urlPin.length === 6 && urlModo !== 'checkin') checarModoPin(urlPin);
     })();
   </script>
 </body>

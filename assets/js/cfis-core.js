@@ -2850,7 +2850,18 @@
           '</div>';
     }
 
-    html += '</div></div>';
+    html += '</div>';
+
+    var resgMapa = window.CDIN_RESGATE_QUESTOES || {};
+    var temResgate = Array.isArray(resgMapa[atual.id]) && resgMapa[atual.id].length > 0;
+    if (temResgate) {
+      html +=
+        '<div class="cfis-revisao-checkin-bar">' +
+          '<button type="button" class="btn cfis-revisao-checkin-btn" id="btn-checkin-revisao">🔒 ⚡ Check-in/Revisão</button>' +
+        '</div>';
+    }
+
+    html += '</div>';
 
     var box = document.createElement('details');
     box.id = 'cfis-revisao-dinamica';
@@ -2862,6 +2873,22 @@
     box.addEventListener('toggle', function () {
       if (box.open) renderizarMath(box);
     });
+
+    var btnCheckin = box.querySelector('#btn-checkin-revisao');
+    if (btnCheckin) {
+      btnCheckin.addEventListener('click', function () {
+        if (window.CDIN_ARENA && typeof window.CDIN_ARENA.abrirCheckin === 'function') {
+          window.CDIN_ARENA.abrirCheckin({
+            modulo: atual.codigo,
+            moduloId: atual.id,
+            anteriorId: anterior ? anterior.id : '',
+            anteriorCodigo: anterior ? anterior.codigo : ''
+          });
+        } else {
+          mostrarAviso('Módulo de Check-in/Revisão ainda não carregado.');
+        }
+      });
+    }
   }
 
   /* =======================================================================
